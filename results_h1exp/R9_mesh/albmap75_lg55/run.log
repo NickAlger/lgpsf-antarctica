@@ -1,0 +1,818 @@
+TACC:  Starting up job 3664183 
+TACC:  Starting parallel tasks... 
+/work2 is mounted not "FULL" nor "IDLE"!
+
+[libsc] This is libsc 2.3.3
+[libsc] CPP                      
+[libsc] CPPFLAGS                 
+[libsc] CC                       mpicc
+[libsc] CFLAGS                   -g -O2 -Wall -I/home1/apps/gcc13/gsl/2.8/include
+[libsc] LDFLAGS                  
+[libsc] LIBS                      -L/opt/intel/oneapi/mkl/2024.0/lib -Wl,--start-group -lmkl_intel_lp64 -lmkl_sequential -lmkl_core -Wl,--end-group -lpthread -llua -lz -lm   
+[p4est] This is p4est 2.3.3
+[p4est] CPP                      
+[p4est] CPPFLAGS                 
+[p4est] CC                       mpicc
+[p4est] CFLAGS                   -g -O2 -Wall -I/home1/apps/gcc13/gsl/2.8/include
+[p4est] LDFLAGS                  
+[p4est] LIBS                      -L/opt/intel/oneapi/mkl/2024.0/lib -Wl,--start-group -lmkl_intel_lp64 -lmkl_sequential -lmkl_core -Wl,--end-group -lpthread -llua -lz -lm   
+[mangll] This is mangll UNKNOWN
+[mangll] Compiler ID: Generic
+[mangll] CC                       mpicc
+[mangll] CFLAGS                   -g -O2 -Wall -I/home1/apps/gcc13/gsl/2.8/include
+[mangll] CPP                      
+[mangll] CPPFLAGS                 
+[mangll] F77                      mpif77
+[mangll] FFLAGS                   -g -O2
+[mangll] LDFLAGS                  
+[mangll] BLAS_LIBS                -L/opt/intel/oneapi/mkl/2024.0/lib -Wl,--start-group -lmkl_intel_lp64 -lmkl_sequential -lmkl_core -Wl,--end-group -lpthread
+[mangll] LAPACK_LIBS              
+[mangll] LIBS                     -lm  -L/opt/intel/oneapi/mkl/2024.0/lib -Wl,--start-group -lmkl_intel_lp64 -lmkl_sequential -lmkl_core -Wl,--end-group -lpthread -llua -lz -lm   
+[mangll] FLIBS                     -L/opt/apps/gcc/13.2.0/lib/gcc/x86_64-pc-linux-gnu/13.2.0 -L/opt/apps/gcc/13.2.0/lib/gcc/x86_64-pc-linux-gnu/13.2.0/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/opt/intel/oneapi/mkl/2024.0/lib -L/scratch/projects/compilers/intel23.1/ccl/2021.9.0/lib -L/scratch/projects/compilers/intel23.1/mpi/2021.9.0/lib -L/scratch/projects/compilers/intel23.1/mpi/2021.9.0/lib/release -L/opt/apps/gcc/13.2.0/lib/gcc/x86_64-pc-linux-gnu/13.2.0/../../../../x86_64-pc-linux-gnu/lib -L/opt/apps/gcc/13.2.0/lib/gcc/x86_64-pc-linux-gnu/13.2.0/../../.. -lgfortran -lm -lquadmath
+[ymir] This is ymir UNKNOWN.
+[ymir] CC                       mpicc
+[ymir] C_VERSION                
+[ymir] CFLAGS                   -g -O2 -Wall -I/home1/apps/gcc13/gsl/2.8/include
+[ymir] CPP                      
+[ymir] CPPFLAGS                 
+[ymir] LDFLAGS                  
+[ymir] LIBS                     -lm  -L/opt/intel/oneapi/mkl/2024.0/lib -Wl,--start-group -lmkl_intel_lp64 -lmkl_sequential -lmkl_core -Wl,--end-group -lpthread -llua -lz -lm   
+[ymir] [INVOCATION] mpirun -n 384 $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve -o $WORK/lgpsf-antarctica/results_h1exp/common/ini/antarctica_options_real_h1exp_albmap75_tacc.ini --reg-alpha 1e-2 --PETSc:file $WORK/lgpsf-antarctica/results_h1exp/common/ini/petsc.neumann_opt_local_tightface_cg --connfile $WORK/ymir-uqice-tagM/example/antarctica/meshes/ymir_albmap_75_noshelves.p8c --lbfgs 0 --full-hessian 0 --load-beta $WORK/lgpsf-antarctica/results_h1exp/R9_mesh/inputs/beta_albmap75.petsc --strategy 0 --sfn 0 --full-hessian 0 --write-beta-x $WORK/lgpsf-antarctica/results_h1exp/R9_mesh/albmap75_lg55/x.petsc --write-beta-y $WORK/lgpsf-antarctica/results_h1exp/R9_mesh/albmap75_lg55/y.petsc --optim-maxiter 1 --cg-maxiter 300 --pencil-prec 1 --pencil-k 55 --pencil-build-gn 1 --pencil-engine 1 --pencil-cache 8000 --pencil-zsolve 4 --pencil-threads 1 --pencil-build-gn 1 --pencil-ell-max-km 50 --pencil-wedge-ellmax 10 --pencil-tau-window 4 --pencil-tau-assemble 4 --pencil-coarsen-above 250 --pencil-coarsen-eps 0.3 --pencil-k-step 15 --pencil-ladder-table 1 --pencil-apriori-mean 1 --pencil-frame-floor 0.3 --pencil-frame-ceiling 0 --pencil-balance 0.1 --apriori-method surrogate --apriori-kernel hessian --apriori-coef 2 --apriori-calib 1 --apriori-ratio 1 --apriori-fallback isotropic --zsolve-cheb-rtol 1e-2 --zsolve-hierarchy auto --zsolve-hypre-strong 0.1 --pencil-qc-fail 1 --pencil-chol-shared 2 --pencil-own-col-repair 1e4 --glr-adapt 1 --glr-rho 0.7 --glr-ell-max 48000 --glr-ell0 4000 --glr-growth 2.0 --glr-fixed-ladder 1 --glr-matvec-block 1 --glr-matvec-tile 256 --glr-balance 0 --spectral lanczos --spectral-dir $WORK/lgpsf-antarctica/results_h1exp/R9_mesh/albmap75_lg55 --spectral-steps 200 --spectral-seed 20260921 --spectral-ckpt 100 --spectral-inc-rtol 1e-4
+[ymir] [INVOCATION] build: lgpsf=on (lgpsf-hessian 0.1.0) scalapack=on petsc=on
+[ymir] [FORCING] product: form=path default ratio=path default p=path default c=path default safeguard=path default
+[ymir] [CONFIG] beta-type=2 use-bilaplacian=0 reg-alpha=1.000000e-02 stiff-mass=2.000000e-07 basal-heat-flux-scale=1.000000e-03 netcdf-fill-missing=1 pencil-prec=1 pencil-zsolve=4 full-hessian=0 glr-adapt=1 glr-rho=0.700 glr-ell-max=48000 glr-ell0=4000 glr-growth=2.00 glr-balance=0 glr-matvec-block=1 glr-matvec-tile=256 glrd-grid2d=-1 apriori-coef=2 apriori-calib=1 apriori-ratio=1 apriori-fallback=isotropic pencil-tau-window=4 pencil-wedge-ellmax=10 pencil-frame-floor=0.3 pencil-frame-ceiling=0 pencil-tau-assemble=4 pencil-coarsen-above=250 pencil-coarsen-eps=0.3 pencil-k-step=15 pencil-ladder-per-guess=0 pencil-apriori-mean=1 pencil-reject-inadmissible=0 pencil-ladder-table=1 pencil-ladder-patience=0 pencil-qc-fail=1 glr-fixed-ladder=1 pencil-chol-shared=2 armijo-alpha0=1 glr-extend-deflate=0 glr-eigsolver=2 outer-cg=1 outer-cg-norm=1 rebuild-rule=1 rebuild-clock=0 reg-solve=1 pencil-own-col-repair=10000
+[ymir] [FILL] usrfe1: total 0, grounded 0
+[ymir] [FILL] thke1: total 0, grounded 0
+[p4est] Into p8est_new with min quadrants 0 level 0 uniform 1
+[p4est]  New p8est with 99984 trees on 384 processors
+[p4est] Done p8est_new with 99984 total quadrants
+[p4est] Into p8est_refine with 99984 total quadrants, allowed level 29
+[p4est] Done p8est_refine with 99984 total quadrants
+[p4est] Into p8est_balance CORNER with 99984 total quadrants
+[p4est] Done p8est_balance with 99984 total quadrants
+[p4est] Into p8est_partition with 99984 total quadrants
+[p4est] Done p8est_partition shipped 0 quadrants 0%
+[p4est] Into p8est_ghost_new CORNER
+[p4est] Done p8est_ghost_new
+[mangll] Into mangll_p8est_cnodes_new ghost 1
+[p4est] Into p8est_lnodes_new, degree 2
+[p4est] Done p8est_lnodes_new with 1228635 global nodes
+[mangll] Done mangll_p8est_cnodes_new
+[mangll] Into mangll_p8est_mesh_new_full ghost 1
+[mangll] Done mangll_p8est_mesh_new_full
+[ymir] Into ymir_mesh_new
+[ymir] Constructing face mesh 0
+[ymir] sharing VCntoCna begin
+[ymir] sharing VCntoCna end
+[ymir] Count allgather start
+[ymir] Face mesh 0: 99984 faces, 409545 nodes
+[ymir] shareall destroyed
+[ymir] VCntoCn destroyed
+[ymir] VCntoP destroyed
+[ymir] CntoG set
+[ymir] share CntoGa start
+[ymir] share CntoGa end
+[ymir] face sharers start
+[ymir] Constructing face mesh 1
+[ymir] sharing VCntoCna begin
+[ymir] sharing VCntoCna end
+[ymir] Count allgather start
+[ymir] Face mesh 1: 0 faces, 0 nodes
+[ymir] shareall destroyed
+[ymir] VCntoCn destroyed
+[ymir] VCntoP destroyed
+[ymir] CntoG set
+[ymir] share CntoGa start
+[ymir] share CntoGa end
+[ymir] face sharers start
+[ymir] Constructing face mesh 2
+[ymir] sharing VCntoCna begin
+[ymir] sharing VCntoCna end
+[ymir] Count allgather start
+[ymir] Face mesh 2: 99984 faces, 409545 nodes
+[ymir] shareall destroyed
+[ymir] VCntoCn destroyed
+[ymir] VCntoP destroyed
+[ymir] CntoG set
+[ymir] share CntoGa start
+[ymir] share CntoGa end
+[ymir] face sharers start
+[ymir] Constructing face mesh 3
+[ymir] sharing VCntoCna begin
+[ymir] sharing VCntoCna end
+[ymir] Count allgather start
+[ymir] Face mesh 3: 8298 faces, 52659 nodes
+[ymir] shareall destroyed
+[ymir] VCntoCn destroyed
+[ymir] VCntoP destroyed
+[ymir] CntoG set
+[ymir] share CntoGa start
+[ymir] share CntoGa end
+[ymir] face sharers start
+[ymir] Constructing face mesh 4
+[ymir] sharing VCntoCna begin
+[ymir] sharing VCntoCna end
+[ymir] Count allgather start
+[ymir] Face mesh 4: 1310 faces, 10731 nodes
+[ymir] shareall destroyed
+[ymir] VCntoCn destroyed
+[ymir] VCntoP destroyed
+[ymir] CntoG set
+[ymir] share CntoGa start
+[ymir] share CntoGa end
+[ymir] face sharers start
+[ymir] [FILL] temp: total 0, grounded 0
+[ymir] [FILL] accr: total 613861, grounded 24
+[ymir] [FILL] ghffm: total 613861, grounded 24
+[ymir] [FILL] balvelmag: total 0, grounded 0
+[ymir] [TIME] setup: mesh and fields built: t=5.6 s
+[ymir] Creating dirichlet conditions.
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] [TIME] setup: dirichlet + forward problem set up: t=5.6 s
+[ymir] Solving the state problem.
+[ymir] [TIME] truth-beta state solve done: t=5.6 s
+[ymir] Just before optimization step
+[ymir] Creating observations from the state solution.
+[ymir] Observations created
+[ymir] [TIME] observations created: t=5.7 s
+[ymir] Setting initial beta for optimization.
+[ymir] [OBS-MASK] 16294 surface nodes (incl. shared) slower than 5.000e-04 km/a dropped from the misfit
+[ymir] Apply Tikhonov regularization.
+[ymir] [TIME] optimization start: t=5.7 s
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-02) * 3.085488e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 3.423231e+03, res0 = 3.423231e+03
+[ymir] u: max 0 km / a
+[ymir] visc: max 3.12831e+15 Pa s, min 4.46279e+14 Pa s
+[ymir] true_rtol 2.927154e-02
+[ymir] norm ratio 1.000000e+00
+[ymir] alpha 1.000000e+00 resnew 7.795099e+02 resprev 3.423231e+03
+[ymir] iter 1, res = 7.795099e+02, res0 = 3.423231e+03
+[ymir] u: max 1.23824 km / a
+[ymir] visc: max 3.12797e+15 Pa s, min 3.39062e+13 Pa s
+[ymir] true_rtol 4.533137e-02
+[ymir] norm ratio 2.539516e+00
+[ymir] alpha 1.000000e+00 resnew 1.589273e+02 resprev 7.795099e+02
+[ymir] iter 2, res = 1.589273e+02, res0 = 3.423231e+03
+[ymir] u: max 2.81293 km / a
+[ymir] visc: max 3.12798e+15 Pa s, min 1.32994e+13 Pa s
+[ymir] true_rtol 7.810368e-02
+[ymir] norm ratio 4.701693e+00
+[ymir] alpha 1.000000e+00 resnew 3.168390e+01 resprev 1.589273e+02
+[ymir] iter 3, res = 3.168390e+01, res0 = 3.423231e+03
+[ymir] u: max 3.39645 km / a
+[ymir] visc: max 3.12798e+15 Pa s, min 7.6641e+12 Pa s
+[ymir] true_rtol 1.080683e-01
+[ymir] norm ratio 8.799951e+00
+[ymir] alpha 1.000000e+00 resnew 7.661068e+00 resprev 3.168390e+01
+[ymir] iter 4, res = 7.661068e+00, res0 = 3.423231e+03
+[ymir] u: max 3.41477 km / a
+[ymir] visc: max 3.12798e+15 Pa s, min 5.27571e+12 Pa s
+[ymir] true_rtol 1.029182e-01
+[ymir] norm ratio 1.750867e+01
+[ymir] alpha 1.000000e+00 resnew 1.995352e+00 resprev 7.661068e+00
+[ymir] iter 5, res = 1.995352e+00, res0 = 3.423231e+03
+[ymir] u: max 3.41932 km / a
+[ymir] visc: max 3.12798e+15 Pa s, min 4.9074e+12 Pa s
+[ymir] true_rtol 7.946233e-02
+[ymir] norm ratio 4.061594e+01
+[ymir] alpha 1.000000e+00 resnew 5.083725e-01 resprev 1.995352e+00
+[ymir] iter 6, res = 5.083725e-01, res0 = 3.423231e+03
+[ymir] u: max 3.41976 km / a
+[ymir] visc: max 3.12798e+15 Pa s, min 4.89107e+12 Pa s
+[ymir] true_rtol 9.343453e-02
+[ymir] norm ratio 1.294117e+02
+[ymir] alpha 1.000000e+00 resnew 3.776891e-01 resprev 5.083725e-01
+[ymir] iter 7, res = 3.776891e-01, res0 = 3.423231e+03
+[ymir] u: max 3.41982 km / a
+[ymir] visc: max 3.12798e+15 Pa s, min 4.89113e+12 Pa s
+[ymir] true_rtol 2.578768e-01
+[ymir] norm ratio 4.168670e+03
+[ymir] alpha 1.000000e+00 resnew 2.109677e-01 resprev 3.776891e-01
+[ymir] iter 8, res = 2.109677e-01, res0 = 3.423231e+03
+[ymir] u: max 3.41982 km / a
+[ymir] visc: max 3.12798e+15 Pa s, min 4.89112e+12 Pa s
+[ymir] true_rtol 2.278966e-01
+[ymir] norm ratio 4.713250e+03
+[ymir] alpha 1.000000e+00 resnew 7.569294e-02 resprev 2.109677e-01
+[ymir] iter 9, res = 7.569294e-02, res0 = 3.423231e+03
+[ymir] u: max 3.41982 km / a
+[ymir] visc: max 3.12798e+15 Pa s, min 4.89112e+12 Pa s
+[ymir] true_rtol 7.840818e-02
+[ymir] norm ratio 8.845319e+01
+[ymir] alpha 1.000000e+00 resnew 7.262894e-03 resprev 7.569294e-02
+[ymir] iter 10, res = 7.262894e-03, res0 = 3.423231e+03
+[ymir] u: max 3.41982 km / a
+[ymir] visc: max 3.12798e+15 Pa s, min 4.89112e+12 Pa s
+[ymir] true_rtol 1.208090e-02
+[ymir] norm ratio 9.412442e+01
+[ymir] alpha 1.000000e+00 resnew 1.903073e-03 resprev 7.262894e-03
+[ymir] iter 11, res = 1.903073e-03, res0 = 3.423231e+03
+[ymir] u: max 3.41982 km / a
+[ymir] visc: max 3.12798e+15 Pa s, min 4.89112e+12 Pa s
+[ymir] true_rtol 4.205780e-02
+[ymir] norm ratio 2.690906e+04
+[ymir] alpha 1.000000e+00 resnew 8.100380e-05 resprev 1.903073e-03
+[ymir] iter 12, res = 8.100380e-05, res0 = 3.423231e+03
+[ymir] u: max 3.41982 km / a
+[ymir] visc: max 3.12798e+15 Pa s, min 4.89112e+12 Pa s
+[ymir] true_rtol 3.830834e-03
+[ymir] norm ratio 5.156999e+03
+[ymir] alpha 1.000000e+00 resnew 7.236951e-07 resprev 8.100380e-05
+[ymir] iter 13, res = 7.236951e-07, res0 = 3.423231e+03
+[ymir] u: max 3.41982 km / a
+[ymir] visc: max 3.12798e+15 Pa s, min 4.89112e+12 Pa s
+[ymir] true_rtol 1.281488e-01
+[ymir] norm ratio 5.597472e+06
+[ymir] alpha 1.000000e+00 resnew 9.274063e-08 resprev 7.236951e-07
+[ymir] iter 14, res = 9.274063e-08, res0 = 3.423231e+03
+[ymir] u: max 3.41982 km / a
+[ymir] visc: max 3.12798e+15 Pa s, min 4.89112e+12 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  3.423231e+03  2.927154e-02  5
+[ymir]   1  7.795099e+02  4.533137e-02  7
+[ymir]   2  1.589273e+02  7.810368e-02  10
+[ymir]   3  3.168390e+01  1.080683e-01  13
+[ymir]   4  7.661068e+00  1.029182e-01  19
+[ymir]   5  1.995352e+00  7.946233e-02  23
+[ymir]   6  5.083725e-01  9.343453e-02  23
+[ymir]   7  3.776891e-01  2.578768e-01  2
+[ymir]   8  2.109677e-01  2.278966e-01  3
+[ymir]   9  7.569294e-02  7.840818e-02  39
+[ymir]  10  7.262894e-03  1.208090e-02  117
+[ymir]  11  1.903073e-03  4.205780e-02  9
+[ymir]  12  8.100380e-05  3.830834e-03  180
+[ymir]  13  7.236951e-07  1.281488e-01  24
+[ymir]  14  9.274063e-08
+[ymir] misfit component of cost: 2.134265e+03 km^2 (avg. 1.744578e-04)
+[ymir] cost functional: 2.440278e+03 (misfit 2.134265e+03, regul. 3.060129e+02)
+[ymir] [COST-FULL] J 2.44027837568588347e+03 misfit 2.13426543911246154e+03 reg 3.06012936573421825e+02
+[ymir] Optimization cost functional 2.440278e+03
+[ymir] Computing the optimization gradient.
+[ymir] Into ismip_solve_adjoint
+[ymir] Adjoint solve: tol = 1.000000e-10 (relative to ||b||), reszeroguess = 5.986981e+02, res0 (warm start) = 5.986981e+02
+[ymir] Adjoint equation solve: 468 iterations taken
+[ymir] Gradient norm: 1.494749e+01
+[ymir] [TIME] iter 0 start: t=82.7 s
+[ymir] [MEM] iter 0 start: anon GB max 0.69 (rank 0) mean 0.57 | node max 28.0 GB (holds rank 96) | shmem max 0.11 GB/rank | hwm max 0.82 GB/rank
+[ymir] Forcing gradient norm reference 1.494749e+01
+[ymir] Optimization iter 0, rtol 5.000000e-01
+[ymir] [APRIORI] ell cap 50 km: 3218 nodes capped (max ell before the cap 1171.9 km)
+[ymir] [APRIORI-SURR] column map (topological, one element layer): base->top pair distance max 4.438 km, max |distance - H|/H 4.27e-12; node visits with |distance - H|/H > 1e-6: 0, > 1e-2: 0; masked (W = 0) visits 67355
+[ymir] [APRIORI-SURR] W = 1/(|uobs|^2+eps) x mask on the base: median (pre-normalization) 1.0040e+00, normalized range 0.0751 .. 1, 0.00 s
+[ymir] [APRIORI-SURR] operator: n = 409545, mpiaij (assembled), nnz 6437409, a = 2 H eta, dirichlet nodes 19422 (diagonal penalty), ksp prefix apriori_ (code defaults cg/gamg rtol 1e-10 maxits 500), setup 0.07 s
+[ymir] [APRIORI-SURR] kernel=1 (hessian-like A^-1 W A^-1, f-weighted) solves=12 ksp_its=607 (50.6/solve) t=0.47 s, flagged=35073 (V<1e-12max 2156, non-finite 0, non-PD 13495, dirichlet 19422)
+[ymir] [APRIORI-SURR] sigma: kernel 1, calib 1, ratio 1, stretch_all 1: sigbar median 1.59 km (local formula 0.75 km), sigbar ratio median +0.342 decades
+[ymir] [APRIORI-SURR] the fit takes the surrogate covariance (kernel 1, calib 1, floor 0.25): sigbar median 1.87 km (fallback 'isotropic' would give 1.84 km); 35073 flagged rows take the fallback's
+[ymir] done with the incremental state solve: krylov_count = 39 
+[ymir] done with the incremental adjoint: krylov_count = 85 
+[ymir] done with the incremental state solve: krylov_count = 39 
+[ymir] done with the incremental adjoint: krylov_count = 85 
+[ymir] done with the incremental state solve: krylov_count = 38 
+[ymir] done with the incremental adjoint: krylov_count = 81 
+[ymir] done with the incremental state solve: krylov_count = 41 
+[ymir] done with the incremental adjoint: krylov_count = 82 
+[ymir] done with the incremental state solve: krylov_count = 42 
+[ymir] done with the incremental adjoint: krylov_count = 90 
+[ymir] done with the incremental state solve: krylov_count = 41 
+[ymir] done with the incremental adjoint: krylov_count = 82 
+[ymir] done with the incremental state solve: krylov_count = 40 
+[ymir] done with the incremental adjoint: krylov_count = 84 
+[ymir] done with the incremental state solve: krylov_count = 40 
+[ymir] done with the incremental adjoint: krylov_count = 89 
+[ymir] done with the incremental state solve: krylov_count = 38 
+[ymir] done with the incremental adjoint: krylov_count = 89 
+[ymir] done with the incremental state solve: krylov_count = 42 
+[ymir] done with the incremental adjoint: krylov_count = 89 
+[ymir] done with the incremental state solve: krylov_count = 40 
+[ymir] done with the incremental adjoint: krylov_count = 85 
+[ymir] done with the incremental state solve: krylov_count = 40 
+[ymir] done with the incremental adjoint: krylov_count = 84 
+[ymir] done with the incremental state solve: krylov_count = 39 
+[ymir] done with the incremental adjoint: krylov_count = 85 
+[ymir] done with the incremental state solve: krylov_count = 39 
+[ymir] done with the incremental adjoint: krylov_count = 82 
+[ymir] done with the incremental state solve: krylov_count = 41 
+[ymir] done with the incremental adjoint: krylov_count = 83 
+[ymir] done with the incremental state solve: krylov_count = 42 
+[ymir] done with the incremental adjoint: krylov_count = 84 
+[ymir] done with the incremental state solve: krylov_count = 41 
+[ymir] done with the incremental adjoint: krylov_count = 88 
+[ymir] done with the incremental state solve: krylov_count = 39 
+[ymir] done with the incremental adjoint: krylov_count = 85 
+[ymir] done with the incremental state solve: krylov_count = 40 
+[ymir] done with the incremental adjoint: krylov_count = 89 
+[ymir] done with the incremental state solve: krylov_count = 42 
+[ymir] done with the incremental adjoint: krylov_count = 88 
+[ymir] done with the incremental state solve: krylov_count = 41 
+[ymir] done with the incremental adjoint: krylov_count = 87 
+[ymir] done with the incremental state solve: krylov_count = 39 
+[ymir] done with the incremental adjoint: krylov_count = 82 
+[ymir] done with the incremental state solve: krylov_count = 40 
+[ymir] done with the incremental adjoint: krylov_count = 83 
+[ymir] done with the incremental state solve: krylov_count = 39 
+[ymir] done with the incremental adjoint: krylov_count = 86 
+[ymir] done with the incremental state solve: krylov_count = 40 
+[ymir] done with the incremental adjoint: krylov_count = 84 
+[ymir] done with the incremental state solve: krylov_count = 40 
+[ymir] done with the incremental adjoint: krylov_count = 81 
+[ymir] done with the incremental state solve: krylov_count = 45 
+[ymir] done with the incremental adjoint: krylov_count = 86 
+[ymir] done with the incremental state solve: krylov_count = 41 
+[ymir] done with the incremental adjoint: krylov_count = 82 
+[ymir] done with the incremental state solve: krylov_count = 41 
+[ymir] done with the incremental adjoint: krylov_count = 89 
+[ymir] done with the incremental state solve: krylov_count = 40 
+[ymir] done with the incremental adjoint: krylov_count = 82 
+[ymir] done with the incremental state solve: krylov_count = 42 
+[ymir] done with the incremental adjoint: krylov_count = 86 
+[ymir] done with the incremental state solve: krylov_count = 40 
+[ymir] done with the incremental adjoint: krylov_count = 91 
+[ymir] done with the incremental state solve: krylov_count = 45 
+[ymir] done with the incremental adjoint: krylov_count = 84 
+[ymir] done with the incremental state solve: krylov_count = 39 
+[ymir] done with the incremental adjoint: krylov_count = 90 
+[ymir] done with the incremental state solve: krylov_count = 41 
+[ymir] done with the incremental adjoint: krylov_count = 83 
+[ymir] done with the incremental state solve: krylov_count = 39 
+[ymir] done with the incremental adjoint: krylov_count = 84 
+[ymir] done with the incremental state solve: krylov_count = 38 
+[ymir] done with the incremental adjoint: krylov_count = 87 
+[ymir] done with the incremental state solve: krylov_count = 39 
+[ymir] done with the incremental adjoint: krylov_count = 89 
+[ymir] done with the incremental state solve: krylov_count = 39 
+[ymir] done with the incremental adjoint: krylov_count = 85 
+[ymir] done with the incremental state solve: krylov_count = 43 
+[ymir] done with the incremental adjoint: krylov_count = 85 
+[ymir] done with the incremental state solve: krylov_count = 44 
+[ymir] done with the incremental adjoint: krylov_count = 82 
+[ymir] done with the incremental state solve: krylov_count = 42 
+[ymir] done with the incremental adjoint: krylov_count = 82 
+[ymir] done with the incremental state solve: krylov_count = 40 
+[ymir] done with the incremental adjoint: krylov_count = 84 
+[ymir] done with the incremental state solve: krylov_count = 40 
+[ymir] done with the incremental adjoint: krylov_count = 86 
+[ymir] done with the incremental state solve: krylov_count = 39 
+[ymir] done with the incremental adjoint: krylov_count = 85 
+[ymir] done with the incremental state solve: krylov_count = 38 
+[ymir] done with the incremental adjoint: krylov_count = 80 
+[ymir] done with the incremental state solve: krylov_count = 41 
+[ymir] done with the incremental adjoint: krylov_count = 91 
+[ymir] done with the incremental state solve: krylov_count = 39 
+[ymir] done with the incremental adjoint: krylov_count = 87 
+[ymir] done with the incremental state solve: krylov_count = 39 
+[ymir] done with the incremental adjoint: krylov_count = 80 
+[ymir] done with the incremental state solve: krylov_count = 40 
+[ymir] done with the incremental adjoint: krylov_count = 86 
+[ymir] done with the incremental state solve: krylov_count = 43 
+[ymir] done with the incremental adjoint: krylov_count = 81 
+[ymir] done with the incremental state solve: krylov_count = 39 
+[ymir] done with the incremental adjoint: krylov_count = 87 
+[ymir] done with the incremental state solve: krylov_count = 39 
+[ymir] done with the incremental adjoint: krylov_count = 87 
+[ymir] done with the incremental state solve: krylov_count = 43 
+[ymir] done with the incremental adjoint: krylov_count = 84 
+[ymir] done with the incremental state solve: krylov_count = 40 
+[ymir] done with the incremental adjoint: krylov_count = 85 
+[ymir] done with the incremental state solve: krylov_count = 39 
+[ymir] done with the incremental adjoint: krylov_count = 85 
+[ymir] done with the incremental state solve: krylov_count = 42 
+[ymir] done with the incremental adjoint: krylov_count = 89 
+[ymir] done with the incremental state solve: krylov_count = 44 
+[ymir] done with the incremental adjoint: krylov_count = 85 
+[ymir] done with the incremental state solve: krylov_count = 39 
+[ymir] done with the incremental adjoint: krylov_count = 87 
+[ymir] done with the incremental state solve: krylov_count = 42 
+[ymir] done with the incremental adjoint: krylov_count = 84 
+[LGH-LADDER] the a-priori guess is centred at the caller's centres (lgh_fit_set_prior_center); k0 55, step 15, k_max 55, table ladder
+[LGH-LADDER] rung 1: k=55 qcE=0.1509 qcM=0.1495
+[LGH-PRIOR-CHOL] mode A_IS_R (Z = P^T L P)  n 409545  nnz(tril A) 3423477  nnz(L) 13117652 (32.0 per row)  supernodes 45042  ordering AMD  LL^T yes
+[LGH-PRIOR-CHOL] factor 173.2 MB x 2 copies per node (shared over 24 ranks each, sockets from the cpu topology; 4.4 MB per rank besides)  CHOLMOD peak 319.6 MB on the leaders (incl. the gathered A)  gather 0.265 s  analyse 0.588 s  factor 0.753 s  (max over ranks)  symmetry probe 6.8e-19
+[ymir] [LGH-PRIOR] R-consistency rel diff = 2.981e-16 (max of 3 random v; R_lib = Z M'^-1 Z^T vs Laplacian J_reg, weight 1.000000e-02)
+[ymir] [LGH-PRIOR] delta_eff = 2.000000e-07 (1^T A 1 = 2.445501e+00, 1^T M_L 1 = 1.222751e+07)
+[ymir] [PENCIL-GLRD-ADAPT] iter 0 step 1: ell 4000 kept 4000 (kept/ell 1.000) next 0.000e+00 t_F 42.9s t_dense 9.3s
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 ell 4000: total max 53.087 mean 53.085 s | mem MB range 1815 T 1835 eig 1846 | nloc max 1202 mean 1066.5 | nnzB max 3894716 mean 128572.3
+[ymir] [PENCIL-GLRD-BAL] iter 0 step 1: balanced 0 blocked 1 | nnz per rank max/mean home 30.29 matvec layout 30.29 (predicted 0.00) | rows per rank max 1202
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row setup      max     0.0657 mean     0.0628 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row omega      max     0.2056 mean     0.1563 bytes 0.0000e+00 calls 4000
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row f_scale    max     0.3719 mean     0.1678 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row zt_solve   max     5.4964 mean     5.4632 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row matvec     max    31.8837 mean    24.8159 bytes 0.0000e+00 calls 12000
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row z_solve    max    22.4430 mean    12.3878 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row orth_local max     5.3704 mean     3.9010 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row orth_red   max     3.6777 mean     3.2703 bytes 2.8043e+08 calls 380
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row copy       max     0.0420 mean     0.0365 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row t_gemm     max     0.9462 mean     0.7985 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row t_red      max     0.9771 mean     0.8640 bytes 1.2800e+08 calls 32
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row t_scatter  max     0.0137 mean     0.0116 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row eig_work   max     0.0194 mean     0.0190 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row eig        max     0.4306 mean     0.4303 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row select     max     0.0009 mean     0.0006 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row bal_setup  max     0.6477 mean     0.6465 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row bal_exch   max     0.0587 mean     0.0487 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row check      max     0.0000 mean     0.0000 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row zs_exch    max     8.8852 mean     8.8117 bytes 4.6157e+08 calls 24
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row zs_copy    max     0.4721 mean     0.4438 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row zs_local   max     1.3659 mean     1.3386 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-ADAPT] iter 0 step 2: ell 8000 kept 7984 (kept/ell 0.998) next 9.427e-01 t_F 42.6s t_dense 16.3s
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 ell 8000: total max 61.679 mean 61.679 s | mem MB range 1942 T 1953 eig 1955 | nloc max 1202 mean 1066.5 | nnzB max 3894716 mean 128572.3
+[ymir] [PENCIL-GLRD-BAL] iter 0 step 2: balanced 0 blocked 1 | nnz per rank max/mean home 30.29 matvec layout 30.29 (predicted 0.00) | rows per rank max 1202
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row setup      max     0.1055 mean     0.1007 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row omega      max     0.2152 mean     0.1554 bytes 0.0000e+00 calls 4000
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row f_scale    max     0.4062 mean     0.1727 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row zt_solve   max     5.6556 mean     5.6181 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row matvec     max    31.2946 mean    24.2794 bytes 0.0000e+00 calls 12000
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row z_solve    max    22.2516 mean    12.5024 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row orth_local max    10.5351 mean     7.4768 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row orth_red   max     6.2221 mean     5.3510 bytes 5.3643e+08 calls 382
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row copy       max     0.0920 mean     0.0828 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row t_gemm     max     1.9122 mean     1.5952 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row t_red      max     2.2373 mean     2.0144 bytes 7.6800e+08 calls 95
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row t_scatter  max     0.2202 mean     0.1894 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row eig_work   max     0.0016 mean     0.0016 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row eig        max     2.0808 mean     2.0808 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row select     max     0.0012 mean     0.0007 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row bal_setup  max     0.0000 mean     0.0000 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row bal_exch   max     0.0566 mean     0.0487 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row check      max     0.0000 mean     0.0000 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row zs_exch    max     9.2310 mean     9.1564 bytes 4.6157e+08 calls 24
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row zs_copy    max     0.4582 mean     0.4302 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row zs_local   max     1.3562 mean     1.3285 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-ADAPT] iter 0 step 3: ell 16000 kept 14174 (kept/ell 0.886) next 9.999e-01 t_F 85.8s t_dense 60.3s
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 ell 16000: total max 156.134 mean 156.133 s | mem MB range 2251 T 2263 eig 2263 | nloc max 1202 mean 1066.5 | nnzB max 3894716 mean 128572.3
+[ymir] [PENCIL-GLRD-BAL] iter 0 step 3: balanced 0 blocked 1 | nnz per rank max/mean home 30.29 matvec layout 30.29 (predicted 0.00) | rows per rank max 1202
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row setup      max     0.2715 mean     0.2365 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row omega      max     0.4083 mean     0.3125 bytes 0.0000e+00 calls 8000
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row f_scale    max     0.8636 mean     0.3546 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row zt_solve   max    10.9681 mean    10.8944 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row matvec     max    64.0839 mean    57.0119 bytes 0.0000e+00 calls 24000
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row z_solve    max    27.4616 mean    17.4144 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row orth_local max    42.0546 mean    29.4686 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row orth_red   max    22.6099 mean    18.8302 bytes 2.0970e+09 calls 754
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row copy       max     0.1826 mean     0.1593 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row t_gemm     max     7.6998 mean     6.4451 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row t_red      max     8.1879 mean     7.2336 bytes 3.0720e+09 calls 188
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row t_scatter  max     0.8229 mean     0.7831 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row eig_work   max     0.0044 mean     0.0044 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row eig        max     6.8721 mean     6.8721 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row select     max     0.0014 mean     0.0013 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row bal_setup  max     0.0000 mean     0.0000 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row bal_exch   max     0.1158 mean     0.0952 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row check      max     0.0000 mean     0.0000 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row zs_exch    max    17.9231 mean    17.8030 bytes 9.2314e+08 calls 36
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row zs_copy    max     0.9366 mean     0.8660 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row zs_local   max     2.3402 mean     2.2935 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-ADAPT] iter 0 step 4: ell 32000 kept 15181 (kept/ell 0.474) next 1.000e+00 t_F 169.9s t_dense 262.3s
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 ell 32000: total max 471.201 mean 471.196 s | mem MB range 2684 T 2697 eig 2697 | nloc max 1202 mean 1066.5 | nnzB max 3894716 mean 128572.3
+[ymir] [PENCIL-GLRD-BAL] iter 0 step 4: balanced 0 blocked 1 | nnz per rank max/mean home 30.29 matvec layout 30.29 (predicted 0.00) | rows per rank max 1202
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row setup      max     0.4457 mean     0.4275 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row omega      max     0.8260 mean     0.6263 bytes 0.0000e+00 calls 16000
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row f_scale    max     1.8322 mean     0.7639 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row zt_solve   max    21.8666 mean    21.7124 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row matvec     max   126.2434 mean   119.1138 bytes 0.0000e+00 calls 48000
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row z_solve    max    38.2279 mean    28.1110 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row orth_local max   171.1106 mean   119.5484 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row orth_red   max    90.3378 mean    74.1886 bytes 8.2903e+09 calls 1498
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row copy       max     0.3625 mean     0.3320 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row t_gemm     max    31.5580 mean    26.0121 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row t_red      max    32.0382 mean    28.0349 bytes 1.2288e+10 calls 375
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row t_scatter  max     3.2585 mean     3.1661 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row eig_work   max     0.0318 mean     0.0285 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row eig        max    48.8860 mean    48.8853 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row select     max     0.0031 mean     0.0027 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row bal_setup  max     0.0000 mean     0.0000 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row bal_exch   max     0.2320 mean     0.1883 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row check      max     0.0000 mean     0.0000 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row zs_exch    max    36.2006 mean    35.8570 bytes 1.8463e+09 calls 72
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row zs_copy    max     1.8738 mean     1.7364 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row zs_local   max     4.6933 mean     4.5544 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-ADAPT] iter 0: final ell 32000 kept 15181 status TOLERANCE steps 4 (ell0 4000 rho 0.70 ell_max 48000) t_F 341.2s t_dense 348.3s
+[ymir] [PENCIL-GLRD] iter 0: kept 15181 / ell 32000 (q=1, cut 1.00) |lam|max 1.5247e+06 next 1.000e+00 raw [-1.527e+02, 1.525e+06] neg 599 t_engine 742.1s (F 341.2s dense 348.3s)
+[ymir] [LGH-PRIOR-CHOL] Z-work after build iter 0 (cumulative): single-vector 6 ops 0.262 s; blocked 9216 calls 73728000 cols 84.767 s (comm 72.158 s) (times max over ranks); setup gather 0.253 analyse 0.580 factor 0.738 s; n 409545 nnz(L) 13117652 factor 173.2 MB peak 319.6 MB
+[ymir] [PENCIL] iter 0: rc=0 qcE=0.1509 qcM=0.1495 nnz=49371778 fit=349811 fallback=59661 flips=0 floor=0.000e+00 rank=0 next=0.000e+00 hd=60 hr=0 t=473.0/86.4/0.0s sym=0.2s probe_rtol=1.0e-04
+[ymir] [PENCIL-TABLE] iter 0: the table (a-priori guess at the surrogate mean; circles h, sigma, 3 sigma); 349811 rows shipped a fitted-frame entry, 59661 a fixed-frame entry; 1643 rows had a guess not climbed (own frame inadmissible at its centre; frame-floor=0.3 quadrature spacings); patience 2
+[ymir] [PENCIL-OWNCOL] iter 0: median |own-column entry| 2.0348e-05; 598 rows with the own node beyond tau, 0 repaired (dropped value > 10000 x median); largest dropped / median 113
+[ymir] [PENCIL-CLAMP] iter 0: frame-floor=0.3 frame-ceiling=0: 0 rows ended in the clamped fallback, 0 of them shipped (the rest took the baseline)
+[ymir] [PENCIL-LADDER] iter 0: final k=55 rungs=1 qcE=0.1509 qcM=0.1495
+[ymir] [PENCIL-FIT] iter 0: fit wall per rank max=86.2 mean=86.2 min=86.2 s (max/mean 1.00) threads=1
+[ymir] [PENCIL-FIT] iter 0: window nodes per rank max=1.77e+07 mean=3.14e+05 (max/mean 56.3), total 1.21e+08, 295 per row; tau_window set
+[ymir] [PENCIL-FIT] iter 0: fit points per rank max=8.92e+05, total 3.9e+07 (32% of the window nodes); coarsen above 250, eps 0.3
+[ymir] [PENCIL-FIT] iter 0: LM evaluations total 1.54e+08; work (points x evals x modes) total 3.64e+11, busiest rank 8.45e+09 (max/mean 8.9), largest row 2.47e+07; row seconds busiest rank 186.6 s
+[ymir] [PENCIL-BALANCE] iter 0: tolerance 0.1: 8996 rows fitted elsewhere over the ladder (0 reverted by the byte cap), 2371.5 MB on the wire, predicted imbalance 1.10 on the last rung
+[ymir] [PENCIL-SPIKE] iter 0: mass_l1=6.529983e+06 max=6.387249e+06
+[ymir] [MEM] iter 0 after build: anon GB max 1.28 (rank 145) mean 1.07 | node max 52.5 GB (holds rank 336) | shmem max 0.51 GB/rank | hwm max 2.63 GB/rank
+[ymir] [TIME] iter 0 pencil build: dt=1306.0 s: t=1388.8 s
+[ymir] in ismip_cg_gauss_newton_hessian 
+[SPEC-MESH] components=1 delta_eff=2.000000e-07
+[SPEC-LANCZOS] start: K=200 ckpt=100 seed 20260921, 384 ranks, full_hessian 0, pencil_prec 1, pencil_k 55, dir $WORK/lgpsf-antarctica/results_h1exp/R9_mesh/albmap75_lg55
+[SPEC-TOL] inc_rtol_lanczos=1.000e-04 inc_rtol_tight=1.000e-11 cap=200 ckpt=100 gamma=1.000000e-02 map_beta=$WORK/lgpsf-antarctica/results_h1exp/R9_mesh/inputs/beta_albmap75.petsc map_beta_sha256=10261a1b41040225f7421035b315ad5741f8a29a189702cc9538dcbe2287e6ea P=pencil(lgh_glr_solve,cholmod)
+[ymir] done with the incremental state solve: krylov_count = 29 
+[ymir] done with the incremental adjoint: krylov_count = 79 
+[ymir] done with the incremental state solve: krylov_count = 34 
+[ymir] done with the incremental adjoint: krylov_count = 96 
+[ymir] done with the incremental state solve: krylov_count = 54 
+[ymir] done with the incremental adjoint: krylov_count = 111 
+[ymir] done with the incremental state solve: krylov_count = 60 
+[ymir] done with the incremental adjoint: krylov_count = 112 
+[ymir] done with the incremental state solve: krylov_count = 62 
+[ymir] done with the incremental adjoint: krylov_count = 107 
+[ymir] done with the incremental state solve: krylov_count = 60 
+[ymir] done with the incremental adjoint: krylov_count = 98 
+[ymir] done with the incremental state solve: krylov_count = 63 
+[ymir] done with the incremental adjoint: krylov_count = 105 
+[ymir] done with the incremental state solve: krylov_count = 57 
+[ymir] done with the incremental adjoint: krylov_count = 109 
+[ymir] done with the incremental state solve: krylov_count = 60 
+[ymir] done with the incremental adjoint: krylov_count = 110 
+[ymir] done with the incremental state solve: krylov_count = 62 
+[ymir] done with the incremental adjoint: krylov_count = 107 
+[ymir] done with the incremental state solve: krylov_count = 54 
+[ymir] done with the incremental adjoint: krylov_count = 107 
+[ymir] done with the incremental state solve: krylov_count = 57 
+[ymir] done with the incremental adjoint: krylov_count = 107 
+[ymir] done with the incremental state solve: krylov_count = 56 
+[ymir] done with the incremental adjoint: krylov_count = 103 
+[ymir] done with the incremental state solve: krylov_count = 52 
+[ymir] done with the incremental adjoint: krylov_count = 99 
+[ymir] done with the incremental state solve: krylov_count = 61 
+[ymir] done with the incremental adjoint: krylov_count = 106 
+[ymir] done with the incremental state solve: krylov_count = 58 
+[ymir] done with the incremental adjoint: krylov_count = 107 
+[ymir] done with the incremental state solve: krylov_count = 60 
+[ymir] done with the incremental adjoint: krylov_count = 105 
+[ymir] done with the incremental state solve: krylov_count = 55 
+[ymir] done with the incremental adjoint: krylov_count = 99 
+[ymir] done with the incremental state solve: krylov_count = 53 
+[ymir] done with the incremental adjoint: krylov_count = 96 
+[ymir] done with the incremental state solve: krylov_count = 57 
+[ymir] done with the incremental adjoint: krylov_count = 99 
+[ymir] done with the incremental state solve: krylov_count = 62 
+[ymir] done with the incremental adjoint: krylov_count = 101 
+[ymir] done with the incremental state solve: krylov_count = 62 
+[ymir] done with the incremental adjoint: krylov_count = 103 
+[ymir] done with the incremental state solve: krylov_count = 61 
+[ymir] done with the incremental adjoint: krylov_count = 103 
+[ymir] done with the incremental state solve: krylov_count = 57 
+[ymir] done with the incremental adjoint: krylov_count = 94 
+[ymir] done with the incremental state solve: krylov_count = 60 
+[ymir] done with the incremental adjoint: krylov_count = 100 
+[ymir] done with the incremental state solve: krylov_count = 63 
+[ymir] done with the incremental adjoint: krylov_count = 101 
+[ymir] done with the incremental state solve: krylov_count = 60 
+[ymir] done with the incremental adjoint: krylov_count = 99 
+[ymir] done with the incremental state solve: krylov_count = 56 
+[ymir] done with the incremental adjoint: krylov_count = 92 
+[ymir] done with the incremental state solve: krylov_count = 57 
+[ymir] done with the incremental adjoint: krylov_count = 96 
+[ymir] done with the incremental state solve: krylov_count = 55 
+[ymir] done with the incremental adjoint: krylov_count = 96 
+[ymir] done with the incremental state solve: krylov_count = 56 
+[ymir] done with the incremental adjoint: krylov_count = 98 
+[ymir] done with the incremental state solve: krylov_count = 56 
+[ymir] done with the incremental adjoint: krylov_count = 98 
+[ymir] done with the incremental state solve: krylov_count = 58 
+[ymir] done with the incremental adjoint: krylov_count = 98 
+[ymir] done with the incremental state solve: krylov_count = 55 
+[ymir] done with the incremental adjoint: krylov_count = 96 
+[ymir] done with the incremental state solve: krylov_count = 57 
+[ymir] done with the incremental adjoint: krylov_count = 96 
+[ymir] done with the incremental state solve: krylov_count = 58 
+[ymir] done with the incremental adjoint: krylov_count = 97 
+[ymir] done with the incremental state solve: krylov_count = 61 
+[ymir] done with the incremental adjoint: krylov_count = 104 
+[ymir] done with the incremental state solve: krylov_count = 64 
+[ymir] done with the incremental adjoint: krylov_count = 106 
+[ymir] done with the incremental state solve: krylov_count = 67 
+[ymir] done with the incremental adjoint: krylov_count = 105 
+[ymir] done with the incremental state solve: krylov_count = 64 
+[ymir] done with the incremental adjoint: krylov_count = 104 
+[ymir] done with the incremental state solve: krylov_count = 57 
+[ymir] done with the incremental adjoint: krylov_count = 96 
+[ymir] done with the incremental state solve: krylov_count = 62 
+[ymir] done with the incremental adjoint: krylov_count = 98 
+[ymir] done with the incremental state solve: krylov_count = 62 
+[ymir] done with the incremental adjoint: krylov_count = 100 
+[ymir] done with the incremental state solve: krylov_count = 63 
+[ymir] done with the incremental adjoint: krylov_count = 107 
+[ymir] done with the incremental state solve: krylov_count = 62 
+[ymir] done with the incremental adjoint: krylov_count = 106 
+[ymir] done with the incremental state solve: krylov_count = 64 
+[ymir] done with the incremental adjoint: krylov_count = 106 
+[ymir] done with the incremental state solve: krylov_count = 63 
+[ymir] done with the incremental adjoint: krylov_count = 105 
+[ymir] done with the incremental state solve: krylov_count = 60 
+[ymir] done with the incremental adjoint: krylov_count = 100 
+[ymir] done with the incremental state solve: krylov_count = 57 
+[ymir] done with the incremental adjoint: krylov_count = 99 
+[ymir] done with the incremental state solve: krylov_count = 55 
+[ymir] done with the incremental adjoint: krylov_count = 96 
+[ymir] done with the incremental state solve: krylov_count = 54 
+[ymir] done with the incremental adjoint: krylov_count = 95 
+[ymir] done with the incremental state solve: krylov_count = 56 
+[ymir] done with the incremental adjoint: krylov_count = 94 
+[ymir] done with the incremental state solve: krylov_count = 55 
+[ymir] done with the incremental adjoint: krylov_count = 95 
+[ymir] done with the incremental state solve: krylov_count = 53 
+[ymir] done with the incremental adjoint: krylov_count = 94 
+[ymir] done with the incremental state solve: krylov_count = 55 
+[ymir] done with the incremental adjoint: krylov_count = 95 
+[ymir] done with the incremental state solve: krylov_count = 60 
+[ymir] done with the incremental adjoint: krylov_count = 100 
+[ymir] done with the incremental state solve: krylov_count = 62 
+[ymir] done with the incremental adjoint: krylov_count = 101 
+[ymir] done with the incremental state solve: krylov_count = 60 
+[ymir] done with the incremental adjoint: krylov_count = 98 
+[ymir] done with the incremental state solve: krylov_count = 57 
+[ymir] done with the incremental adjoint: krylov_count = 94 
+[ymir] done with the incremental state solve: krylov_count = 61 
+[ymir] done with the incremental adjoint: krylov_count = 100 
+[ymir] done with the incremental state solve: krylov_count = 62 
+[ymir] done with the incremental adjoint: krylov_count = 101 
+[ymir] done with the incremental state solve: krylov_count = 59 
+[ymir] done with the incremental adjoint: krylov_count = 95 
+[ymir] done with the incremental state solve: krylov_count = 59 
+[ymir] done with the incremental adjoint: krylov_count = 94 
+[ymir] done with the incremental state solve: krylov_count = 54 
+[ymir] done with the incremental adjoint: krylov_count = 95 
+[ymir] done with the incremental state solve: krylov_count = 58 
+[ymir] done with the incremental adjoint: krylov_count = 97 
+[ymir] done with the incremental state solve: krylov_count = 61 
+[ymir] done with the incremental adjoint: krylov_count = 99 
+[ymir] done with the incremental state solve: krylov_count = 60 
+[ymir] done with the incremental adjoint: krylov_count = 104 
+[ymir] done with the incremental state solve: krylov_count = 58 
+[ymir] done with the incremental adjoint: krylov_count = 102 
+[ymir] done with the incremental state solve: krylov_count = 58 
+[ymir] done with the incremental adjoint: krylov_count = 99 
+[ymir] done with the incremental state solve: krylov_count = 58 
+[ymir] done with the incremental adjoint: krylov_count = 100 
+[ymir] done with the incremental state solve: krylov_count = 60 
+[ymir] done with the incremental adjoint: krylov_count = 96 
+[ymir] done with the incremental state solve: krylov_count = 64 
+[ymir] done with the incremental adjoint: krylov_count = 104 
+[ymir] done with the incremental state solve: krylov_count = 63 
+[ymir] done with the incremental adjoint: krylov_count = 105 
+[ymir] done with the incremental state solve: krylov_count = 62 
+[ymir] done with the incremental adjoint: krylov_count = 105 
+[ymir] done with the incremental state solve: krylov_count = 62 
+[ymir] done with the incremental adjoint: krylov_count = 108 
+[ymir] done with the incremental state solve: krylov_count = 61 
+[ymir] done with the incremental adjoint: krylov_count = 109 
+[ymir] done with the incremental state solve: krylov_count = 61 
+[ymir] done with the incremental adjoint: krylov_count = 108 
+[ymir] done with the incremental state solve: krylov_count = 61 
+[ymir] done with the incremental adjoint: krylov_count = 109 
+[ymir] done with the incremental state solve: krylov_count = 64 
+[ymir] done with the incremental adjoint: krylov_count = 110 
+[ymir] done with the incremental state solve: krylov_count = 64 
+[ymir] done with the incremental adjoint: krylov_count = 110 
+[ymir] done with the incremental state solve: krylov_count = 66 
+[ymir] done with the incremental adjoint: krylov_count = 110 
+[ymir] done with the incremental state solve: krylov_count = 67 
+[ymir] done with the incremental adjoint: krylov_count = 110 
+[ymir] done with the incremental state solve: krylov_count = 62 
+[ymir] done with the incremental adjoint: krylov_count = 109 
+[ymir] done with the incremental state solve: krylov_count = 57 
+[ymir] done with the incremental adjoint: krylov_count = 107 
+[ymir] done with the incremental state solve: krylov_count = 54 
+[ymir] done with the incremental adjoint: krylov_count = 99 
+[ymir] done with the incremental state solve: krylov_count = 53 
+[ymir] done with the incremental adjoint: krylov_count = 96 
+[ymir] done with the incremental state solve: krylov_count = 53 
+[ymir] done with the incremental adjoint: krylov_count = 94 
+[ymir] done with the incremental state solve: krylov_count = 56 
+[ymir] done with the incremental adjoint: krylov_count = 95 
+[ymir] done with the incremental state solve: krylov_count = 55 
+[ymir] done with the incremental adjoint: krylov_count = 94 
+[ymir] done with the incremental state solve: krylov_count = 54 
+[ymir] done with the incremental adjoint: krylov_count = 91 
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 91 
+[ymir] done with the incremental state solve: krylov_count = 53 
+[ymir] done with the incremental adjoint: krylov_count = 98 
+[ymir] done with the incremental state solve: krylov_count = 53 
+[ymir] done with the incremental adjoint: krylov_count = 98 
+[ymir] done with the incremental state solve: krylov_count = 55 
+[ymir] done with the incremental adjoint: krylov_count = 96 
+[ymir] done with the incremental state solve: krylov_count = 58 
+[ymir] done with the incremental adjoint: krylov_count = 98 
+[ymir] done with the incremental state solve: krylov_count = 58 
+[ymir] done with the incremental adjoint: krylov_count = 92 
+[ymir] done with the incremental state solve: krylov_count = 57 
+[ymir] done with the incremental adjoint: krylov_count = 93 
+[ymir] done with the incremental state solve: krylov_count = 55 
+[ymir] done with the incremental adjoint: krylov_count = 95 
+[ymir] done with the incremental state solve: krylov_count = 54 
+[ymir] done with the incremental adjoint: krylov_count = 95 
+[ymir] done with the incremental state solve: krylov_count = 54 
+[ymir] done with the incremental adjoint: krylov_count = 95 
+[SPEC-LANCZOS] k=100 theta_min 1.402383e-02 (bound 7.22e-06) theta_max 6.272588e+00 (bound 4.15e-18) orth_drift 8.33e-17 checkpoint
+[SPEC-RITZ] k=100 end=top i=0 theta=6.2725875344e+00 bound=4.152e-18 rho=1.513701e+05 cos=2.442986e-03
+[SPEC-RITZ] k=100 end=top i=1 theta=5.7222908995e+00 bound=4.710e-18 rho=7.437466e+04 cos=1.864863e-02
+[SPEC-RITZ] k=100 end=top i=2 theta=5.5596658712e+00 bound=1.261e-16 rho=8.411413e+05 cos=1.116386e-03
+[SPEC-RITZ] k=100 end=top i=3 theta=5.0008619422e+00 bound=3.831e-17 rho=1.259204e+05 cos=1.744004e-02
+[SPEC-RITZ] k=100 end=top i=4 theta=4.9242452344e+00 bound=4.012e-17 rho=2.206491e+05 cos=7.235603e-03
+[SPEC-RITZ] k=100 end=bottom i=0 theta=1.4023832064e-02 bound=7.220e-06 rho=4.083082e+04 cos=1.963752e-02
+[SPEC-RITZ] k=100 end=bottom i=1 theta=2.8122696206e-02 bound=4.581e-04 rho=1.662015e+05 cos=2.901448e-03
+[SPEC-RITZ] k=100 end=bottom i=2 theta=4.8169546150e-02 bound=5.450e-03 rho=1.284989e+05 cos=1.186784e-02
+[SPEC-RITZ] k=100 end=bottom i=3 theta=5.1308126875e-02 bound=2.321e-02 rho=1.441108e+05 cos=5.101625e-03
+[SPEC-RITZ] k=100 end=bottom i=4 theta=6.2125147510e-02 bound=2.205e-02 rho=9.261824e+04 cos=3.226018e-03
+[SPEC-STOP] met k=100 cap=200 (bounds of the two extremes at each end below max(1% |theta-1|, 1e-3))
+[SPEC-RITZ] k=100 end=top i=0 theta=6.2725875344e+00 bound=4.152e-18 rho=1.513701e+05 cos=2.442986e-03
+[SPEC-RITZ] k=100 end=top i=1 theta=5.7222908995e+00 bound=4.710e-18 rho=7.437466e+04 cos=1.864863e-02
+[SPEC-RITZ] k=100 end=top i=2 theta=5.5596658712e+00 bound=1.261e-16 rho=8.411413e+05 cos=1.116386e-03
+[SPEC-RITZ] k=100 end=top i=3 theta=5.0008619422e+00 bound=3.831e-17 rho=1.259204e+05 cos=1.744004e-02
+[SPEC-RITZ] k=100 end=top i=4 theta=4.9242452344e+00 bound=4.012e-17 rho=2.206491e+05 cos=7.235603e-03
+[SPEC-RITZ] k=100 end=bottom i=0 theta=1.4023832064e-02 bound=7.220e-06 rho=4.083082e+04 cos=1.963752e-02
+[SPEC-RITZ] k=100 end=bottom i=1 theta=2.8122696206e-02 bound=4.581e-04 rho=1.662015e+05 cos=2.901448e-03
+[SPEC-RITZ] k=100 end=bottom i=2 theta=4.8169546150e-02 bound=5.450e-03 rho=1.284989e+05 cos=1.186784e-02
+[SPEC-RITZ] k=100 end=bottom i=3 theta=5.1308126875e-02 bound=2.321e-02 rho=1.441108e+05 cos=5.101625e-03
+[SPEC-RITZ] k=100 end=bottom i=4 theta=6.2125147510e-02 bound=2.205e-02 rho=9.261824e+04 cos=3.226018e-03
+[ymir] done with the incremental state solve: krylov_count = 355 
+[ymir] done with the incremental adjoint: krylov_count = 284 
+[SPEC-CERT] end=top i=0 rq=6.2760442290e+00 res=8.541e-03 theta=6.2725875344e+00 rho=1.513701e+05 cos=2.442986e-03
+[SPEC-CERT-RULE] end=top i=0 res=8.541e-03 rule=5.276e-02 within
+[ymir] done with the incremental state solve: krylov_count = 457 
+[ymir] done with the incremental adjoint: krylov_count = 372 
+[SPEC-CERT] end=top i=1 rq=5.7436462299e+00 res=2.944e-02 theta=5.7222908995e+00 rho=7.437466e+04 cos=1.864863e-02
+[SPEC-CERT-RULE] end=top i=1 res=2.944e-02 rule=4.744e-02 within
+[ymir] done with the incremental state solve: krylov_count = 424 
+[ymir] done with the incremental adjoint: krylov_count = 353 
+[SPEC-CERT] end=bottom i=0 rq=1.3995528123e-02 res=4.582e-03 theta=1.4023832064e-02 rho=4.083082e+04 cos=1.963752e-02
+[SPEC-CERT-RULE] end=bottom i=0 res=4.582e-03 rule=9.860e-03 within
+[ymir] done with the incremental state solve: krylov_count = 397 
+[ymir] done with the incremental adjoint: krylov_count = 334 
+[SPEC-CERT] end=bottom i=1 rq=2.8106562306e-02 res=2.994e-03 theta=2.8122696206e-02 rho=1.662015e+05 cos=2.901448e-03
+[SPEC-CERT-RULE] end=bottom i=1 res=2.994e-03 rule=9.719e-03 within
+[SPEC-KAPPA] kappa0=4.484321e+02 kappa1=2.043525e+02 label0="theta_max/theta_min (a lower bound on kappa)" label1="theta_max2/theta_min2 (the most extreme mode at each end removed)"
+[SPEC-ORTH] k=100 orth_drift=8.327e-17
+[SPEC-LANCZOS] done k=100 stopped=1 inc_rtol_lanczos=1.000e-04 inc_rtol_tight=1.000e-11
+[SPEC-SOLVES] failed=0 total=328 max_its=457 max_relres=0.000e+00
+[SPEC] done
+[ymir] [SPECTRAL] driver done at iteration 0; leaving the Newton loop
+[ymir] [NEWTON] status: ended (no status) after 0 iterations (|g|/|g0| 1.000e+00, rtol 1.0e-03)
+[ymir]     |            CG            |     Line Search      |   Gradient   |      Norms                                     | Totals
+[ymir] --- | ------------------------ | -------------------- | ------------ | ---------------------------------------------- | -------------
+[ymir] it  | cg-rtol #cg inc-tol #kry | #ls sta-tol #pc #kry | adj-tol #kry | cost         misfit       reg          grad    | #pc #kry  #cg
+[ymir] --- | ------- --- ------- ---- | --- ------- --- ---- | ------- ---- | ------------ ------------ ------------ ------- | --- ----- ---
+[ymir]   0 |                          |   1 1.0E-10  15  474 | 1.0E-10  468 |                                                |  15   942
+[ymir]   1 | 5.0E-01   0 1.0E-11    0 |   0 1.0E-10   0    0 | 1.0E-10    0 | 0.000000E+00 0.000000E+00 0.000000E+00 0.0E+00 |   0     0   0
+[ymir] ---------------------------------------------------------------------- ---------------------------------------------- | -------------
+[ymir]                                                                                                                       |  15   942   0
+[ymir] state dofs: 3785889
+[ymir] beta dofs: 409545
+[ymir] Done optimizing
+[ymir] [INC-SOLVES run] incremental solves 328, not converged 0 (max its 0; worst reached rel_res 0.000e+00; run max its 457)
+[ymir] [REG-INNER run] regularization solves not converged 0
+[ymir] [LGH-PRIOR-CHOL] Z-work end of run (cumulative): single-vector 216 ops 9.921 s; blocked 9216 calls 73728000 cols 84.767 s (comm 72.158 s) (times max over ranks); setup gather 0.253 analyse 0.580 factor 0.738 s; n 409545 nnz(L) 13117652 factor 173.2 MB peak 319.6 MB
+[ymir] [TIME] optimization done: t=2605.0 s
+WARNING! There are options you set that were not used!
+WARNING! could be spelling mistake, etc!
+There are 42 unused database options. They are:
+Option left: name:-bbt_ksp_type value: preonly source: file
+Option left: name:-bbt_mg_coarse_ksp_type value: preonly source: file
+Option left: name:-bbt_mg_coarse_pc_asm_overlap value: 0 source: file
+Option left: name:-bbt_mg_coarse_pc_type value: asm source: file
+Option left: name:-bbt_mg_coarse_sub_pc_type value: cholesky source: file
+Option left: name:-bbt_mg_levels_est_ksp_monitor_singular_value (no value) source: file
+Option left: name:-bbt_mg_levels_est_ksp_type value: gmres source: file
+Option left: name:-bbt_mg_levels_ksp_chebyshev_estimate_eigenvalues (no value) source: file
+Option left: name:-bbt_mg_levels_ksp_chebyshev_estimate_eigenvalues_random (no value) source: file
+Option left: name:-bbt_mg_levels_ksp_max_it value: 1 source: file
+Option left: name:-bbt_mg_levels_ksp_type value: chebyshev source: file
+Option left: name:-bbt_mg_levels_pc_asm_overlap value: 0 source: file
+Option left: name:-bbt_mg_levels_pc_type value: asm source: file
+Option left: name:-bbt_mg_levels_sub_pc_factor_levels value: 0 source: file
+Option left: name:-bbt_mg_levels_sub_pc_factor_shift_type value: positive_definite source: file
+Option left: name:-bbt_mg_levels_sub_pc_type value: icc source: file
+Option left: name:-bbt_pc_ml_maxCoarseSize value: 128 source: file
+Option left: name:-bbt_pc_ml_PrintLevel value: 0 source: file
+Option left: name:-bbt_pc_type value: ml source: file
+Option left: name:-schur_ksp_atol value: 0. source: file
+Option left: name:-schur_ksp_max_it value: 1 source: file
+Option left: name:-schur_ksp_rtol value: 2.3e-16 source: file
+Option left: name:-stiff_face_mg_coarse_ksp_type value: preonly source: file
+Option left: name:-stiff_face_mg_coarse_pc_type value: sor source: file
+Option left: name:-stiff_face_mg_levels_est_ksp_monitor_singular_value (no value) source: file
+Option left: name:-stiff_face_mg_levels_est_ksp_type value: cg source: file
+Option left: name:-stiff_face_mg_levels_ksp_chebyshev_estimate_eigenvalues (no value) source: file
+Option left: name:-stiff_face_mg_levels_ksp_max_it value: 1 source: file
+Option left: name:-stiff_face_mg_levels_ksp_type value: chebyshev source: file
+Option left: name:-stiff_face_mg_levels_pc_type value: sor source: file
+Option left: name:-stiff_face_pc_gamg_verbose value: 0 source: file
+Option left: name:-stiff_mg_levels_est_ksp_type value: gmres source: file
+Option left: name:-stiff_mg_levels_ksp_chebyshev_estimate_eigenvalues (no value) source: file
+Option left: name:-stiff_pc_gamg_verbose value: 0 source: file
+Option left: name:-stress_mg_levels_est_ksp_pc_side value: right source: file
+Option left: name:-stress_mg_levels_est_ksp_type value: gmres source: file
+Option left: name:-stress_mg_levels_ksp_chebyshev_estimate_eigenvalues (no value) source: file
+Option left: name:-stress_mg_levels_ksp_chebyshev_estimate_eigenvalues_random (no value) source: file
+Option left: name:-stress_mg_levels_sub_pc_factor_in_place (no value) source: file
+Option left: name:-stress_mg_levels_sub_pc_factor_levels value: 1 source: file
+Option left: name:-stress_mg_levels_sub_pc_type value: icc source: file
+Option left: name:-stress_pc_gamg_verbose value: 10 source: file
+TACC:  Shutdown complete. Exiting. 

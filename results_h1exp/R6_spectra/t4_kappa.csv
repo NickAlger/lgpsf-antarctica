@@ -1,0 +1,21 @@
+hessian,prec,gamma,kappa0,kappa1,label,solves_failed,solves_total,flags,dir
+gn,lg10,1e-1,1.796415e+02,7.082254e+01,lower bound,0,238,,g1e-1/gn_lg10_lanczos
+gn,lg10,1e-2,1.132795e+03,5.024302e+02,lower bound,0,438,,g1e-2/gn_lg10_lanczos
+gn,lg10,1e-3,5.685630e+03,3.076514e+03,lower bound,0,438,,g1e-3/gn_lg10_lanczos
+gn,lg10,1e0,2.750974e+01,1.190265e+01,lower bound,0,238,,g1e0/gn_lg10_lanczos
+gn,lg100,1e-1,1.599407e+01,1.244726e+01,lower bound,0,836,,g1e-1/gn_lg100_lanczos
+gn,lg100,1e-2,1.247240e+02,7.914269e+01,lower bound,0,836,,g1e-2/gn_lg100_lanczos
+gn,lg100,1e-3,9.572448e+02,6.010088e+02,lower bound,0,1036,,g1e-3/gn_lg100_lanczos
+gn,lg100,1e0,5.010629e+00,3.662222e+00,lower bound,0,836,,g1e0/gn_lg100_lanczos
+gn,lg25,1e-1,6.658987e+01,4.963673e+01,lower bound,0,268,,g1e-1/gn_lg25_lanczos
+gn,lg25,1e-2,5.260813e+02,3.338853e+02,lower bound,0,268,,g1e-2/gn_lg25_lanczos
+gn,lg25,1e-3,3.087504e+03,1.986073e+03,lower bound,0,468,,g1e-3/gn_lg25_lanczos
+gn,lg25,1e0,1.015536e+01,6.859703e+00,lower bound,0,268,,g1e0/gn_lg25_lanczos
+gn,lg55,1e-1,2.721734e+01,2.299168e+01,lower bound,0,328,,g1e-1/gn_lg55_lanczos
+gn,lg55,1e-2,1.898602e+02,1.438860e+02,lower bound,0,328,,g1e-2/gn_lg55_lanczos
+gn,lg55,1e-3,1.507298e+03,9.909010e+02,lower bound,0,528,,g1e-3/gn_lg55_lanczos
+gn,lg55,1e0,5.000863e+00,4.200065e+00,lower bound,0,328,,g1e0/gn_lg55_lanczos
+gn,reg,1e-1,1.598563e+05,4.682898e+04,lower bound; lambda_min taken as 1,0,206,second mode has rho 1.92 (expected >> 1),g1e-1/gn_reg_lanczos
+gn,reg,1e-2,1.598554e+06,4.682808e+05,lower bound; lambda_min taken as 1,0,206,second mode has rho 1.92 (expected >> 1),g1e-2/gn_reg_lanczos
+gn,reg,1e-3,1.598552e+07,4.682799e+06,lower bound; lambda_min taken as 1,0,206,second mode has rho 1.92 (expected >> 1),g1e-3/gn_reg_lanczos
+gn,reg,1e0,1.598653e+04,4.683798e+03,lower bound; lambda_min taken as 1,0,206,second mode has rho 1.92 (expected >> 1),g1e0/gn_reg_lanczos

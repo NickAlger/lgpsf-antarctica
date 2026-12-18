@@ -1,0 +1,53 @@
+env check 2026-10-27T18:11:56Z on c486-043.stampede3.tacc.utexas.edu, job 3644005
+nodes: c486-[043,071,073],c490-[022,031,092,112],c491-[004,022,033,041,072,074,094,102,112],c492-[014,041,102],c493-[024,044],c494-034,c495-[003,101]
+binary: $WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve
+sha256: 9b22befd0ac9b243165259584adee86dad4b4abf810275ec86c498c5171635e3
+sha256 libymir: 6246f271c3ae937d4299479149c5cfe04abf90d2a4ea2e8165b30b7c7558858d  $WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/src/.libs/libymir.so.0.0.0
+sha256 libmangll: 809b314d7ffeee35b7d521d6a9a2a00bbbe3e24ef3b9fdc7e9095153dd7100b5  $WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/mangll/src/.libs/libmangll.so.0.0.0
+sha256 libp4est: df1d8676223fcfb2f0a45d17ecedb1ac6fa39168bf0227930add250aa2b0701a  $WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/p4est/src/.libs/libp4est.so.0.0.0
+sha256 libsc: 461762a36cbf0dd56111296a4e4b8e56c17d3eec5c0f1824a851f0f8bf1ab64b  $WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/sc/src/.libs/libsc.so.0.0.0
+ldd attempts: 1
+suitesparse module: suitesparse/7.9.0
+modules from: chain
+MPI: 	libmpi.so.12 => /scratch/projects/compilers/intel23.1/mpi/2021.9.0/lib/release/libmpi.so.12 (0x0000153338112000)
+ibrun: /usr/local/bin/ibrun; mpiexec.hydra: /scratch/projects/compilers/intel23.1/mpi/2021.9.0/bin/mpiexec.hydra
+not found by ldd: libymir.so.0 libmangll.so.0 libp4est.so.0 libsc.so.0 (the build tree's own are resolved by the libtool wrapper)
+unresolved: none
+libcholmod: 1
+  	libcholmod.so.5 => /home1/apps/gcc13/impi21/suitesparse/7.9.0/lib64/libcholmod.so.5 (0x00001533352ba000)
+  	libsuitesparseconfig.so.7 => /home1/apps/gcc13/impi21/suitesparse/7.9.0/lib64/libsuitesparseconfig.so.7 (0x0000153337e05000)
+BLAS families: mkl
+  	libmkl_gf_lp64.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_gf_lp64.so.2 (0x0000153336c00000)
+  	libmkl_scalapack_lp64.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_scalapack_lp64.so.2 (0x0000153335c00000)
+  	libmkl_blacs_intelmpi_lp64.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_blacs_intelmpi_lp64.so.2 (0x0000153337e4f000)
+  	libgslcblas.so.0 => /home1/apps/gcc13/gsl/2.8/lib/libgslcblas.so.0 (0x0000153337e0d000)
+  	libmkl_intel_lp64.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_intel_lp64.so.2 (0x0000153333c00000)
+  	libmkl_sequential.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_sequential.so.2 (0x0000153332600000)
+  	libmkl_core.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_core.so.2 (0x000015332e400000)
+  	libmkl_gnu_thread.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_gnu_thread.so.2 (0x000015332c400000)
+env check OK
+[ymir] [PENCIL-SWEEP] pool: 100 fit probes (hashed 0..99) + 50 held out (hashed 1000..1049), seed 20260805, 150 Hessian applies
+[LGH-FIT-DEBUG] kfit=10 B_local nnz=255923 rows=1105 cols=2676 nfail=0
+[LGH-FIT-DEBUG] bsym local=365112 global=491019304 |v|max=2.872e-02
+[ymir] [PENCIL-SWEEP] k=10 (+50 held out): qcE=0.449230 qcM=0.451233 nnz=491019304 fit=913688 fallback=276664
+[ymir] [PENCIL-SWEEP] k=10: 0 rows ended in the clamped fallback, 0 of them shipped
+[LGH-FIT-DEBUG] kfit=25 B_local nnz=260251 rows=1105 cols=2676 nfail=0
+[LGH-FIT-DEBUG] bsym local=338321 global=352680758 |v|max=1.091e-02
+[ymir] [PENCIL-SWEEP] k=25 (+50 held out): qcE=0.285429 qcM=0.286744 nnz=352680758 fit=1001409 fallback=188943
+[ymir] [PENCIL-SWEEP] k=25: 0 rows ended in the clamped fallback, 0 of them shipped
+[LGH-FIT-DEBUG] kfit=55 B_local nnz=250459 rows=1105 cols=2676 nfail=0
+[LGH-FIT-DEBUG] bsym local=317189 global=336791066 |v|max=1.137e-02
+[ymir] [PENCIL-SWEEP] k=55 (+50 held out): qcE=0.172598 qcM=0.173381 nnz=336791066 fit=953872 fallback=236480
+[ymir] [PENCIL-SWEEP] k=55: 0 rows ended in the clamped fallback, 0 of them shipped
+[LGH-FIT-DEBUG] kfit=100 B_local nnz=242537 rows=1105 cols=2676 nfail=0
+[LGH-FIT-DEBUG] bsym local=310282 global=290985762 |v|max=1.158e-02
+[ymir] [PENCIL-SWEEP] k=100 (+50 held out): qcE=0.419244 qcM=0.347165 nnz=290985762 fit=944770 fallback=245582
+[ymir] [PENCIL-SWEEP] k=100: 0 rows ended in the clamped fallback, 0 of them shipped
+[ymir] [PENCIL] iter 0: rc=0 qcE=0.4192 qcM=0.3472 nnz=290985762 fit=944770 fallback=245582 flips=0 floor=0.000e+00 rank=0 next=0.000e+00 hd=150 hr=0 t=945.2/629.5/0.0s sym=0.6s probe_rtol=1.0e-04
+[ymir] [PENCIL-TABLE] iter 0: the table (a-priori guess at the surrogate mean; circles h, sigma, 3 sigma); 944770 rows shipped a fitted-frame entry, 245582 a fixed-frame entry; 2753 rows had a guess not climbed (own fram
+[ymir] [PENCIL-FIT] iter 0: fit wall per rank max=628.8 mean=628.8 min=628.7 s (max/mean 1.00) threads=1
+[ymir] [PENCIL-FIT] iter 0: window nodes per rank max=7.65e+07 mean=7.58e+05 (max/mean 100.9), total 8.73e+08, 734 per row; tau_window set
+[ymir] [PENCIL-FIT] iter 0: fit points per rank max=1.33e+06, total 2.04e+08 (23% of the window nodes); coarsen above 250, eps 0.3
+[ymir] [PENCIL-FIT] iter 0: LM evaluations total 5.74e+08; work (points x evals x modes) total 5.69e+12, busiest rank 3.63e+10 (max/mean 7.4), largest row 9.29e+07; row seconds busiest rank 818.2 s
+[CONFIG] OK: [ymir] [CONFIG] beta-type=2 use-bilaplacian=0 reg-alpha=1.000000e-02 stiff-mass=2.000000e-07 basal-heat-flux-scale=1.000000e-03 netcdf-fill-missing=1 pencil-prec=1 pencil-zsolve=4 full-hessian=0 glr-adapt=0 glr-rho=0.700 glr-ell-max=48000 glr-ell0=4000 glr-growth=2.00 glr-balance=0 glr-matvec-block=1 glr-matvec-tile=256 glrd-grid2d=-1 apriori-coef=2 apriori-calib=1 apriori-ratio=1 apriori-fallback=isotropic pencil-tau-window=4 pencil-wedge-ellmax=10 pencil-frame-floor=0.3 pencil-frame-ceiling=0 pencil-tau-assemble=4 pencil-coarsen-above=250 pencil-coarsen-eps=0.3 pencil-k-step=15 pencil-ladder-per-guess=0 pencil-apriori-mean=1 pencil-reject-inadmissible=0 pencil-ladder-table=1 pencil-ladder-patience=0 pencil-qc-fail=1 glr-fixed-ladder=1 pencil-chol-shared=2 armijo-alpha0=1 glr-extend-deflate=0 glr-eigsolver=2 outer-cg=1 outer-cg-norm=1 rebuild-rule=1 rebuild-clock=0 reg-solve=1
+delta_eff OK: [ymir] [LGH-PRIOR] delta_eff = 2.000000e-07 (1^T A 1 = 2.445544e+00, 1^T M_L 1 = 1.222772e+07)

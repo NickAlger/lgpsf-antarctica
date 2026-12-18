@@ -1,0 +1,12 @@
+\documentclass[../main.tex]{subfiles}
+
+\begin{document}
+
+\begin{figure}[ht]
+    \centering
+    \input{figures/build_cost_h1exp.tikz}
+    \caption{Preconditioner build costs. The build increases probes in the sequence $10,25,40,55,\dots$, and sketch widths in the sequence $4$k, $8$k, $\dots$, $\nsketch$. The probes, sparse matvec, prior solve, orthogonalization, and projected matrix steps are updated incrementally, and the row fits and eigensolve are repeated from scratch. Reported times are cumulative over all levels in the sequences. (a) Wall time cost (in seconds) for each component of the build, one build per regularization parameter $\gamma \in \{10^0,10^{-0.5}, \dots, 10^{-3}\}$.  (b) Percentage breakdown of each Newton run's wall time into preconditioner builds, Hessian solves, and line search (including computation of the gradient). (c) Wall time cost for each component of the build's GLR phase, against its final sketch width $\nsketch$. Results are shown for all builds across the Newton solves for all seven $\gamma$, with each dot representing one build.}
+    \label{fig:build_cost}
+\end{figure}
+
+\end{document}

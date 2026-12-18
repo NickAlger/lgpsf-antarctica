@@ -1,0 +1,300 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array}
+\usepackage[T1]{fontenc}
+\usepackage{url}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\bu}{\mathbf{u}}
+\newcommand{\bz}{\mathbf{z}}
+\newcommand{\bc}{\mathbf{c}}
+\newcommand{\by}{\mathbf{y}}
+\newcommand{\br}{\mathbf{r}}
+\newcommand{\bp}{\mathbf{p}}
+\newcommand{\be}{\mathbf{e}}
+\newcommand{\bth}{\hat{\boldsymbol{\theta}}}
+\newcommand{\T}{\mathsf{T}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Fit}{\mathcal F}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\chol}{\mathrm{chol}}
+
+\title{LG-PSF single-row fit at a fixed mode set and start:\\ equations as implemented}
+\author{}
+\date{current at tag \texttt{paper-det-K} (2026-10-22; this stage is unchanged since tag H). lgpsf \texttt{fef583e} (tag \texttt{paper-det-H}, 2026-10-11; the single fit is unchanged since \texttt{72d1c3b}, tag G, 2026-10-03: every SVD one-sided Jacobi, \path{detail/svd.hpp}; \texttt{9be5af7} for tags B--F); lgpsf-hessian \texttt{534f3b4} (tag H; the fit path unchanged since \texttt{a5b92b7}, tag C);
+ymir-uqice \texttt{h1exp} @ \texttt{8d0f2efd} (tag H), program \texttt{ant\_map\_solve}; 2026-10-11 (versions: 2026-09-25, 09-30 tag F, 10-03 tag G)}
+
+\begin{document}
+\sloppy
+\maketitle
+\vspace{-2em}
+
+\textbf{Scope.} One row $\rho$ of the operator, one fixed mode set $S$, one fixed starting ellipsoid:
+the innermost fit, $\Fit_S(\Sigma_{\rm init})\mapsto(\bth^*,\bc^*,s^*)$. Its callers (mode ladder,
+initial guesses, scoring, selection, fallback) are in \path{mode_ladder.tex}. Call path in the continental
+run: \texttt{ant\_map\_solve} $\to$ \texttt{lgh\_fit\_hessian} (lgpsf-hessian \path{impl/fit_impl.hpp})
+$\to$ \texttt{lgpsf::mpi::dist\_fit} $\to$ \texttt{lgpsf::fit\_operator} (\path{operator_fit.hpp}:
+\texttt{fit\_row\_candidates}, \texttt{select\_row\_fit}) $\to$ \texttt{lgpsf::fit\_from\_probes}
+(\path{probe_fit.hpp}) $\to$ \texttt{lgpsf::fit\_varpro} (\path{varpro.hpp}) $\to$
+\texttt{lgpsf::levenberg\_marquardt} (\path{detail/levenberg_marquardt.hpp}).
+Production flags (tag H, 2026-10-11): \texttt{--pencil-tau-window 4} (tag G: $3.5$; tags C--F: $0$ = unset, the library default $\tau_w=5$),
+\texttt{--pencil-wedge-ellmax 10} (no angular cap; tags C--F: the default $2$),
+\texttt{--pencil-coarsen-above 250 --pencil-coarsen-eps 0.3} (tags C--G: $3000$, $0.1$), \texttt{--pencil-frame-floor 0.3}
+(the frame floor of the candidate search, \path{mode_ladder.tex}); library defaults: spike on,
+centre pinned (since tag H at the surrogate mean for the a-priori guess, \texttt{--pencil-apriori-mean 1}), ball window, wedge mode family.
+Not here (other documents): the candidate search (\path{mode_ladder.tex}); the window and its
+coarsening into the fit batch, probe generation, the probe ladder / QC, assembly (\path{operator_fit.tex});
+the a-priori ellipsoid.
+
+%--------------------------------------------------------------------
+\section{Given}
+\begin{itemize}\setlength\itemsep{0pt}
+\item Nodes $\bx_j\in\R^N$, $N=2$ (basal node coordinates, km); lumped masses
+$m_j>0$, $m=\mathbf M_\Gamma\mathbf 1$ (row sums of the basal mass matrix, km$^2$).
+\item Row $\rho$: centre $\bx_\rho$, mass $m_\rho$.
+\item A-priori ellipsoid $\Sigma^0_\rho\in\R^{N\times N}$, SPD (km$^2$); enters here only through the
+window (\path{operator_fit.tex}); its roles as the a-priori guess (centred at the surrogate mean since tag H) and as that guess's
+fixed-frame entry: \path{mode_ladder.tex}.
+\item Fit batch $(\bx_j,m_j,z_{jl})_{j\in W}$, $K=|W|$, $\rho\in W$: the points of the row's window
+(production: $W=\{j:\ |\bx_j-\bx_\rho|\le \tau_w\sqrt{\lambda_{\max}(\Sigma^0_\rho)}\}$, $\tau_w=4$ since tag H; $3.5$ in tag G; tags C--F $5$ on a $4\times$ smaller $\Sigma^0$) or, above
+250 points (3000 through tag G), the cells of its graded coarsening, $\bx_j,m_j,z_{jl}$ then being the cell centroid, mass and
+mass-weighted probe mean (\path{operator_fit.tex}).
+\item Mode set $S$: a finite list of triples $i=(p,\ell,h)$, $n_S=|S|$, chosen by the candidate
+search (production: a wedge $S_\Lambda=\{(p,\ell,h):\ 2p+\ell\le\Lambda,\ 0\le\ell\le\ell_{\max},\ 0\le h<n_Y(N,\ell)\}$, $\ell_{\max}=10$ in tag G (no cap), $2$ in tags C--F,
+$\Lambda\in\{0,\dots,10\}$).
+\item Starting ellipsoid $\Sigma_{\rm init}\in\R^{N\times N}$, SPD, from the candidate search;
+$\bth_{\rm init}=\bth(\chol\Sigma_{\rm init})$ (Sec.~\ref{sec:param}).
+\item Data: $k$ known vectors $\bz_l\in\R^n$ and scalars $y_l=(\mathbf H\bz_l)_\rho$, $l=1,\dots,k$ (zero-based in \path{operator_fit.tex} and in the code).
+Only $z_{jl}$, $j\in W$, enter the fit. (Continental run: $\mathbf H$ = Gauss--Newton misfit Hessian in $\beta$; $\bz_l=\mathbf M_L^{-1/2}\boldsymbol\xi_l$, $\boldsymbol\xi_l$ hashed $N(0,1)$.)
+\end{itemize}
+
+%--------------------------------------------------------------------
+\section{Model of the row}\label{sec:model}
+Continuum ($z$ a function on the basal surface, $\Omega\subset\R^N$):
+\[
+\tilde H_\rho[z]=m_\rho\Big(\int_\Omega k_\rho(\bx)\,z(\bx)\dd\bx+s\,z(\bx_\rho)\Big),\qquad
+k_\rho(\bx)=\sum_{i\in S}c_i\,\psi_i\big(T(\bx)\big),\qquad T(\bx)=L^{-1}(\bx-\bx_\rho).
+\]
+Discrete ($z_j=z(\bx_j)$, quadrature weights $m_j$ on the batch):
+\[
+(\tilde{\mathbf H}\bz)_\rho=m_\rho\Big(\sum_{j\in W}m_j\,k_\rho(\bx_j)\,z_j+s\,z_\rho\Big)
+\]
+(the assembled operator these rows form: \path{operator_fit.tex}, Sec.~6).
+Unknowns of the row: $\bth$ (ellipsoid, Sec.~\ref{sec:param}), $\bc\in\R^{n_S}$, $s\in\R$.
+
+%--------------------------------------------------------------------
+\section{LG modes}
+Real Laguerre--Gaussian modes on $\R^N$, indexed by $i=(p,\ell,h)$, $p,\ell\ge0$, $0\le h<n_Y(N,\ell)$:
+\[
+\psi_{p,\ell,h}(\bu)=C_{p,\ell,N}\;|\bu|^{\ell}\,Y_{\ell,h}\!\Big(\frac{\bu}{|\bu|}\Big)\,L_p^{(\alpha)}(|\bu|^2)\,e^{-|\bu|^2/2},
+\qquad \alpha=\ell+\tfrac N2-1,\qquad
+C_{p,\ell,N}=\sqrt{\frac{2\,p!}{\Gamma(p+\alpha+1)}} .
+\]
+$\{Y_{\ell,h}\}_{h}$: a real orthonormal basis of the spherical harmonics of degree $\ell$ on $S^{N-1}$
+\cite{stein-weiss,efthimiou},
+\[
+\int_{S^{N-1}}Y_{\ell,h}Y_{\ell',h'}\dd\sigma=\delta_{\ell\ell'}\delta_{hh'},\qquad
+\Delta_{S^{N-1}}Y_{\ell,h}=-\ell(\ell+N-2)\,Y_{\ell,h},\qquad
+n_Y(N,\ell)=\tbinom{N+\ell-1}{\ell}-\tbinom{N+\ell-3}{\ell-2}
+\]
+($\binom{a}{b}=0$ for $b<0$; $n_Y=1,N$ for $\ell=0,1$).
+$\mathcal Y_{\ell,h}(\bu)=|\bu|^\ell Y_{\ell,h}(\bu/|\bu|)$ is the corresponding solid harmonic, a homogeneous
+harmonic polynomial of degree $\ell$; the code stores these polynomials (exact-rational Gram--Schmidt of
+harmonic projections of monomials; $N\le4$, $\ell\le10$). Any orthonormal basis of degree $\ell$ spans the same
+space, and $S_\Lambda$ always contains whole $(p,\ell)$ groups.
+$L_p^{(\alpha)}$: generalized Laguerre polynomial \cite[\S18.9]{dlmf},
+$L_0^{(\alpha)}=1$, $L_1^{(\alpha)}(t)=1+\alpha-t$,
+$(q{+}1)L_{q+1}^{(\alpha)}=(2q{+}1{+}\alpha-t)L_q^{(\alpha)}-(q{+}\alpha)L_{q-1}^{(\alpha)}$.
+
+Eigenfunctions of the isotropic harmonic oscillator on $\R^N$, orthonormal in $L^2(\R^N)$:
+\[
+\big(-\Delta_\bu+|\bu|^2\big)\,\psi_{p,\ell,h}=(4p+2\ell+N)\,\psi_{p,\ell,h},\qquad
+\int_{\R^N}\psi_{p,\ell,h}\,\psi_{p',\ell',h'}\dd\bu=\delta_{pp'}\delta_{\ell\ell'}\delta_{hh'} .
+\]
+Oscillator level $2p+\ell$ (the ordering parameter of the mode family).
+$N=2$ ($S^1$, $\bu=r(\cos\vartheta,\sin\vartheta)$): $Y_{0,0}=(2\pi)^{-1/2}$,
+$Y_{\ell,\{0,1\}}=\pi^{-1/2}\{\cos,\sin\}(\ell\vartheta)$, $\alpha=\ell$.
+
+Gradient (used by the Jacobian), with $\tfrac{d}{dt}L_p^{(\alpha)}=-L_{p-1}^{(\alpha+1)}$:
+\[
+\nabla_\bu\psi_{p,\ell,h}=C_{p,\ell,N}\,e^{-|\bu|^2/2}\Big[L_p^{(\alpha)}(|\bu|^2)\,\nabla\mathcal Y_{\ell,h}(\bu)
+-\bu\,\mathcal Y_{\ell,h}(\bu)\big(L_p^{(\alpha)}(|\bu|^2)+2L_{p-1}^{(\alpha+1)}(|\bu|^2)\big)\Big].
+\]
+
+%--------------------------------------------------------------------
+\section{Spike}
+$\be\in\R^K$, $e_j=[j=\rho]$ (one-hot at the row's own node in the batch; a singleton cell if the
+batch is coarsened). Coefficient $s$; $\theta$-independent; deployed on the diagonal of the assembled matrix as $m_\rho s$ (\path{operator_fit.tex}, Sec.~6).
+
+%--------------------------------------------------------------------
+\section{Ellipsoid parameterization}\label{sec:param}
+$\Sigma=LL^\T$, $L$ lower triangular, $L_{ii}>0$; centre pinned, $\boldsymbol\mu=\bx_\rho$.
+Optimization variables (log-Cholesky \cite{pinheiro-bates}, pinned encoding):
+\[
+\bth=\big(\log L_{11},\dots,\log L_{NN},\ L_{21},L_{31},L_{32},\dots\big)\in\R^P,\qquad P=\tfrac{N(N+1)}2 .
+\]
+$N=2$: $\bth=(\log L_{11},\log L_{22},L_{21})\in\R^3$.
+Stored public encoding $\theta=(\boldsymbol\mu,\bth)\in\R^{N(N+3)/2}$.
+From a covariance: $L=\chol(\Sigma)$ (lower Cholesky factor).
+Pull-back and its parameter derivative ($\bu_j=T(\bx_j)$, $q$-th unit direction):
+\[
+\bu_j=L^{-1}(\bx_j-\bx_\rho),\qquad
+\frac{\partial\bu_j}{\partial\hat\theta_q}=-L^{-1}\frac{\partial L}{\partial\hat\theta_q}\bu_j,\qquad
+\frac{\partial L}{\partial\hat\theta_q}=\begin{cases}L_{ii}\,\be_i\be_i^\T,& q=i\le N,\\
+\be_a\be_b^\T,& \hat\theta_q=L_{ab},\ a>b.\end{cases}
+\]
+$L^{-1}$ is formed once per $\bth$ by forward substitution. $\bth$ with a non-finite or non-positive
+$e^{\hat\theta_i}$ is infeasible (see Sec.~\ref{sec:solver}).
+
+%--------------------------------------------------------------------
+\section{Least-squares problem}\label{sec:ls}
+Continuum:
+\[
+\min_{\bth,\bc,s}\ \sum_{l=1}^k\frac1{m_\rho}\Big(y_l-m_\rho\Big[\int_\Omega\sum_{i\in S}c_i\,\psi_i(T_{\bth}(\bx))\,z_l(\bx)\dd\bx+s\,z_l(\bx_\rho)\Big]\Big)^2 .
+\]
+Discrete:
+\[
+\min_{\bth,\bc,s}\ \sum_{l=1}^k\frac1{m_\rho}\Big(y_l-m_\rho\Big[\sum_{j\in W}m_j\sum_{i\in S}c_i\,\psi_i(\bu_j(\bth))\,z_{jl}+s\,z_{\rho l}\Big]\Big)^2 .
+\]
+Whitened variables (as implemented, \path{whitening.hpp}):
+\[
+\hat z_{jl}=\sqrt{m_j}\,z_{jl},\qquad \hat y_l=y_l/\sqrt{m_\rho},\qquad
+\hat\phi_{ji}(\bth)=\sqrt{m_\rho m_j}\,\psi_i(\bu_j(\bth)),\qquad
+\hat e_j=\sqrt{m_\rho/m_j}\,[j=\rho],
+\]
+\[
+A(\bth)=\hat Z^\T\hat\Phi(\bth)\in\R^{k\times n_S},\quad A_{li}=\sqrt{m_\rho}\sum_{j\in W}m_j z_{jl}\psi_i(\bu_j);\qquad
+\mathbf b=\hat Z^\T\hat\be\in\R^{k},\quad b_l=\sqrt{m_\rho}\,z_{\rho l};
+\]
+\[
+F(\bth,\bc,s)=\big\|\hat\by-A(\bth)\bc-\mathbf b s\big\|_2^2 \quad(=\text{the discrete objective above}).
+\]
+\textbf{Whitening remark.} The $\sqrt{m_j}$ factors realize the quadrature weights of the model; the
+$\sqrt{m_\rho}$ factors are one scalar per row and leave the minimizer $(\bth,\bc,s)$ unchanged.
+The scaling of the probes themselves ($\bz_l=\mathbf M_L^{-1/2}\boldsymbol\xi_l$) is a property of the data,
+not of this fit.
+
+\textbf{Requirement.} $k\ge P$ (Levenberg--Marquardt). The counting rule that decides which mode sets are
+fitted at all is the candidate search's (\path{mode_ladder.tex}).
+
+%--------------------------------------------------------------------
+\section{Solver: variable projection + Levenberg--Marquardt (Kaufman)}\label{sec:solver}
+Standard: variable projection \cite{golub-pereyra-1973,golub-pereyra-2003} with the Kaufman
+Jacobian \cite{kaufman-1975}, outer loop a trust-region Levenberg--Marquardt with the semantics of
+MINPACK \texttt{lmder} \cite{more-1978,minpack}. Nothing beyond the following details.
+
+\textbf{(1) Constant block removed once} (Frisch--Waugh--Lovell \cite{lovell-1963}):
+$Q_{\mathbf b}$ = orthonormal basis of $\mathrm{range}(\mathbf b)$ (SVD, rank cut $\sigma>\max(k,1)\,\varepsilon\,\sigma_1$);
+$\tilde\by=(I-Q_{\mathbf b}Q_{\mathbf b}^\T)\hat\by$, $\tilde A(\bth)=(I-Q_{\mathbf b}Q_{\mathbf b}^\T)A(\bth)$.
+
+\textbf{(2) Inner (linear) solve at $\bth$.} $D_A=\diag(\|\tilde A_{:,i}\|_2)$ (entry $1$ if zero),
+$\bar A=\tilde AD_A^{-1}$. Pivoted QR $\bar A\Pi=QR$, rank threshold $\max(k,n_S)\,\varepsilon$.
+If full rank:
+\[
+\bc=D_A^{-1}\Pi\,\arg\min_{\mathbf d}\Big\|\begin{bmatrix}R\\ \sqrt{\lambda_r}\,I\end{bmatrix}\mathbf d-\begin{bmatrix}Q^\T\tilde\by\\0\end{bmatrix}\Big\|_2,
+\qquad U=Q_{:,1:n_S},\qquad \lambda_r=10^{-8}.
+\]
+Else (rank deficient) SVD $\bar A=U\,\diag(\sigma)\,V^\T$ (one-sided Jacobi since tag G, \path{detail/svd.hpp}; every SVD of the fit is: the step, the range, the spike block, the folds) truncated at $\sigma_i>\max(k,n_S)\varepsilon\sigma_1$,
+$\bc=D_A^{-1}V\diag\!\big(\sigma_i/(\sigma_i^2+\lambda_r)\big)U^\T\tilde\by$.
+Reduced residual $\br(\bth)=\tilde\by-\tilde A(\bth)\bc(\bth)$.
+
+\textbf{(3) Kaufman Jacobian} $J\in\R^{k\times P}$ (one reverse sweep through the basis):
+\[
+J=-(I-UU^\T)(I-Q_{\mathbf b}Q_{\mathbf b}^\T)\,\hat Z^\T G,\qquad
+G_{jq}=\frac{\partial}{\partial\hat\theta_q}\sum_{i\in S}c_i\hat\phi_{ji}
+=\sqrt{m_\rho m_j}\ \Big(\sum_{i\in S}c_i\nabla_\bu\psi_i(\bu_j)\Big)^{\!\T}\frac{\partial\bu_j}{\partial\hat\theta_q}.
+\]
+The Golub--Pereyra term $-(\tilde A^{+})^\T(\partial_q\tilde A)^\T\br$ is omitted; $J$ uses the projector
+onto $\mathrm{range}(\tilde A)$ regardless of $\lambda_r$.
+
+\textbf{(4) Outer loop} on $\tfrac12\|\br(\bth)\|^2$, $\bth\in\R^P$: the trust-region Levenberg--Marquardt
+of MINPACK \texttt{lmder} \cite{more-1978,minpack} (Jacobian column-norm scaling $D$ with monotone
+update, initial radius $\Delta_0=100\,\|D\bth_0\|_2$, or $100$ if that norm is zero, and reduced to the
+first step's scaled length when that is smaller, as in \texttt{lmder}; its ratio tests and radius updates), with one
+deviation: the trust-region subproblem $\min\|J\bp+\br\|$ s.t.\ $\|D\bp\|\le\Delta$ is solved exactly from
+the SVD of $JD^{-1}$ (secular equation by safeguarded Newton, boundary hit to within $10\%$) instead of
+\texttt{lmpar}. Tolerances $\varepsilon_f=\varepsilon_x=\varepsilon_g=10^{-4}$ (\texttt{lmder}'s
+ftol/xtol/gtol tests); at most $100$ residual evaluations. A trial $\bth$ that is infeasible (Sec.~\ref{sec:param}) or gives a
+non-finite $\tilde A$ is scored with $\br=\tilde\by$, $\bc=0$ (rejected). A start point at which the basis is
+non-finite aborts the fit (an error; the candidate search records that start as unusable).
+
+\textbf{(5) Recovery of $s$.} At the returned $\bth^*$: $\bc^*$ from (2);
+$s^*=\arg\min_s\|\hat\by-A(\bth^*)\bc^*-\mathbf b s\|_2$ (SVD); cost $\tfrac12\|\hat\by-A\bc^*-\mathbf b s^*\|^2$.
+The loop's stop status is returned; the caller does not use it.
+
+%--------------------------------------------------------------------
+\section{Output}
+$\Fit_S(\Sigma_{\rm init})=(\bth^*,\bc^*,s^*)$; cost $\tfrac12\|\hat\by-A(\bth^*)\bc^*-\mathbf b s^*\|_2^2$; the
+loop's stop status; the basis-evaluation count $1+(\text{basis calls})+(\text{Jacobian sweeps})$, the work
+meter the candidate search reports. Row kernel: Sec.~\ref{sec:model} with $L^*$ (from $\bth^*$), $\bc^*$, $s^*$.
+
+%--------------------------------------------------------------------
+\clearpage
+\section{Variables and parameters}
+\footnotesize
+\begin{longtable}{>{$}l<{$} p{7.2cm} l}
+\toprule
+\text{Symbol} & Meaning & Value\\
+\midrule
+N & spatial dimension & 2\\
+\bx_j,\ m_j & node coordinates (km); lumped basal mass (km$^2$) & given\\
+\rho,\ \bx_\rho,\ m_\rho & row index, its node, its mass & given\\
+\Sigma^0_\rho & a-priori covariance (km$^2$) & given\\
+\Sigma_{\rm init},\ \bth_{\rm init} & starting ellipsoid; its parameters $\bth(\chol\Sigma_{\rm init})$ & given (candidate search)\\
+W,\ K & batch index set (window points or cells); its size & given (\path{operator_fit.tex})\\
+\tau_w & window inflation (std.\ units of $\Sigma^0_\rho$) & 4 (tag H; 3.5 tag G; library default 5)\\
+S,\ n_S & mode set; its size & given (candidate search)\\
+(p,\ell,h) & radial order, angular degree, harmonic index & \\
+\psi_i,\ Y_{\ell,h},\ \mathcal Y_{\ell,h} & LG mode; spherical harmonic on $S^{N-1}$; solid harmonic $|\bu|^\ell Y_{\ell,h}(\bu/|\bu|)$ & \\
+L_p^{(\alpha)},\ \alpha,\ C_{p,\ell,N} & Laguerre polynomial; its order $\ell+N/2-1$; normalization & \\
+n_Y(N,\ell) & number of degree-$\ell$ spherical harmonics on $S^{N-1}$ & $N=2$: $1,2,2,\dots$\\
+\bz_l,\ y_l,\ k & probe vectors; responses $(\mathbf H\bz_l)_\rho$; their number & given\\
+\bu_j=T(\bx_j) & pulled-back coordinates $L^{-1}(\bx_j-\bx_\rho)$ & \\
+\Sigma=LL^\T,\ \boldsymbol\mu & fitted covariance, Cholesky factor; centre & $\boldsymbol\mu=\bx_\rho$ (pinned)\\
+\bth,\ P & log-Cholesky parameters; their number $N(N+1)/2$ & $P=3$\\
+\theta & public encoding $(\boldsymbol\mu,\bth)$ & length 5\\
+\bc,\ s & mode coefficients; spike coefficient & \\
+\be & one-hot spike vector on the batch & \\
+\hat Z,\ \hat\by,\ \hat\Phi,\ \hat\be & whitened probes, data, basis, spike & \\
+A(\bth),\ \mathbf b & design matrix $\hat Z^\T\hat\Phi$; spike column $\hat Z^\T\hat\be$ & \\
+Q_{\mathbf b},\ \tilde A,\ \tilde\by & range basis of $\mathbf b$; residualized design and data & \\
+D_A,\ U,\ \lambda_r & column equilibration; range basis of $\tilde A$; inner ridge & $\lambda_r=10^{-8}$\\
+\br(\bth),\ J & reduced residual; Kaufman Jacobian & \\
+D,\ \Delta,\ \nu,\ \varrho & LM scaling, trust radius, damping parameter, reduction ratio & $\Delta_0=100\|D\bth_0\|$\\
+\varepsilon_f,\varepsilon_x,\varepsilon_g & LM tolerances (ftol, xtol, gtol) & $10^{-4}$\\
+n_{\rm eval} & LM residual-evaluation cap & 100\\
+\varepsilon & double-precision machine epsilon & $2.2\times10^{-16}$\\
+\Fit_S & this fit, as a map $\Sigma_{\rm init}\mapsto(\bth^*,\bc^*,s^*)$ & \\
+\bottomrule
+\end{longtable}
+\normalsize
+
+%--------------------------------------------------------------------
+\begin{thebibliography}{9}
+\footnotesize
+\bibitem{golub-pereyra-1973} G.~H. Golub, V.~Pereyra, The differentiation of pseudo-inverses and
+nonlinear least squares problems whose variables separate, SIAM J. Numer. Anal. 10 (1973) 413--432.
+\bibitem{kaufman-1975} L.~Kaufman, A variable projection method for solving separable nonlinear least
+squares problems, BIT 15 (1975) 49--57.
+\bibitem{golub-pereyra-2003} G.~Golub, V.~Pereyra, Separable nonlinear least squares: the variable
+projection method and its applications, Inverse Problems 19 (2003) R1--R26.
+\bibitem{more-1978} J.~J. Mor\'e, The Levenberg--Marquardt algorithm: implementation and theory, in:
+Numerical Analysis, Lecture Notes in Mathematics 630, Springer, 1978, pp. 105--116.
+\bibitem{minpack} J.~J. Mor\'e, B.~S. Garbow, K.~E. Hillstrom, User Guide for MINPACK-1, Argonne
+National Laboratory Report ANL-80-74, 1980.
+\bibitem{lovell-1963} M.~C. Lovell, Seasonal adjustment of economic time series and multiple regression
+analysis, J. Amer. Statist. Assoc. 58 (1963) 993--1010.
+\bibitem{stein-weiss} E.~M. Stein, G.~Weiss, Introduction to Fourier Analysis on Euclidean Spaces,
+Princeton University Press, 1971, Ch.~IV (spherical harmonics on $\R^N$).
+\bibitem{efthimiou} C.~Efthimiou, C.~Frye, Spherical Harmonics in $p$ Dimensions, World Scientific, 2014.
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions, \url{https://dlmf.nist.gov/}, \S18.9
+(Laguerre recurrence).
+\bibitem{pinheiro-bates} J.~C. Pinheiro, D.~M. Bates, Unconstrained parametrizations for
+variance--covariance matrices, Stat. Comput. 6 (1996) 289--296.
+\bibitem{lgpsf} N.~Alger, lgpsf: Laguerre--Gaussian point-spread-function operator approximation
+(software), \url{https://github.com/NickAlger/lgpsf}, commit \texttt{9be5af7}, 2026.
+\end{thebibliography}
+
+\end{document}

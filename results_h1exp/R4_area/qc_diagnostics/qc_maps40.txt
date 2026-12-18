@@ -1,0 +1,7 @@
+N = 100
+continent: 1190403 rows, qcE 0.1247
+r300: 22285 rows, qcE 0.1109; the continental fit over its 19875 rows inside the circle 0.1251
+r500: 67383 rows, qcE 0.0977; the continental fit over its 64937 rows inside the circle 0.1142
+r1000: 176339 rows, qcE 0.1049; the continental fit over its 173901 rows inside the circle 0.1052
+r2000: 656211 rows, qcE 0.1217; the continental fit over its 653416 rows inside the circle 0.1179
+wrote <repos>/lgpsf-antarctica/results_h1exp/R4_area/qc_diagnostics/qc_maps40.png

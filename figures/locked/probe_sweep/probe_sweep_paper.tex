@@ -1,0 +1,26 @@
+\documentclass[12pt]{article}
+% the paper's text width (cas-sc: \textwidth 468.33 pt), so this preview shows the paper's size
+\usepackage[textwidth=468.33pt, top=1in, bottom=1in]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\input{../../../paper/macros}   % the paper's notation (the build directory is build/h1exp/<item>/)
+\begin{document}
+
+\section*{The probe-count table (the paper's version)}
+
+\textcolor{red}{\textbf{H1EXP campaign (tag M).}  A$_1$, A$_2$, B = R11\_rowfit/fr\_a, fr\_b, fr\_c\_sweep\_V4 at the
+$\gamma = 10^{-2}$ MAP (seeds 20260805, 20260805, 20261805; 50 held-out probes each).  The held-out check: R4\_area/albmap40 and
+albmap40\_qc1100.  For Overleaf: probe\_sweep\_paper\_body.tex.}
+
+\begin{table}[h]
+    \centering\footnotesize
+    \input{probe_sweep_paper_body}
+    \caption{(Antarctica) One preconditioner fit at the $\gamma = 10^{-2}$ MAP for each probe count $\nprobe$: the held-out energy
+    error qcE (50 held-out probes) and the number of nonzeros of the fitted operator.  A$_1$ and A$_2$: the same random
+    probes, two runs; B: different random probes.  Two runs with the same probes agree in qcE to $4\cdot10^{-6}$ and in
+    nnz to $0.03\%$ (the parallel fit is not bitwise reproducible); different probes change qcE by up to $0.017$ and nnz by
+    up to $28\%$.  A leave-one-out jackknife over the 50 held-out probes gives qcE a standard error of about $1\%$ of its
+    value.  Additional digits are shown so that the minute differences between the A$_1$ and A$_2$ runs are visible.}
+    \label{tab:probe_sweep}
+\end{table}
+
+\end{document}

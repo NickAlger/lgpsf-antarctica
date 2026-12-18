@@ -1,0 +1,283 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array}
+\usepackage[T1]{fontenc}
+\usepackage{url}
+\usepackage{float}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\T}{\mathsf{T}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\bx}{\mathbf x}
+\newcommand{\bu}{\mathbf u}
+\newcommand{\bz}{\mathbf z}
+\newcommand{\by}{\mathbf y}
+\newcommand{\M}{\mathbf M_L}
+\newcommand{\Hd}{\mathbf H_d}
+\newcommand{\B}{\mathbf B}
+\newcommand{\K}{\mathbf K}
+\newcommand{\bR}{\mathbf R}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\F}{\mathbf F}
+\newcommand{\U}{\mathbf U}
+\newcommand{\Lam}{\boldsymbol\Lambda}
+\newcommand{\Sig}{\boldsymbol\Sigma}
+\newcommand{\Ht}{\tilde{\mathbf H}}
+\newcommand{\doc}[1]{\path{#1}}
+
+\title{The LG-PSF / GLR Hessian approximation: overview\\[2pt]
+\large equations as implemented}
+\author{}
+\date{tag \texttt{paper-det-K}: ymir-uqice \texttt{h1exp} @ \texttt{ea17c718}, program \texttt{ant\_map\_solve}; lgpsf-hessian \texttt{7b81e91}; lgpsf \texttt{fef583e}; ellipsoid\_tree \texttt{b96414c}; 2026-10-22 (versions: 2026-09-25, 09-26 tag C, 09-30 tag F, 10-03 tag G, 10-11 tag H)\\
+configuration H1EXP (Laplacian regularization, exp law, fixed sketch ladder); the earlier isaac2015 configuration where marked}
+
+\begin{document}
+\sloppy
+\maketitle
+\vspace{-2em}
+
+\textbf{Scope.} One build of the preconditioner, at a Newton iterate $\beta_i$ of the continental
+inversion, as \texttt{ant\_map\_solve} runs it for the paper (\doc{continental_model.tex} for the
+forward model, misfit and regularization). This document names the stages, their inputs and
+outputs, the objects they exchange, and the cost of each in the expensive primitives; the
+equations, algorithms and parameters of every stage are in the documents of
+Sec.~\ref{sec:map}. Out of scope: the outer Newton loop and the rebuild schedule (when a build
+happens); the GLR object's operations beyond the preconditioner apply are listed in \doc{glr.tex}.
+
+%--------------------------------------------------------------------
+\section{Problem}
+\[
+\big(\Hd+\bR\big)\,\delta\beta=-\mathbf g,\qquad
+\bR=\alpha\K,\qquad n=1\,190\,403\ \text{basal dofs (albmap\_40)},
+\]
+$\Hd$ the misfit Hessian, applied matrix-free (each application: one incremental state and one
+incremental adjoint linearized-Stokes solve), $\M$ the lumped basal mass, $\K=\K_\Gamma+\delta\mathbf M_\Gamma$
+with $\delta=2\times10^{-7}$ ($10^{-8}$ before tag K), $\alpha$ the H$^1$ weight (L-curve sweep). \emph{isaac2015}: $\bR=\alpha^2\K\M^{-1}\K$,
+$\alpha=10$, $\delta=10^{-5}$ (\doc{glr.tex}). The system is solved by preconditioned CG. The pipeline builds
+\[
+\Ht=\B+\bR\approx\Hd+\bR,\qquad \B\approx\Hd\ \text{sparse and symmetric},
+\]
+and a low-rank form of $\Ht$ whose inverse costs two triangular solves with the Cholesky factor of $\K$ (together one $\K^{-1}$; \emph{isaac2015}: two regularization solves) plus rank-$r$
+arithmetic per application. The probes that build $\B$ see the Gauss--Newton $\Hd$ in every build;
+the CG operator follows the outer loop's phase.
+
+%--------------------------------------------------------------------
+\section{Pipeline}
+\begin{enumerate}\setlength\itemsep{2pt}
+\item \textbf{A-priori ellipsoids} (\doc{apriori_ellipsoids.tex}). From the state at $\beta_i$
+(thickness $H$, basal viscosity $\eta$, basal velocity $\bu$, friction coefficient $b=B(\beta)$): the
+screened-Poisson surrogate $\mathbf A=\K(2H\eta)+\mathrm{diag}(m\,b)$ (tag G; $4H\eta$ in tags C--F), the surrogate Hessian
+$\mathbf H_s=\M\mathbf A^{-1}\M\mathbf D_W\mathbf A^{-1}\M\mathbf D_f$, its per-row moments from six
+polynomial matvecs, the eigenvalue floor $0.25\,m_j$, and the isotropic fallback ($2\ell^2 I$,
+$\ell=\sqrt{4H\eta/b}$ capped at 50\,km) for flagged rows; the covariance is the surrogate's second
+moment as is (tags C--F: divided by $4$, stretched $1.67$ along the flow, with the drag-smoothed recipe
+as fallback).
+Output: $\Sig^0_j\in\R^{2\times2}$ per node. Cost: eighteen CG+GAMG solves on the basal mesh (six for
+the \texttt{jacobian} kernel, twelve for \texttt{hessian}; only the latter feed the covariance).
+
+\item \textbf{Probes} (\doc{operator_fit.tex}, Sec.~2). Hashed standard normals
+$\xi_{jl}=\mathcal N(\varsigma,g_j,l)$, whitened $\bz_l=\M^{-1/2}\boldsymbol\xi_l$, responses
+$\by_l=\Hd\bz_l$. Output: $k$ fit pairs and $n_{\rm qc}$ held-out pairs. Cost: $k+n_{\rm qc}$
+Hessian applications at relative tolerance $10^{-4}$.
+
+\item \textbf{Windows and batches} (\doc{operator_fit.tex}, Secs.~3--4). $W_\rho=\{j:\ |\bx_j-\bx_\rho|\le\tau_w\sqrt{\lambda_{\max}(\Sig^0_\rho)}\}$,
+$\tau_w=4$ (tag H; tag G $3.5$; tags C--F $5$ on the $4\times$ smaller covariance), all rows by one dual-tree descent; windows above 250 points (3000 through
+tag G) are coarsened into graded cells (ratio $0.3$; $0.1$ through tag G) for the fit, which since tag H sees nothing else. Output: the batch of every row.
+
+\item \textbf{Row fits} (\doc{mode_ladder.tex} around \doc{single_row_fit.tex}). Every row
+$\rho$, independently: THE TABLE (tag H) over the wedge mode sets $S_\Lambda$ and four guesses (the a-priori ellipsoid
+centred at the surrogate mean; circles of radius $h$, $\sigma_{\max}$, $3\sigma_{\max}$ at the node), every admissible guess
+climbing its own cold ladder and contributing a fixed-frame entry at every level, each fitted entry one variable-projection
+Levenberg--Marquardt fit of the row kernel
+\[
+k_\rho(\bx)=\sum_{i\in S}c_i\,\psi_i\big(L_\rho^{-1}(\bx-\boldsymbol\mu_\rho)\big)+s_\rho\,\delta_{\bx_\rho},\qquad
+(\Hd\bz)_\rho\approx m_\rho\Big(\sum_{j\in W_\rho}m_j\,k_\rho(\bx_j)\,z_j+s_\rho z_\rho\Big),
+\]
+with the Laguerre--Gaussian modes $\psi_i$ on the entry's ellipsoid $L_\rho L_\rho^\T$ about its centre $\boldsymbol\mu_\rho$; the best cross-validation entry
+ships (the fixed entries are the baseline column; a frame floor of $0.3$ quadrature spacings and containment in the window are the admissibility
+rules; through tag G: a shared ladder with a warm start, the a-priori linear fit as the guarded fallback). Output: $(\theta_\rho,L_\rho,\mathbf c_\rho,s_\rho,S_\rho)$
+and a status per row. Cost: no PDE solves; LM basis evaluations, redistributed across ranks.
+
+\item \textbf{Assembly} (\doc{operator_fit.tex}, Sec.~6). Rows deployed on
+$W_\rho\cap\{|L_\rho^{-1}(\bx_j-\boldsymbol\mu_\rho)|\le\tau_a\}$, $\tau_a=4$ (tag H; $6$ through tag G):
+$\mathbf B_{0,\rho j}=m_\rho m_jk_\rho(\bx_j)$, $\mathbf B_{0,\rho\rho}\mathrel{+}=m_\rho s_\rho$; weighted
+symmetrization $\B_{ij}=(\omega_i\mathbf A_{ij}+\omega_j\mathbf A_{ji})/(\omega_i+\omega_j)$ with
+inverse-row-energy weights. Output: $\B$, sparse symmetric (PETSc MPIAIJ).
+
+\item \textbf{Quality control and probe ladder} (\doc{operator_fit.tex}, Secs.~7--8).
+$\mathrm{qc}_E=\sqrt{\sum_q\|\B\bz_q-\by_q\|^2_{\M^{-1}}/\sum_q\|\by_q\|^2_{\M^{-1}}}$ on the held-out
+probes; steps 3--5 are repeated with $k=10,25,40,\dots$ (steps of 15 since tag H, of 5 through tag G; the window ellipsoids and the halo plan are built
+once per build; the index sets, batches and fits are redone on every rung) until $\mathrm{qc}_E\le\tau_{\rm qc}$ ($0.25$ in both the
+Gauss--Newton and the full-Newton phase; \emph{isaac2015}: $0.3$ / $0.2$) or $k=100$.
+
+\item \textbf{Global low rank} (\doc{glr.tex}). With $\bR=\bS\bS^\T$, $\bS=\sqrt\alpha\,\Pi^\T L\Pi$ ($\Pi\K\Pi^\T=LL^\T$, CHOLMOD; \emph{isaac2015}: $\bS=\alpha\K\M^{-1/2}$):
+\[
+\F=\bS^{-1}\B\bS^{-\T}\approx\U\Lam\U^\T,\qquad
+\Ht_{\rm GLR}(\gamma)=\bS\,(\U\Lam\U^\T+\gamma I)\,\bS^\T,
+\]
+\[
+\Ht_{\rm GLR}(\gamma)^{-1}\mathbf r=\bS^{-\T}\Big[\tfrac1\gamma I+\U\,\mathrm{diag}\Big(\tfrac{1}{\lambda_i+\gamma}-\tfrac1\gamma\Big)\U^\T\Big]\bS^{-1}\mathbf r,
+\]
+$\U\Lam\U^\T$ by randomized subspace iteration on $\F$ over a fixed ladder of sketch widths (one power pass,
+ELPA eigensolve): every build starts at $k_{\rm s}^{(0)}=4000$ hashed columns and is widened along
+$4000\to8000\to16\,000\to32\,000\to48\,000$, continuing the same hashed columns, until the kept count is at most
+$\varrho\,k_{\rm s}=0.7\,k_{\rm s}$ (TOLERANCE) or the ceiling $k_{\rm s}^{\max}=48\,000$ is reached (RANK-CAPPED; the kept
+count is then a lower bound on the rank); eigenvalues replaced by their absolute values and kept where $|\lambda|>1$.
+Since tag I no build starts from the previous build's width. Output: the preconditioner, and per build
+the final width, the kept rank $r$ and the stop status; $\gamma=1$ in the paper's runs. Cost: three
+block applications of $\F$ over the final width $k_{\rm s}$ (six blocked triangular solves with the factor,
+$3k_{\rm s}$ sparse matvecs with $\B$ as 256-column blocked products), one dense eigensolve per widening
+step at the current width; per CG iteration two triangular solves (one $\K^{-1}$) plus $O(nk_{\rm s})$
+($\U=\mathbf Q\mathbf V_{\rm kept}$ is never formed; $\U^\T\bx$ is $\mathbf V_{\rm kept}^\T(\mathbf Q^\T\bx)$
+over the full sketch width). \emph{isaac2015}: a fixed width $k_{\rm s}=8200$, one eigensolve.
+\end{enumerate}
+
+%--------------------------------------------------------------------
+\section{The approximation stack}
+\[
+\Hd\ \xrightarrow{\ \text{row fits, } \mathrm{qc}_E\le\tau_{\rm qc}\ }\ \B=\M\tilde\Phi\M+\M\mathbf D_s
+\ \xrightarrow{\ \bR=\bS\bS^\T\ }\ \F=\bS^{-1}\B\bS^{-\T}
+\]
+\[
+\F\ \xrightarrow{\ |\lambda|>1,\ \lambda\leftarrow|\lambda|\ }\ \U\Lam\U^\T
+\ \xrightarrow{\ +\gamma I\ }\ \Ht_{\rm GLR}(\gamma)^{-1} .
+\]
+Two controlled errors: the row-fit error, measured by $\mathrm{qc}_E$ on held-out probes and driven
+below the target by adding probes; the truncation of $\F$, whose dropped modes act as $0$
+(relative to the regularization) and whose first dropped $|\lambda|$ is reported, with the sketch
+widened until it holds at least $1/\varrho$ times the kept count, or capped at $k_{\rm s}^{\max}$ (then
+reported as RANK-CAPPED, never as tolerance-limited). The sign flip takes the
+matrix absolute value of the truncated $\F$ (not its projection onto the positive semidefinite cone,
+which would zero the negative modes); the CG operator is the true Hessian, so what the preconditioner
+gets wrong costs iterations, not accuracy.
+
+%--------------------------------------------------------------------
+\section{Objects exchanged between stages}
+\begin{center}\footnotesize
+\begin{tabular}{p{2.8cm}p{7.0cm}p{5.6cm}}
+\toprule
+Object & Definition & Produced $\to$ consumed\\
+\midrule
+$\bx_j,\ m_j,\ \M$ & basal nodes (mesh frame, km); lumped mass & mesh $\to$ every stage\\
+$\Sig^0_j$ & a-priori covariance (km$^2$), SPD & 1 $\to$ 3 (window), 4 (start, fallback)\\
+$\bz_l,\ \by_l$ & whitened probes and responses & 2 $\to$ 4 (fit data), 6 (held-out)\\
+$W_\rho$, batch & window index set; its points or cells & 3 $\to$ 4, 5\\
+$\theta_\rho,L_\rho,\mathbf c_\rho,s_\rho,S_\rho$ & row model: centre and log-Cholesky factor, coefficients, spike, mode set & 4 $\to$ 5\\
+$\B$ & sparse symmetric approximation of $\Hd$ & 5 $\to$ 6, 7\\
+$\mathrm{qc}_E$ & held-out energy ratio & 6 $\to$ ladder decision\\
+$\bS,\ \bS^{-1}$ & regularization square root and its solves & prior $\to$ 7\\
+$\U,\ \Lam$ & kept eigenpairs of $\F$ & 7 $\to$ preconditioner\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%--------------------------------------------------------------------
+\section{Parameters of the paper's runs}
+\begin{center}\footnotesize
+\begin{tabular}{p{4.0cm}p{7.6cm}p{3.8cm}}
+\toprule
+Stage & Parameters & Document\\
+\midrule
+a-priori & surrogate, \texttt{hessian} kernel; $a=2H\eta$; no calibration, no stretch; floor $0.25\,m_j$; isotropic fallback; cap 50\,km (tags C--F: $a=4H\eta$, $/4$, stretch $1.67$, recipe fallback, smoothing 15\,km) & \doc{apriori_ellipsoids.tex}\\
+probes and ladder & $k_0=10$, $n_{\rm qc}=5$, step $15$ (tag H; 5 through tag G), $k_{\max}=100$; $\tau_{\rm qc}=0.25$ (both phases); seed $20260805+i$; probe solves $10^{-4}$ & \doc{operator_fit.tex}\\
+windows, batches & $\tau_w=4$ (tag G: 3.5; tags C--F: 5), ball; coarsen above 250 points, ratio $0.3$ (tags C--G: 3000, 0.1) & \doc{operator_fit.tex}\\
+row search & the table (tag H): wedge sets (oscillator level $\le\Lambda\le10$, no angular cap; $\ell\le2$ in tags C--F); 4 guesses (a-priori at the surrogate mean; circles $h$, $\sigma_{\max}$, $3\sigma_{\max}$), fixed $+$ fitted entries, no warm start, no certificate; 5 folds; patience 2 per guess; floor $0.3$ quadrature spacings, containment with the displacement (tag G: shared ladder, 4 starts $+$ warm, target $0.05$, baseline guard) & \doc{mode_ladder.tex}\\
+single fit & $N=2$, pinned centre, 3 parameters; Kaufman VarPro; LM tolerances $10^{-4}$, 100 evaluations; ridge $10^{-8}$ & \doc{single_row_fit.tex}\\
+assembly & $\tau_a=4$ (6 through tag G); weighted symmetrization, floor $0.01\,\mathrm{med}$ & \doc{operator_fit.tex}\\
+GLR & fixed ladder: $k_{\rm s}^{(0)}=4000$, growth 2, $\varrho=0.7$, $k_{\rm s}^{\max}=48\,000$ (\doc{glr.tex}); $q=1$, $|\lambda|>1$, FLIP; $\gamma=1$; blocked matvec, 256-column tiles, no nnz balance; ELPA two-stage on a near-square grid (through tag J: ScaLAPACK \texttt{pdsyevd}, $1\times P$) (\emph{isaac2015}: fixed $k_{\rm s}=8200$, column matvecs) & \doc{glr.tex}\\
+regularization solves & CHOLMOD $LL^\T$ of $\K$, exact, one factorization per run (\emph{isaac2015}: blocked Chebyshev ($10^{-2}$) around a hypre block V-cycle; single vectors by the \texttt{stiff\_face\_} KSP) & \doc{prior_solves.tex}\\
+parallel & albmap\_40 (1,190,403 basal nodes, tag H): 1152 ranks on 24 Stampede3 nodes (REG: 576 on 12); albmap\_75 (tags A--G): 384 on 8 (192 on 4 before 2026-09-29); 1 thread; row redistribution tolerance 0.1; halo cut 64 boxes & \doc{operator_fit.tex}, \doc{glr.tex}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%--------------------------------------------------------------------
+\section{Cost of one build in the expensive primitives}
+\begin{center}\footnotesize
+\begin{tabular}{p{3.4cm}p{5.2cm}p{6.8cm}}
+\toprule
+Primitive & Count per build & Where\\
+\midrule
+Hessian application (two linearized Stokes solves at $10^{-4}$) & $k+n_{\rm qc}$, $15\le k+n_{\rm qc}\le105$ & probes (stage 2); none elsewhere\\
+basal CG+GAMG solve & 18 & surrogate moments (stage 1)\\
+row fit (LM search) & $n$ rows per rung, every rung refits & stage 4; wall time set by the busiest rank\\
+regularization block solve ($k_{\rm s}$ columns, the final sketch width) & 6 (triangular solves with the factor, in tiles of $\max(2048,8P)$ columns) & GLR build (stage 7)\\
+sparse matvec with $\B$ & $3k_{\rm s}$, as blocked products of 256 columns & GLR build\\
+dense symmetric eigensolve & one per widening step, at the current width (the last one $k_{\rm s}\times k_{\rm s}$) & GLR build\\
+single-vector triangular solve with the factor & 2 per CG iteration (one $\K^{-1}$; \emph{isaac2015}: 2 KSP solves) & preconditioner apply\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%--------------------------------------------------------------------
+\section{Notation}
+Bold upright symbols are matrices and vectors on the mesh; a hat marks a whitened quantity
+(mass-scaled in the fit, regularization-scaled in the GLR); a tilde marks an approximation. Indices:
+$j,k$ nodes, $\rho$ rows, $l$ probes, $i$ modes, $c$ cells, $q$ held-out probes, $p$ MPI ranks. The
+inversion parameter is $\beta$ (ymir's \texttt{beta}; \doc{continental_model.tex} calls it $m$ and
+calls the friction coefficient $\beta$, which is $b=B(\beta)$ here); $m_j$ are the lumped masses and
+$\M=\mathrm{diag}(m)$. Letters reused with different meanings between documents ($K$, $k$, $\ell$, $P$,
+$c$, $r$, $\alpha$, $\kappa$, $\mathbf Z$, $A$, $L$, $V$, $S$, $W$, $g$, $\gamma$; $m$ is the parameter in
+\doc{continental_model.tex} and a mass here; the H$^1$ weight is $\gamma$ in \doc{continental_model.tex} and
+$\alpha$ here, where $\gamma$ is the GLR shift; $\boldsymbol\beta^{(f)}$ in \doc{mode_ladder.tex} are fold
+coefficients, not the parameter) are defined in each document's variables table; within a document
+every symbol has one meaning.
+
+\section{Determinism}
+Probes and the sketch are hashed per (seed, global index, column); cross-validation folds are
+fixed tables; halos, merges and registries are in global-index order. For
+identical Hessian responses and identical a-priori covariances, the fitted operator $\B$ at a fixed
+probe count is bitwise identical across rank and thread counts (row-local arithmetic, fixed merge
+order, allgathered row energies); the covariances (CG+GAMG solves, allreduces) and the ladder's
+$\mathrm{qc}_E$ (an allreduce) are partition-dependent to the last bit, and repeated continental runs at
+a fixed rank count differ in about $10^{-4}$ of the rows. The GLR build is
+deterministic at a fixed rank count; since tag I every build climbs the same ladder from $4000$, so the final sketch width
+is a function of the operator alone, and the operator at that width is span-equivalent to a one-shot build there, equal to rounding. Across rank counts the
+allreduced Gram matrices and, to the last
+bits, the assembled regularization operator are not partition-invariant (\emph{isaac2015}: nor the blocked
+solves on the hypre hierarchy), so the spectrum $\Lam$ agrees only to round-off. The responses themselves carry the Stokes solvers' rank-dependent
+round-off, and the eigenvector basis $\U$ is defined up to signs and near-degenerate rotations.
+
+%--------------------------------------------------------------------
+\section{Document map}
+\label{sec:map}
+All documents of this folder are ``equations as implemented''.
+\begin{center}\footnotesize
+\begin{tabular}{p{4.0cm}p{11.8cm}}
+\toprule
+File & Contents\\
+\midrule
+\doc{continental_model.tex} (\path{../model/}) & forward model, misfit, regularization, discretization, units\\
+\doc{apriori_ellipsoids.tex} & coupling length, local formula and recipe, screened-Poisson surrogate, surrogate Hessian, moments from polynomial matvecs, stretch, floor, fallback\\
+\doc{operator_fit.tex} & probed operator, hashed probes, windows by dual-tree descent, window coarsening, row dispatch, sparse assembly, weighted symmetrization, QC metrics, probe ladder; MPI and thread implementation\\
+\doc{mode_ladder.tex} & wedge mode family, the two-column counting rule, the four guesses, CV score and admissibility (floor, containment), the table, what ships; tag G's shared ladder for the record\\
+\doc{single_row_fit.tex} & LG modes, spike, log-Cholesky ellipsoid, whitened least squares, VarPro with the Kaufman Jacobian and Levenberg--Marquardt\\
+\doc{glr.tex} & prior preconditioning, randomized low-rank build, sign treatment and truncation, master formula and every operation, distributed implementation\\
+\doc{prior_solves.tex} & the regularization solvers: CHOLMOD (H1EXP); GAMG-preconditioned GMRES and blocked Chebyshev around a hypre block V-cycle (\emph{isaac2015}); parameters and distributed implementation\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Lineage}
+The row-kernel and moment ideas descend from point-spread-function and product-convolution Hessian
+approximations \cite{psf,pconv}; the prior-preconditioned low-rank Hessian is that of
+\cite{bui-thanh,isaac,hippylib}. Every stage runs on PETSc \cite{petsc}.
+\begin{thebibliography}{9}
+\footnotesize
+\bibitem{psf} N.~Alger, T.~Hartland, N.~Petra, O.~Ghattas, Point spread function approximation of
+high-rank Hessians with locally supported nonnegative integral kernels, SIAM J. Sci. Comput. 46 (2024)
+A1658--A1689.
+\bibitem{pconv} N.~Alger, V.~Rao, A.~Myers, T.~Bui-Thanh, O.~Ghattas, Scalable matrix-free adaptive
+product-convolution approximation for locally varying kernels, SIAM J. Sci. Comput. 41 (2019)
+A2296--A2328.
+\bibitem{bui-thanh} T.~Bui-Thanh, O.~Ghattas, J.~Martin, G.~Stadler, A computational framework for
+infinite-dimensional Bayesian inverse problems Part I, SIAM J. Sci. Comput. 35 (2013) A2494--A2523.
+\bibitem{isaac} T.~Isaac, N.~Petra, G.~Stadler, O.~Ghattas, Scalable and efficient algorithms for the
+propagation of uncertainty from data through inference to prediction for large-scale problems, with
+application to flow of the Antarctic ice sheet, J. Comput. Phys. 296 (2015) 348--368.
+\bibitem{hippylib} U.~Villa, N.~Petra, O.~Ghattas, hIPPYlib: an extensible software framework for
+large-scale inverse problems governed by PDEs, ACM Trans. Math. Softw. 47 (2021) 16.
+\bibitem{petsc} S.~Balay et al., PETSc/TAO Users Manual, Argonne National Laboratory, ANL-21/39.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,25 @@
+\documentclass[12pt]{article}
+% the paper's text width (cas-sc: \textwidth 468.33 pt), so this preview shows the paper's size
+\usepackage[textwidth=468.33pt, top=0.8in, bottom=0.8in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\usepackage{pgfplots}\pgfplotsset{compat=1.16}\usetikzlibrary{calc}
+\input{../../../paper/macros}   % the paper's notation (the build directory is build/h1exp/<item>/)
+\begin{document}
+
+{\sloppy\small\textcolor{red}{\textbf{WORK IN PROGRESS (M3).}  \input{gallery_note}  For Overleaf: gallery.tikz and the
+gallery\_r*\_c*.png.}\par}
+
+\begin{figure}[p]
+    \centering
+    \input{gallery.tikz}
+    \caption{(Antarctica) The LG-PSF row fit against the true impulse response, one row per point $x_0$ ($\times$; the letters mark its box in Figure~\ref{fig:meshes}), fitted
+    with $\nprobe$ probes (left to right) and the truth (right).  Shown is the impulse response $\phi = \Phi(x_0, \cdot)$, the row at $x_0$ of
+    $\Phi = M^{-1}\tilde A M^{-1}$, $\tilde A$ the fitted rows before symmetrization: the fitted kernel on its support and the
+    point term at $x_0$; the truth is the same row of $M^{-1} H_d M^{-1}$.  In each panel, $\max|\phi|$ over the nodes.  Each row on its own colour scale
+    ($\pm$ the truth's largest value, given at the right with the box size).  Dotted: the window; green: the fitted ellipse at $4\sigma$, which
+    with the window bounds the support; $+$: the screened-Poisson mean; grey: the mesh; dark line: the edge of the grounded
+    ice.}
+    \label{fig:gallery}
+\end{figure}
+
+\end{document}

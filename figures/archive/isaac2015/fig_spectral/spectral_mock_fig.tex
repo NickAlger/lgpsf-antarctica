@@ -1,0 +1,63 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor,booktabs}
+\begin{document}
+
+\section*{Mock-up: spectral study (F7) and the condition-number table (T4)}
+
+\textcolor{red}{\textbf{MOCK-UP -- NOT DATA.} The figure's layout only.  Curves come from
+PIG-scale slice-40 files (6557 nodes): REG is the real regularization-preconditioned spectrum
+there; the four ``LGPSF'' curves are ONE pencil at four regularization weights, standing in for
+the probe ladder; the CG histories are synthesized by CG on the diagonal of each spectrum; row 2
+repeats row 1.  Every number in the table is a placeholder.  Production: R6a, R6b, R7, R8.}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{spectral_mock.pdf}
+    \caption{(Antarctica) Spectral properties of the preconditioned Newton system at the MAP,
+    $\alpha = 10$.  Left column: convergence of PCG on $\mathbf{H}\mathbf{x} = \mathbf{b}$, with
+    $\mathbf{b}$ i.i.d.\ standard normal (the same $\mathbf{b}$ for every preconditioner), for
+    regularization preconditioning (REG) and the LG-PSF preconditioners built from $10$, $25$,
+    $50$ and $100$ probes; the residual is the unpreconditioned one.  Right column: the $500$
+    largest deviations $|\mu_k - 1|$ of the eigenvalues $\mu_k$ of $\widetilde{\mathbf{H}}^{-1}\mathbf{H}$
+    from $1$, filled markers for $\mu_k > 1$ and open for $\mu_k < 1$; for REG the deviations
+    are all positive and the curve continues to $k \approx 6000$.  Top row: the Gauss--Newton
+    Hessian; bottom row: the full Hessian.}
+    \label{fig:spectral}
+\end{figure}
+
+\begin{table}[h]
+    \centering
+    \small
+    \begin{tabular}{l l r r r r r}
+        \toprule
+        & & \multicolumn{5}{c}{$\alpha$} \\
+        \cmidrule(lr){3-7}
+        Hessian & preconditioner & 1 & $10^{0.5}$ & 10 & $10^{1.5}$ & 100 \\
+        \midrule
+        GN & REG      & --- & --- & --- & --- & --- \\
+           & LGPSF10  & --- & --- & --- & --- & --- \\
+           & LGPSF25  & --- & --- & --- & --- & --- \\
+           & LGPSF50  & --- & --- & --- & --- & --- \\
+           & LGPSF100 & --- & --- & --- & --- & --- \\
+           & \#\{$\mu_k - 1 > 0.1$\}, REG & --- & --- & --- & --- & --- \\
+           & $\mathrm{qc}_E$ at $N = 100$ & --- & --- & --- & --- & --- \\
+        \midrule
+        full & REG      & --- & --- & --- & --- & --- \\
+           & LGPSF10  & --- & --- & --- & --- & --- \\
+           & LGPSF25  & --- & --- & --- & --- & --- \\
+           & LGPSF50  & --- & --- & --- & --- & --- \\
+           & LGPSF100 & --- & --- & --- & --- & --- \\
+           & \#\{$|\mu_k - 1| > 0.1$\}, REG & --- & --- & --- & --- & --- \\
+        \bottomrule
+    \end{tabular}
+    \caption{(Antarctica) Condition number $\kappa = \mu_{\max} / \mu_{\min}$ of the
+    preconditioned Hessian $\widetilde{\mathbf{H}}^{-1}\mathbf{H}$ at the MAP for each
+    regularization parameter, from the extreme Ritz values of a Lanczos run; for REG on the
+    Gauss--Newton Hessian $\mu_{\min} = 1$.  The extra rows give the number of eigenvalues
+    deviating from $1$ by more than $0.1$ under REG (computed at $\alpha = 10$) and the
+    held-out fit error of the $N = 100$ build.}
+    \label{tab:kappa}
+\end{table}
+
+\end{document}

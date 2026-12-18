@@ -1,0 +1,74 @@
+TACC:  Starting up job 3644070 
+TACC:  Starting parallel tasks... 
+/work2 is mounted not "FULL" nor "IDLE"!
+
+/work2 is mounted not "FULL" nor "IDLE"!
+
+/work2 is mounted not "FULL" nor "IDLE"!
+
+/work2 is mounted not "FULL" nor "IDLE"!
+
+/work2 is mounted not "FULL" nor "IDLE"!
+
+/work2 is mounted not "FULL" nor "IDLE"!
+
+/work2 is mounted not "FULL" nor "IDLE"!
+
+/work2 is mounted not "FULL" nor "IDLE"!
+
+/work2 is mounted not "FULL" nor "IDLE"!
+
+/work2 is mounted not "FULL" nor "IDLE"!
+
+/work2 is mounted not "FULL" nor "IDLE"!
+
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Error 108
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/petsc/arch-stampede3-opt/lib/libpetsc.so.3.21: cannot read file data: Input/output error
+TACC:  MPI job exited with code: 255 
+TACC:  Shutdown complete. Exiting. 

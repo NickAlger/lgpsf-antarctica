@@ -1,0 +1,51 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.6in]{geometry}
+\usepackage[font=footnotesize]{caption}
+\usepackage{amsmath,amssymb}
+\usepackage{arydshln}
+\usepackage{xcolor}
+\input{../../../paper/macros}   % the paper's notation (the build directory is build/h1exp/<item>/)
+\begin{document}
+
+\section*{Newton convergence table (H1EXP)}
+
+\textcolor{red}{\textbf{H1EXP campaign (tag M).}  LGPSF: the median of three probe seeds by wall time (R2 rep3,
+seed 20261805).  REG: R3, one 48 h run, \textbf{unconverged} at the wall (35 iterations; the job ended inside the
+36th), so its wall clock is the budget spent, not a time to solution.}
+
+\begin{table}[p]
+    {\footnotesize
+        \begin{center}
+            \begingroup
+            \setlength{\tabcolsep}{3pt}
+            \renewcommand{\arraystretch}{1.1}
+            \input{newton_table_body}
+            \endgroup
+        \end{center}
+    }
+    \caption{(Antarctica) Convergence history of the basal-friction inversion with real surface-velocity data on the
+    albmap\_40 mesh ($1{,}190{,}403$ basal parameters, $11.0$M Stokes degrees of freedom, $1152$ MPI ranks on 24 Stampede3
+    SKX nodes), regularization weight $\gamma = 10^{-2}$, solved by inexact Newton to $\|\mathbf{g}\|/\|\mathbf{g}_0\| <
+    10^{-5}$.  Each run starts with Gauss--Newton (GN) and switches to the full Hessian once $\|\mathbf{g}\|/\|\mathbf{g}_0\|
+    < 10^{-1}$; a dashed rule marks the switch, above the first full-Hessian iteration.  LGPSF: the LG-PSF preconditioner (always built
+    from the GN Hessian), the Newton step solved by preconditioned CG in both phases.  REG: preconditioning by the
+    regularization operator, with the same outer loop.  Row $k$: the state at the start of iteration $k$ (columns
+    $\|\mathbf{g}\|$, the $\ell^2$ gradient norm, and $J$, the cost) and the work spent in it.  Wall: the iteration's wall
+    time in seconds, written $a\,(b)$ like \#Stokes: $b$ the preconditioner build in that iteration and $a$ the rest (the
+    Newton solve, the line search and the new gradient); row 0 includes the initial state and adjoint solves, and the
+    Wall row below adds about one minute of setup that belongs to no iteration.  \#CG: CG iterations of the
+    Newton solve.  \#Stokes: linearized Stokes solves, written $a\,(b)$: $a$ in the ordinary course of the iteration (the
+    incremental state and adjoint solves of every Hessian apply, each Newton step of a nonlinear forward solve, the
+    gradient's adjoint) and $b$ those of a preconditioner build in that iteration, two per probe (incremental state and
+    adjoint).  Row 0 includes the initial state and adjoint solves.  Probe solves run to relative tolerance $10^{-4}$,
+    the others to $10^{-10}$ or tighter; the Krylov row gives the total number of Stokes Krylov iterations, which accounts
+    for the difference.  The last row of LGPSF is the converged state; REG's is the state at the start of the
+    iteration cut by the wall, whose work is left out of the totals.  $^*$: the CG solve reached its cap of $300$
+    iterations; $^\dagger$: CG stopped on negative curvature; $^\ddagger$: the solve was stopped by the rebuild rule (the
+    expected extra CG time on the stale preconditioner exceeded the cost of a build), the step taken from the current
+    iterate and the preconditioner rebuilt at the next iteration; $^\S$: the line search stalled at the accuracy floor of
+    the objective (the step changed neither $J$ in the printed digits nor $\|\mathbf{g}\|$ by more than 10\%).}
+    \label{tab:newton_convergence_table}
+\end{table}
+
+\end{document}

@@ -1,0 +1,421 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{color,amsmath,amssymb,mathrsfs}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newcommand{\Hess}{\mathcal{H}}
+
+\title{A-priori PSF width for the basal-friction Hessian:\\
+       candidate length-scale formulas and their provenance}
+\author{Nick Alger}
+\date{2026-07-15}
+
+\begin{document}
+\maketitle
+\begin{center}\small\emph{Development note, archived with working-record details removed; see \texttt{docs/history/} for context.}\end{center}
+
+\begin{abstract}
+\noindent
+We want the local width $\sigma(x)$ --- and ideally the full covariance $\Sigma(x)$ --- of the
+point-spread function of the data-misfit Hessian $\Hess_d = J^\top S^{-1} J$ (with $S$ the
+data-space noise covariance) for inferring basal
+friction $\beta$ from surface velocity, computed \emph{a priori}: from fields the inversion code (ymir) already has, with
+no Hessian matvecs. This note collects the candidate formulas, says where each comes from, says
+which constants theory pins and which must be fit, and says what would distinguish them. It is
+written for a bake-off: the goal is the formula that performs best empirically, not the formula we
+happen to be using.
+\end{abstract}
+
+\section{Purpose and scope}
+
+Our current a-priori width model is $\sigma \approx c \, \ell$ with $\ell = \sqrt{4H\eta/\beta}$,
+plus an anisotropy $r = \sigma_\parallel/\sigma_\perp$ oriented by the flow direction. This note
+does three things. In Section~\ref{sec:operator} we derive the linearized SSA operator and the
+length scales it contains, since every candidate below is some reading of that operator; along the
+way we correct two errors in our own earlier notes. In Section~\ref{sec:provenance} we trace each
+formula to its primary source, which matters because the sources disagree about what $\beta$ and
+$\eta$ \emph{mean}. In Section~\ref{sec:candidates} we lay out the candidate models as a menu, with
+their free constants exposed, and in Section~\ref{sec:discriminate} we say what data would separate
+them.
+
+By ``PSF width'' we mean the second-moment width of the kernel of $\Hess_d$ about the diagonal.
+That is, if $\Hess_d$ has kernel $\Phi(y,x)$, then $\Sigma(x)$ is the covariance of the normalized
+slice $y \mapsto \Phi(y,x)$. This is a choice, and it matters: Section~\ref{sec:hessian} shows the
+same physics yields different constants under different width definitions, which is why our two
+calibrations disagree by a factor of two.
+
+\section{The linearized SSA operator and its two length scales}
+\label{sec:operator}
+
+\subsection*{The operator}
+
+Start from the depth-integrated shallow-shelf (SSA) momentum balance in the canonical form of
+MacAyeal \cite{MacAyeal1989}, his Eq.~(1). With $H$ the ice thickness, $\eta$ the depth-averaged
+effective viscosity, $\beta$ the basal drag coefficient in a linear sliding law $\tau_b = \beta u$,
+and $(u,v)$ the horizontal velocity,
+\begin{equation}
+\frac{\partial}{\partial x}\!\left(2H\eta(2 u_x + v_y)\right)
++ \frac{\partial}{\partial y}\!\left(H\eta( u_y + v_x)\right) - \beta u
+= \rho g H\, s_x ,
+\label{eq:ssa}
+\end{equation}
+and its $y$-counterpart by symmetry. Holding $H\eta \equiv \mu$ constant and expanding,
+\begin{equation}
+\boxed{\;4\mu\, u_{xx} \;+\; 1\cdot\mu\, u_{yy} \;+\; 3\mu\, v_{xy} \;-\; \beta u \;}
+\label{eq:expanded}
+\end{equation}
+The coefficients $4$, $1$, $3$ are the whole story, so it is worth being blunt about a mistake we
+made. \emph{Our earlier notes claimed the transverse term carries $2H\eta$; this is wrong.} The
+transverse coefficient on $\delta u$ is $1 \cdot H\eta$. The $2H\eta$ that tempted us is the
+coefficient of the \emph{cross} term $\partial_x(2H\eta\, v_y)$ --- which acts on the \emph{other}
+velocity component, and which combines with $\partial_y(H\eta\, v_x)$ to give the $3\mu\, v_{xy}$
+above. Equation~\eqref{eq:expanded} is confirmed in the primary text of \cite{MacAyeal1989} (Eq.~1),
+\cite{Gudmundsson2008} (Eqs.~1 and 4), \cite{BuelerBrown2009} (Eqs.~15--17), and
+\cite{Williams2014} (Eq.~10, whose operator's $(1,1)$ entry is literally
+$\partial_x(4H\bar\nu\,\partial_x) + \partial_y(H\bar\nu\,\partial_y)$).
+
+\subsection*{Two lengths, selected by mode rather than by direction}
+
+A point perturbation $\delta\beta$ in the friction field forces the momentum balance with
+$u_0\,\delta\beta$ directed \emph{along the background flow}. Write $\hat{k} = k/|k|$. The Fourier
+symbol of \eqref{eq:expanded} (as a $2\times2$ matrix acting on $(\hat u, \hat v)$) has eigenvalues
+\begin{equation}
+\lambda_\parallel = \beta + 4\mu |k|^2 \quad (\text{eigenvector } \parallel \hat k),
+\qquad
+\lambda_\perp = \beta + \mu |k|^2 \quad (\text{eigenvector } \perp \hat k),
+\label{eq:eigs}
+\end{equation}
+that is, a longitudinal (compressive) mode and a shear mode. These are exactly Gudmundsson's
+abbreviations $\xi$ and $\nu$ \cite{Gudmundsson2008}, his Eqs.~(18) and (25), and indeed
+$\det = \xi\nu$ identically. Each eigenvalue is a screened-Poisson symbol, giving decay lengths
+\begin{equation}
+\ell \;=\; \sqrt{\frac{4H\eta}{\beta}}
+\qquad\text{and}\qquad
+\ell/2 \;=\; \sqrt{\frac{H\eta}{\beta}} .
+\label{eq:two-lengths}
+\end{equation}
+
+Note what \eqref{eq:eigs} says: \emph{both eigenvalues depend only on $|k|$}. The operator is
+rotationally equivariant --- there is no ``stiffer along flow'' direction in it. This corrects a
+second error in our earlier notes, which attributed the anisotropy to a directional coefficient. The
+anisotropy is real, but it arises because the \emph{forcing} $u_0\delta\beta$ points along flow, and
+that fixed direction projects onto the longitudinal mode with weight $\cos\varphi$ and onto the
+shear mode with weight $\sin\varphi$, where $\varphi$ is the angle of $k$. That is, \textbf{mode
+selection, not directional stiffness.} Concretely, the along-flow velocity response to an
+along-flow point force has symbol
+\begin{equation}
+\hat{G}_{xx}(k) \;=\; \frac{\cos^2\!\varphi}{\beta + 4\mu|k|^2} \;+\; \frac{\sin^2\!\varphi}{\beta + \mu|k|^2}
+\;=\; \frac{\beta + \mu(k_x^2 + 4k_y^2)}{(\beta + 4\mu|k|^2)(\beta + \mu|k|^2)} .
+\label{eq:Gxx}
+\end{equation}
+The numerator of \eqref{eq:Gxx} is Gudmundsson's $\varphi = \gamma + \bar h\eta(k^2+4l^2)$, an
+unnumbered display on his p.~93 --- the only explicitly anisotropic grouping he writes.
+
+\subsection*{The anisotropy ratio is 2, not $\sqrt2$}
+
+Expanding \eqref{eq:Gxx} about $k=0$ gives the second-moment covariance of the forward Green's
+function:
+\begin{equation}
+\Sigma_\parallel = \frac{8\mu}{\beta} = 2\ell^2, \qquad
+\Sigma_\perp = \frac{2\mu}{\beta} = \tfrac12 \ell^2
+\qquad\Longrightarrow\qquad
+\sigma_\parallel = \sqrt2\,\ell, \quad \sigma_\perp = \ell/\sqrt2, \quad
+\boxed{\;\frac{\sigma_\parallel}{\sigma_\perp} = 2\;}
+\label{eq:ratio2}
+\end{equation}
+Our earlier notes reported $\sqrt2$. The arithmetic slip is instructive: $\ell_\perp = \sqrt{2H\eta/\beta}
+= \ell/\sqrt2$ is numerically correct, but it is a \emph{second-moment width}, whereas
+$\ell_\parallel = \ell$ is a \emph{decay length}. Mixing the two conventions manufactures a
+$\sqrt2$. Held to either convention consistently, the ratio is 2. This is confirmed four independent
+ways: symbolic expansion of \eqref{eq:ssa}; an FFT solve on a periodic grid (measured ratio
+$2.0000$, and along-flow decay length $1.006\,\ell$); the primary text of \cite{Gudmundsson2008}
+Eqs.~(1)/(4)/(41); and an independent symbolic re-derivation of his full system.
+
+No paper we surveyed derives this ratio, so it appears to be ours. Gudmundsson supplies everything
+needed --- it follows from his $\varphi$ in two lines --- but does not take the step; his closest
+statement is qualitative and hedged \cite{GudmundssonRaymond2008}.
+
+\section{From the forward operator to the Hessian PSF}
+\label{sec:hessian}
+
+The forward Green's function is not what we want; we want the kernel of $\Hess_d = J^\top S^{-1}J$,
+where $S$ denotes the covariance of the observation noise.\footnote{We reserve $R$ for the prior
+precision operator, and so write the data-space covariance as $S$. Reader beware: $R$ is the more
+common symbol for this object elsewhere, including in our own earlier notes.}
+For constant coefficients and white noise ($S = \sigma_n^2 I$), $J$ is convolution by the vector
+kernel $G$, so $\Hess_d$ is convolution by the autocorrelation of $G$, whose symbol is $|\hat G|^2$.
+Working out the second moments (symbolically):
+
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+kernel & $\sigma_\parallel$ & $\sigma_\perp$ & ratio & geometric mean $(\det\Sigma)^{1/4}$ \\
+\midrule
+forward Green's fn $G_{xx}$        & $\sqrt2\,\ell$ & $\ell/\sqrt2$ & $2$ & $\ell$ \\
+$\Hess_d$, both velocity comps observed & $2\ell$ & $\ell$ & $2$ & $\sqrt2\,\ell$ \\
+$\Hess_d$, along-flow comp only         & $2\ell$ & $\ell$ & $2$ & $\sqrt2\,\ell$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+Two things worth extracting. First, \textbf{the ratio 2 survives $\Hess_d$ exactly}, and does not
+depend on whether one or both velocity components are observed --- so the anisotropy prediction is
+robust to the observation operator. Second, \textbf{the ``$O(1)$ broadening factor'' in our earlier
+notes is exactly $\sqrt2$}, with no free parameters:
+\begin{equation}
+\sigma_{\mathrm{PSF}} \;=\; \sqrt2\,\ell \;=\; \sqrt{8H\eta/\beta}
+\qquad\text{(constant coefficients, white noise).}
+\label{eq:sqrt2}
+\end{equation}
+This is a genuine prediction and a good test. Our impulse-response 2nd-moment calibration gave
+$\approx 1.3\,\ell$, an 8\% match to \eqref{eq:sqrt2}, and $c$ was never fit to the impulse PSFs ---
+so this is independent support. Our dense moment-field calibration, however, gave $0.627\,\ell$,
+roughly $2\times$ smaller. \emph{We do not currently know why these disagree}; candidate
+explanations are in Section~\ref{sec:discriminate}.
+
+A caution before fitting anything Gaussian. The full transfer function is
+$T_{uc}|_{\Delta s=0} = \gamma \bar u \varphi/(\xi\nu)$: a genuine \emph{two-pole} object that
+collapses to single-pole (Lorentzian) form only \emph{on the axes}, where $\varphi \to \nu$ at
+$l=0$ and $\varphi \to \xi$ at $k=0$. It is not an elliptically-stretched isotropic kernel. Fitting
+an elliptical Gaussian $\Sigma = R\,\mathrm{diag}(\sigma_\parallel^2,\sigma_\perp^2)R^\top$ will
+recover the $2{:}1$ axis ratio approximately, but \textbf{the tails will not match}. If GPSF is
+sensitive to tails, this is a modeling error we are currently absorbing into $c$.
+
+\section{Provenance: whose formula is this?}
+\label{sec:provenance}
+
+This matters more than bookkeeping, because the sources disagree about what the symbols mean, and
+two of the disagreements are traps.
+
+\paragraph{Hindmarsh (2006) is the source.} We use the term ``membrane coupling length'' and the
+quantity $\sqrt{4H\eta/\beta}$; both are Hindmarsh's \cite{Hindmarsh2006}, and we currently cite
+neither. His p.~1756 gives $L = (4\eta u_*/(\rho g \epsilon))^{1/2}$, which with
+$\beta u = \rho g H \epsilon$ is exactly $\sqrt{4H\eta/\beta}$; the $H$-and-drag form is his
+Eq.~(7.5). Restated by Williams et al.\ \cite{Williams2014} as their Eq.~(28).
+\footnote{\textbf{Trap.} $\beta$ in \cite{Hindmarsh2006} is a \emph{compliance}, not basal drag ---
+drag is $C_L$. Also, citing papers swap the 2006a/2006b labels; both \cite{Williams2014} and
+Hindmarsh (2009) point at the Phil.\ Trans.\ paper. The correct DOI is \texttt{rsta.2006.1797}.}
+
+\paragraph{Kamb \& Echelmeyer (1986) is the ancestor, and is \emph{not} the same object.}
+Their Eq.~(11) reads $\ell = \sqrt{4 n \bar u_0 h \bar\eta/\tau_0}$, which under the tangent drag
+$\beta \equiv \tau_0/(n \bar u_0)$ is algebraically $\sqrt{4h\bar\eta/\beta}$ --- our formula. But
+their $\tau_0/\bar u_0$ is a \emph{secant ratio of the whole datum state}, lumping internal
+deformation together with sliding. In their no-sliding limit it gives $\ell/h = 2\sqrt{1/3} = 1.15$
+--- a pure number with no bed physics in it at all. Williams et al.\ \cite{Williams2014} therefore
+call the membrane coupling length ``quantitatively different'' from K\&E's longitudinal coupling
+length, and they are right. Since SSA assumes plug flow, all our resistance is basal, and
+\emph{ours is the all-sliding limit}. K\&E remains a good corroborating citation for magnitude:
+their \S6 gives $\ell/h \sim 7$ for $n=3$ ice sheets, and our PIG median is $7.07$.
+\footnote{\textbf{Trap.} K\&E define both $\ell$ (coupling length) and $4\ell$ (the ``averaging
+length,'' their Fig.~2 caption). For the same glacier these read $\ell/h \approx 2$ versus $\approx 8$
+--- a factor of 4. Always name which one.}
+
+\paragraph{Gudmundsson (2008) has it, but never as a length.} It hides in his abbreviations
+$\xi = \gamma + 4\bar h j^2\eta$ (Eq.~18) and $\nu = \gamma + \bar h j^2 \eta$ (Eq.~25). His
+linearized drag $\gamma = \tau_d^{1-m}/(m\bar c)$ (Eq.~6) \emph{is} our $\beta$ exactly when $m=1$
+--- which the inversion code satisfies, since $\tau_b = \beta u$ is linear. So no $m$-correction applies on the
+drag side.
+
+\paragraph{Robinson et al.\ (2022) is downstream, but supplies two useful things.} Their Eq.~(39)
+is a DIVA generalization,
+\begin{equation}
+L_m \;=\; \sqrt{\frac{4\mu H_0}{\beta} \;+\; \frac{4}{3}H_0^2},
+\label{eq:diva}
+\end{equation}
+which reduces to ours when sliding dominates.\footnote{\textbf{Trap.} Their $\eta \equiv \beta H/\mu$
+is \emph{not} viscosity; viscosity is their $\mu$. This collision has already produced one false
+provenance claim in our own notes.} They cite \cite{Hindmarsh2006} for the naming and credit the
+formula to no one, so Hindmarsh stands as the origin. The two useful things are: (i) their
+Appendix~A interprets $L_m$ as ``a measure of the averaging kernel'' of the inverse momentum
+operator --- that is, a published $\sigma_{\mathrm{PSF}} \approx \ell$ statement for the
+\emph{forward} operator, which narrows our claimed increment to the transposition to $\Hess_d$ and
+the a-priori framing; and (ii) \eqref{eq:diva} has a floor that ours lacks, discussed below.
+
+\paragraph{What is ours.} The anisotropy ratio 2; the transposition of the kernel-width statement
+from the forward operator to $\Hess_d$, with the constant pinned at $\sqrt2$; and the a-priori,
+no-matvecs framing with $\Sigma(x)$ oriented by observed flow.
+
+\paragraph{One framing fix.} Our earlier notes call the ``few ice thicknesses'' result ``robust
+across the model hierarchy.'' It is not one result. Two \emph{disjoint} mechanisms are being merged,
+and they attach to \emph{different basal fields}: bed topography reaches the surface by
+\emph{vertical} decay over $\sim\!1$--$20H$, independent of slip ratio; basal drag reaches it by
+\emph{horizontal membrane} coupling over $\ell \propto \sqrt{\bar C}\,H$, which is tens to hundreds
+of $H$. Balise \& Raymond (1985) prescribe basal velocity, so $\eta$ cancels and no $\beta$ exists
+--- $\sqrt{4H\eta/\beta}$ is not even constructible there. K\&E depth-integrate before $\ell$
+appears, so vertical decay is gone. Neither paper contains the other's mechanism and they never cite
+each other. So, as we read them: \emph{``a few ice thicknesses'' is a bed-topography result and does not
+carry over to basal drag.} That is a stronger claim than the one we were making, and
+Gudmundsson \& Raymond \cite{GudmundssonRaymond2008} measured the asymmetry directly ($1H$ versus
+$\sim\!50H$ at $\bar C = 500$).
+
+\section{The candidate menu}
+\label{sec:candidates}
+
+Here are the models worth racing. Each is $\sigma_{\mathrm{PSF}} = c \cdot (\text{expression})$;
+$c$ is a free constant unless theory pins it. ``rel-$L^2$'' is our measured field error against the
+dense sinusoid+detrunc moment field ($N = 4792$), lower is better.
+
+\begin{center}
+\begin{tabular}{clcccl}
+\toprule
+& model & $c$ & rel-$L^2$ & status & note \\
+\midrule
+A & $c\sqrt{H}$                                  & 6.02  & \textbf{0.178} & fit    & best RMS; no $\eta,\beta$ \\
+B & $c\,\ell = c\sqrt{4H\eta/\beta}$             & 0.627 & 0.206          & fit    & flattest residual; base for $\Sigma$ \\
+C & $c\sqrt{\ell^2 + h^2}$                       & 0.545 & 0.278          & fit    & rejected: mesh sets no floor \\
+D & $c\,H$                                       & 3.85  & 0.239          & fit    & rejected: exponent $\sim2\times$ too steep \\
+E & $\sqrt{2}\,\ell$                             & ---   & untested       & \textbf{pinned} & Eq.~\eqref{eq:sqrt2}; parameter-free \\
+F & $c\sqrt{4H\eta/\beta + \tfrac43 H^2}$        & ?     & untested       & fit    & Eq.~\eqref{eq:diva}; has a floor \\
+G & $c\sqrt{4H\eta_{\mathrm{tan}}/\beta}$        & ?     & untested       & fit    & tangent viscosity; see \S\ref{sec:discriminate} \\
+H & K\&E Eq.~(32): $2H\sqrt{n\bar\eta/(3\tilde\eta)}$ & --- & untested & \textbf{pinned} & needs two viscosity averages \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+For anisotropy, the analogous menu is $r = 2$ (theory, Eq.~\eqref{eq:ratio2}), $r = 1.67$
+(our fit), and the full two-pole kernel $\gamma\bar u\varphi/(\xi\nu)$ (exact for constant
+coefficients, but not Gaussian).
+
+\paragraph{The key structural observation.} Models A and B are the \emph{same formula} whenever
+$\eta/\beta$ is spatially constant, since
+\begin{equation}
+\ell = \sqrt{H}\cdot\sqrt{4\eta/\beta} .
+\end{equation}
+So the honest question separating them is not ``$\sqrt H$ or $\ell$?'' but: \emph{does the measured
+spatial variation of $\eta/\beta$ carry real information about the PSF width?} Our numbers say it
+currently does not --- adding $\eta/\beta$ variation \emph{worsened} rel-$L^2$ from $0.178$ to
+$0.206$. That is a substantive negative result and should be reported as one. Either the $\eta/\beta$
+field carries errors that swamp its signal (plausible: $\eta$ is a $k$-NN depth average from a
+forward solve not re-solved at the MAP $\beta$), or the reference field does, or the physics does not
+in fact want $\eta/\beta$ here. Model B nevertheless gives the \emph{flattest residual}, and it is
+the only member of the menu that extends to $\Sigma(x)$ --- so RMS is not the whole story.
+
+\paragraph{Judge by rel-$L^2$, not correlation.} $\sqrt H$, $H$, and $\ell$ are $\sim\!0.90$
+correlated \emph{with each other}, so their correlations with any third field are algebraically
+pinned near $0.83$; all four models above sit at $\mathrm{corr} \approx 0.83$ despite visibly
+different maps. Correlation is scale-free and dominated by the shared east--west trend. Use
+rel-$L^2$ and the residual map.
+
+\section{What would discriminate them}
+\label{sec:discriminate}
+
+\paragraph{The $\sqrt2$ test (cheapest, highest value).} Model E is parameter-free. Against the six
+impulse-response PSFs we already have, it predicts $\sigma_{\mathrm{PSF}} = \sqrt2\,\ell = 1.414\,\ell$
+and we measured $\approx 1.3\,\ell$. Extending the impulse set and testing E directly, with no
+fitting, is the single most informative experiment available: it tests the physics rather than a
+calibration.
+
+\paragraph{Resolve the $0.627$ versus $1.3$ discrepancy.} Our two calibrations of the same constant
+disagree by $2\times$. Since theory pins it at $\sqrt2$, the impulse number is the one consistent
+with the physics, which puts suspicion on the dense moment field --- itself a GPSF estimate, not
+ground truth. Candidate causes, in rough order of my suspicion: (i) the moment field and the impulse
+2nd-moments measure different width definitions; (ii) the elliptical-Gaussian fit to a two-pole
+kernel (\S\ref{sec:hessian}); (iii) tangent-versus-secant viscosity, next.
+
+\paragraph{Tangent versus secant viscosity (model G).} The coupling length wants a \emph{tangent}
+(linearized) longitudinal viscosity. K\&E's $\bar\eta$ is exactly that, and their Eq.~(32),
+$\ell/h = 2\sqrt{n\bar\eta/(3\tilde\eta)}$, shows rheology entering as a \emph{ratio of two different
+viscosity averages}. We currently feed the inversion code's \emph{secant} effective viscosity
+from the forward solve. For Glen $n=3$ these differ by a factor of $n$, i.e.\ up to $\sqrt3 \approx
+1.73$ in $\ell$ --- \emph{the same size as the unexplained $0.627$-versus-$1.3$ gap}. These may well
+be the same puzzle, which makes G a high-value experiment. Note the drag side is clean: the inversion code's
+$\tau_b = \beta u$ is linear, so tangent equals secant there, confirmed against Gudmundsson's
+$\gamma$.
+
+\paragraph{Does the DIVA floor matter (model F)?} Pure SSA gives $\ell \to 0$ as $\beta \to \infty$,
+which is unphysical: an infinitely sticky bed should still smooth over the ice thickness.
+Equation~\eqref{eq:diva} floors at $(2/\sqrt3)H = 1.155H$. Strikingly, \emph{this is exactly K\&E's
+no-sliding limit $2\sqrt{1/3} = 1.1547$}, reached from an unrelated derivation 36 years earlier ---
+a strong consistency check on both. For PIG we sit at $\ell/H \approx 7$, far from the floor, so we
+expect F $\approx$ B here; the test is whether the floor helps in the slow interior, which is exactly
+where model C (the \emph{mesh} floor) failed. The distinction is worth keeping sharp: C floors at
+the node spacing, which is an artifact of discretization and has no business setting a physical
+width; F floors at the ice thickness, which is physics.
+
+\paragraph{Anisotropy: why is 1.67 below 2?} Theory says 2 and we measure $1.67$, flat in speed. Since
+the ratio survives $\Hess_d$ exactly for constant coefficients, the gap must come from something we
+have idealized away. Candidates to test: variable coefficients (the constant-$\mu$ analysis is a
+local approximation); the Gaussian-fit-to-two-pole-kernel error, which would bias a fitted ratio
+toward 1; reference-field error; and nonlinear rheology. Note the direction of the discrepancy has
+flipped relative to our earlier notes --- there is no longer an ``excess'' to explain by advective
+elongation, there is a \emph{deficit}.
+
+\paragraph{A caution on the reference.} Both the width field and $\Sigma_{\mathrm{ref}}$ are GPSF's
+own moment estimates, not ground truth. The six impulse-response PSFs are the only truly
+Hessian-derived widths we have, and they were not used to fit $r$. Any bake-off that ranks models
+against the moment field alone is ranking them against an estimator with its own bias.
+
+\section{Comparing with the sources}
+
+Our symbolic re-derivation reproduces \cite{Gudmundsson2008} Eqs.~(14), (35), (36), (37), (41),
+(B3), (B6) and (B7). At Eqs.~(20), (42), (B4) and (B5) our expressions differed from the printed ones
+(a sign, a parenthesis and two denominators). We have not settled why. The likeliest explanation is a
+difference of notation or scaling on our side rather than in the paper: the sources define the
+viscosity by $\tau = 2\eta\dot\varepsilon$ and ymir by $\tau = \eta\dot\varepsilon$, so coefficients differ by
+factors of 2 between them. Nothing in these notes depends on those four equations; what they use
+rests on our own derivation and on the experiments.
+
+\begin{thebibliography}{9}
+
+\bibitem{Hindmarsh2006}
+R.~C.~A. Hindmarsh,
+\emph{The role of membrane-like stresses in determining the stability and sensitivity of the
+Antarctic ice sheets: back pressure and grounding line motion},
+Phil.\ Trans.\ R.\ Soc.\ A \textbf{364} (2006), 1733--1767.
+\href{https://doi.org/10.1098/rsta.2006.1797}{doi:10.1098/rsta.2006.1797}.
+
+\bibitem{KambEchelmeyer1986}
+B.~Kamb and K.~A. Echelmeyer,
+\emph{Stress-gradient coupling in glacier flow: I. Longitudinal averaging of the influence of ice
+thickness and surface slope},
+J.\ Glaciol.\ \textbf{32}(111) (1986), 267--284.
+\href{https://doi.org/10.3189/S0022143000015604}{doi:10.3189/S0022143000015604}.
+
+\bibitem{Gudmundsson2008}
+G.~H. Gudmundsson,
+\emph{Analytical solutions for the surface response to small amplitude perturbations in boundary
+data in the shallow-ice-stream approximation},
+The Cryosphere \textbf{2} (2008), 77--93.
+\href{https://doi.org/10.5194/tc-2-77-2008}{doi:10.5194/tc-2-77-2008}.
+
+\bibitem{GudmundssonRaymond2008}
+G.~H. Gudmundsson and M.~Raymond,
+\emph{On the limit to resolution and information on basal properties obtainable from surface data on
+ice streams},
+The Cryosphere \textbf{2} (2008), 167--178.
+\href{https://doi.org/10.5194/tc-2-167-2008}{doi:10.5194/tc-2-167-2008}.
+
+\bibitem{MacAyeal1989}
+D.~R. MacAyeal,
+\emph{Large-scale ice flow over a viscous basal sediment: theory and application to Ice Stream B,
+Antarctica},
+J.\ Geophys.\ Res.\ \textbf{94}(B4) (1989), 4071--4087.
+\href{https://doi.org/10.1029/JB094iB04p04071}{doi:10.1029/JB094iB04p04071}.
+
+\bibitem{Williams2014}
+C.~R. Williams, R.~C.~A. Hindmarsh, and R.~J. Arthern,
+\emph{Calculating balance velocities with a membrane stress correction},
+J.\ Glaciol.\ \textbf{60}(220) (2014), 294--304.
+\href{https://doi.org/10.3189/2014JoG13J092}{doi:10.3189/2014JoG13J092}.
+
+\bibitem{Robinson2022}
+A.~Robinson, D.~Goldberg, and W.~H. Lipscomb,
+\emph{A comparison of the stability and performance of depth-integrated ice-dynamics solvers},
+The Cryosphere \textbf{16} (2022), 689--709.
+\href{https://doi.org/10.5194/tc-16-689-2022}{doi:10.5194/tc-16-689-2022}.
+
+\bibitem{BuelerBrown2009}
+E.~Bueler and J.~Brown,
+\emph{Shallow shelf approximation as a ``sliding law'' in a thermomechanically coupled ice sheet
+model},
+J.\ Geophys.\ Res.\ \textbf{114} (2009), F03008.
+\href{https://doi.org/10.1029/2008JF001179}{doi:10.1029/2008JF001179}.
+
+\end{thebibliography}
+
+\end{document}

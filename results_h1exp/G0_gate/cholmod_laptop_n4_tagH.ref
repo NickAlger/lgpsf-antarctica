@@ -1,0 +1,60 @@
+# laptop reference for G0's cholmod_n4.log: TAG H binary (ymir 8d0f2efd h1exp + lgpsf fef583e + lgpsf-hessian 534f3b4 + ellipsoid_tree b96414c), n = 4, arch-opt, 2026-10-11
+# command: gate.slurm's second run (ninth mesh, gamma 1e-2, flags.sh at tag H: the table -- window 4 sigma, cut 4 sigma, coarsen 250 / 0.3, k-step 15, a-priori guess at the surrogate mean, circles h / sigma / 3 sigma, floor 0.3, no ceiling) with --optim-maxiter 3, --pencil-cache 2000
+# n = 4 is not bitwise across machines: expect the self-checks exact (R-consistency ~1e-16, delta_eff 1e-8), the [LGH-LADDER] banner (k0 10, step 15, k_max 100, table ladder), costs / qcE / kept rank close.  Tag G's reference: cholmod_laptop_n4_tagG.ref (qcE 0.1830 at k = 10, 6159 fit + 120 fallback); here the table: qcE 0.1493, 5463 fitted-frame + 816 fixed-frame entries, 9 guesses not climbed, nnz 276,821 (tag G 284,187)
+[ymir] Computing the cost functional.
+[ymir] cost functional: 4.942159e+02 (misfit 4.942159e+02, regul. 1.448063e-05)
+[ymir] Optimization cost functional 4.942159e+02
+[ymir] Gradient norm: 5.433735e-01
+[LGH-LADDER] the a-priori guess is centred at the caller's centres (lgh_fit_set_prior_center); k0 10, step 15, k_max 100, table ladder
+[LGH-LADDER] rung 1: k=10 qcE=0.1493 qcM=0.1497 (target met)
+[LGH-PRIOR-CHOL] mode A_IS_R (Z = P^T L P)  n 6279  nnz(tril A) 51720  nnz(L) 136271 (21.7 per row)  supernodes 694  ordering AMD  LL^T yes
+[LGH-PRIOR-CHOL] factor 2.1 MB per rank (x 4 ranks)  CHOLMOD peak 4.3 MB (incl. the gathered A)  gather 0.032 s  analyse 0.045 s  factor 0.017 s  (max over ranks)  symmetry probe 6.4e-18
+[ymir] [LGH-PRIOR] R-consistency rel diff = 2.837e-16 (max of 3 random v; R_lib = Z M'^-1 Z^T vs Laplacian J_reg, weight 1.000000e-02)
+[ymir] [LGH-PRIOR] delta_eff = 1.000000e-08 (1^T A 1 = 1.198194e-03, 1^T M_L 1 = 1.198194e+05)
+[ymir] [PENCIL-GLRD-ADAPT] iter 0 step 1: ell 4000 kept 222 (kept/ell 0.056) next 9.999e-01 t_F 3.2s t_dense 36.2s
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 ell 4000: total max 39.808 mean 39.808 s | mem MB range 517 T 548 eig 613 | nloc max 1637 mean 1569.8 | nnzB max 83924 mean 69205.2
+[ymir] [PENCIL-GLRD-BAL] iter 0 step 1: balanced 0 blocked 1 | nnz per rank max/mean home 1.21 matvec layout 1.21 (predicted 0.00) | rows per rank max 1637
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row setup      max     0.1144 mean     0.1099 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row omega      max     0.2660 mean     0.2480 bytes 0.0000e+00 calls 4000
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row f_scale    max     0.2988 mean     0.2869 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row zt_solve   max     1.0493 mean     1.0308 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row matvec     max     0.8214 mean     0.8107 bytes 0.0000e+00 calls 12000
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row z_solve    max     1.0005 mean     0.9980 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row orth_local max    16.5925 mean    16.3636 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row orth_red   max     2.8881 mean     2.5109 bytes 2.8043e+08 calls 380
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row copy       max     0.0287 mean     0.0277 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row t_gemm     max     3.6690 mean     3.5672 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row t_red      max     0.8131 mean     0.6686 bytes 1.2800e+08 calls 32
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row t_scatter  max     0.4140 mean     0.4010 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row eig_work   max     0.0102 mean     0.0084 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row eig        max    12.6816 mean    12.6812 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row select     max     0.0003 mean     0.0003 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row bal_setup  max     0.0232 mean     0.0232 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row bal_exch   max     0.0665 mean     0.0644 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row check      max     0.0000 mean     0.0000 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row zs_exch    max     0.5220 mean     0.4973 bytes 6.2861e+08 calls 24
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row zs_copy    max     0.4243 mean     0.4131 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row zs_local   max     1.1371 mean     1.0549 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-ADAPT] iter 0: final ell 4000 kept 222 status TOLERANCE steps 1 (ell0 4000 rho 0.70 ell_max 48000) t_F 3.2s t_dense 36.2s
+[ymir] [PENCIL-GLRD] iter 0: kept 222 / ell 4000 (q=1, cut 1.00) |lam|max 2.5179e+06 next 9.999e-01 raw [-1.562e-02, 2.518e+06] neg 32 t_engine 39.8s (F 3.2s dense 36.2s)
+[ymir] [LGH-PRIOR-CHOL] Z-work after build iter 0 (cumulative): single-vector 6 ops 0.003 s; blocked 24 calls 96000 cols 1.995 s (comm 0.522 s) (times max over ranks); setup gather 0.032 analyse 0.045 factor 0.011 s; n 6279 nnz(L) 136271 factor 2.1 MB peak 4.3 MB
+[ymir] [PENCIL] iter 0: rc=0 qcE=0.1493 qcM=0.1497 nnz=276821 fit=5463 fallback=816 flips=0 floor=0.000e+00 rank=0 next=0.000e+00 hd=15 hr=0 t=22.8/3.2/0.0s sym=0.0s probe_rtol=1.0e-04
+[ymir] [PENCIL-TABLE] iter 0: the table (a-priori guess at the surrogate mean; circles h, sigma, 3 sigma); 5463 rows shipped a fitted-frame entry, 816 a fixed-frame entry; 9 rows had a guess not climbed (own frame inadmissible at its centre; frame-floor=0.3 quadrature spacings); patience 2
+[ymir] Computing the cost functional.
+[ymir] cost functional: 2.390619e+06 (misfit 2.390604e+06, regul. 1.466973e+01)
+[ymir] Computing the cost functional.
+[ymir] cost functional: 2.514459e+03 (misfit 2.510791e+03, regul. 3.667442e+00)
+[ymir] Computing the cost functional.
+[ymir] cost functional: 3.191504e+02 (misfit 3.182335e+02, regul. 9.168700e-01)
+[ymir] Optimization cost functional 3.191504e+02
+[ymir] Gradient norm: 2.332618e+00
+[ymir] Computing the cost functional.
+[ymir] cost functional: 2.098756e+02 (misfit 2.077016e+02, regul. 2.173956e+00)
+[ymir] Optimization cost functional 2.098756e+02
+[ymir] Gradient norm: 4.567013e+00
+[ymir] Computing the cost functional.
+[ymir] cost functional: 1.916760e+02 (misfit 1.895592e+02, regul. 2.116831e+00)
+[ymir] Optimization cost functional 1.916760e+02
+[ymir] Gradient norm: 2.494825e+00
+[ymir] Done optimizing
+[ymir] [LGH-PRIOR-CHOL] Z-work end of run (cumulative): single-vector 20 ops 0.019 s; blocked 24 calls 96000 cols 1.995 s (comm 0.522 s) (times max over ranks); setup gather 0.032 analyse 0.045 factor 0.011 s; n 6279 nnz(L) 136271 factor 2.1 MB peak 4.3 MB

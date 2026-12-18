@@ -1,0 +1,24 @@
+\documentclass[12pt]{article}
+% the paper's text width (cas-sc: \textwidth 468.33 pt), so this preview shows the paper's size
+\usepackage[textwidth=468.33pt, top=1in, bottom=1in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\usepackage{pgfplots}\pgfplotsset{compat=1.16}
+\input{../../../paper/macros}   % the paper's notation (the build directory is build/h1exp/<item>/)
+\begin{document}
+
+\section*{The MAP (the paper's F4: three panels)}
+
+\textcolor{red}{\textbf{H1EXP campaign.}  The MAP of record: the anchor run B1\_sweep/g1e-2 at $\gamma = 10^{-2}$ (probe seed
+20260805); observed and modelled surface speeds from the I3 field dump at that MAP.  The four-panel F4 with the relative speed
+misfit stays in figures/fig\_map (not in the paper).  For Overleaf: map\_paper.tikz and the three map\_paper\_*.png.}
+
+\begin{figure}[h]
+    \centering
+    \input{map_paper.tikz}
+    \caption{(Antarctica) The MAP estimate at $\gamma = 10^{-2}$.  Left: observed surface speed (InSAR mosaic; nodes without
+    data blank).  Middle: modelled surface speed at the MAP.  Right: the MAP basal friction coefficient.  Speeds on a common
+    logarithmic colour scale.}
+    \label{fig:map_paper}
+\end{figure}
+
+\end{document}

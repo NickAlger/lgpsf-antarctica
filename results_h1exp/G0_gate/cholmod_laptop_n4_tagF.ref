@@ -1,0 +1,22 @@
+# laptop reference for G0's cholmod_n4.log: tag F binary (ymir 1a789a93 h1exp + lgpsf-hessian ac89624), n = 4, arch-opt, 2026-09-30
+# command: gate.slurm's second run (ninth mesh, gamma 1e-2, flags.sh with --optim-maxiter 3, --pencil-cache 2000; adaptive sketch: ell0 4000 keeps 219 -> TOLERANCE in one step)
+# n = 4 is not bitwise across machines: expect the self-checks exact, costs / qcE / kept rank close (tag C ref: kept 219, qcE 0.1817, nnz 370123)
+[ymir] cost functional: 4.942159e+02 (misfit 4.942159e+02, regul. 1.448063e-05)
+[ymir] Gradient norm: 5.433735e-01
+[LGH-PRIOR-CHOL] mode A_IS_R (Z = P^T L P)  n 6279  nnz(tril A) 51720  nnz(L) 136271 (21.7 per row)  supernodes 694  ordering AMD  LL^T yes
+[LGH-PRIOR-CHOL] factor 2.1 MB per rank (x 4 ranks)  CHOLMOD peak 4.3 MB (incl. the gathered A)  gather 0.001 s  analyse 0.011 s  factor 0.007 s  (max over ranks)  symmetry probe 6.4e-18
+[ymir] [LGH-PRIOR] R-consistency rel diff = 2.837e-16 (max of 3 random v; R_lib = Z M'^-1 Z^T vs Laplacian J_reg, weight 1.000000e-02)
+[ymir] [LGH-PRIOR] delta_eff = 1.000000e-08 (1^T A 1 = 1.198194e-03, 1^T M_L 1 = 1.198194e+05)
+[ymir] [PENCIL-GLRD-ADAPT] iter 0 step 1: ell 4000 kept 219 (kept/ell 0.055) next 9.993e-01 t_F 3.6s t_dense 37.9s
+[ymir] [PENCIL-GLRD-ADAPT] iter 0: final ell 4000 kept 219 status TOLERANCE steps 1 (ell0 4000 rho 0.70 ell_max 30000) t_F 3.6s t_dense 37.9s
+[ymir] [PENCIL-GLRD] iter 0: kept 219 / ell 4000 (q=1, cut 1.00) |lam|max 2.4789e+06 next 9.993e-01 raw [-2.199e-02, 2.479e+06] neg 42 t_engine 41.9s (F 3.6s dense 37.9s)
+[ymir] [PENCIL] iter 0: rc=0 qcE=0.1818 qcM=0.1823 nnz=370153 fit=6108 fallback=171 flips=0 floor=0.000e+00 rank=0 next=0.000e+00 hd=15 hr=0 t=22.9/2.1/0.0s sym=0.0s probe_rtol=1.0e-04
+[ymir] cost functional: 2.254059e+06 (misfit 2.254044e+06, regul. 1.460259e+01)
+[ymir] cost functional: 2.477286e+03 (misfit 2.473635e+03, regul. 3.650656e+00)
+[ymir] cost functional: 3.194318e+02 (misfit 3.185191e+02, regul. 9.126736e-01)
+[ymir] Gradient norm: 2.326339e+00
+[ymir] cost functional: 2.094920e+02 (misfit 2.073175e+02, regul. 2.174509e+00)
+[ymir] Gradient norm: 4.629497e+00
+[ymir] cost functional: 1.909816e+02 (misfit 1.888652e+02, regul. 2.116377e+00)
+[ymir] Gradient norm: 2.512589e+00
+[ymir] Done optimizing

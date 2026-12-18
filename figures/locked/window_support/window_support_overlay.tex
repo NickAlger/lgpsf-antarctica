@@ -1,0 +1,75 @@
+% M5: window, fit batch and stored entries of one row -- the TikZ overlay TEMPLATE: make_fig.py writes window_support.tikz from it
+% (the coordinates written in, the art a PNG); \input that file, not this one.
+% The art (window_support_art.pdf) carries no text; every title and label is typeset here, so it
+% takes the including document's fonts and notation.  \input this file inside a figure.
+%   needs:    \usepackage{tikz,graphicx,amsmath}
+%   settable (define BEFORE the \input):
+%     \wsWidth  the figure's width                         (default \linewidth)
+%     \wsDir    path prefix of the two generated files     (default empty)
+%     \wsFont   the labels' font size                      (default \scriptsize)
+%     \wsTitleFont  the panel titles' font size            (default \footnotesize)
+% Laid out for JCP's 390 pt column (2026-11-02; 345 pt before): one-line labels.
+% Coordinates: inside a panel's scope the origin is the node k and the unit is the window
+% radius; the panel's frame is [-\wsHalf, \wsHalf]^2.  Leader targets (ws-...) and the counts
+% (\wsNumWindow, \wsNumCells, \wsNumStored, \wsEpsC, \wsTauW, \wsTauA) come from make_fig.py.
+\providecommand{\wsWidth}{\linewidth}
+\providecommand{\wsDir}{}
+\providecommand{\wsFont}{\scriptsize}
+\providecommand{\wsTitleFont}{\footnotesize}
+\input{\wsDir window_support_coords}
+\begin{tikzpicture}[
+    ws label/.style={font=\wsFont, align=left, inner sep=1.5pt, rounded corners=1.5pt,
+                     text height=1.5ex, text depth=0.5ex,   % one baseline for every label
+                     fill=white, fill opacity=0.88, text opacity=1},
+    ws tag/.style={ws label, align=center, inner sep=1pt, text height=, text depth=},
+    ws title/.style={font=\wsTitleFont, anchor=south west, inner sep=0pt},
+    ws leader/.style={line width=0.3pt, shorten <=0.3pt}]
+  \node[anchor=south west, inner sep=0pt] (art)
+       {\includegraphics[width=\wsWidth]{\wsDir window_support_art.pdf}};
+  \begin{scope}[x={(art.south east)}, y={(art.north west)}]
+    % corner anchors of a panel, a little inside the frame
+    \newcommand{\wsNW}{(-\wsHalf+0.06, \wsHalf-0.06)}
+    \newcommand{\wsSW}{(-\wsHalf+0.06, -\wsHalf+0.06)}
+    \newcommand{\wsSE}{(\wsHalf-0.06, -\wsHalf+0.06)}
+    \newcommand{\wsTitleAt}{(-\wsHalf, \wsHalf+0.10)}
+
+    % (a) the window
+    \begin{scope}[ws panel a]
+      \wsTargetsA
+      \node[ws title] at \wsTitleAt {(a) Window: \wsNumWindow{} nodes};
+      \node[ws label, anchor=north west] (l1) at \wsNW {window $W_k$};
+      \node[ws label, anchor=south west] (l2) at \wsSW {a-priori ellipsoid};
+      \draw[ws leader] (l1) -- (ws-window);
+      \draw[ws leader] (l2) -- (ws-ellipse);
+      \node[ws tag, anchor=south, xshift=-5pt, yshift=1.5pt] at (ws-radius) {$\wsTauW\,\sigma_{\text{surr},\max}$};
+      \node[ws tag, anchor=north west] at (0.03,-0.17) {$k$};
+    \end{scope}
+
+    % (b) the fit batch
+    \begin{scope}[ws panel b]
+      \wsTargetsB
+      \node[ws title] at \wsTitleAt {(b) Fit batch: \wsNumCells{} cells};
+      \node[ws label, anchor=north west] (l1) at \wsNW {farthest node};
+      \node[ws label, anchor=south west] (l2) at \wsSW {cell centroid};
+      \node[ws label, anchor=south east] (l3) at \wsSE {single nodes};
+      \draw[ws leader] (l1) -- (ws-far);
+      \draw[ws leader] (l2) -- (ws-cell);
+      \draw[ws leader] (l3) -- (ws-singles);
+      \node[ws tag, anchor=south west] at (0.03,0.03) {$k$};
+    \end{scope}
+
+    % (c) the stored entries
+    \begin{scope}[ws panel c]
+      \wsTargetsC
+      \node[ws title] at \wsTitleAt {(c) Stored: \wsNumStored{} nodes};
+      \node[ws label, anchor=north west] (l1) at \wsNW {fitted ellipsoid};
+      \node[ws label, anchor=south] (l2) at (-0.15, -\wsHalf+0.06) {stored};   % clear of the contour's tip
+      \node[ws label, anchor=south east] (l3) at \wsSE {not stored};
+      \draw[ws leader] (l1) -- (ws-fitted);
+      \draw[ws leader] (l2) -- (ws-stored);
+      \draw[ws leader] (l3) -- (ws-notstored);
+      \node[ws tag] at (ws-contour) {$\wsTauA\sigma$};
+      \node[ws tag, anchor=north west] at (0.03,-0.17) {$k$};
+    \end{scope}
+  \end{scope}
+\end{tikzpicture}%

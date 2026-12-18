@@ -1,0 +1,34 @@
+# laptop reference for G0's cholmod_n4.log: tag G binary (ymir 7d48212c h1exp + lgpsf 72d1c3b + lgpsf-hessian ac89624), n = 4, arch-opt, 2026-10-03
+# command: gate.slurm's second run (ninth mesh, gamma 1e-2, flags.sh (tag G: a = 2 H eta, moments as is, no stretch, isotropic fallback, window 3.5 sigma, uncapped wedge) with --optim-maxiter 3, --pencil-cache 2000)
+# n = 4 is not bitwise across machines: expect the self-checks exact, costs / qcE / kept rank close (tag F ref: cholmod_laptop_n4_tagF.ref)
+[ymir] Computing the cost functional.
+[ymir] cost functional: 4.942159e+02 (misfit 4.942159e+02, regul. 1.448063e-05)
+[ymir] Optimization cost functional 4.942159e+02
+[ymir] Gradient norm: 5.433735e-01
+[LGH-PRIOR-CHOL] mode A_IS_R (Z = P^T L P)  n 6279  nnz(tril A) 51720  nnz(L) 136271 (21.7 per row)  supernodes 694  ordering AMD  LL^T yes
+[LGH-PRIOR-CHOL] factor 2.1 MB per rank (x 4 ranks)  CHOLMOD peak 4.3 MB (incl. the gathered A)  gather 0.002 s  analyse 0.011 s  factor 0.011 s  (max over ranks)  symmetry probe 6.4e-18
+[ymir] [LGH-PRIOR] R-consistency rel diff = 2.837e-16 (max of 3 random v; R_lib = Z M'^-1 Z^T vs Laplacian J_reg, weight 1.000000e-02)
+[ymir] [LGH-PRIOR] delta_eff = 1.000000e-08 (1^T A 1 = 1.198194e-03, 1^T M_L 1 = 1.198194e+05)
+[ymir] [PENCIL-GLRD-ADAPT] iter 0 step 1: ell 4000 kept 220 (kept/ell 0.055) next 9.926e-01 t_F 3.4s t_dense 38.5s
+[ymir] [PENCIL-GLRD-ADAPT] iter 0: final ell 4000 kept 220 status TOLERANCE steps 1 (ell0 4000 rho 0.70 ell_max 48000) t_F 3.4s t_dense 38.5s
+[ymir] [PENCIL-GLRD] iter 0: kept 220 / ell 4000 (q=1, cut 1.00) |lam|max 2.4354e+06 next 9.926e-01 raw [-2.125e-02, 2.435e+06] neg 37 t_engine 42.3s (F 3.4s dense 38.5s)
+[ymir] [LGH-PRIOR-CHOL] Z-work after build iter 0 (cumulative): single-vector 6 ops 0.003 s; blocked 24 calls 96000 cols 2.034 s (comm 0.543 s) (times max over ranks); setup gather 0.002 analyse 0.007 factor 0.009 s; n 6279 nnz(L) 136271 factor 2.1 MB peak 4.3 MB
+[ymir] [PENCIL] iter 0: rc=0 qcE=0.1830 qcM=0.1835 nnz=284187 fit=6159 fallback=120 flips=0 floor=0.000e+00 rank=0 next=0.000e+00 hd=15 hr=0 t=23.5/2.0/0.0s sym=0.0s probe_rtol=1.0e-04
+[ymir] Computing the cost functional.
+[ymir] cost functional: 2.163153e+06 (misfit 2.163139e+06, regul. 1.455671e+01)
+[ymir] Computing the cost functional.
+[ymir] cost functional: 2.349117e+03 (misfit 2.345478e+03, regul. 3.639187e+00)
+[ymir] Computing the cost functional.
+[ymir] cost functional: 3.200908e+02 (misfit 3.191809e+02, regul. 9.098063e-01)
+[ymir] Optimization cost functional 3.200908e+02
+[ymir] Gradient norm: 2.326530e+00
+[ymir] Computing the cost functional.
+[ymir] cost functional: 2.085179e+02 (misfit 2.063311e+02, regul. 2.186888e+00)
+[ymir] Optimization cost functional 2.085179e+02
+[ymir] Gradient norm: 4.574822e+00
+[ymir] Computing the cost functional.
+[ymir] cost functional: 1.902649e+02 (misfit 1.881368e+02, regul. 2.128176e+00)
+[ymir] Optimization cost functional 1.902649e+02
+[ymir] Gradient norm: 2.497903e+00
+[ymir] Done optimizing
+[ymir] [LGH-PRIOR-CHOL] Z-work end of run (cumulative): single-vector 20 ops 0.017 s; blocked 24 calls 96000 cols 2.034 s (comm 0.543 s) (times max over ranks); setup gather 0.002 analyse 0.007 factor 0.009 s; n 6279 nnz(L) 136271 factor 2.1 MB peak 4.3 MB

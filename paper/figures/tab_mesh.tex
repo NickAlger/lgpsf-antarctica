@@ -1,0 +1,24 @@
+\documentclass[../main.tex]{subfiles}
+
+\begin{document}
+
+\begin{table}[h]
+    \centering
+    \caption{Mesh scalability of the LGPSF Hessian approximation. For each of the four meshes of Figure~\ref{fig:meshes}, the Hessian approximation is constructed at the interpolated $\gamma = 10^{-2}$ MAP. 
+    Nodes: The number of compute nodes used (48 MPI ranks per node).
+    Parameters per rank: the number of basal degrees of freedom per MPI rank.
+    qcE: the approximation quality computed using 100 held-out probes. 
+    Decay rate: The fitted slope of $\log$ qcE against $\log \nprobe$.
+    Fallback: the share of rows for which cross-validation selected an initial guess ellipsoid rather than a fitted ellipsoid at $\nprobe=100$. 
+    GLR rank: the matrix rank of the misfit component of the LGPSF Hessian approximation.
+    $\kappa$: The condition number of the Gauss-Newton Hessian preconditioned by the regularization term (REG) or the LGPSF Hessian approximation (LGPSF55). 
+    Probes: time spent computing probes. 
+    LG-PSF fits: time spent fitting rows with the LGPSF model.
+    GLR stage: time spent forming the global low-rank approximation after row fits completed.
+    All reported numbers in the last two blocks of the table correspond to the $\nprobe=55$ build.
+    All timings are in seconds.}
+    {\footnotesize\input{figures/mesh_table_body}}
+    \label{tab:mesh}
+\end{table}
+
+\end{document}

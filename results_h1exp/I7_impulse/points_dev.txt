@@ -1,0 +1,67 @@
+# I7 impulse points for the DEV job of 2026-10-07 (the undermeshing investigation): the first 31 of points.txt --
+# the 23 typed candidates (candidates/candidates.py) and the first 8 of the 100 random NODES (seed 20261006;
+# a without-replacement draw, so its first 8 are a uniform sample of 8).  Same format and frame as points.txt
+# (km, the mesh's own frame = the I3 dump's; the label is the line ABOVE each point; run.sh drops whole-line
+# comments only).  Index k in impulse.txt = the point's rank here, from 0 (= its rank in points.txt).
+# 0: Pine Island trunk, node 106774, 3483 m/a
+-1609.760,-272.926
+# 1: Pine Island shear margin, node 106797, 1511 m/a
+-1620.368,-256.833
+# 2: Thwaites trunk, node 102205, 2719 m/a
+-1552.030,-467.631
+# 3: Thwaites shear margin, node 102162, 460 m/a
+-1528.484,-500.523
+# 4: Whillans trunk, node 109995, 588 m/a
+-428.952,-567.182
+# 5: Whillans shear margin, node 109948, 74 m/a
+-483.597,-564.604
+# 6: Byrd trunk, node 116414, 825 m/a
+395.364,-994.330
+# 7: Byrd shear margin, node 117225, 358 m/a
+385.426,-984.860
+# 8: Totten trunk, node 201138, 1314 m/a
+2252.513,-1095.417
+# 9: Totten shear margin, node 201428, 635 m/a
+2259.183,-1048.300
+# 10: Lambert trunk, node 348074, 753 m/a
+1701.718,715.410
+# 11: Lambert shear margin, node 348903, 292 m/a
+1668.087,734.782
+# 12: Recovery trunk, node 265568, 315 m/a
+-484.650,816.242
+# 13: Recovery shear margin, node 265572, 198 m/a
+-473.060,814.308
+# 14: Slessor trunk, node 330455, 377 m/a
+-454.664,1021.042
+# 15: Slessor shear margin, node 330458, 242 m/a
+-447.247,1015.795
+# 16: Pine Island grounding line, node 106774, 3483 m/a
+-1609.760,-272.926
+# 17: Thwaites grounding line, node 102205, 2719 m/a
+-1552.030,-467.631
+# 18: Byrd grounding line, node 116315, 820 m/a
+385.119,-1005.062
+# 19: Totten grounding line, node 201138, 1314 m/a
+2252.513,-1095.417
+# 20: slow interior A, node 199595, 3 m/a
+1200.197,-832.991
+# 21: slow interior B, node 338018, 4 m/a
+595.210,368.944
+# 22: slow interior C, node 254496, 105 m/a
+-572.623,217.880
+# 23: random 001, node 241580, 2 m/a
+-1447.292,595.397
+# 24: random 002, node 142034, 3 m/a
+148.618,-593.124
+# 25: random 003, node 351802, 80 m/a
+1772.715,750.300
+# 26: random 004, node 287366, 97 m/a
+-1852.819,985.741
+# 27: random 005, node 23437, 3 m/a
+463.961,-1961.774
+# 28: random 006, node 66817, 28 m/a
+473.357,-1464.254
+# 29: random 007, node 228179, 16 m/a
+-1249.902,121.846
+# 30: random 008, node 372436, 39 m/a
+-220.900,2005.140

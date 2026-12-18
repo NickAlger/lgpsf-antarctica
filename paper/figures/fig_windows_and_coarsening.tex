@@ -1,0 +1,13 @@
+\documentclass[../main.tex]{subfiles}
+
+\begin{document}
+
+\begin{figure}[t!]
+    \centering
+    \input{figures/window_support.tikz}
+    \caption{Cartoon illustration of the window used for one row fit. Left: Un-coarsened window. Points indicate degree of freedom locations. The small ellipsoid is the $1\sigma$ a-priori ellipsoid, and the large circle is the isotropic window disk. Center: Coarsened window. Points near the window center remain unchanged, while points farther away are replaced by mass-weighted centroids in graded quadtree boxes. Right: nonzero entries of the unsymmetrized sparse row correspond to points (red) in the intersection of the $4\sigma$ fitted ellipsoid (black dashed ellipsoid) with the window (see Section~\ref{sec:sparse_assembly}).
+    }
+    \label{fig:window_support}
+\end{figure}
+
+\end{document}

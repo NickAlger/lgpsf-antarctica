@@ -1,0 +1,251 @@
+# I7 impulse points (km, the mesh's own frame = the I3 dump's), one x,y per line, 2026-10-06; run.sh drops
+# whole-line comments only, so each point's label is the line ABOVE it.  23 typed candidates (trunk / shear
+# margin / grounding line / slow interior; candidates/candidates.py), then 100 random NODES (uniform over the
+# node index; candidates/random_points.txt, seed 20261006).  The gallery's 5-6 are picked from the computed set
+# by inspection (dev/PLAN.md M3).  Index k in impulse.txt = the point's rank here, from 0.
+# 0: Pine Island trunk, node 106774, 3483 m/a
+-1609.760,-272.926
+# 1: Pine Island shear margin, node 106797, 1511 m/a
+-1620.368,-256.833
+# 2: Thwaites trunk, node 102205, 2719 m/a
+-1552.030,-467.631
+# 3: Thwaites shear margin, node 102162, 460 m/a
+-1528.484,-500.523
+# 4: Whillans trunk, node 109995, 588 m/a
+-428.952,-567.182
+# 5: Whillans shear margin, node 109948, 74 m/a
+-483.597,-564.604
+# 6: Byrd trunk, node 116414, 825 m/a
+395.364,-994.330
+# 7: Byrd shear margin, node 117225, 358 m/a
+385.426,-984.860
+# 8: Totten trunk, node 201138, 1314 m/a
+2252.513,-1095.417
+# 9: Totten shear margin, node 201428, 635 m/a
+2259.183,-1048.300
+# 10: Lambert trunk, node 348074, 753 m/a
+1701.718,715.410
+# 11: Lambert shear margin, node 348903, 292 m/a
+1668.087,734.782
+# 12: Recovery trunk, node 265568, 315 m/a
+-484.650,816.242
+# 13: Recovery shear margin, node 265572, 198 m/a
+-473.060,814.308
+# 14: Slessor trunk, node 330455, 377 m/a
+-454.664,1021.042
+# 15: Slessor shear margin, node 330458, 242 m/a
+-447.247,1015.795
+# 16: Pine Island grounding line, node 106774, 3483 m/a
+-1609.760,-272.926
+# 17: Thwaites grounding line, node 102205, 2719 m/a
+-1552.030,-467.631
+# 18: Byrd grounding line, node 116315, 820 m/a
+385.119,-1005.062
+# 19: Totten grounding line, node 201138, 1314 m/a
+2252.513,-1095.417
+# 20: slow interior A, node 199595, 3 m/a
+1200.197,-832.991
+# 21: slow interior B, node 338018, 4 m/a
+595.210,368.944
+# 22: slow interior C, node 254496, 105 m/a
+-572.623,217.880
+# 23: random 001, node 241580, 2 m/a
+-1447.292,595.397
+# 24: random 002, node 142034, 3 m/a
+148.618,-593.124
+# 25: random 003, node 351802, 80 m/a
+1772.715,750.300
+# 26: random 004, node 287366, 97 m/a
+-1852.819,985.741
+# 27: random 005, node 23437, 3 m/a
+463.961,-1961.774
+# 28: random 006, node 66817, 28 m/a
+473.357,-1464.254
+# 29: random 007, node 228179, 16 m/a
+-1249.902,121.846
+# 30: random 008, node 372436, 39 m/a
+-220.900,2005.140
+# 31: random 009, node 83877, 67 m/a
+374.746,-1176.640
+# 32: random 010, node 203202, 72 m/a
+2361.215,-1054.418
+# 33: random 011, node 42243, 1 m/a
+827.490,-2075.336
+# 34: random 012, node 52623, 17 m/a
+431.292,-1745.525
+# 35: random 013, node 407674, 43 m/a
+1049.270,1807.341
+# 36: random 014, node 162749, 4 m/a
+-319.016,-358.705
+# 37: random 015, node 136850, 7 m/a
+86.151,-638.876
+# 38: random 016, node 367055, 2 m/a
+861.981,1744.684
+# 39: random 017, node 189750, 6 m/a
+1356.136,-1981.731
+# 40: random 018, node 130532, 1 m/a
+213.181,-703.014
+# 41: random 019, node 201932, 27 m/a
+2312.364,-1070.854
+# 42: random 020, node 86670, 4 m/a
+467.608,-1106.186
+# 43: random 021, node 318460, 61 m/a
+-2367.658,1254.810
+# 44: random 022, node 244229, 1 m/a
+-1481.492,699.306
+# 45: random 023, node 65208, 5 m/a
+526.096,-1567.285
+# 46: random 024, node 408778, 0 m/a
+1247.991,1896.615
+# 47: random 025, node 224587, 2 m/a
+-1259.201,77.230
+# 48: random 026, node 189428, 130 m/a
+1306.613,-1985.884
+# 49: random 027, node 372045, 6 m/a
+22.373,1957.284
+# 50: random 028, node 384384, 3 m/a
+801.268,1787.055
+# 51: random 029, node 366996, 31 m/a
+876.696,1736.782
+# 52: random 030, node 231495, 7 m/a
+-1107.777,144.149
+# 53: random 031, node 6303, 52 m/a
+-1007.177,-1214.115
+# 54: random 032, node 350935, 70 m/a
+1757.702,714.064
+# 55: random 033, node 283958, 2 m/a
+-1776.021,928.194
+# 56: random 034, node 185832, 0 m/a
+292.995,-183.754
+# 57: random 035, node 114917, 10 m/a
+395.385,-1028.811
+# 58: random 036, node 226206, 18 m/a
+-1328.882,108.080
+# 59: random 037, node 94774, 3 m/a
+-1303.745,-685.627
+# 60: random 038, node 352882, 46 m/a
+1621.512,843.790
+# 61: random 039, node 362542, 11 m/a
+1958.763,1245.289
+# 62: random 040, node 224470, 1 m/a
+-1240.908,41.849
+# 63: random 041, node 8533, 2 m/a
+-826.758,-1190.803
+# 64: random 042, node 358462, 22 m/a
+1976.148,814.512
+# 65: random 043, node 409117, 35 m/a
+1296.225,1868.495
+# 66: random 044, node 341408, 29 m/a
+1781.025,586.582
+# 67: random 045, node 200691, 127 m/a
+2209.288,-1105.164
+# 68: random 046, node 350917, 102 m/a
+1745.664,709.664
+# 69: random 047, node 332168, 63 m/a
+-646.947,1430.772
+# 70: random 048, node 381962, 0 m/a
+432.448,1957.083
+# 71: random 049, node 133057, 24 m/a
+-41.814,-584.670
+# 72: random 050, node 127420, 4 m/a
+208.913,-772.492
+# 73: random 051, node 202958, 41 m/a
+2330.167,-1040.356
+# 74: random 052, node 20823, 30 m/a
+477.341,-2031.113
+# 75: random 053, node 241177, 55 m/a
+-1434.442,568.172
+# 76: random 054, node 14275, 7 m/a
+315.817,-1960.069
+# 77: random 055, node 348900, 2 m/a
+1653.032,764.722
+# 78: random 056, node 86264, 21 m/a
+415.564,-1097.457
+# 79: random 057, node 124993, 7 m/a
+348.025,-868.296
+# 80: random 058, node 334323, 5 m/a
+-268.108,1655.452
+# 81: random 059, node 180822, 3 m/a
+17.920,-437.074
+# 82: random 060, node 281484, 3 m/a
+-1956.395,986.923
+# 83: random 061, node 67519, 3 m/a
+437.812,-1406.764
+# 84: random 062, node 206550, 20 m/a
+2235.212,-745.797
+# 85: random 063, node 91405, 16 m/a
+-1604.990,-629.285
+# 86: random 064, node 256387, 2 m/a
+-548.151,288.981
+# 87: random 065, node 246713, 3 m/a
+-1532.324,725.316
+# 88: random 066, node 11085, 11 m/a
+-633.566,-1252.559
+# 89: random 067, node 132016, 15 m/a
+-73.313,-596.894
+# 90: random 068, node 230374, 4 m/a
+-1161.044,131.299
+# 91: random 069, node 13730, 60 m/a
+-516.442,-1165.175
+# 92: random 070, node 12393, 0 m/a
+-571.577,-1245.451
+# 93: random 071, node 163344, 11 m/a
+-274.454,-368.760
+# 94: random 072, node 138536, 13 m/a
+135.862,-630.984
+# 95: random 073, node 354075, 2 m/a
+1629.406,906.464
+# 96: random 074, node 156061, 86 m/a
+-147.059,-464.156
+# 97: random 075, node 38636, 10 m/a
+610.046,-1972.701
+# 98: random 076, node 337513, 17 m/a
+-328.189,2027.969
+# 99: random 077, node 320873, 86 m/a
+-2383.439,1334.731
+# 100: random 078, node 112174, 290 m/a
+-182.944,-564.558
+# 101: random 079, node 387742, 53 m/a
+685.284,1895.821
+# 102: random 080, node 95747, 73 m/a
+-1444.781,-596.754
+# 103: random 081, node 254485, 167 m/a
+-585.944,207.612
+# 104: random 082, node 290826, 147 m/a
+-2303.435,1017.327
+# 105: random 083, node 125447, 3 m/a
+351.427,-854.759
+# 106: random 084, node 204311, 21 m/a
+2406.296,-1033.725
+# 107: random 085, node 116845, 11 m/a
+410.910,-1004.515
+# 108: random 086, node 20876, 24 m/a
+481.912,-2030.226
+# 109: random 087, node 317886, 15 m/a
+-2407.434,1281.059
+# 110: random 088, node 361385, 5 m/a
+2261.134,846.768
+# 111: random 089, node 110857, 7 m/a
+-190.516,-694.752
+# 112: random 090, node 321882, 27 m/a
+-2425.104,1380.161
+# 113: random 091, node 363656, 11 m/a
+2017.241,1194.297
+# 114: random 092, node 41662, 12 m/a
+843.926,-2102.100
+# 115: random 093, node 307787, 18 m/a
+-1557.037,851.332
+# 116: random 094, node 134200, 4 m/a
+6.654,-595.739
+# 117: random 095, node 299270, 3 m/a
+-2018.611,993.775
+# 118: random 096, node 10355, 46 m/a
+-846.087,-1121.868
+# 119: random 097, node 336526, 12 m/a
+-351.568,1926.684
+# 120: random 098, node 145116, 1 m/a
+372.061,-812.745
+# 121: random 099, node 165332, 10 m/a
+-239.424,-333.480
+# 122: random 100, node 407114, 161 m/a
+1653.909,1728.723

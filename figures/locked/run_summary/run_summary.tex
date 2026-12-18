@@ -1,0 +1,26 @@
+\documentclass[12pt]{article}
+% the paper's text width (cas-sc: \textwidth 468.33 pt), so this preview shows the paper's size
+\usepackage[textwidth=468.33pt, top=1in, bottom=1in]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\input{../../../paper/macros}   % the paper's notation (the build directory is build/h1exp/<item>/)
+\begin{document}
+
+\section*{The run-summary table (the paper's version)}
+
+\textcolor{red}{\textbf{H1EXP campaign.}  LGPSF seeds 1, 2, 3 = B1\_sweep/g1e-2 (probe seed 20260805, tag K),
+R2\_newton\_fn/g1e-2/rep3 (20261805, tag L; the run of the Newton table) and rep4 (20262805, tag L); REG =
+R3\_reg\_baseline/g1e-2/seg1 (tag L).  The same four runs as F1 and T2.  For Overleaf: run\_summary\_body.tex.}
+
+\begin{table}[h]
+    \centering\footnotesize
+    \input{run_summary_body}
+    \caption{(Antarctica) The $\gamma = 10^{-2}$ inversions: LGPSF with three different sets of random probes (seeds 1--3)
+    and REG, each on 24 Stampede3 SKX nodes (1152 MPI ranks) from the same initial guess.  Wall: wall-clock time of the
+    whole run.  Newton: Newton iterations.  CG: CG iterations summed over all Newton iterations.
+    $\|\mathbf{g}\|/\|\mathbf{g}_0\|$: the relative gradient at the final iterate; the stopping tolerance is $10^{-5}$.
+    REG did not converge within its 48 h budget; the job ended during its 36th Newton iteration, and the
+    table gives the 35 completed iterations, the time to the last completed iterate and the gradient there.}
+    \label{tab:run_summary}
+\end{table}
+
+\end{document}

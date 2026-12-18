@@ -1,0 +1,176 @@
+\documentclass[main.tex]{subfiles}
+
+\providecommand{\smallsub}[1]{\!\mbox{\scriptsize #1}}
+
+\begin{document}
+
+\subsection{Forward ice-sheet model}
+\label{sec:forward}
+
+We model ice as a viscous, shear-thinning, incompressible fluid governed by the nonlinear Stokes equations~\cite{Hutter83,Paterson94}. The formulation follows our previous work~\cite{IsaacPetraStadlerEtAl15,IsaacStadlerGhattas15}, with modifications reflecting the current continental-scale model implementation. Let $\Omega\subset\R^3$ denote the ice domain, whose boundary is decomposed as 
+$\partial\Omega
+    =\Gammat\cup\Gammab
+     \cup\Gammag\cup\Gammaf
+     $.
+Here $\Gammat$ and $\Gammab$ denote the upper and basal surfaces, respectively. The lateral boundary is partitioned into $\Gammag$, adjacent to grounded ice, and $\Gammaf$, adjacent to floating ice. For a basal friction parameter field $\beta$, the state variables are the ice velocity $\uu$ and the dynamic pressure $p$, determined~by
+\begin{subequations}
+\label{eq:forward}
+\begin{align}
+-\gbf{\nabla}\cdot\gbf{\sigma}(\uu,p)
+&=\gbf f
+&&\text{in }\Omega,
+\label{eq:momentum}\\
+\gbf{\nabla}\cdot\uu&=0
+&&\text{in }\Omega,
+\label{eq:mass}\\
+\gbf{\sigma}\gbf n&=\gbf 0
+&&\text{on }\Gammat\cup\Gammag\cup\Gammaf,
+\label{eq:traction_bc}\\
+\uu\cdot\gbf n&=0
+&&\text{on }\Gammab,
+\label{eq:normal_bc}\\
+\gbf P\gbf{\sigma}\gbf n+\beta\,\gbf P\uu&=\gbf 0
+&&\text{on }\Gammab.
+\label{eq:sliding_bc}
+\end{align}
+\end{subequations}
+Here $\gbf{\sigma}(\uu,p)$ is the dynamic stress tensor, decomposed into isotropic and deviatoric components as
+\begin{equation}
+\label{eq:dynamic_stress}
+\gbf{\sigma}(\uu,p)
+= \eta(\uu)\edot(\uu)-p \Iitalic,
+\end{equation}
+where $-p \Iitalic$ is the isotropic pressure contribution, and $\eta(\uu)\edot(\uu)$ is the deviatoric stress. The deviatoric stress is related to the strain rate $\edot(\uu)=\frac12\left(\gbf{\nabla}\uu+\gbf{\nabla}\uu^T\right)$ through a nonlinear constitutive law with effective viscosity $\eta$ specified by Glen's flow law below; see, e.g.,~\cite{Hutter83,IsaacStadlerGhattas15}. The right-hand side $\gbf f$ represents the gravitational body force after accounting for the hydrostatic pressure contribution; its precise definition is given in Appendix~\ref{sec:appendixA}.
+
+In the boundary conditions, $\gbf n$ denotes the outward unit normal, and $\gbf P=\gbf I-\gbf n\gbf n^T$ denotes the projection onto the local tangential plane. The Robin boundary condition~\eqref{eq:sliding_bc} relates the tangential basal traction to the tangential ice velocity through the basal friction coefficient $\beta$, thereby modeling resistance to basal sliding. The basal friction coefficient is parameterized in terms of the
+dimensionless basal parameter $m=m(\bs x)$ as
+\label{eq:beta_parameterization}
+    $\beta=\beta_0\exp(m)$,
+where $\beta_0$ is a fixed reference friction coefficient. Ice rheology is described by a regularized Glen flow law~\cite{Glen1955},
+\begin{equation}
+\label{eq:glenslaw}
+\eta(\uu)
+=
+A(\Tstar)^{-1/n}
+\left(
+\secinve+\epsvisc
+\right)^{\frac{1-n}{2n}},
+\qquad
+\secinve=\frac12\edot(\uu):\edot(\uu),
+\end{equation}
+where $n=3$ is the Glen exponent, and $\epsvisc > 0$ regularizes the viscosity at small strain rates. The rate factor $A$ depends on the pressure-adjusted temperature $\Tstar$ according to the Paterson--Budd relation~\cite{PatersonBudd82}. Details of this relation, the construction of the prescribed temperature field, and the values of the physical constants and model parameters are provided in Appendix~\ref{sec:appendixA}.
+
+\paragraph{Parallel discretization}
+We discretize the nonlinear Stokes problem on a hexahedral mesh using the stable mixed finite element pair $\mathcal{Q}_2\times\mathcal{Q}^{\rm disc}_0$, consisting of continuous tensor-product quadratic finite elements for each component of the velocity and discontinuous piecewise constants for the pressure~\cite{HeuvelineSchieweck07,ToselliSchwab03,IsaacStadlerGhattas15}. The basal parameter $m$ is discretized using continuous $\mathcal{Q}_2$ finite elements on the basal surface~$\Gammab$. The distributed-memory parallel discretization is implemented using \texttt{p4est} \cite{burstedde2011p4est}. The domain is partitioned by a Morton space-filling curve ordering and the 2D basal mesh inherits its partitioning from the 3D mesh.
+
+\paragraph{Scalable solution of the Stokes system}
+The nonlinear discrete Stokes equations are solved using an inexact Newton--Krylov method~\cite{IsaacStadlerGhattas15}. At each Newton iteration, the resulting linearized Stokes system is solved iteratively using a Krylov method equipped with a scalable block triangular preconditioner. Algebraic multigrid
+provides mesh-independent treatment of the elliptic velocity block, and a diagonal inverse viscosity weighted lumped mass matrix is used for the Schur block.
+The scalability of this method has been studied in~\cite{IsaacStadlerGhattas15}.
+
+\subsection{Deterministic inverse problem}
+\label{sec:det_inverse}
+
+We infer the basal friction parameter $m$ from observations of the ice-surface velocity $\uu^{\rm obs}$ on $\Gammat$. The deterministic inverse problem is formulated as the regularized nonlinear least-squares problem
+\begin{equation}
+\label{eq:det_invers_gen}
+\min_m \Jinf(m)
+:=
+\Jmisinf\big(\uu(m)\big)
++\Jreginf(m),
+\end{equation}
+where $\uu(m)$ is obtained by solving the nonlinear Stokes problem with given $\minf$. The data-misfit functional is
+\begin{equation}
+\label{eq:det_inverse}
+\Jmisinf(\uu)
+=
+\frac12
+\int_{\Gammat'}
+W 
+\left|
+\uu-\uobs
+\right|^2
+\dd s,
+\qquad
+W=
+\frac{1}{|\uobs|^2+\epsmis},
+\end{equation}
+where $\uobs$ is the observed surface velocity data,
+$\Gammat' \subset \Gammat$ denotes top surface region where observations are available, 
+and the weighting $W$ comes from a multiplicative noise model, and $\epsmis$ guards against weight blowup in slow flow regions. Details about the observation data source, how it is processed to obtain $\uobs$ and $\Gammat'$, and the choice of parameter $\epsmis$ are given in the numerical results setup (see Section~\ref{sec:numerical_results}). With our choice of $\epsmis$, ice flowing faster than roughly $1\,\text{km/yr}$ uses multiplicative weighting, and slower ice uses uniform weighting.
+
+We employ an $H^1$-type regularization of the basal parameter,
+\begin{equation}
+\label{eq:regcost}
+\Jreginf(m)
+=
+\frac{\regparam}{2}
+\int_{\Gammab}
+\left(
+|\nabla_{\Gamma}m|^2+\epsreg m^2
+\right)\dd s,
+\end{equation}
+where $\nabla_{\Gamma}$ denotes the surface gradient on $\Gammab$, $\regparam>0$ is the regularization parameter, and $\epsreg>0$ is a small shift that controls the constant mode and renders the regularization operator positive definite. The first term penalizes spatial variations in the inferred basal parameter, while the second provides a small penalty on its magnitude. The corresponding natural boundary condition is $\nabla_{\Gamma}m\cdot\boldsymbol{\nu}=0$ on $\partial\Gammab$, where $\boldsymbol{\nu}$ denotes the outward conormal to $\partial\Gammab$ within the basal surface.
+
+\subsection{Matrix-free Newton--Krylov optimization}
+\label{sec:newton_krylov}
+
+We solve the deterministic inverse problem~\eqref{eq:det_invers_gen} using the standard inexact, matrix-free Newton--Krylov method with line-search globalization~\cite{NocedalWright06}.
+At iteration $k$, the search direction $\minfhat_k$ is computed approximately from
+\begin{equation}
+\label{eq:newton_system}
+    \mathcal{H}(m_k) \minfhat_k=-\mathcal{G}(m_k),
+\end{equation}
+where $\Ginf(m_k)$ is the gradient of the inverse problem objective, and $\Hinf$ denotes either the full Newton Hessian, $\frac{d^2\mathcal{J}}{dm^2}$, or the Gauss--Newton approximation. The parameter is updated as
+\begin{equation}
+    m_{k+1}=m_k+\alpha_k \minfhat_k,
+\end{equation}
+where $\alpha_k$ is determined by a backtracking Armijo line search.
+
+Derivatives of the objective are computed using adjoint calculus; see, e.g.,~\cite{PetraZhuStadlerEtAl12,IsaacPetraStadlerEtAl15}. The Hessian decomposes into data-misfit and regularization contributions, i.e.,
+\begin{equation}
+\label{eq:hessian_decomposition}
+    \mathcal{H}(m)
+    =
+    \Hmisinf(m)
+    +
+    \Hreginf,
+\end{equation}
+where $\Hreginf$ denotes the Hessian of the regularization functional $\Jreginf$ defined in~\eqref{eq:regcost}, including the regularization parameter $\gamma$. We note that neither the Hessian nor its components are formed explicitly. Instead, Hessian-vector products are computed matrix-free using incremental forward and adjoint (linear) Stokes solves~\cite{GhattasWillcox21,PetraSachs21}.
+The gradient requires one adjoint Stokes solve in addition to the nonlinear forward solve, while each Hessian-vector product requires one incremental forward and one incremental adjoint Stokes solve. We refer to~\cite{PetraZhuStadlerEtAl12,IsaacPetraStadlerEtAl15} for the derivation of the corresponding adjoint and incremental equations for ice sheet inverse problems.
+
+The Newton system~\eqref{eq:newton_system} is solved inexactly using truncated preconditioned conjugate gradients with a symmetric positive definite preconditioner,
+with early termination determined by the classical superlinear Eisenstat-Walker condition $|\mathcal{H}_k \minfhat_k+\mathcal{G}(m_k)| \le \min(0.5, (|\mathcal{G}(m_k)|/|\mathcal{G}(m_0)|)^{0.5})|\mathcal{G}(m_k)|$. The iteration is also truncated early if negative curvature is encountered. 
+We use the Gauss-Newton approximation of the Hessian (see, e.g., \cite{NocedalWright06}) during the initial Newton iterations, then permanently switch to the full Newton Hessian once the gradient norm drops below its initial value by a factor of $10$. For simplicity of notation, we use the same symbols (e.g., $\mathcal{H}$, $\Hmisinf$) to refer to both the full and Gauss-Newton Hessians, with the distinction understood from the context. 
+
+Our LGPSF framework (Section~\ref{sec:hessian_approximation}) builds an approximation of $\Hmisinf$, which is combined with $\Hreginf$ to construct an approximation of $\mathcal{H}$. Solves with the resulting LGPSF approximation of $\mathcal{H}$ are used to precondition the Newton system. In order to encourage positive definiteness of the preconditioner, the LGPSF misfit Hessian approximation is always built from the Gauss-Newton misfit Hessian. The classical baseline we compare our preconditioner to is regularization preconditioning: the Hessian is approximated by $\Hreginf$, and inexpensive solves with $\Hreginf$ are used to precondition the Newton system. Regularization preconditioning has been used previously in large-scale ice-sheet inverse problems~\cite{IsaacPetraStadlerEtAl15}. However, as we demonstrate in our numerical results, regularization preconditioning alone fails to include important information in $\Hmisinf$, leading to large numbers of Krylov iterations and hence expensive Krylov solves.
+
+\subsection{Hessian kernel and impulse responses}
+\label{sec:kernel_impulse}
+
+Let $\Phi: \Gammab \times \Gammab \rightarrow \mathbb{R}$ denote the integral kernel for the Gauss-Newton Hessian:
+\begin{equation}
+	(\HGNmisinf u)v = \int_{\Gammab} \int_{\Gammab} v(y) \Phi(y,x) u(x) \mathrm{d}x \mathrm{d}y.
+\end{equation}
+We note that in the numerical sections, $\Gammab$ is the flattened two-dimensional version of the original $\Gammab$. Further, let 
+\begin{equation*}
+	\phi_x = (\HGNmisinf \delta_x^*)^* = \Phi(~\cdot~,x)
+\end{equation*}
+denote the impulse response of $\HGNmisinf$ to a point source at location $x$. Here $\HGNmisinf \delta_x^*$ formally denotes application of $\HGNmisinf$ to a point source at location $x$ (defined weakly), and $(\HGNmisinf \delta_x^*)^*$ is the Riesz representative of $\HGNmisinf \delta_x^*$. Intuitively, the quantity $\Phi(~\cdot~,x)$ can be thought of like a ``column'' (or, by symmetry, ``row'') of the bilinear function $\Phi$. This intuition is exact under discretization of $\Phi$ by a kernel matrix $\boldsymbol{\Phi}$; in this case the columns (or rows) of $\boldsymbol{\Phi}$ are discrete representations of the impulse responses, as discussed below in the discretization paragraph. For more details on impulse responses, see~\cite[Sections 3.1 and 3.3]{AlgerHartlandPetraEtAl24}.
+
+\runinheading{Locality} The Gauss-Newton Hessian is local, in the sense that $\phi_x$ is supported near $x$. Let $\Finf$ denote the Jacobian of the mapping from basal parameter to surface observations, and let $\Winf$ denote the operator that performs pointwise multiplication with the weighting function $W$. Intuitively, if you perturb the basal friction field at $x$, it will affect the velocities on the surface in a local region above $x$ ($\Finf$ is local). Imagine putting a boulder under the ice in east Antarctica: this change will have negligible impact on the surface ice velocity in west Antarctica. Likewise, surface perturbations in the model velocity residual only affect the gradient of the optimization problem in a local region below the perturbation ($\FTinf$ is local). The operator $\Winf$ is local because it is a multiplication (diagonal) operator. The Gauss-Newton Hessian, which takes the form $\FTinf \Winf \Finf$, is local because it is the composition of these local operations. A gallery of impulse responses (the function that results from applying the Hessian to a point source), illustrating locality, is shown in the right column of Figure~\ref{fig:gallery}.
+
+\runinheading{Discretization} At the discrete level, the misfit Gauss-Newton Hessian $\HGNmisdisc$ and kernel $\Phidisc$ are related by
+\begin{equation*}
+\HGNmisdisc = \Mdisc \Phidisc \Mdisc,
+\end{equation*}
+where $\Mdisc$ denotes the mass matrix. We note that throughout the paper we use the lumped mass matrix, which is a diagonal approximation to the $L^2(\Gammab)$ inner product. We recommend always using lumped mass matrices to build and use our Hessian approximations, even if consistent mass matrices are used elsewhere. This simplifies the implementation considerably and has little impact on the Hessian approximation accuracy. 
+
+The $k$th row $\boldsymbol{\phi}_k^T$ of $\Phidisc$ is the discrete impulse response of $\HGNmisdisc$ to a point source at the $k$th degree of freedom location $x_k$. Note that we do not have access to matrix entries of $\HGNmisdisc$ and $\Phidisc$; we can only glean information about these matrices by applying $\HGNmisdisc$ to vectors, $\xivec \mapsto \HGNmisdisc \xivec$, and each matrix-vector product requires solving linearized Stokes PDEs. 
+Matrix-vector products $\boldsymbol{\omega} \mapsto \Phidisc \boldsymbol{\omega}$ are done via the formula 
+$$
+\Phidisc \boldsymbol{\omega}=\Mdiscinv (\HGNmisdisc (\Mdiscinv \boldsymbol{\omega})),
+$$ 
+which requires one application of $\HGNmisdisc$ to a vector and two cheap lumped mass matrix solves.
+
+\end{document}

@@ -1,0 +1,243 @@
+TACC:  Starting up job 3668306 
+TACC:  Starting parallel tasks... 
+/work2 is mounted not "FULL" nor "IDLE"!
+
+/work2 is mounted not "FULL" nor "IDLE"!
+
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: exec: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: cannot execute: Cannot send after transport endpoint shutdown
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: exec: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: cannot execute: Cannot send after transport endpoint shutdown
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: exec: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: cannot execute: Cannot send after transport endpoint shutdown
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: exec: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: cannot execute: Cannot send after transport endpoint shutdown
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: exec: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: cannot execute: Cannot send after transport endpoint shutdown
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: exec: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: cannot execute: Cannot send after transport endpoint shutdown
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: exec: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: cannot execute: Cannot send after transport endpoint shutdown
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: exec: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: cannot execute: Cannot send after transport endpoint shutdown
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: exec: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: cannot execute: Cannot send after transport endpoint shutdown
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: exec: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: cannot execute: Cannot send after transport endpoint shutdown
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: exec: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: cannot execute: Cannot send after transport endpoint shutdown
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: exec: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: cannot execute: Cannot send after transport endpoint shutdown
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: exec: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: cannot execute: Cannot send after transport endpoint shutdown
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: exec: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: cannot execute: Cannot send after transport endpoint shutdown
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: exec: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: cannot execute: Cannot send after transport endpoint shutdown
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: exec: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: cannot execute: Cannot send after transport endpoint shutdown
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: exec: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: cannot execute: Cannot send after transport endpoint shutdown
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: exec: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: cannot execute: Cannot send after transport endpoint shutdown
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: exec: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: cannot execute: Cannot send after transport endpoint shutdown
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: exec: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: cannot execute: Cannot send after transport endpoint shutdown
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: exec: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: cannot execute: Cannot send after transport endpoint shutdown
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: exec: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: cannot execute: Cannot send after transport endpoint shutdown
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/mangll/src/.libs/libmangll.so.0: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/mangll/src/.libs/libmangll.so.0: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: error while loading shared libraries: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/mangll/src/.libs/libmangll.so.0: cannot read file data: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: error: '$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve' does not exist
+This script is just a wrapper for ant_map_solve.
+See the libtool documentation for more information.
+TACC:  MPI job exited with code: 255 
+TACC:  Shutdown complete. Exiting. 

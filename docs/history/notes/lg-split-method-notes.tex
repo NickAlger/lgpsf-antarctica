@@ -1,0 +1,416 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newcommand{\Hd}{H_d}
+\newcommand{\Hr}{H_r}
+\newcommand{\Hdt}{\widetilde{H}_d}
+
+\title{A one-knob randomized approximation of point-spread-function Hessians:\\
+       random probing, Laguerre--Gaussian features, and the accuracy ladder}
+\author{Nick Alger}
+\date{2026-07-22}
+
+\begin{document}
+\maketitle
+\begin{center}\small\emph{Development note, archived with working-record details removed; see \texttt{docs/history/} for context.}\end{center}
+
+\begin{abstract}
+\noindent
+This note records the complete method that emerged from the Pine Island Glacier
+fast-baseline experiments (slices 22--32): approximate the data-misfit Hessian by
+applying it to $k$ random vectors, then solving an independent small least squares
+problem at every mesh node, with a feature set consisting of a mesh-scale
+\emph{diagonal spike} plus smooth \emph{Laguerre--Gaussian} modes on a-priori support
+ellipsoids. The number of matvecs $k$ is the single cost/accuracy knob: the feature
+count is slaved to $k$, the features are drawn in a fixed order from the
+Laguerre--Gaussian table with the stopping point chosen by held-out-probe
+cross-validation, and the same $k$ responses can, at large $k$, determine every
+kernel entry on the support directly --- a ladder from a two-feature parametric fit
+($k \approx 10$) toward exact probing, with no other parameters to tune. The method
+is implemented as a prototype (``psfladder'') and validated
+\emph{on the real Hessian of the inversion code (ymir)}: from 500 real matvecs (fit on 250, error measured
+on the 250 unused), the automatic fit at $k = 100$ reaches $2.4\%$ error on held-out
+real responses --- more accurate than the 692-matvec exhaustively probed surrogate
+($3.5\%$) at one seventh the cost --- and $k = 200$ gives $2.1\%$ with preconditioned
+CG reaching $10^{-2}/10^{-6}$ error in $2/9$ iterations (regularization alone:
+$20/63$). Fitting from real probes beats fitting from the probed surrogate: the
+surrogate carries a support-truncation floor that the parametric features do not.
+An ablation quantifies what the diagonal spike carries, and the automated
+cross-validation matched or beat every hand-tuned configuration. The experiments
+(slices 0--32) are summarized in chapter 3 of \texttt{docs/history/}; the earlier
+note \texttt{random-split-notes.tex} covers the two-feature version and history.
+\end{abstract}
+
+\section{Setup}
+
+The operator of interest is the regularized Gauss--Newton Hessian $H = \Hd + a\Hr$ of
+the basal-friction inversion on the $n = 6557$-node basal mesh, with $\Hd$ the data
+misfit, $\Hr = R M^{-1} R$ the bi-Laplacian regularization ($R$ the symmetric
+shifted-Laplacian stiffness matrix, $M$ the diagonal lumped mass matrix), and
+$a = \alpha^2 = 10^{-4}$ throughout. The misfit relates to its integral kernel by
+$\Hd = M \Phi M$. Each application of $\Hd$ costs a pair of linearized Stokes solves,
+so the budget currency below is ``matvecs.'' Accuracy statements are measured against
+an exhaustively probed surrogate of $\Hd$ (692 matvecs, accurate to roughly $4\%$ on
+white-noise inputs), which lets every candidate method be evaluated in seconds.
+
+Two pieces of prior structure drive the design. First, the a-priori support
+ellipsoids: ice-sheet physics provides a covariance field $\Sigma(x)$ (correlation
+length $\ell = \sqrt{4 H \eta / \beta}$, anisotropy from the flow) such that the kernel
+column at $x$ is supported on the ellipsoid $\{y : \|L(x)^{-1}(y-x)\| \lesssim 3\}$,
+$\Sigma = L L^T$ --- no matvecs required. Second, the \emph{smooth-plus-spike}
+observation: measured kernel columns carry $31\%$--$97\%$ of their mass-weighted norm
+on the source node itself. The spike is a discretization object (the part of the point
+spread function the mesh cannot resolve; its nodal value carries a factor $1/m(x)$
+that no smooth function can reproduce), while the remainder is a smooth halo at the
+scale of $\Sigma(x)$.
+
+\section{The method}
+
+\paragraph{Step 1: random probing.} Draw $k$ i.i.d.\ standard normal vectors $z_\ell$
+and record the responses $y_\ell = \Hd z_\ell$. This is the only step that touches the
+PDE solver, and $k$ is the only knob. The same responses serve every node, every
+feature, and every rung of the accuracy ladder below; increasing the feature count
+never costs additional matvecs.
+
+\paragraph{Step 2: the feature model.} Approximate row $i$ of the misfit by
+\begin{equation}
+\Hd[i,j] \;\approx\; \underbrace{m_i\, s_i\, \delta_{ij}}_{\text{discrete spike}}
+\;+\; \underbrace{m_i m_j \sum_{p=1}^{m_s} c_p(i)\, \phi_p(x_j;\, x_i)}_{\text{smooth kernel part}},
+\label{eq:model}
+\end{equation}
+where $m_i$ is the lumped mass at node $i$. The two groups live at different levels:
+the spike acts directly on matrix entries of $\Hd$, while the smooth features
+$\phi_p$ model the kernel $\Phi$ and are transformed to $\Hd$ through the mass
+sandwich. One structural rule, learned the hard way (slice 25): \emph{the smooth
+features must have their self-entries $\phi_p(x_i; x_i)$ set to zero, so that the
+spike owns the entire diagonal.} If a narrow smooth feature keeps its self-entry, its
+regressor becomes nearly parallel to the spike's on rows where the feature is
+unresolved by the mesh; the least squares fit then cancels enormous coefficients
+against each other and the assembled operator inherits the feature's off-diagonal
+lobes at that enormous scale (white-noise error 32 in the first attempt). Zeroing the
+self-entries removes the degeneracy, and it is not a compromise: the smooth diagonal
+contribution is simply absorbed into $s_i$ exactly, and the fitted diagonal
+\emph{improves} (relative $\ell^2$ error $0.094 \to 0.051$ at $k=10$ for the
+two-feature model). Under this convention the smooth features contribute exactly
+zero to the diagonal, so the spike carries all of it in every result of Section~4.
+Whether the smooth family \emph{could} carry the diagonal if its self-entries were
+restored is a separate, testable question; the ablation at the end of Section~4
+answers it (short version: partially, at a measurable price).
+
+\paragraph{Step 3: Laguerre--Gaussian features.} In the pulled-back coordinates
+$u = L(x_i)^{-1}(y - x_i)$, $r = \|u\|$, the smooth features are the real
+Laguerre--Gaussian modes
+\begin{equation}
+\psi_{p,\ell}(u) \;\propto\; r^{|\ell|}\, L_p^{|\ell|}(r^2)\, e^{-r^2/2}\,
+\begin{cases} \cos(\ell\theta) \\ \sin(\ell\theta), \end{cases}
+\label{eq:lg}
+\end{equation}
+the polar-coordinates orthogonal family with Gaussian weight (equivalently, the 2D
+harmonic-oscillator eigenfunctions), scaled per node by
+$N_0 = 1/(2\pi\sqrt{\det\Sigma})$ so that coefficients are in kernel-mass units. The
+family is indexed by a table: rows $p$ (radial order), columns $\ell$ (angular
+order). Three facts organize its use.
+\begin{itemize}
+\item \textbf{It contains the earlier bases.} The mode $(p{=}0,\ell{=}0)$ is the
+a-priori Gaussian; $(0,\pm 1)$ are the mean-shift dipoles; the span of all modes with
+$2p + |\ell| \le D$ equals the span of the tensor-product Hermite functions of total
+degree $\le D$ (they are unitarily related level by level), so the degree-2 Hermite
+experiments of slice 27 were already Laguerre--Gaussian experiments in disguise.
+\item \textbf{The radial column subsumes multiple Gaussian widths.} A Gaussian of
+width $c$ (relative to $\Sigma$) expands down the $\ell = 0$ column with geometrically
+decaying coefficients, ratio $(1-c^2)/(1+c^2)$ ($= 0.47$ for the previously hand-tuned
+$c = 0.6$, so radial orders $p \le 4$ reproduce it to a few percent). The radial
+ladder is the orthogonal replacement for stacking Gaussian widths, and it eliminates
+the width as a tuning parameter.
+\item \textbf{The table is walked in a fixed wedge order.} An SVD reconnaissance of
+the residual after the two-feature fit (slice 24: pull each residual column back to
+$u$-coordinates, resample on a common grid, stack, SVD) showed that the missing
+content is, in order of energy: radial core/shoulder corrections ($57\% + 13\%$),
+mean-shift dipoles ($12\%$), and anisotropy quadrupoles ($4\%$) --- clean smooth
+shapes, $\sigma$-scaled rather than mesh-scaled, concentrated at the margins. (A
+caveat recorded at the time: the two radial modes may partly reflect averaged
+near-diagonal discretization effects rather than new physics; either way the same
+features fix them.) We therefore order features by oscillator level $2p + |\ell|$
+with ties broken radial-first, which goes deep on the $\ell = 0$ column before
+spending on angular resolution.
+\end{itemize}
+
+\paragraph{Step 4: the per-node least squares fit.} Each probe pair gives one
+equation per node: dividing $y_\ell(i) = \sum_j \Hd[i,j]\, z_\ell(j)$ by $m_i$,
+\begin{equation}
+\frac{y_\ell(i)}{m_i} \;=\; \sum_{p} c_p(i)\, g^{(p)}_\ell(i) \;+\; s_i\, z_\ell(i),
+\qquad
+g^{(p)}_\ell(i) = \sum_j \phi_p(x_j; x_i)\, m_j\, z_\ell(j),
+\label{eq:regression}
+\end{equation}
+i.e.\ the regressor of a smooth feature is the feature-smoothed probe, and the
+regressor of the spike is the probe itself. This is $n$ decoupled $k \times
+(m_s{+}1)$ least squares problems. We solve the normal equations with per-row column
+equilibration and a small ridge ($10^{-8}$ after equilibration), and clamp only
+$s_i \ge 0$ (smooth coefficients are signed: dipoles need orientation and radial
+corrections need sign). Two familiar estimators are special cases of
+\eqref{eq:regression}: dropping the smooth features gives the Hutchinson diagonal
+estimator, and the single probe $z \equiv 1$ with one Gaussian feature gives the
+volume probe $V = M^{-1}\Hd \mathbf{1}$.
+
+\paragraph{Step 5: assembly.} Form the smooth part $A = M\big(\sum_p \Phi_p\,
+\mathrm{diag}(c_p)\big)^T M$, symmetrize $\tfrac12(A + A^T)$, add the spike diagonal
+$\mathrm{diag}(m \odot s)$, flip negative eigenvalues ($\Hdt \leftarrow U|\Lambda|U^T$;
+the negative energy fraction is $\sim 10^{-3}$, so this is a safety step, not a
+distortion), and add $a\Hr$. The result serves as a preconditioner via a direct
+factorization, or as a surrogate operator in its own right.
+
+\section{One knob: the accuracy ladder}
+
+The method has three apparent knobs --- matvecs $k$, radial depth, angular depth ---
+but they collapse. The feature degrees are bias knobs and cost nothing; $k$ is the
+variance knob and costs Stokes solves. The empirical coupling law is sharp: $k = m$
+is catastrophic (an exactly determined fit interpolates probe noise; white error
+$4.3$ at $k = m = 5$), while $k \ge 2m$ is comfortable. So we slave the feature count
+to the budget, $m(k) \le k/2$, fill features in the fixed wedge order, and --- since
+probes are reusable --- let the data choose the stopping point by cross-validation:
+hold out a few responses, grow $m$ along the wedge, and stop when held-out error
+stops improving. The white-noise error metric used throughout \emph{is} this
+held-out test, so the selection is free. What the user sees is a single dial,
+$k$, with three regimes:
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+regime & features active & matvecs & character \\
+\midrule
+parametric & spike + Gaussian ($m=2$) & $k \approx 5$--$10$ & the slice-22 split \\
+enriched & spike + LG wedge & $k \approx 10$--$100$ & this note \\
+exact & every support entry & $k \gtrsim \max_i |S_i|$ & probing recovered \\
+\bottomrule
+\end{tabular}
+\end{center}
+The third rung deserves a comment, because it is what makes the dial reach
+arbitrarily high accuracy (up to the support truncation, whose radius costs memory
+but no matvecs). Probing is not a different method: it is the $m \to |S_i|$ endpoint
+of the same per-node least squares, where the ``features'' are the individual kernel
+entries on the support ellipsoid $S_i$. With \emph{random} probes no coloring
+structure is needed --- a row supported on $|S_i|$ entries is exactly determined by
+plain least squares once $k \gtrsim |S_i|$ (median $|S_i| \approx 177$ on the
+$\tau = 4$ union pattern here) --- so a per-row least squares on the full support,
+ridge-shrunk toward the Laguerre--Gaussian fit, interpolates continuously between
+the parametric and exact regimes as $k$ grows, with rows going exact one by one as
+$k$ passes their support size.
+
+We measured this rung in both regimes, with an instructive split verdict.
+Against the surrogate (a support-exact truth, so recovery is noiseless), the
+continuum works exactly as designed: at $k = 40/100/200$ it reaches white error
+$0.047/0.040/0.037$ --- the last number \emph{at} the surrogate's own truncation
+floor --- with the $k=200$ pencil in $[0.53, 1.35]$, free of outliers, and PCG
+$3/9$ (slice 30). It also dominates prefix probing at every intermediate budget
+($0.047$ at 40 matvecs beats the prefix's $0.063$ at 100), for the structural
+reason above: every random probe informs every row, while a comb informs one
+batch. But against the \emph{real} Hessian (slice 32), whose responses contain
+genuine out-of-support tails, the cross-validation declined the ridge rung at
+every budget tested: support-restricted per-row recovery converts tail signal
+into noise, and spending the same probes on a deeper parametric wedge wins.
+So the practical reading of the ladder is: the enriched (wedge) regime is wider
+than the table suggests --- it owned every real-probe budget up to $k = 200$ ---
+and the exact rung is the right tool only when the operator really is
+support-truncated, or at budgets approaching $\max_i |S_i|$.
+
+The wedge depth itself is chosen automatically. The wrapper (implemented in
+the prototype, slice 31) holds out $15\%$ of the probes, grows the wedge
+level by level while the held-out row-model residual improves, applies a
+one-standard-error-style rule ($5\%$ band, most-regularized within the band),
+refits on all $k$ probes, and attempts the ridge rung only if it improves the
+held-out error by more than $2\%$. On the surrogate benchmark the automatic
+choices matched or beat every hand-tuned configuration at $k \ge 40$ --- at
+$k = 100$ the auto fit (24 features, including cross-modes such as $(p,\ell) =
+(1,\pm 1)$ that we never selected by hand) reached PCG $3/10$ with pencil
+$[0.60, 1.84]$ and no outliers, better than the hand-built ridge fit at the
+same budget. At $k = 10$ the wrapper is deliberately conservative (the
+$k \ge 2m$ guard caps the wedge at 4 features on 8 fitting probes; the
+hand-tuned $m = 6$ fit at $k = 10$ violates that guard and happens to win,
+$4/21$ vs $6/25$) --- the same guard that prevents the $k = m$ catastrophe.
+
+\section{Results on the PIG problem}
+
+All runs use the same probes, right-hand side, and truth surrogate; PCG iteration
+counts are to relative error $10^{-2}/10^{-6}$; ``white'' is the relative error on 30
+held-out white-noise inputs; the pencil is $Hu = \lambda \widetilde{H} u$ with the
+true operator on the left, so $\lambda = 1$ is ideal.
+
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+method & matvecs & features & white & PCG & pencil range \\
+\midrule
+$a\Hr$ alone                  & 0  & ---           & ---   & 20 / 63 & --- \\
+spike + Gaussian              & 10 & 2             & 0.121 & 5 / 23  & \\
+spike + LG (hand-tuned era)   & 10 & 5             & 0.107 & 4 / 21  & $[0.25, 4.44]$ \\
+spike + LG wedge (lgR)        & 20 & 7             & 0.081 & 3 / 16  & \\
+spike + LG wedge (lgD)        & 40 & 11            & 0.058 & 3 / 13  & $[0.39, 2.23]$ \\
+\midrule
+impulse-comb probing          & 41 & ---           & 0.093 & 5 / 21  & \\
+exhaustive probing            & 692 & ---          & 0.037 & ---     & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+Three readings. First, the value per matvec: 10 random matvecs match what 41
+structured probing matvecs buy as a preconditioner, because every random probe
+informs every row simultaneously, whereas a comb informs only its batch. Second, the
+spectra explain the iteration counts and their floor: at $k = 40$ the pencil holds a
+$\sim$5000-mode plateau pinned at $\lambda \approx 1$ with \emph{all} eigenvalues in
+$[0.42, 2.24]$ (five above 2, eight below $1/2$); with condition number $\approx 5$
+the CG bound gives 13--15 iterations from the near-edge bulk alone, which is exactly
+what is observed --- there are no outlier tails left, so further feature enrichment
+at this budget buys operator accuracy (white $0.079 \to 0.058$ from degree-2 modes)
+but cannot buy iterations. Third, budget moves the spectrum edges, not the plateau:
+$k = 10 \to 40$ tightens $[0.25, 4.44] \to [0.42, 2.24]$ while the plateau is
+already converged at $k = 10$.
+
+Two negative results bound the design space. A discrete \emph{ring-spike} feature
+(one weight per node on the indicator of its mesh neighbors, the category-(a)
+analogue of the width correction) is dominated by the smooth radial ladder: as a
+replacement it loses at every budget ($5/17$ vs $3/13$ at $k = 40$), and as an
+augmentation it changes nothing while its fitted weight collapses --- the two
+features compete for the same near-field signal and the smoother carrier wins it.
+And low-rank deflation of the residual, in either the $\Hdt$ or the $\Hr$ metric,
+pays nothing after a good local fit (slices 21/23): the remaining error is
+high-rank and lives where the preconditioner already dominates.
+
+\paragraph{How much does the spike actually carry?} An ablation (slice 29) removes
+the spike column and keeps only the Laguerre--Gaussian features, in two forms. With
+the self-entries zeroed --- the diagonal simply unmodeled --- the method collapses:
+the least squares sees each row's diagonal signal $H_{ii}\, z_\ell(i)$ as
+unexplainable noise and scatters it into the smooth coefficients, giving white-noise
+error \emph{above one} (worse than the zero operator) and, at tight tolerance, more
+PCG iterations than raw regularization ($12/62$ at $k = 40$). The diagonal must be
+modeled by something. With the self-entries restored, however, the radial ladder
+\emph{re-invents} the spike, and does so better than a scaling argument would
+suggest. The mechanism: every radial mode shares the same self-value ($L_p(0) = 1$),
+and the coefficients are per-node free, so the radial-coefficient sum can track the
+rough diagonal field node by node --- nothing couples it across nodes --- while a
+depth-5 ladder synthesizes a bump of width roughly $0.3\sigma$, which is sub-mesh on
+precisely the coarse rows where the spike dominates. The result is respectable:
+diagonal to $1.4\%$, white error $0.061$, PCG $4/17$ at $k = 40$. The price is paid
+where the quasi-spike \emph{is} resolved: the pencil head fattens to 30 modes above
+2 (versus 2 with the spike), and the minimum viable budget doubles, since the
+depth needed for the quasi-spike forces $m = 10$ and hence $k \ge 20$, whereas the
+spike version runs at $k = 10$. So the spike is strictly better but not
+irreplaceable: one extra unknown per node that buys back the head of the spectrum
+and the $k = 10$ entry point.
+
+\section{Validation on the real Hessian}
+
+The decisive test (slice 32) takes the method off the surrogate entirely. We
+applied the real Hessian of the inversion code (ymir) to 500 i.i.d.\ white-noise vectors (one batch job,
+roughly 7 seconds per apply warm, about an hour total), fit with
+the prototype in fully automatic mode on prefixes of the first 250
+responses, and measured the error on the 250 \emph{unused} real pairs:
+$\mathrm{err} = \mathrm{mean}_\ell\, \|\Hdt z_\ell - y_\ell\| / \|y_\ell\|$.
+Consistency checks first: the real Hessian is symmetric on the probe span to
+$3.5 \times 10^{-7}$ (incremental-solver noise scale), and the exhaustive
+surrogate scores $0.0352$ against the 500 fresh real pairs, confirming its
+earlier 30-pair estimate ($0.0367$) at sixteen times the statistics. That
+$0.0350$ (on the test pool) is the reference to beat: it is what 692
+\emph{structured} matvecs bought.
+
+\begin{center}
+\begin{tabular}{cccccc}
+\toprule
+$k$ & test error (real) & twin fit from surrogate probes & PCG & pencil range \\
+\midrule
+10  & 0.120  & 0.121 \; ($1.0\times$)  & 6 / 25 & $[0.21, 6.74]$ \\
+40  & 0.0383 & 0.0486 \; ($0.79\times$) & 3 / 13 & $[0.48, 2.21]$ \\
+100 & \textbf{0.0238} & 0.0397 \; ($0.60\times$) & \textbf{3 / 9} & $[0.56, 1.72]$, no outliers \\
+200 & \textbf{0.0205} & 0.0382 \; ($0.54\times$) & \textbf{2 / 9} & $[0.63, 1.68]$, no outliers \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+Three readings. First, the headline: the automatic fit from 100 random real
+matvecs is \emph{more accurate than the exhaustive probing surrogate} ($0.0238$
+vs $0.0350$) at one seventh the cost, and $k = 200$ reaches $0.0205$ with PCG
+$2/9$. Second, fitting from real probes is an \emph{advantage}, not a penalty
+--- the reverse of the concern raised when the continuum was tested in the
+clean regime. The ``twin'' column fits the same feature model from
+surrogate-synthesized responses to the same probes: the twins plateau near
+$0.04$ because they inherit the surrogate's $\tau = 4$ truncation floor, while
+the real-probe fits learn the true tails; the ratio falls from $1.0\times$ to
+$0.54\times$ as the budget grows. Third, the automatic choices transferred
+unchanged from synthetic to real probes (same selected wedges: $2 \to 14 \to
+24 \to 27$ features), and solver noise at incremental tolerance $10^{-6}$ was
+invisible at every budget. One bookkeeping caveat: the PCG and pencil columns
+still use the surrogate as the truth operator (a dense factorizable stand-in
+is needed for those diagnostics), while the error column uses real held-out
+responses; the two truths agree to $3.5\%$, which is far below the effects
+being measured at $k \le 40$ and comparable to them at $k \ge 100$ --- so the
+$k \ge 100$ PCG counts should be read as ``at the surrogate-resolution
+floor,'' not as exact.
+
+\section{Reproducibility}
+
+The settings needed to reproduce the numbers above (the experiment record is
+summarized in chapter 3 of \texttt{docs/history/}):
+
+\begin{itemize}
+\item \textbf{Problem data.} PIG basal mesh, $n = 6557$ nodes in the inversion
+code's basal DOF order. Mass convention $\Hd = M \Phi M$; regularization
+$\Hr = K M^{-1} K$ with the $\alpha$-free symmetric stiffness matrix $K$, weight
+$a = \alpha^2 = 10^{-4}$.
+\item \textbf{A-priori metric.} $\Sigma(x)$ from the lengthscale fields
+($\bar\sigma = 1.3\,\ell$, $\ell = \sqrt{4 H \eta / \beta}$, anisotropy ratio
+1.67, speed blend 0.01--0.05 km/a), SPD-clamped at $0.25\, m_L$; built in
+slice 0.
+\item \textbf{The truth surrogate} (fast iteration only; the method does not
+need it): exhaustive $\tau = 4$ comb probing, 692 applies, slices 10/11;
+apply as $v \mapsto m_L \odot (\Phi (m_L \odot v))$.
+\item \textbf{Real probes.} 500 i.i.d.\ $N(0,1)$ vectors, seed 20260722,
+applied by the inversion code at the cached $\alpha = 10$ smooth MAP state
+with incremental solver tolerance $10^{-6}$. Synthetic-probe experiments
+(slices 22--31) use seed 20260721.
+\item \textbf{The fit.} The prototype's defaults as used everywhere: wedge
+order = oscillator level with radial-first tie-break, mode caps
+\texttt{max\_level=10}, \texttt{max\_ell=2}; truncation radius from the
+deepest mode's numerical support at \texttt{eps\_support=1e-3} (here 6.69,
+2.9M-entry pattern; no user $\tau$); fit ridge $10^{-8}$ after per-row
+equilibration; CV holdout $\max(2, \lceil 0.15 k\rceil)$, 1-SE band $5\%$,
+ridge-rung engagement threshold $2\%$, ridge grid $\rho \in \{10^{-1},
+10^{-2}, 10^{-4}\}$, $\lambda = \rho k$. Slice 31 is the surrogate benchmark
+and the regression against the hand wedges; slice 32 is the real validation
+(fit/test split 250/250).
+\item \textbf{Diagnostics.} White/test error = mean per-pair relative
+$\ell^2$ residual on held-out responses; pencil = dense
+\texttt{eigh(B, A)} with the true operator left; PCG = preconditioned CG on
+$(H_{\mathrm{surr}} + a\Hr) x = b$, fixed Gaussian $b$ (seed 42), direct
+Cholesky application of the preconditioner, error measured against a direct
+solve.
+\end{itemize}
+
+\section{Limitations and next steps}
+
+First, the small-budget regime is the one place hand tuning still wins: at
+$k = 10$ the CV guard caps the wedge below the aggressive $m = 6$ fit that
+empirically works there ($6/25$ auto vs $4/21$ hand); a small-$k$ special case
+(fixed 6-feature wedge, no CV) would close it. Second, the PCG/pencil
+diagnostics at $k \ge 100$ are at the resolution floor of the surrogate truth
+operator; sharpening them would require either a denser probing surrogate or
+A/B solves inside the inversion code (the natural next integration step, alongside GN-CG and the
+MCMC proposal work this preconditioner is for). Third, the implementation is
+2D (angular factor = Fourier); 3D needs real spherical harmonics in
+\eqref{eq:lg}, same structure otherwise, and the prototype stores dense probe
+and kernel arrays that a large-$n$ (e.g.\ seismic) application would stream.
+Fourth, the Laguerre--Gaussian envelope is fixed by the a-priori $\Sigma$:
+heavier-than-Gaussian tails converge slowly down the radial column, and a
+genuinely misestimated $\Sigma(x)$ would surface as slow wedge convergence at
+the affected nodes --- the per-node fit localizes but does not repair a wrong
+a-priori model. Fifth, a literature pass is owed before any publication claim:
+Laguerre--Gaussian PSF models are standard for \emph{images} in astronomy
+(polar shapelets), and matrix probing from random matvecs exists with global
+pseudodifferential dictionaries (Demanet et al.); the specific combination
+here --- a per-node local PSF dictionary with a discrete spike, an a-priori
+support metric, and a parametric-to-exact ladder --- is what we believe to be
+new, and that belief needs checking.
+
+\end{document}

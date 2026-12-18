@@ -1,0 +1,321 @@
+\begin{thebibliography}{10}
+
+\bibitem{Alexanderian21}
+{\sc A.~Alexanderian}, {\em Optimal experimental design for
+  infinite-dimensional {B}ayesian inverse problems governed by {PDE}s: {A}
+  review}, Inverse Problems, 37 (2021), p.~043001.
+
+\bibitem{Alger19}
+{\sc N.~Alger}, {\em Data-scalable {H}essian preconditioning for distributed
+  parameter {PDE}-constrained inverse problems}, PhD thesis, The University of
+  Texas at Austin, 2019.
+
+\bibitem{lgpsfantarcticadata}
+{\sc N.~Alger, T.~Hartland, S.~Eswar, N.~Petra, and O.~Ghattas}, {\em Data for:
+  Fast continental scale ice sheet inversion via high-rank
+  {L}aguerre-{G}aussian point spread function {H}essian approximation}.
+\newblock Texas Data Repository, doi:10.18738/T8/NTOOUN, 2026.
+
+\bibitem{AlgerHartlandPetraEtAl24}
+{\sc N.~Alger, T.~Hartland, N.~Petra, and O.~Ghattas}, {\em Point spread
+  function approximation of high-rank {H}essians with locally supported
+  nonnegative integral kernels}, SIAM Journal on Scientific Computing, 46
+  (2024), pp.~A1658--A1689.
+
+\bibitem{AmbartsumyanEtAl20}
+{\sc I.~Ambartsumyan, W.~Boukaram, T.~Bui-Thanh, O.~Ghattas, D.~Keyes,
+  G.~Stadler, G.~Turkiyyah, and S.~Zampini}, {\em Hierarchical matrix
+  approximations of {H}essians arising in inverse problems governed by {PDE}s},
+  SIAM Journal on Scientific Computing, 42 (2020), pp.~A3397--A3426.
+
+\bibitem{appel1985efficient}
+{\sc A.~W. Appel}, {\em An efficient program for many-body simulation}, SIAM
+  Journal on Scientific and Statistical Computing, 6 (1985), pp.~85--103.
+
+\bibitem{auckenthaler2011parallel}
+{\sc T.~Auckenthaler, V.~Blum, H.-J. Bungartz, T.~Huckle, R.~Johanni,
+  L.~Kr{\"a}mer, B.~Lang, H.~Lederer, and P.~R. Willems}, {\em Parallel
+  solution of partial symmetric eigenvalue problems from electronic structure
+  calculations}, Parallel Computing, 37 (2011), pp.~783--794.
+
+\bibitem{barnes1986hierarchical}
+{\sc J.~Barnes and P.~Hut}, {\em A hierarchical {O(N log N)} force-calculation
+  algorithm}, Nature, 324 (1986), pp.~446--449.
+
+\bibitem{burstedde2011p4est}
+{\sc C.~Burstedde, L.~C. Wilcox, and O.~Ghattas}, {\em p4est: {S}calable
+  algorithms for parallel adaptive mesh refinement on forests of octrees}, SIAM
+  Journal on Scientific Computing, 33 (2011), pp.~1103--1133.
+
+\bibitem{chen2008algorithm}
+{\sc Y.~Chen, T.~A. Davis, W.~W. Hager, and S.~Rajamanickam}, {\em Algorithm
+  887: {CHOLMOD}, supernodal sparse {C}holesky factorization and
+  update/downdate}, ACM Transactions on Mathematical Software (TOMS), 35
+  (2008), pp.~1--14.
+
+\bibitem{chiu2012matrix}
+{\sc J.~Chiu and L.~Demanet}, {\em Matrix probing and its conditioning}, SIAM
+  Journal on Numerical Analysis, 50 (2012), pp.~171--193.
+
+\bibitem{davis2009dynamic}
+{\sc T.~A. Davis and W.~W. Hager}, {\em Dynamic supernodes in sparse {C}holesky
+  update/downdate and triangular solves}, ACM Transactions on Mathematical
+  Software (TOMS), 35 (2009), pp.~1--23.
+
+\bibitem{demanet2012matrix}
+{\sc L.~Demanet, P.-D. L{\'e}tourneau, N.~Boumal, H.~Calandra, J.~Chiu, and
+  S.~Snelson}, {\em Matrix probing: {A} randomized preconditioner for the
+  wave-equation {H}essian}, Applied and Computational Harmonic Analysis, 32
+  (2012), pp.~155--168.
+
+\bibitem{DemboEisenstat82}
+{\sc R.~S. Dembo, S.~C. Eisenstat, and T.~Steihaug}, {\em Inexact {N}ewton
+  methods}, SIAM Journal on Numerical Analysis, 19 (1982), pp.~400--408.
+
+\bibitem{efthimiou}
+{\sc C.~Efthimiou and C.~Frye}, {\em Spherical harmonics in p dimensions},
+  World Scientific, 2014.
+
+\bibitem{FlathEtAl11}
+{\sc H.~P. Flath, L.~C. Wilcox, V.~Ak{\c{c}}elik, J.~Hill, B.~van
+  Bloemen~Waanders, and O.~Ghattas}, {\em Fast algorithms for {B}ayesian
+  uncertainty quantification in large-scale linear inverse problems based on
+  low-rank partial {H}essian approximations}, SIAM Journal on Scientific
+  Computing, 33 (2011), pp.~407--432.
+
+\bibitem{Gallager1968}
+{\sc R.~G. Gallager}, {\em Information Theory and Reliable Communication}, John
+  Wiley \& Sons, New York, 1968.
+
+\bibitem{GhattasWillcox21}
+{\sc O.~Ghattas and K.~Willcox}, {\em Learning physics-based models from data:
+  perspectives from inverse problems and model reduction}, Acta Numerica, 30
+  (2021), pp.~445--554.
+
+\bibitem{gilbarg1977elliptic}
+{\sc D.~Gilbarg and N.~S. Trudinger}, {\em Elliptic partial differential
+  equations of second order}, vol.~224, Springer, 1977.
+
+\bibitem{Glen1955}
+{\sc J.~W. Glen}, {\em The creep of polycrystalline ice}, Proceedings of the
+  Royal Society of London. Series A. Mathematical and Physical Sciences, 228
+  (1955), pp.~519--538.
+
+\bibitem{golub2003separable}
+{\sc G.~Golub and V.~Pereyra}, {\em Separable nonlinear least squares: the
+  variable projection method and its applications}, Inverse problems, 19
+  (2003), pp.~R1--R26.
+
+\bibitem{golub1973differentiation}
+{\sc G.~H. Golub and V.~Pereyra}, {\em The differentiation of pseudo-inverses
+  and nonlinear least squares problems whose variables separate}, SIAM Journal
+  on numerical analysis, 10 (1973), pp.~413--432.
+
+\bibitem{gudmundsson2008analytical}
+{\sc G.~H. Gudmundsson}, {\em Analytical solutions for the surface response to
+  small amplitude perturbations in boundary data in the shallow-ice-stream
+  approximation}, The Cryosphere, 2 (2008), pp.~77--93.
+
+\bibitem{gudmundsson2008limit}
+{\sc G.~H. Gudmundsson and M.~Raymond}, {\em On the limit to resolution and
+  information on basal properties obtainable from surface data on ice streams},
+  The Cryosphere, 2 (2008), pp.~167--178.
+
+\bibitem{HalkoMartinssonTropp11}
+{\sc N.~Halko, P.-G. Martinsson, and J.~A. Tropp}, {\em Finding structure with
+  randomness: Probabilistic algorithms for constructing approximate matrix
+  decompositions}, SIAM review, 53 (2011), pp.~217--288.
+
+\bibitem{HartlandStadlerPeregoEtAl23}
+{\sc T.~Hartland, G.~Stadler, M.~Perego, K.~Liegeois, and N.~Petra}, {\em
+  Hierarchical off-diagonal low-rank approximation of {Hessians} in inverse
+  problems, with application to ice sheet model initialization}, Inverse
+  Problems, 39 (2023), p.~085006.
+
+\bibitem{HeuvelineSchieweck07}
+{\sc V.~Heuveline and F.~Schieweck}, {\em On the inf-sup condition for higher
+  order mixed {FEM} on meshes with hanging nodes}, ESAIM: Mathematical
+  Modelling and Numerical Analysis, 41 (2007), pp.~1--20.
+
+\bibitem{hindmarsh2006role}
+{\sc R.~C. Hindmarsh}, {\em The role of membrane-like stresses in determining
+  the stability and sensitivity of the {A}ntarctic ice sheets: back pressure
+  and grounding line motion}, Philosophical Transactions of the Royal Society
+  A: Mathematical, Physical and Engineering Sciences, 364 (2006),
+  pp.~1733--1767.
+
+\bibitem{HuanJagalurMarzouk24}
+{\sc X.~Huan, J.~Jagalur, and Y.~Marzouk}, {\em Optimal experimental design:
+  {F}ormulations and computations}, Acta Numerica, 33 (2024), pp.~715--840.
+
+\bibitem{Hutter83}
+{\sc K.~Hutter}, {\em Theoretical Glaciology: {M}aterial Science of Ice and the
+  Mechanics of Glaciers and Ice Sheets}, D. Reidel Publishing Company, 1983.
+
+\bibitem{IsaacPetraStadlerEtAl15}
+{\sc T.~Isaac, N.~Petra, G.~Stadler, and O.~Ghattas}, {\em Scalable and
+  efficient algorithms for the propagation of uncertainty from data through
+  inference to prediction for large-scale problems, with application to flow of
+  the {A}ntarctic ice sheet}, Journal of Computational Physics, 296 (2015),
+  pp.~348--368.
+
+\bibitem{IsaacStadlerGhattas15}
+{\sc T.~Isaac, G.~Stadler, and O.~Ghattas}, {\em Solution of nonlinear {S}tokes
+  equations discretized by high-order finite elements on nonconforming and
+  anisotropic meshes, with application to ice sheet dynamics}, SIAM Journal on
+  Scientific Computing, 37 (2015), pp.~B804--B833.
+
+\bibitem{Isaac15}
+{\sc T.~G. Isaac}, {\em Scalable, adaptive methods for forward and inverse
+  problems in continental-scale ice sheet modeling}, PhD thesis, The University
+  of Texas at Austin, 2015.
+
+\bibitem{JoughinAlleyHolland12}
+{\sc I.~Joughin, R.~B. Alley, and D.~M. Holland}, {\em Ice-sheet response to
+  oceanic forcing}, Science, 338 (2012), pp.~1172--1176.
+
+\bibitem{JoughinMacAyealTulaczyk04}
+{\sc I.~Joughin, D.~R. MacAyeal, and S.~Tulaczyk}, {\em Basal shear stress of
+  the {Ross} ice streams from control method inversions}, Journal of
+  Geophysical Research: Solid Earth, 109 (2004), p.~B09405.
+
+\bibitem{karlin1988competitive}
+{\sc A.~R. Karlin, M.~S. Manasse, L.~Rudolph, and D.~D. Sleator}, {\em
+  Competitive snoopy caching}, Algorithmica, 3 (1988), pp.~79--119.
+
+\bibitem{karp1992line}
+{\sc R.~M. Karp}, {\em On-line algorithms versus off-line algorithms: {H}ow
+  much is it worth to know the future?}, Algorithms, Software, Architecture:
+  Information Processing, 92 (1992), p.~416.
+
+\bibitem{kaufman1975variable}
+{\sc L.~Kaufman}, {\em A variable projection method for solving separable
+  nonlinear least squares problems}, BIT Numerical Mathematics, 15 (1975),
+  pp.~49--57.
+
+\bibitem{KimEtAl23}
+{\sc K.-T. Kim, U.~Villa, M.~Parno, Y.~Marzouk, O.~Ghattas, and N.~Petra}, {\em
+  {hIPPYlib-MUQ}: A {B}ayesian inference software framework for integration of
+  data with complex predictive models under uncertainty}, ACM Transactions on
+  Mathematical Software, 49 (2023), pp.~1--31.
+
+\bibitem{le2010improved}
+{\sc A.~M. Le~Brocq, A.~J. Payne, and A.~Vieli}, {\em An improved {A}ntarctic
+  dataset for high resolution numerical ice sheet models ({ALBMAP} v1)}, Earth
+  system science data, 2 (2010), pp.~247--260.
+
+\bibitem{dlmf}
+{\sc D.~W. Lozier}, {\em {NIST} digital library of mathematical functions},
+  Annals of Mathematics and Artificial Intelligence, 38 (2003), pp.~105--119.
+
+\bibitem{lythe2001bedmap}
+{\sc M.~B. Lythe and D.~G. Vaughan}, {\em {BEDMAP}: {A} new ice thickness and
+  subglacial topographic model of {A}ntarctica}, Journal of Geophysical
+  Research: Solid Earth, 106 (2001), pp.~11335--11351.
+
+\bibitem{MacAyeal93}
+{\sc D.~R. MacAyeal}, {\em A tutorial on the use of control methods in
+  ice-sheet modeling}, Journal of Glaciology, 39 (1993), pp.~91--98.
+
+\bibitem{marek2014elpa}
+{\sc A.~Marek, V.~Blum, R.~Johanni, V.~Havu, B.~Lang, T.~Auckenthaler,
+  A.~Heinecke, H.-J. Bungartz, and H.~Lederer}, {\em The {ELPA} library:
+  scalable parallel eigenvalue solutions for electronic structure theory and
+  computational science}, Journal of Physics: Condensed Matter, 26 (2014),
+  p.~213201.
+
+\bibitem{maule2005heat}
+{\sc C.~F. Maule, M.~E. Purucker, N.~Olsen, and K.~Mosegaard}, {\em Heat flux
+  anomalies in {A}ntarctica revealed by satellite magnetic data}, Science, 309
+  (2005), pp.~464--467.
+
+\bibitem{more1977levenberg}
+{\sc J.~J. Mor{\'e}}, {\em The {L}evenberg-{M}arquardt algorithm:
+  implementation and theory}, in Numerical Analysis, vol.~630 of Lecture Notes
+  in Mathematics, Springer, 1978, pp.~105--116.
+
+\bibitem{MorlighemRignotSeroussiEtAl10}
+{\sc M.~Morlighem, E.~Rignot, H.~Seroussi, E.~Larour, H.~Ben~Dhia, and
+  D.~Aubry}, {\em Spatial patterns of basal drag inferred using control methods
+  from a full-{Stokes} and simpler models for {Pine Island Glacier}, {West
+  Antarctica}}, Geophysical Research Letters, 37 (2010), p.~L14502.
+
+\bibitem{MorlighemSeroussiLarourEtAl13}
+{\sc M.~Morlighem, H.~Seroussi, E.~Larour, and E.~Rignot}, {\em Inversion of
+  basal friction in {Antarctica} using exact and incomplete adjoints of a
+  higher-order model}, Journal of Geophysical Research: Earth Surface, 118
+  (2013), pp.~1746--1753.
+
+\bibitem{NocedalWright06}
+{\sc J.~Nocedal and S.~J. Wright}, {\em Numerical Optimization}, Springer, New
+  York, 2~ed., 2006.
+
+\bibitem{Paterson94}
+{\sc W.~S.~B. Paterson}, {\em The Physics of Glaciers}, Butterworth-Heinemann,
+  3~ed., 1994.
+
+\bibitem{PatersonBudd82}
+{\sc W.~S.~B. Paterson and W.~F. Budd}, {\em Flow parameters for ice sheet
+  modelling}, Cold Regions Science and Technology, 6 (1982), pp.~175--177.
+
+\bibitem{PetraMartinStadlerEtAl14}
+{\sc N.~Petra, J.~Martin, G.~Stadler, and O.~Ghattas}, {\em A computational
+  framework for infinite-dimensional {B}ayesian inverse problems, {P}art ii:
+  {S}tochastic {N}ewton {MCMC} with application to ice sheet flow inverse
+  problems}, SIAM Journal on Scientific Computing, 36 (2014), pp.~A1525--A1555.
+
+\bibitem{PetraSachs21}
+{\sc N.~Petra and E.~W. Sachs}, {\em Second order adjoints in optimization}, in
+  Numerical Analysis and Optimization, M.~Al-Baali, A.~Purnama, and
+  L.~Grandinetti, eds., vol.~354 of Springer Proceedings in Mathematics \&
+  Statistics, Springer, Cham, 2021, pp.~209--230.
+
+\bibitem{PetraZhuStadlerEtAl12}
+{\sc N.~Petra, H.~Zhu, G.~Stadler, T.~J.~R. Hughes, and O.~Ghattas}, {\em An
+  inexact {Gauss--Newton} method for inversion of basal sliding and rheology
+  parameters in a nonlinear {Stokes} ice sheet model}, Journal of Glaciology,
+  58 (2012), pp.~889--903.
+
+\bibitem{pinheiro1996unconstrained}
+{\sc J.~C. Pinheiro and D.~M. Bates}, {\em Unconstrained parametrizations for
+  variance-covariance matrices}, Statistics and computing, 6 (1996),
+  pp.~289--296.
+
+\bibitem{rignot2011ice}
+{\sc E.~Rignot, J.~Mouginot, and B.~Scheuchl}, {\em Ice flow of the {A}ntarctic
+  ice sheet}, Science, 333 (2011), pp.~1427--1430.
+
+\bibitem{Rignot_Mouginot_Scheuchl_2011}
+\leavevmode\vrule height 2pt depth -1.6pt width 23pt, {\em {MEaSURE}s
+  {InSAR}-based {A}ntarctica ice velocity map, version 1}, 2011.
+
+\bibitem{Schoof05}
+{\sc C.~Schoof}, {\em The effect of cavitation on glacier sliding}, Proceedings
+  of the Royal Society A: Mathematical, Physical and Engineering Sciences, 461
+  (2005), pp.~609--627.
+
+\bibitem{shewchuk1996triangle}
+{\sc J.~R. Shewchuk}, {\em Triangle: {E}ngineering a {2D} quality mesh
+  generator and {D}elaunay triangulator}, in Workshop on applied computational
+  geometry, Springer, 1996, pp.~203--222.
+
+\bibitem{SpantiniEtAl15}
+{\sc A.~Spantini, A.~Solonen, T.~Cui, J.~Martin, L.~Tenorio, and Y.~Marzouk},
+  {\em Optimal low-rank approximations of {B}ayesian linear inverse problems},
+  SIAM Journal on Scientific Computing, 37 (2015), pp.~A2451--A2487.
+
+\bibitem{stein-weiss}
+{\sc E.~M. Stein and G.~Weiss}, {\em Introduction to {F}ourier analysis on
+  {E}uclidean spaces}, vol.~1, Princeton university press, 1971.
+
+\bibitem{stone1974cross}
+{\sc M.~Stone}, {\em Cross-validatory choice and assessment of statistical
+  predictions}, Journal of the royal statistical society: Series B
+  (Methodological), 36 (1974), pp.~111--133.
+
+\bibitem{ToselliSchwab03}
+{\sc A.~Toselli and C.~Schwab}, {\em Mixed {hp}-finite element approximations
+  on geometric edge and boundary layer meshes in three dimensions}, Numerische
+  Mathematik, 94 (2003), pp.~771--801.
+
+\end{thebibliography}

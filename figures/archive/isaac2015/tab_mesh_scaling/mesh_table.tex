@@ -1,0 +1,55 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\begin{document}
+
+\section*{Skeleton: mesh-refinement scaling table (T5)}
+
+\textcolor{red}{\textbf{SKELETON -- NO DATA.} Mesh facts are real (from the \texttt{.p8c}
+files); every measured entry is a placeholder until R9.}
+
+\begin{table}[h]
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{l c c c c}
+        \toprule
+        mesh & albmap\_150 & albmap\_75 & albmap\_50 & albmap\_40 \\
+        \midrule
+        median element size [km] & 5.9 & 3.3 & 2.1 & 1.6 \\
+        elements & 40,585 & 99,984 & 198,371 & 294,277 \\
+        basal parameters & 171k & 409,545 & 837k & 1.24M \\
+        MPI ranks & 96 & 192 & 384 & 576 \\
+        \midrule
+        \multicolumn{5}{l}{$\mathrm{qc}_E$ after $N$ probes:} \\
+        $N = 10$  & --- & --- & --- & --- \\
+        $N = 25$  & --- & --- & --- & --- \\
+        $N = 50$  & --- & --- & --- & --- \\
+        $N = 100$ & --- & --- & --- & --- \\
+        decay exponent & --- & --- & --- & --- \\
+        fallback, $N = 100$ & --- & --- & --- & --- \\
+        \midrule
+        kept GLR rank ($|\lambda| \ge 1$) & --- & --- & --- & --- \\
+        $\kappa$, REG (GN) & --- & --- & --- & --- \\
+        $\kappa$, LGPSF100 (GN) & --- & --- & --- & --- \\
+        \midrule
+        \multicolumn{5}{l}{build wall at $N = 50$ [s]:} \\
+        probes & --- & --- & --- & --- \\
+        LG-PSF fits & --- & --- & --- & --- \\
+        GLR stage & --- & --- & --- & --- \\
+        fit wall per row [ms] & --- & --- & --- & --- \\
+        \bottomrule
+    \end{tabular}
+    \caption{(Antarctica) Mesh-refinement scaling of the LG-PSF fit at fixed domain, data,
+    prior and linearization point (the production MAP interpolated to each mesh).  Held-out
+    energy-ratio fit error $\mathrm{qc}_E$ after $N$ white-noise probes; fraction of rows
+    shipped as the a-priori model; the rank of the global low-rank stage at its cut; the
+    condition number of the Gauss--Newton Hessian preconditioned by regularization (REG) and
+    by the $N = 100$ LG-PSF preconditioner; and the wall clock of the $N = 50$ build by
+    component, with the rank count proportional to the mesh size so that the build rows are a
+    weak-scaling measurement.}
+    \label{tab:mesh_scaling}
+\end{table}
+
+\end{document}

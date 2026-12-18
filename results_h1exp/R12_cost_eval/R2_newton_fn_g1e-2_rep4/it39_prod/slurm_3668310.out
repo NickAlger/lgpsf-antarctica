@@ -1,0 +1,64 @@
+env check 2026-11-02T02:05:43Z on c476-041.stampede3.tacc.utexas.edu, job 3668310
+nodes: c476-[041,102-103],c477-031,c478-091,c479-082,c480-[112,114],c481-[003,042],c495-[033-034],c496-[082-083],c500-[101-104],c501-[003-004],c502-[033-034],c504-[091-092]
+binary: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve
+sha256: 00cf09290b1c4f9d5eeff33ef405f5f810de9a31cd435a80653b7616267aeffc
+sha256 libymir: b46a69089cfe61f3132b2bdc31581251ff8ce0df40a3aa9d5d2fc27adf150f0d  $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/src/.libs/libymir.so.0.0.0
+sha256 libmangll: 96ed8d440a7cdb65ed990a1239698184f8c0b0337108c4825d01306d82e6bce3  $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/mangll/src/.libs/libmangll.so.0.0.0
+sha256 libp4est: 331edcad1237578a3f982a18710332066b0cdf81d4f6f8ae835a029f97b83d78  $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/p4est/src/.libs/libp4est.so.0.0.0
+sha256 libsc: cd289c906708f4fdce80ecda37e9ca0283776931665df651e8f903a182d22cb8  $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/sc/src/.libs/libsc.so.0.0.0
+ldd attempts: 1
+suitesparse module: suitesparse/7.9.0
+modules from: chain
+MPI: 	libmpi.so.12 => /scratch/projects/compilers/intel23.1/mpi/2021.9.0/lib/release/libmpi.so.12 (0x0000149b73fbe000)
+ibrun: /usr/local/bin/ibrun; mpiexec.hydra: /scratch/projects/compilers/intel23.1/mpi/2021.9.0/bin/mpiexec.hydra
+not found by ldd: libymir.so.0 libmangll.so.0 libp4est.so.0 libsc.so.0 (the build tree's own are resolved by the libtool wrapper)
+unresolved: none
+libcholmod: 1
+  	libcholmod.so.5 => /home1/apps/gcc13/impi21/suitesparse/7.9.0/lib64/libcholmod.so.5 (0x0000149b710ba000)
+  	libsuitesparseconfig.so.7 => /home1/apps/gcc13/impi21/suitesparse/7.9.0/lib64/libsuitesparseconfig.so.7 (0x0000149b73cb1000)
+BLAS families: mkl
+  	libmkl_gf_lp64.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_gf_lp64.so.2 (0x0000149b72a00000)
+  	libmkl_scalapack_lp64.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_scalapack_lp64.so.2 (0x0000149b71a00000)
+  	libmkl_blacs_intelmpi_lp64.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_blacs_intelmpi_lp64.so.2 (0x0000149b73cfb000)
+  	libgslcblas.so.0 => /home1/apps/gcc13/gsl/2.8/lib/libgslcblas.so.0 (0x0000149b73cb9000)
+  	libmkl_intel_lp64.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_intel_lp64.so.2 (0x0000149b6fa00000)
+  	libmkl_sequential.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_sequential.so.2 (0x0000149b6e400000)
+  	libmkl_core.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_core.so.2 (0x0000149b6a200000)
+  	libmkl_gnu_thread.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_gnu_thread.so.2 (0x0000149b68200000)
+env check OK
+[LAUNCH] attempt 1 at 2026-11-02T02:06:20Z: ibrun ... (32 words)
+[LAUNCH] started on attempt 1, 180 s after the first
+[ymir] [COST-FULL] J 1.91585409187878804e+03 misfit 1.57145137333466187e+03 reg 3.44402718544126117e+02
+[ymir] Gradient norm: 1.565120e-04
+[ymir] [COST-FULL] J 1.91585409209634213e+03 misfit 1.57145137348546723e+03 reg 3.44402718610874899e+02
+[ymir] [COST-FULL] J 1.91585409210366379e+03 misfit 1.57145137352616348e+03 reg 3.44402718577500423e+02
+[ymir] [COST-FULL] J 1.91585409208403416e+03 misfit 1.57145137352322081e+03 reg 3.44402718560813298e+02
+[ymir] [COST-FULL] J 1.91585409206614349e+03 misfit 1.57145137351367384e+03 reg 3.44402718552469764e+02
+[ymir] [COST-FULL] J 1.91585409208844658e+03 misfit 1.57145137354014878e+03 reg 3.44402718548297855e+02
+[ymir] [COST-FULL] J 1.91585409213954154e+03 misfit 1.57145137359332966e+03 reg 3.44402718546211929e+02
+[ymir] [COST-FULL] J 1.91585409221805821e+03 misfit 1.57145137367288930e+03 reg 3.44402718545168966e+02
+[ymir] [COST-FULL] J 1.91585409227280843e+03 misfit 1.57145137372816089e+03 reg 3.44402718544647598e+02
+[ymir] [COST-FULL] J 1.91585409233624227e+03 misfit 1.57145137379185553e+03 reg 3.44402718544386744e+02
+[ymir] [COST-FULL] J 1.91585409233489872e+03 misfit 1.57145137379064226e+03 reg 3.44402718544256402e+02
+[ymir] [COST-FULL] J 1.91585409226148181e+03 misfit 1.57145137371729061e+03 reg 3.44402718544191259e+02
+[ymir] [COST-FULL] J 1.91585409215501227e+03 misfit 1.57145137361085358e+03 reg 3.44402718544158688e+02
+[ymir] [COST-FULL] J 1.91585409214596098e+03 misfit 1.57145137360181866e+03 reg 3.44402718544142317e+02
+[ymir] [COST-FULL] J 1.91585409216466178e+03 misfit 1.57145137362052742e+03 reg 3.44402718544134245e+02
+[ymir] [COST-FULL] J 1.91585409187879213e+03 misfit 1.57145137333466187e+03 reg 3.44402718544130209e+02
+[ymir] [COST-FULL] J 1.91585409187878986e+03 misfit 1.57145137333466187e+03 reg 3.44402718544128106e+02
+[ymir] [COST-FULL] J 1.91585409187878895e+03 misfit 1.57145137333466187e+03 reg 3.44402718544127083e+02
+[ymir] [COST-FULL] J 1.91585409187878849e+03 misfit 1.57145137333466187e+03 reg 3.44402718544126571e+02
+[ymir] [COST-FULL] J 1.91585409187878827e+03 misfit 1.57145137333466187e+03 reg 3.44402718544126344e+02
+[ymir] [COST-FULL] J 1.91585409187878804e+03 misfit 1.57145137333466187e+03 reg 3.44402718544126117e+02
+[ymir] [COST-FULL] J 1.91585409187878804e+03 misfit 1.57145137333466187e+03 reg 3.44402718544126117e+02
+[ymir] [COST-FULL] J 1.91585409187878804e+03 misfit 1.57145137333466187e+03 reg 3.44402718544126117e+02
+[ymir] [COST-FULL] J 1.91585409187878804e+03 misfit 1.57145137333466187e+03 reg 3.44402718544126060e+02
+[ymir] [COST-FULL] J 1.91585409187878804e+03 misfit 1.57145137333466187e+03 reg 3.44402718544126117e+02
+[ymir] [COST-FULL] J 1.91585409187878804e+03 misfit 1.57145137333466187e+03 reg 3.44402718544126117e+02
+[ymir] [COST-FULL] J 1.91585409187878804e+03 misfit 1.57145137333466187e+03 reg 3.44402718544126060e+02
+[ymir] [COST-FULL] J 1.91585409187878804e+03 misfit 1.57145137333466187e+03 reg 3.44402718544126117e+02
+[ymir] [COST-FULL] J 1.91585409187878804e+03 misfit 1.57145137333466187e+03 reg 3.44402718544126117e+02
+[ymir] [COST-FULL] J 1.91585409187878804e+03 misfit 1.57145137333466187e+03 reg 3.44402718544126117e+02
+[ymir] [COST-FULL] J 1.91585409187878804e+03 misfit 1.57145137333466187e+03 reg 3.44402718544126117e+02
+[ymir] Gradient norm: 1.565120e-04
+[CONFIG] OK: [ymir] [CONFIG] beta-type=2 use-bilaplacian=0 reg-alpha=1.000000e-02 stiff-mass=2.000000e-07 basal-heat-flux-scale=1.000000e-03 netcdf-fill-missing=1 pencil-prec=0 pencil-zsolve=1 full-hessian=0 glr-adapt=0 glr-rho=0.700 glr-ell-max=30000 glr-ell0=4000 glr-growth=2.00 glr-balance=0 glr-matvec-block=0 glr-matvec-tile=256 glrd-grid2d=-1 apriori-coef=4 apriori-calib=1 apriori-ratio=1.67 apriori-fallback=recipe pencil-tau-window=0 pencil-wedge-ellmax=2 pencil-frame-floor=0 pencil-frame-ceiling=0 pencil-tau-assemble=0 pencil-coarsen-above=3000 pencil-coarsen-eps=0.1 pencil-k-step=0 pencil-ladder-per-guess=0 pencil-apriori-mean=0 pencil-reject-inadmissible=0 pencil-ladder-table=0 pencil-ladder-patience=0 pencil-qc-fail=1 glr-fixed-ladder=1 pencil-chol-shared=2 armijo-alpha0=1 glr-extend-deflate=0 glr-eigsolver=2 outer-cg=1 outer-cg-norm=1 rebuild-rule=1 rebuild-clock=0 reg-solve=1 pencil-own-col-repair=10000

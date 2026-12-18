@@ -1,0 +1,41 @@
+env check 2026-10-27T20:28:19Z on c476-022.stampede3.tacc.utexas.edu, job 3644040
+nodes: c476-022,c479-[072-073],c489-[003-004,104,111],c491-[113-114],c492-[012-013],c495-[011-012],c497-[081,084],c498-004,c499-[034,041],c501-023,c502-[012-013,022],c506-[111-112]
+binary: $WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve
+sha256: 9b22befd0ac9b243165259584adee86dad4b4abf810275ec86c498c5171635e3
+sha256 libymir: 6246f271c3ae937d4299479149c5cfe04abf90d2a4ea2e8165b30b7c7558858d  $WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/src/.libs/libymir.so.0.0.0
+sha256 libmangll: 809b314d7ffeee35b7d521d6a9a2a00bbbe3e24ef3b9fdc7e9095153dd7100b5  $WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/mangll/src/.libs/libmangll.so.0.0.0
+sha256 libp4est: df1d8676223fcfb2f0a45d17ecedb1ac6fa39168bf0227930add250aa2b0701a  $WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/p4est/src/.libs/libp4est.so.0.0.0
+sha256 libsc: 461762a36cbf0dd56111296a4e4b8e56c17d3eec5c0f1824a851f0f8bf1ab64b  $WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/sc/src/.libs/libsc.so.0.0.0
+ldd attempts: 1
+suitesparse module: suitesparse/7.9.0
+modules from: chain
+MPI: 	libmpi.so.12 => /scratch/projects/compilers/intel23.1/mpi/2021.9.0/lib/release/libmpi.so.12 (0x000014be2543a000)
+ibrun: /usr/local/bin/ibrun; mpiexec.hydra: /scratch/projects/compilers/intel23.1/mpi/2021.9.0/bin/mpiexec.hydra
+not found by ldd: libymir.so.0 libmangll.so.0 libp4est.so.0 libsc.so.0 (the build tree's own are resolved by the libtool wrapper)
+unresolved: none
+libcholmod: 1
+  	libcholmod.so.5 => /home1/apps/gcc13/impi21/suitesparse/7.9.0/lib64/libcholmod.so.5 (0x000014be226ba000)
+  	libsuitesparseconfig.so.7 => /home1/apps/gcc13/impi21/suitesparse/7.9.0/lib64/libsuitesparseconfig.so.7 (0x000014be251fb000)
+BLAS families: mkl
+  	libmkl_gf_lp64.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_gf_lp64.so.2 (0x000014be24000000)
+  	libmkl_scalapack_lp64.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_scalapack_lp64.so.2 (0x000014be23000000)
+  	libmkl_blacs_intelmpi_lp64.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_blacs_intelmpi_lp64.so.2 (0x000014be23f74000)
+  	libgslcblas.so.0 => /home1/apps/gcc13/gsl/2.8/lib/libgslcblas.so.0 (0x000014be23f32000)
+  	libmkl_intel_lp64.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_intel_lp64.so.2 (0x000014be21000000)
+  	libmkl_sequential.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_sequential.so.2 (0x000014be1fa00000)
+  	libmkl_core.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_core.so.2 (0x000014be1b800000)
+  	libmkl_gnu_thread.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_gnu_thread.so.2 (0x000014be19800000)
+env check OK
+[SPEC-RITZ] k=100 end=top i=3 theta=2.2297378661e+03 bound=6.020e-16 rho=7.738067e+00 cos=3.265142e-01
+[SPEC-RITZ] k=100 end=top i=4 theta=1.9552042563e+03 bound=3.149e-16 rho=1.043679e+01 cos=2.650056e-01
+[SPEC-CERT] end=top i=0 rq=1.5986526946e+04 res=2.730e+00 theta=1.5983694744e+04 rho=1.481719e+00 cos=9.040296e-01
+[SPEC-CERT-RULE] end=top i=0 res=2.730e+00 rule=1.599e+02 within
+[SPEC-CERT] end=top i=1 rq=4.6837983268e+03 res=1.825e+00 theta=4.6832672656e+03 rho=1.922363e+00 cos=8.175477e-01
+[SPEC-CERT-RULE] end=top i=1 res=1.825e+00 rule=4.683e+01 within
+[SPEC-DC] rq1=1.0539610282e+04 (1'H1 / 1'Hr1; a lower bound on lambda_max; top rq 1.5986526946e+04)
+[SPEC-KAPPA] kappa0=1.598653e+04 kappa1=4.683798e+03 label0="lambda_max/1 (REG: lambda_min taken as 1; a lower bound on kappa)" label1="lambda_2/1 (the constant/top outlier removed; lambda_min taken as 1)"
+[SPEC-ORTH] k=100 orth_drift=3.782e-16
+[SPEC-LANCZOS] done k=100 stopped=1 inc_rtol_lanczos=1.000e-04 inc_rtol_tight=1.000e-11
+[SPEC-SOLVES] failed=0 total=206 max_its=339 max_relres=0.000e+00
+[SPEC] done
+[CONFIG] OK: [ymir] [CONFIG] beta-type=2 use-bilaplacian=0 reg-alpha=1.000000e+00 stiff-mass=2.000000e-07 basal-heat-flux-scale=1.000000e-03 netcdf-fill-missing=1 pencil-prec=0 pencil-zsolve=1 full-hessian=0 glr-adapt=0 glr-rho=0.700 glr-ell-max=30000 glr-ell0=4000 glr-growth=2.00 glr-balance=0 glr-matvec-block=0 glr-matvec-tile=256 glrd-grid2d=-1 apriori-coef=4 apriori-calib=1 apriori-ratio=1.67 apriori-fallback=recipe pencil-tau-window=0 pencil-wedge-ellmax=2 pencil-frame-floor=0 pencil-frame-ceiling=0 pencil-tau-assemble=0 pencil-coarsen-above=3000 pencil-coarsen-eps=0.1 pencil-k-step=0 pencil-ladder-per-guess=0 pencil-apriori-mean=0 pencil-reject-inadmissible=0 pencil-ladder-table=0 pencil-ladder-patience=0 pencil-qc-fail=1 glr-fixed-ladder=1 pencil-chol-shared=2 armijo-alpha0=1 glr-extend-deflate=0 glr-eigsolver=2 outer-cg=1 outer-cg-norm=1 rebuild-rule=1 rebuild-clock=0 reg-solve=1

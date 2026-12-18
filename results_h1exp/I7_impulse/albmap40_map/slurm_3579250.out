@@ -1,0 +1,13 @@
+env check 2026-10-10T15:59:18Z on c481-033.stampede3.tacc.utexas.edu, job 3579250
+nodes: c481-033,c482-[003,012,044,071,113],c483-[031-032,081],c484-[073,102,114],c485-[001-002],c490-[044,071,101-102],c491-[071-072],c498-[072-074,081]
+binary: $WORK/ymir-uqice-G/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve
+sha256: 579fb08fcd2fe4114e967a7f212fdf3b1cd21a4ff33707a337e7e8144a325eed
+suitesparse module: suitesparse/7.9.0
+modules from: chain
+MPI: 
+ibrun: /usr/local/bin/ibrun; mpiexec.hydra: /scratch/projects/compilers/intel23.1/mpi/2021.9.0/bin/mpiexec.hydra
+not found by ldd: (the build tree's own are resolved by the libtool wrapper)
+unresolved: none
+libcholmod: 0
+BLAS families: 
+ENV CHECK FAILED: 0 libcholmod (want exactly 1)

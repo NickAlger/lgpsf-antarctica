@@ -1,0 +1,383 @@
+TACC:  Starting up job 3668304 
+TACC:  Starting parallel tasks... 
+[libsc] This is libsc 2.3.3
+[libsc] CPP                      
+[libsc] CPPFLAGS                 
+[libsc] CC                       mpicc
+[libsc] CFLAGS                   -g -O2 -Wall -I/home1/apps/gcc13/gsl/2.8/include
+[libsc] LDFLAGS                  
+[libsc] LIBS                      -L/opt/intel/oneapi/mkl/2024.0/lib -Wl,--start-group -lmkl_intel_lp64 -lmkl_sequential -lmkl_core -Wl,--end-group -lpthread -llua -lz -lm   
+[p4est] This is p4est 2.3.3
+[p4est] CPP                      
+[p4est] CPPFLAGS                 
+[p4est] CC                       mpicc
+[p4est] CFLAGS                   -g -O2 -Wall -I/home1/apps/gcc13/gsl/2.8/include
+[p4est] LDFLAGS                  
+[p4est] LIBS                      -L/opt/intel/oneapi/mkl/2024.0/lib -Wl,--start-group -lmkl_intel_lp64 -lmkl_sequential -lmkl_core -Wl,--end-group -lpthread -llua -lz -lm   
+[mangll] This is mangll UNKNOWN
+[mangll] Compiler ID: Generic
+[mangll] CC                       mpicc
+[mangll] CFLAGS                   -g -O2 -Wall -I/home1/apps/gcc13/gsl/2.8/include
+[mangll] CPP                      
+[mangll] CPPFLAGS                 
+[mangll] F77                      mpif77
+[mangll] FFLAGS                   -g -O2
+[mangll] LDFLAGS                  
+[mangll] BLAS_LIBS                -L/opt/intel/oneapi/mkl/2024.0/lib -Wl,--start-group -lmkl_intel_lp64 -lmkl_sequential -lmkl_core -Wl,--end-group -lpthread
+[mangll] LAPACK_LIBS              
+[mangll] LIBS                     -lm  -L/opt/intel/oneapi/mkl/2024.0/lib -Wl,--start-group -lmkl_intel_lp64 -lmkl_sequential -lmkl_core -Wl,--end-group -lpthread -llua -lz -lm   
+[mangll] FLIBS                     -L/opt/apps/gcc/13.2.0/lib/gcc/x86_64-pc-linux-gnu/13.2.0 -L/opt/apps/gcc/13.2.0/lib/gcc/x86_64-pc-linux-gnu/13.2.0/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/opt/intel/oneapi/mkl/2024.0/lib -L/scratch/projects/compilers/intel23.1/ccl/2021.9.0/lib -L/scratch/projects/compilers/intel23.1/mpi/2021.9.0/lib -L/scratch/projects/compilers/intel23.1/mpi/2021.9.0/lib/release -L/opt/apps/gcc/13.2.0/lib/gcc/x86_64-pc-linux-gnu/13.2.0/../../../../x86_64-pc-linux-gnu/lib -L/opt/apps/gcc/13.2.0/lib/gcc/x86_64-pc-linux-gnu/13.2.0/../../.. -lgfortran -lm -lquadmath
+[ymir] This is ymir UNKNOWN.
+[ymir] CC                       mpicc
+[ymir] C_VERSION                
+[ymir] CFLAGS                   -g -O2 -Wall -I/home1/apps/gcc13/gsl/2.8/include
+[ymir] CPP                      
+[ymir] CPPFLAGS                 
+[ymir] LDFLAGS                  
+[ymir] LIBS                     -lm  -L/opt/intel/oneapi/mkl/2024.0/lib -Wl,--start-group -lmkl_intel_lp64 -lmkl_sequential -lmkl_core -Wl,--end-group -lpthread -llua -lz -lm   
+[ymir] [INVOCATION] mpirun -n 1152 $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve -o $WORK/lgpsf-antarctica/results_h1exp/common/ini/antarctica_options_real_h1exp_albmap75_tacc.ini --reg-alpha 1e-2 --PETSc:file $WORK/lgpsf-antarctica/results_h1exp/common/ini/petsc.neumann_opt_local_tightface_cg --connfile $WORK/ymir-uqice-tagM/example/antarctica/meshes/ymir_albmap_40_noshelves.p8c --lbfgs 0 --full-hessian 0 --load-beta $WORK/lgpsf-antarctica/results_h1exp/R2_newton_fn/g1e-2/rep4/beta/beta.petsc.it36 --optim-maxiter 1 --cg-maxiter 1 --strategy 0 --sfn 0 --full-hessian 0 --pencil-prec 0 --pencil-engine 0
+[ymir] [INVOCATION] build: lgpsf=on (lgpsf-hessian 0.1.0) scalapack=on petsc=on
+[ymir] [FORCING] product: form=path default ratio=path default p=path default c=path default safeguard=path default
+[ymir] [CONFIG] beta-type=2 use-bilaplacian=0 reg-alpha=1.000000e-02 stiff-mass=2.000000e-07 basal-heat-flux-scale=1.000000e-03 netcdf-fill-missing=1 pencil-prec=0 pencil-zsolve=1 full-hessian=0 glr-adapt=0 glr-rho=0.700 glr-ell-max=30000 glr-ell0=4000 glr-growth=2.00 glr-balance=0 glr-matvec-block=0 glr-matvec-tile=256 glrd-grid2d=-1 apriori-coef=4 apriori-calib=1 apriori-ratio=1.67 apriori-fallback=recipe pencil-tau-window=0 pencil-wedge-ellmax=2 pencil-frame-floor=0 pencil-frame-ceiling=0 pencil-tau-assemble=0 pencil-coarsen-above=3000 pencil-coarsen-eps=0.1 pencil-k-step=0 pencil-ladder-per-guess=0 pencil-apriori-mean=0 pencil-reject-inadmissible=0 pencil-ladder-table=0 pencil-ladder-patience=0 pencil-qc-fail=1 glr-fixed-ladder=1 pencil-chol-shared=2 armijo-alpha0=1 glr-extend-deflate=0 glr-eigsolver=2 outer-cg=1 outer-cg-norm=1 rebuild-rule=1 rebuild-clock=0 reg-solve=1 pencil-own-col-repair=10000
+[ymir] [FILL] usrfe1: total 0, grounded 0
+[ymir] [FILL] thke1: total 0, grounded 0
+[p4est] Into p8est_new with min quadrants 0 level 0 uniform 1
+[p4est]  New p8est with 294277 trees on 1152 processors
+[p4est] Done p8est_new with 294277 total quadrants
+[p4est] Into p8est_refine with 294277 total quadrants, allowed level 29
+[p4est] Done p8est_refine with 294277 total quadrants
+[p4est] Into p8est_balance CORNER with 294277 total quadrants
+[p4est] Done p8est_balance with 294277 total quadrants
+[p4est] Into p8est_partition with 294277 total quadrants
+[p4est] Done p8est_partition shipped 0 quadrants 0%
+[p4est] Into p8est_ghost_new CORNER
+[p4est] Done p8est_ghost_new
+[mangll] Into mangll_p8est_cnodes_new ghost 1
+[p4est] Into p8est_lnodes_new, degree 2
+[p4est] Done p8est_lnodes_new with 3571209 global nodes
+[mangll] Done mangll_p8est_cnodes_new
+[mangll] Into mangll_p8est_mesh_new_full ghost 1
+[mangll] Done mangll_p8est_mesh_new_full
+[ymir] Into ymir_mesh_new
+[ymir] Constructing face mesh 0
+[ymir] sharing VCntoCna begin
+[ymir] sharing VCntoCna end
+[ymir] Count allgather start
+[ymir] Face mesh 0: 294277 faces, 1190403 nodes
+[ymir] shareall destroyed
+[ymir] VCntoCn destroyed
+[ymir] VCntoP destroyed
+[ymir] CntoG set
+[ymir] share CntoGa start
+[ymir] share CntoGa end
+[ymir] face sharers start
+[ymir] Constructing face mesh 1
+[ymir] sharing VCntoCna begin
+[ymir] sharing VCntoCna end
+[ymir] Count allgather start
+[ymir] Face mesh 1: 0 faces, 0 nodes
+[ymir] shareall destroyed
+[ymir] VCntoCn destroyed
+[ymir] VCntoP destroyed
+[ymir] CntoG set
+[ymir] share CntoGa start
+[ymir] share CntoGa end
+[ymir] face sharers start
+[ymir] Constructing face mesh 2
+[ymir] sharing VCntoCna begin
+[ymir] sharing VCntoCna end
+[ymir] Count allgather start
+[ymir] Face mesh 2: 294277 faces, 1190403 nodes
+[ymir] shareall destroyed
+[ymir] VCntoCn destroyed
+[ymir] VCntoP destroyed
+[ymir] CntoG set
+[ymir] share CntoGa start
+[ymir] share CntoGa end
+[ymir] face sharers start
+[ymir] Constructing face mesh 3
+[ymir] sharing VCntoCna begin
+[ymir] sharing VCntoCna end
+[ymir] Count allgather start
+[ymir] Face mesh 3: 11034 faces, 70722 nodes
+[ymir] shareall destroyed
+[ymir] VCntoCn destroyed
+[ymir] VCntoP destroyed
+[ymir] CntoG set
+[ymir] share CntoGa start
+[ymir] share CntoGa end
+[ymir] face sharers start
+[ymir] Constructing face mesh 4
+[ymir] sharing VCntoCna begin
+[ymir] sharing VCntoCna end
+[ymir] Count allgather start
+[ymir] Face mesh 4: 2260 faces, 18078 nodes
+[ymir] shareall destroyed
+[ymir] VCntoCn destroyed
+[ymir] VCntoP destroyed
+[ymir] CntoG set
+[ymir] share CntoGa start
+[ymir] share CntoGa end
+[ymir] face sharers start
+[ymir] [FILL] temp: total 0, grounded 0
+[ymir] [FILL] accr: total 613861, grounded 24
+[ymir] [FILL] ghffm: total 613861, grounded 24
+[ymir] [FILL] balvelmag: total 0, grounded 0
+[ymir] [TIME] setup: mesh and fields built: t=82.3 s
+[ymir] Creating dirichlet conditions.
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] [TIME] setup: dirichlet + forward problem set up: t=82.3 s
+[ymir] Solving the state problem.
+[ymir] [TIME] truth-beta state solve done: t=82.3 s
+[ymir] Just before optimization step
+[ymir] Creating observations from the state solution.
+[ymir] Observations created
+[ymir] [TIME] observations created: t=82.4 s
+[ymir] Setting initial beta for optimization.
+[ymir] [OBS-MASK] 45568 surface nodes (incl. shared) slower than 5.000e-04 km/a dropped from the misfit
+[ymir] Apply Tikhonov regularization.
+[ymir] [TIME] optimization start: t=82.5 s
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-02) * 3.471313e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 1.997598e+03, res0 = 1.997598e+03
+[ymir] u: max 0 km / a
+[ymir] visc: max 3.12831e+15 Pa s, min 4.47123e+14 Pa s
+[ymir] true_rtol 3.652903e-02
+[ymir] norm ratio 1.000000e+00
+[ymir] alpha 1.000000e+00 resnew 4.973686e+02 resprev 1.997598e+03
+[ymir] iter 1, res = 4.973686e+02, res0 = 1.997598e+03
+[ymir] u: max 1.22675 km / a
+[ymir] visc: max 3.12792e+15 Pa s, min 2.83756e+13 Pa s
+[ymir] true_rtol 4.044164e-02
+[ymir] norm ratio 2.574752e+00
+[ymir] alpha 1.000000e+00 resnew 1.089613e+02 resprev 4.973686e+02
+[ymir] iter 2, res = 1.089613e+02, res0 = 1.997598e+03
+[ymir] u: max 2.64929 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 1.18165e+13 Pa s
+[ymir] true_rtol 6.065129e-02
+[ymir] norm ratio 4.516693e+00
+[ymir] alpha 1.000000e+00 resnew 2.067075e+01 resprev 1.089613e+02
+[ymir] iter 3, res = 2.067075e+01, res0 = 1.997598e+03
+[ymir] u: max 3.38354 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 7.64986e+12 Pa s
+[ymir] true_rtol 7.261941e-02
+[ymir] norm ratio 8.314661e+00
+[ymir] alpha 1.000000e+00 resnew 3.525358e+00 resprev 2.067075e+01
+[ymir] iter 4, res = 3.525358e+00, res0 = 1.997598e+03
+[ymir] u: max 3.45848 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 5.28491e+12 Pa s
+[ymir] true_rtol 6.905826e-02
+[ymir] norm ratio 2.135512e+01
+[ymir] alpha 1.000000e+00 resnew 1.015273e+00 resprev 3.525358e+00
+[ymir] iter 5, res = 1.015273e+00, res0 = 1.997598e+03
+[ymir] u: max 3.45408 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.92017e+12 Pa s
+[ymir] true_rtol 9.361345e-02
+[ymir] norm ratio 8.689301e+01
+[ymir] alpha 1.000000e+00 resnew 5.109390e-01 resprev 1.015273e+00
+[ymir] iter 6, res = 5.109390e-01, res0 = 1.997598e+03
+[ymir] u: max 3.45483 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90488e+12 Pa s
+[ymir] true_rtol 2.219896e-01
+[ymir] norm ratio 9.483205e+02
+[ymir] alpha 1.000000e+00 resnew 4.348979e-01 resprev 5.109390e-01
+[ymir] iter 7, res = 4.348979e-01, res0 = 1.997598e+03
+[ymir] u: max 3.45477 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90499e+12 Pa s
+[ymir] true_rtol 2.364314e-01
+[ymir] norm ratio 8.225957e+02
+[ymir] alpha 1.000000e+00 resnew 3.674205e-01 resprev 4.348979e-01
+[ymir] iter 8, res = 3.674205e-01, res0 = 1.997598e+03
+[ymir] u: max 3.45473 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] true_rtol 2.621989e-01
+[ymir] norm ratio 8.504984e+02
+[ymir] alpha 1.000000e+00 resnew 4.972679e-01 resprev 3.674205e-01
+[ymir] alpha 5.000000e-01 resnew 1.106254e-01 resprev 3.674205e-01
+[ymir] iter 9, res = 1.106254e-01, res0 = 1.997598e+03
+[ymir] u: max 3.45472 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] true_rtol 6.345983e-02
+[ymir] norm ratio 4.083092e+01
+[ymir] alpha 1.000000e+00 resnew 1.498612e-02 resprev 1.106254e-01
+[ymir] iter 10, res = 1.498612e-02, res0 = 1.997598e+03
+[ymir] u: max 3.45463 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] true_rtol 1.680976e-02
+[ymir] norm ratio 6.920608e+01
+[ymir] alpha 1.000000e+00 resnew 2.071417e-03 resprev 1.498612e-02
+[ymir] iter 11, res = 2.071417e-03, res0 = 1.997598e+03
+[ymir] u: max 3.45464 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] true_rtol 1.507918e-02
+[ymir] norm ratio 9.972098e+02
+[ymir] alpha 1.000000e+00 resnew 3.190217e-05 resprev 2.071417e-03
+[ymir] iter 12, res = 3.190217e-05, res0 = 1.997598e+03
+[ymir] u: max 3.45464 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] true_rtol 3.830508e-03
+[ymir] norm ratio 1.064951e+04
+[ymir] alpha 1.000000e+00 resnew 1.457199e-07 resprev 3.190217e-05
+[ymir] iter 13, res = 1.457199e-07, res0 = 1.997598e+03
+[ymir] u: max 3.45464 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  1.997598e+03  3.652903e-02  4
+[ymir]   1  4.973686e+02  4.044164e-02  6
+[ymir]   2  1.089613e+02  6.065129e-02  8
+[ymir]   3  2.067075e+01  7.261941e-02  11
+[ymir]   4  3.525358e+00  6.905826e-02  15
+[ymir]   5  1.015273e+00  9.361345e-02  11
+[ymir]   6  5.109390e-01  2.219896e-01  2
+[ymir]   7  4.348979e-01  2.364314e-01  2
+[ymir]   8  3.674205e-01  2.621989e-01  2
+[ymir]   9  1.106254e-01  6.345983e-02  26
+[ymir]  10  1.498612e-02  1.680976e-02  63
+[ymir]  11  2.071417e-03  1.507918e-02  49
+[ymir]  12  3.190217e-05  3.830508e-03  120
+[ymir]  13  1.457199e-07
+[ymir] misfit component of cost: 1.571593e+03 km^2 (avg. 1.284640e-04)
+[ymir] cost functional: 1.915871e+03 (misfit 1.571593e+03, regul. 3.442783e+02)
+[ymir] [COST-FULL] J 1.91587125995379893e+03 misfit 1.57159298951930259e+03 reg 3.44278270434496221e+02
+[ymir] Optimization cost functional 1.915871e+03
+[ymir] Computing the optimization gradient.
+[ymir] Into ismip_solve_adjoint
+[ymir] Adjoint solve: tol = 1.000000e-10 (relative to ||b||), reszeroguess = 2.695167e+02, res0 (warm start) = 2.695167e+02
+[ymir] Adjoint equation solve: 296 iterations taken
+[ymir] Gradient norm: 1.133155e-02
+[ymir] [TIME] iter 0 start: t=228.2 s
+[ymir] [MEM] iter 0 start: anon GB max 0.78 (rank 576) mean 0.68 | node max 32.7 GB (holds rank 480) | shmem max 0.14 GB/rank | hwm max 0.94 GB/rank
+[ymir] Forcing gradient norm reference 1.133155e-02
+[ymir] Optimization iter 0, rtol 5.000000e-01
+[ymir] in ismip_cg_gauss_newton_hessian 
+  0 KSP Residual norm 1.133155163797e-02 % max 1.000000000000e+00 min 1.000000000000e+00 max/min 1.000000000000e+00 | rel M^-1 1 l2 1 (|b| M^-1 1.133155e-02 l2 4.926983e-02)
+[ymir] [REG-CHOL] REG preconditioning by the exact CHOLMOD factor (--reg-solve 1)
+[ymir] [SPEC-REG] P^-1 = Hr^-1 by the Cholesky prior (exact)
+[LGH-PRIOR-CHOL] mode A_IS_R (Z = P^T L P)  n 1190403  nnz(tril A) 10038654  nnz(L) 46921481 (39.4 per row)  supernodes 129618  ordering AMD  LL^T yes
+[LGH-PRIOR-CHOL] factor 586.1 MB x 2 copies per node (shared over 24 ranks each, sockets from the cpu topology; 12.6 MB per rank besides)  CHOLMOD peak 1014.1 MB on the leaders (incl. the gathered A)  gather 0.976 s  analyse 2.450 s  factor 3.674 s  (max over ranks)  symmetry probe 3.0e-19
+[ymir] [LGH-PRIOR] R-consistency rel diff = 3.091e-16 (max of 3 random v; R_lib = Z M'^-1 Z^T vs Laplacian J_reg, weight 1.000000e-02)
+[ymir] [LGH-PRIOR] delta_eff = 2.000000e-07 (1^T A 1 = 2.445544e+00, 1^T M_L 1 = 1.222772e+07)
+[ymir] done with the incremental state solve: krylov_count = 338 
+[ymir] done with the incremental adjoint: krylov_count = 315 
+  1 KSP Residual norm 1.138740679830e-02 % max 9.322870044117e+05 min 9.322870044117e+05 max/min 1.000000000000e+00 | rel M^-1 1.0049e+00 l2 1.0063e+00 | p'Hp 4.0484e+07 alpha 1.0726e-06
+[ymir] [CG] own CG (stopping norm M^-1, rtol 5.000e-01): DIVERGED_ITS after 1 its, 1 steps taken; rel residual M^-1 1.0049e+00 l2 1.0063e+00; 
+[ymir] [KSP] opt solve: reason DIVERGED_ITS (-3) its 1 kappa_est 1.000e+00 lam_max_est 9.323e+05
+[ymir] [STRAT] cg budget: solve DIVERGED at 1 its (below kmin 8, so the rate was never judged) -> (re)build next iteration
+[ymir] [STRAT] cg budget: 1 its, 0.00 decades -> inf its/decade (budget 0, kmin 8, threshold )
+[ymir] [STRAT] cg budget: threshold was 0.0 (fresh-pencil rate 0.0 x 2.0)
+[ymir] [TIME] iter 0 Hessian solve: dt=175.8 s (1 outer its): t=404.1 s
+[ymir] search/descent inner product 4.657783e-05
+[ymir] basal friction: max 4.10815e+09 (Pa / (km / a)) 
+[ymir] basal friction: min 35.0157 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-02) * 3.471313e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 6.977467e-02, res0 = 1.997598e+03
+[ymir] u: max 3.45464 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] true_rtol 3.953258e-02
+[ymir] norm ratio 4.644979e+04
+[ymir] alpha 1.000000e+00 resnew 2.758356e-03 resprev 6.977467e-02
+[ymir] iter 1, res = 2.758356e-03, res0 = 1.997598e+03
+[ymir] u: max 3.45473 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] true_rtol 2.740051e-03
+[ymir] norm ratio 1.243784e+05
+[ymir] alpha 1.000000e+00 resnew 7.558094e-06 resprev 2.758356e-03
+[ymir] iter 2, res = 7.558094e-06, res0 = 1.997598e+03
+[ymir] u: max 3.45477 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] true_rtol 6.500790e-03
+[ymir] norm ratio 2.987591e+06
+[ymir] alpha 1.000000e+00 resnew 4.913386e-08 resprev 7.558094e-06
+[ymir] iter 3, res = 4.913386e-08, res0 = 1.997598e+03
+[ymir] u: max 3.45477 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  6.977467e-02  3.953258e-02  3
+[ymir]   1  2.758356e-03  2.740051e-03  32
+[ymir]   2  7.558094e-06  6.500790e-03  55
+[ymir]   3  4.913386e-08
+[ymir] misfit component of cost: 1.571593e+03 km^2 (avg. 1.284640e-04)
+[ymir] cost functional: 1.915871e+03 (misfit 1.571593e+03, regul. 3.442783e+02)
+[ymir] [COST-FULL] J 1.91587123698397500e+03 misfit 1.57159296336698094e+03 reg 3.44278273616994113e+02
+[ymir] line search: alpha 1.000000 old cost 1.915871e+03 new cost 1.915871e+03
+[ymir] Computing the optimization gradient.
+[ymir] Into ismip_solve_adjoint
+[ymir] Adjoint solve: tol = 1.000000e-10 (relative to ||b||), reszeroguess = 2.695169e+02, res0 (warm start) = 4.445201e-02
+[ymir] Adjoint equation solve: 100 iterations taken
+[ymir] New lsgrad = -0.000000 (-inf)
+[ymir] Optimization cost functional 1.915871e+03
+[ymir] [TIME] iter 0 line search + gradient: dt=144.5 s: t=548.6 s
+[ymir] [REG-INNER] iter 0: solves 0, its min/mean/max 0/0.0/0, not converged 0; cholesky solves 2 (0.823 s)
+[ymir] Gradient norm: 1.138836e-02
+[ymir] [TIME] iter 1 start: t=548.6 s
+[ymir] [MEM] iter 1 start: anon GB max 0.90 (rank 0) mean 0.71 | node max 35.1 GB (holds rank 624) | shmem max 0.70 GB/rank | hwm max 2.13 GB/rank
+[ymir] [NEWTON] status: MAXITER (the iteration cap) after 1 iterations (|g|/|g0| 1.005e+00, rtol 1.0e-03)
+[ymir]     |            CG            |     Line Search      |   Gradient   |      Norms                                     | Totals
+[ymir] --- | ------------------------ | -------------------- | ------------ | ---------------------------------------------- | -------------
+[ymir] it  | cg-rtol #cg inc-tol #kry | #ls sta-tol #pc #kry | adj-tol #kry | cost         misfit       reg          grad    | #pc #kry  #cg
+[ymir] --- | ------- --- ------- ---- | --- ------- --- ---- | ------- ---- | ------------ ------------ ------------ ------- | --- ----- ---
+[ymir]   0 |                          |   1 1.0E-10  14  319 | 1.0E-10  296 |                                                |  14   615
+[ymir]   1 | 5.0E-01   1 1.0E-11  653 |   1 1.0E-10   4   90 | 1.0E-10  100 | 1.915871E+03 1.571593E+03 3.442783E+02 1.1E-02 |   4   843   1
+[ymir] ---------------------------------------------------------------------- ---------------------------------------------- | -------------
+[ymir]                                                                                                                       |  18  1458   1
+[ymir] state dofs: 11007904
+[ymir] beta dofs: 1190403
+[ymir] Done optimizing
+[ymir] [INC-SOLVES run] incremental solves 2, not converged 0 (max its 0; worst reached rel_res 0.000e+00; run max its 338)
+[ymir] [REG-INNER run] regularization solves not converged 0
+[ymir] [TIME] optimization done: t=548.6 s
+WARNING! There are options you set that were not used!
+WARNING! could be spelling mistake, etc!
+There are 42 unused database options. They are:
+Option left: name:-bbt_ksp_type value: preonly source: file
+Option left: name:-bbt_mg_coarse_ksp_type value: preonly source: file
+Option left: name:-bbt_mg_coarse_pc_asm_overlap value: 0 source: file
+Option left: name:-bbt_mg_coarse_pc_type value: asm source: file
+Option left: name:-bbt_mg_coarse_sub_pc_type value: cholesky source: file
+Option left: name:-bbt_mg_levels_est_ksp_monitor_singular_value (no value) source: file
+Option left: name:-bbt_mg_levels_est_ksp_type value: gmres source: file
+Option left: name:-bbt_mg_levels_ksp_chebyshev_estimate_eigenvalues (no value) source: file
+Option left: name:-bbt_mg_levels_ksp_chebyshev_estimate_eigenvalues_random (no value) source: file
+Option left: name:-bbt_mg_levels_ksp_max_it value: 1 source: file
+Option left: name:-bbt_mg_levels_ksp_type value: chebyshev source: file
+Option left: name:-bbt_mg_levels_pc_asm_overlap value: 0 source: file
+Option left: name:-bbt_mg_levels_pc_type value: asm source: file
+Option left: name:-bbt_mg_levels_sub_pc_factor_levels value: 0 source: file
+Option left: name:-bbt_mg_levels_sub_pc_factor_shift_type value: positive_definite source: file
+Option left: name:-bbt_mg_levels_sub_pc_type value: icc source: file
+Option left: name:-bbt_pc_ml_maxCoarseSize value: 128 source: file
+Option left: name:-bbt_pc_ml_PrintLevel value: 0 source: file
+Option left: name:-bbt_pc_type value: ml source: file
+Option left: name:-schur_ksp_atol value: 0. source: file
+Option left: name:-schur_ksp_max_it value: 1 source: file
+Option left: name:-schur_ksp_rtol value: 2.3e-16 source: file
+Option left: name:-stiff_face_mg_coarse_ksp_type value: preonly source: file
+Option left: name:-stiff_face_mg_coarse_pc_type value: sor source: file
+Option left: name:-stiff_face_mg_levels_est_ksp_monitor_singular_value (no value) source: file
+Option left: name:-stiff_face_mg_levels_est_ksp_type value: cg source: file
+Option left: name:-stiff_face_mg_levels_ksp_chebyshev_estimate_eigenvalues (no value) source: file
+Option left: name:-stiff_face_mg_levels_ksp_max_it value: 1 source: file
+Option left: name:-stiff_face_mg_levels_ksp_type value: chebyshev source: file
+Option left: name:-stiff_face_mg_levels_pc_type value: sor source: file
+Option left: name:-stiff_face_pc_gamg_verbose value: 0 source: file
+Option left: name:-stiff_mg_levels_est_ksp_type value: gmres source: file
+Option left: name:-stiff_mg_levels_ksp_chebyshev_estimate_eigenvalues (no value) source: file
+Option left: name:-stiff_pc_gamg_verbose value: 0 source: file
+Option left: name:-stress_mg_levels_est_ksp_pc_side value: right source: file
+Option left: name:-stress_mg_levels_est_ksp_type value: gmres source: file
+Option left: name:-stress_mg_levels_ksp_chebyshev_estimate_eigenvalues (no value) source: file
+Option left: name:-stress_mg_levels_ksp_chebyshev_estimate_eigenvalues_random (no value) source: file
+Option left: name:-stress_mg_levels_sub_pc_factor_in_place (no value) source: file
+Option left: name:-stress_mg_levels_sub_pc_factor_levels value: 1 source: file
+Option left: name:-stress_mg_levels_sub_pc_type value: icc source: file
+Option left: name:-stress_pc_gamg_verbose value: 10 source: file
+TACC:  Shutdown complete. Exiting. 

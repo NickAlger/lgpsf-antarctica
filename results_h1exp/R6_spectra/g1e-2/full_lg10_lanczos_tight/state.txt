@@ -1,0 +1,17 @@
+k 400
+target 400
+ckpt 100
+seed 20260921
+ranks 1152
+full_hessian 1
+pencil_prec 1
+pencil_k 10
+format 2
+gamma 1.00000000000000002e-02
+use_bilaplacian 0
+map_beta $WORK/lgpsf-antarctica/results_h1exp/B1_sweep/g1e-2/beta/beta.petsc
+map_beta_sha256 0b79a7fcd2274669d549dc808809f91cd586ecf45d3075934c103bc84269269d
+tight_inc_rtol 1.000000e-11
+stop_rule 0
+inc_rtol_seg0 1.000000e-11
+k_seg0 400

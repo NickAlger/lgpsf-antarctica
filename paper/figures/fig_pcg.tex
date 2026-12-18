@@ -1,0 +1,14 @@
+\documentclass[../main.tex]{subfiles}
+
+\begin{document}
+
+\begin{figure}[ht]
+    \centering
+    \input{figures/spectral_pcg.tikz}
+    \caption{
+    Preconditioned conjugate gradient (PCG) on $\mathbf{H}\mathbf{x} = \mathbf{b}$ using regularization preconditioning and LGPSF preconditioners built from $10,25,55$ and $100$ probes. Here $\mathbf{H}$ is the Gauss-Newton Hessian at the $\gamma=10^{-2}$ MAP, and~$\mathbf{b}$ is a random vector with independent and identically distributed (i.i.d.) entries drawn from a standard normal distribution. The lines show the recurrence residuals (which lose accuracy at the numerical floor) and the crosses show the true residual recomputed every 25 iterations. The same number of iterations (300) is used for all curves.
+    }
+    \label{fig:pcg}
+\end{figure}
+
+\end{document}

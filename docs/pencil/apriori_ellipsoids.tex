@@ -1,0 +1,302 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array}
+\usepackage[T1]{fontenc}
+\usepackage{url}
+\usepackage{float}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\T}{\mathsf{T}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\bx}{\mathbf x}
+\newcommand{\bu}{\mathbf u}
+\newcommand{\bmu}{\boldsymbol\mu}
+\newcommand{\M}{\mathbf M_L}
+\newcommand{\A}{\mathbf A}
+\newcommand{\K}{\mathbf K}
+\newcommand{\W}{\mathbf D_W}
+\newcommand{\F}{\mathbf D_f}
+\newcommand{\Hs}{\mathbf H_s}
+\newcommand{\Hd}{\mathbf H_d}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\Sig}{\boldsymbol\Sigma}
+\newcommand{\bP}{\mathbf P}
+\newcommand{\bR}{\mathbf R}
+
+\title{A-priori PSF ellipsoids: coupling length, screened-Poisson surrogate,\\ moments from polynomial matvecs\\[2pt]
+\large equations as implemented}
+\author{}
+\date{current at tag \texttt{paper-det-K} (2026-10-22; this stage is unchanged since tag H, which added the surrogate-mean centre). ymir-uqice \texttt{h1exp} tag \texttt{paper-det-G} (2026-10-03: the simplified a-priori ellipsoids; tags C--F noted where they differ), program \texttt{ant\_map\_solve}; lgpsf-hessian \texttt{ac89624}; 2026-10-03 (first version 2026-09-25)}
+
+\begin{document}
+\sloppy
+\maketitle
+\vspace{-2em}
+
+\textbf{Scope.} The per-node covariance $\Sig^0_j\in\R^{2\times2}$ handed to the fit
+(\path{operator_fit.tex}: windows; \path{mode_ladder.tex}: the a-priori guess, centred at the surrogate mean since tag H, and its fixed-frame entry), recomputed at
+every pencil build at the current Newton iterate $\beta_i$. Call path (ymir \path{ant_prec_pencil.c},
+\texttt{ismip\_pencil\_rebuild}): \texttt{ismip\_apriori\_sigma\_compute} (\path{ant_apriori_sigma.c},
+\path{psf_lengthscale.cxx}: fields, coupling length, local covariance) $\to$
+\texttt{ant\_apriori\_surrogate\_build} (\path{ant_apriori_surrogate.c}: forcing, weight, operator,
+moments, calibration and stretch) $\to$ \texttt{antarctica\_pencil\_sigma\_from\_covariance} /
+\texttt{antarctica\_pencil\_sigma\_from\_covariance} (\path{antarctica_lgpsf_pencil.cxx}: floor) $\to$
+\texttt{lgh\_fit\_hessian}. Production (tags G and H): \texttt{--apriori-method surrogate --apriori-kernel hessian
+--apriori-coef 2 --apriori-calib 1 --apriori-ratio 1 --apriori-fallback isotropic --pencil-ell-max-km 50},
+other options at their defaults (Table~\ref{tab:cfg}); since tag H (2026-10-11) also \texttt{--pencil-apriori-mean 1}: the surrogate
+MEAN $\boldsymbol\mu_j$ of Sec.~\ref{sec:mom} (\texttt{mux1}, \texttt{muy1} in the dump) is handed to the fit as the a-priori guess's centre
+(\texttt{lgh\_fit\_set\_prior\_center}; the window, the spike and the circle guesses stay at the node; \path{mode_ladder.tex}). On the
+albmap\_40 impulses the mean sits 10--33\,km from the node on the fast rows and 2--6\,km from the true impulse's centroid. \emph{Tags C--F} (every run before 2026-10-03):
+$\kappa=4$, the covariance divided by $4$, a flow stretch of $1.67$ at every node, and the slice-40 recipe
+for flagged rows; Secs.~\ref{sec:local} and \ref{sec:stretch} keep their equations.
+
+%--------------------------------------------------------------------
+\section{Given}
+\begin{itemize}\setlength\itemsep{0pt}
+\item Basal nodes $\bx_j=(X_j,Y_j)$, $j=1,\dots,n$: the horizontal components of the mesh node coordinates, i.e.\ the polar-stereographic $(x,y)$ of \path{continental_model.tex} in km, used without metric correction; lumped
+basal mass $m_j$ (km$^2$), $\M=\mathrm{diag}(m)$; $Q_2$ basal face basis $\{\phi_j\}$.
+\item State at $\beta_i$, per node, in physical units: thickness $H_j$ (km), viscosity $\eta_j$ (Pa\,a: the
+basal trace of the effective viscosity $\eta$ of \path{continental_model.tex}: with $\mathbf I$ the
+node-to-Gauss-point interpolation on the basal face and $\eta^{\rm g}$ the Gauss-point values,
+$\eta_j=(\mathbf I^\T\eta^{\rm g})_j/(\mathbf I^\T\mathbf 1)_j$, converted to Pa\,a), basal velocity $\bu_j=(u_{x,j},u_{y,j})$ (km\,a$^{-1}$),
+friction coefficient $b_j=B(\beta_{i,j})$ and its derivative $b'_j=B'(\beta_{i,j})$ (Pa\,a\,km$^{-1}$; $B$ the
+friction law of \path{continental_model.tex}; with the H1EXP exp law $B(\beta)=e^\beta$ in code units,
+i.e.\ $\beta_0e^\beta$ in SI with $\beta_0$ the friction unit, so $b'_j=b_j$; converted from code units by $C_0=p_0t_0/L_0$, with $p_0,t_0,L_0$ the pressure, time and length units of \path{continental_model.tex}).
+\item Misfit weight $W$ and data mask $\chi$ on the top nodes (\path{continental_model.tex});
+the velocity-fixed node set $\mathcal D$ (nodes in $\overline\Omega_0$, the ``mountain Dirichlet'' mask).
+\item Constants (tags G and H): $\ell_{\max}=50$\,km, $\kappa=2$, $c=1$, $r=1$ (no stretch), $\varphi=0.25$,
+$b_{\mathcal D}=10^{30}$. \emph{Tags C--F:} $\kappa=4$, the covariance divided by $4$ ($c=1$ in the old
+convention, $c=0.5$ in the new), $r=1.67$, and the recipe constants $s_{\rm sm}=15$\,km, $c_{\rm rec}=1.3$,
+$(s_0,s_1)=(0.01,0.05)$\,km\,a$^{-1}$.
+\end{itemize}
+
+%--------------------------------------------------------------------
+\section{Physics-based formula (coupling length)}\label{sec:local}
+\[
+\ell_j=\sqrt{\frac{4H_j\eta_j}{b_j}}\ \ (\text{km};\ H,\eta\text{ clamped}\ge0,\ b\ge10^{-300}),\qquad
+\ell_j\leftarrow\min(\ell_j,\ell_{\max}) .
+\]
+In a uniform membrane, $\ell$ is the along-flow standard deviation of the velocity response to a point
+friction perturbation (across the flow: $\ell/2$). With $\eta$ as here (stress $=\eta\dot\varepsilon$, twice the
+viscosity of the membrane literature), the membrane coefficients are $2H\eta$ along the flow and $H\eta/2$
+across it. The coupling length of \cite{hindmarsh}, a decay length, is $\ell/\sqrt2$. The misfit Hessian's
+standard deviations are $\sqrt2\,\ell$ along the flow and $\ell/\sqrt2$ across it.
+In tag G the capped $\ell_j$ enters production only through the isotropic fallback of
+Sec.~\ref{sec:floor}. The rest of this section is the \emph{recipe} of \texttt{--apriori-method local}
+and of the tag C--F fallback, kept for the record.
+
+Drag-smoothed length (mass-weighted Gaussian smoothing of $\log b$, width $s_{\rm sm}$, cutoff $3s_{\rm sm}$;
+the cap acts on $\ell_j$ before this rescaling, so $\ell^{\rm s}_j$ may exceed $\ell_{\max}$):
+\[
+\ell^{\rm s}_j=\ell_j\sqrt{b_j/\tilde b_j},\qquad
+\log\tilde b_j=\frac{\sum_{k:\,|\bx_k-\bx_j|\le3s_{\rm sm}}m_k\,e^{-|\bx_k-\bx_j|^2/2s_{\rm sm}^2}\log b_k}
+{\sum_{k:\,|\bx_k-\bx_j|\le3s_{\rm sm}}m_k\,e^{-|\bx_k-\bx_j|^2/2s_{\rm sm}^2}} .
+\]
+Anisotropic covariance from $\ell^{\rm s}$ and the flow direction (\texttt{antarctica\_pencil\_sigma}), with
+$s=|\bu_j|$, $\hat{\mathbf c}=\bu_j/s$ ($=(1,0)$ if $s=0$), $\hat{\mathbf s}\perp\hat{\mathbf c}$:
+\[
+r_{\rm eff}=1+(r-1)\,\sigma\!\Big(\frac{s-s_0}{s_1-s_0}\Big),\quad \sigma(t)=\begin{cases}0&t\le0\\ t^2(3-2t)&0<t<1\\ 1&t\ge1\end{cases},\qquad
+\Sig^{\rm rec}_j=\bar\sigma^2\big(r_{\rm eff}\,\hat{\mathbf c}\hat{\mathbf c}^\T+r_{\rm eff}^{-1}\hat{\mathbf s}\hat{\mathbf s}^\T\big),\quad \bar\sigma=c_{\rm rec}\,\ell^{\rm s}_j ,
+\]
+followed by the eigenvalue floor of Sec.~\ref{sec:floor}. This \emph{recipe} is the whole a-priori
+covariance under \texttt{--apriori-method local} and the fallback of flagged rows under
+\texttt{surrogate}. (A second instance, $\bar\sigma=0.627\,\ell_j$ on the unsmoothed length,
+\texttt{psf\_anisotropic\_sigma}, is computed for a log comparison only and never reaches the fit.)
+
+%--------------------------------------------------------------------
+\section{Screened-Poisson surrogate}\label{sec:surr}
+Continuum, on the basal surface $\Gamma_b$ with the natural boundary condition:
+\[
+-\nabla\cdot(a\nabla v)+b\,v=g,\qquad a=\kappa\,H\eta\ \ (\text{Pa\,a\,km}),\quad b=B(\beta)\ \ (\text{Pa\,a\,km}^{-1}),
+\qquad a\nabla v\cdot\boldsymbol\nu=0\ \text{on }\partial\Gamma_b ,
+\]
+with $\kappa=2$ (tag G): in this $\eta$, $a=2H\eta$ is the along-flow membrane coefficient. In the uniform
+case the surrogate Hessian's impulse response is isotropic with covariance $4a/b\,I=\kappa\ell^2 I=2\ell^2 I$
+(standard deviation $\sqrt2\,\ell$): it matches the true response along the flow ($\sqrt2\,\ell\times\ell/\sqrt2$
+in standard deviations) and is twice as wide across it. (\emph{Tags C--F:} $\kappa=4$, the
+along-flow coefficient, covariance $4\ell^2 I$, then divided by $4$ in Sec.~\ref{sec:stretch}.)
+Discrete ($a$ interpolated from the nodal values $a_j=\kappa H_j\eta_j$ to the Gauss points; lumped screening):
+\[
+\A=\K(a)+\mathrm{diag}(m_j\,\check b_j),\qquad \K(a)_{jk}=\int_{\Gamma_b}a\,\nabla\phi_j\cdot\nabla\phi_k\dd s,\qquad
+\check b_j=\begin{cases}b_j,& j\notin\mathcal D,\\ b_{\mathcal D}=10^{30},& j\in\mathcal D\ (\text{absorbing})\end{cases}
+\]
+($\tilde b_j$ of Sec.~\ref{sec:local} does not enter $\A$.) Solves $\A^{-1}$: PETSc \cite{petsc} CG with GAMG, relative tolerance $10^{-10}$, at most $500$ iterations (PETSc prefix
+\texttt{apriori\_}). Homogeneous limit ($a,b$ constant): the row kernel of $\A^{-1}$ has covariance
+$2(a/b)\,I$, that of $\A^{-1}\M\A^{-1}$ has $4(a/b)\,I$; with $a/b=\kappa\ell^2/4$ these are
+$\kappa\ell^2/2$ and $\kappa\ell^2$.
+
+\textbf{Surrogate Hessian.} Forcing amplitude and observation weight, each normalized by its
+median over the nodes where it is positive (unmasked nodes for $W$):
+\[
+f_j=\frac{|\bu_j|\,b'_j}{\mathrm{med}_{f>0}},\qquad
+W_j=\frac{W(\bx^{\rm top}_j)\,\chi(\bx^{\rm top}_j)}{\mathrm{med}_{W\chi>0}},
+\]
+$\bx^{\rm top}_j$ the top node of the element column above basal node $j$ (topological map through
+the one-element-thick mesh); $W=1/(|\bu^{\rm obs}|^2+\varepsilon_W)$ (or $W=1$ without misfit scaling).
+With $\F=\mathrm{diag}(f)$, $\W=\mathrm{diag}(W)$:
+\[
+\Hs=\M\,\A^{-1}\M\W\A^{-1}\M\,\F\quad(\texttt{--apriori-kernel hessian}),\qquad
+\Hs=\M\,\A^{-1}\M\quad(\texttt{jacobian}).
+\]
+The selected kernel is computed at every build (twelve solves for \texttt{hessian}, six for
+\texttt{jacobian}); the other one only when a dump is written (\texttt{--apriori-dump}; tags C--F computed
+both, eighteen solves). The paper's runs select \texttt{hessian}. As applied, $\Hs$ carries
+$\F$ on the right only and is not symmetric. The symmetric surrogate is the Gauss--Newton form
+\[
+\Hs^{\rm sym}=\mathbf J^\T(\M\W)\mathbf J=\F\,\M\A^{-1}\M\W\A^{-1}\M\,\F,\qquad \mathbf J=\A^{-1}\M\F
+\]
+($\mathbf J$: the surrogate's parameter-to-velocity map, a friction perturbation $\delta\beta$ forcing
+$|\bu|\,b'\,\delta\beta$), which differs from $\Hs$ by the row scaling $\F$ on the left. Every moment of
+Sec.~\ref{sec:mom} is a ratio of two responses of the same row, so a left row scaling cancels: the
+moments computed are those of $\Hs^{\rm sym}$. The one place the scaling would matter is the flag
+$V_j\le10^{-12}\max_kV_k$, evaluated on the unscaled $V$ (the moment idea: \cite{psf,pconv}).
+
+%--------------------------------------------------------------------
+\section{Moments from polynomial matvecs}\label{sec:mom}
+Centred coordinates $\tilde\bx_j=\bx_j-\bar\bx$, $\bar\bx=\frac1n\sum_j\bx_j$ (plain mean over all
+nodes). Probe functions on the nodes, zeroed on $\mathcal D$:
+\[
+C_j=1,\quad L^x_j=\tilde X_j,\quad L^y_j=\tilde Y_j,\quad Q^{xx}_j=\tilde X_j^2,\quad Q^{xy}_j=\tilde X_j\tilde Y_j,\quad Q^{yy}_j=\tilde Y_j^2,\qquad p_j=0\ (j\in\mathcal D).
+\]
+For each $p\in\{C,L^x,L^y,Q^{xx},Q^{xy},Q^{yy}\}$ (\texttt{hessian} kernel: two solves each, twelve in all):
+\[
+y_p=\M^{-1}\Hs\,p=\A^{-1}\big(\M\W\,\mathbf 1_{\mathcal D^c}\odot\A^{-1}(\M\F p)\big),
+\]
+the right-hand side of the second solve also zeroed on $\mathcal D$ ($\mathbf 1_{\mathcal D^c}$).
+Componentwise ($\odot$, $/$ per node):
+\[
+V=y_C,\qquad \tilde\bmu^{x}=y_{L^x}/V,\qquad \tilde\bmu^{y}=y_{L^y}/V,
+\]
+\[
+\Sig_s^{xx}=y_{Q^{xx}}/V-\tilde\bmu^x\odot\tilde\bmu^x,\qquad
+\Sig_s^{xy}=y_{Q^{xy}}/V-\tilde\bmu^x\odot\tilde\bmu^y,\qquad
+\Sig_s^{yy}=y_{Q^{yy}}/V-\tilde\bmu^y\odot\tilde\bmu^y,
+\]
+$\bmu=\tilde\bmu+\bar\bx$. Continuum reading, row $j$ with kernel $k_j(\bx)$ of $\M^{-1}\Hs\M^{-1}$:
+$V_j=\int k_j\dd\bx$, $\bmu_j=\int\bx\,k_j\dd\bx/V_j$, $\Sig_{s,j}=\int(\bx-\bmu_j)(\bx-\bmu_j)^\T k_j\dd\bx/V_j$.
+A row is \emph{flagged} (and gets $V_j=0$, $\bmu_j=\bx_j$, $\Sig_{s,j}=0$) if $j\in\mathcal D$, if any
+$y_{p,j}$ is non-finite, if $V_j\le10^{-12}\max_kV_k$, or if $\Sig_{s,j}$ is not positive definite
+($\Sig^{xx}>0$, $\Sig^{yy}>0$, $\det>0$).
+
+%--------------------------------------------------------------------
+\section{Calibration and flow stretch (identity in tag G)}\label{sec:stretch}
+For unflagged rows ($\hat{\mathbf c},\hat{\mathbf s}$ from $\bu_j$ as in Sec.~\ref{sec:local}):
+\[
+\Sig_j=c^2\,\bP_j\,\Sig_{s,j}\,\bP_j,\qquad
+\bP_j=\sqrt{r_{\rm eff}}\,\hat{\mathbf c}\hat{\mathbf c}^\T+\frac{1}{\sqrt{r_{\rm eff}}}\,\hat{\mathbf s}\hat{\mathbf s}^\T,
+\]
+$r_{\rm eff}=r$ at every node (\texttt{--apriori-stretch-all 1}; otherwise the smoothstep blend of
+Sec.~\ref{sec:local}). \textbf{Tag G:} $c=1$ and $r=1$, so $\bP_j=I$ and $\Sig_j=\Sig_{s,j}$: the fit
+receives the surrogate's second moment as is. \emph{Tags C--F:} the code computed $\Sig_j=(c^2/h)\,\bP_j\Sig_{s,j}\bP_j$
+with $h=4$ (\texttt{hessian}; $2$ for \texttt{jacobian}) and $c=1$, i.e.\ the covariance divided by $4$
+(standard deviation $\ell$, the across-flow width, in the uniform case), and $r=1.67$ (variance
+$\times1.67$ along the basal flow, $/1.67$ across; a ymir default never overridden). Since 2026-10-03
+\texttt{--apriori-calib} is the plain $c^2$ above; the old behaviour is $c=0.5$ (\texttt{hessian}).
+The ninth-mesh A/B of 2026-10-03 (maintainer's notes, not public) found the
+stretch and the calibration immaterial to the fit at the production probe counts (qcE within $\pm0.01$
+per rung, same kept ranks and CG counts; the stretch cost 10\% in nonzeros), which is why both went.
+Flagged rows carry the comparison-only instance of Sec.~\ref{sec:local} ($\bar\sigma=0.627\,\ell_j$)
+out of this routine; the driver replaces it (Sec.~\ref{sec:floor}).
+
+%--------------------------------------------------------------------
+\section{Floor and fallback: what the fit receives}\label{sec:floor}
+\[
+\Sig^0_j=\begin{cases}
+\mathrm{floor}\big(\Sig_j,\ \varphi\,m_j\big), & V_j>0,\\[2pt]
+\mathrm{floor}\big(\sigma_{\rm f}^2\,I,\ \varphi\,m_j\big), & V_j=0\ (\text{flagged; \texttt{--apriori-fallback isotropic}, tag G}),\\[2pt]
+\mathrm{floor}\big(\Sig^{\rm rec}_j,\ 0.25\,m_j\big), & V_j=0\ (\text{flagged; \texttt{recipe}, tags C--F}),
+\end{cases}
+\qquad
+\sigma_{\rm f}^2=\frac{c^2 h\kappa}{4}\,\ell_j^2=2\ell_j^2\ \ (\text{tag G}),
+\]
+the isotropic fallback being the surrogate's own uniform-limit width ($h\kappa\ell^2/4=h\,a/b$, the
+selected kernel's covariance there) on the capped coupling length, with the same floor; on the
+continental mesh the flagged rows are the velocity-fixed set, rows with indefinite moments and rows with
+negligible volume, about 9\% in all.
+\[
+\mathrm{floor}(\Sig,\lambda_{\min})=\mathbf E\,\mathrm{diag}\big(\max(\lambda_a,\lambda_{\min})\big)\mathbf E^\T
+\qquad(\Sig=\mathbf E\,\mathrm{diag}(\lambda)\mathbf E^\T),
+\]
+$\varphi=0.25$ (\texttt{--apriori-floor}); $\Sig^{\rm rec}_j$ the recipe of Sec.~\ref{sec:local}
+($\bar\sigma=1.3\,\ell^{\rm s}_j$, blended $r_{\rm eff}$) on the drag-smoothed capped length, floored where
+it is built with the fixed factor $0.25$ (tags C--F; the two floors coincide at the production $\varphi$). $\Sig^0_j$ (km$^2$, symmetric positive definite) is the a-priori covariance $\Sigma^0_j$ of
+\path{operator_fit.tex}: window radius $\tau_w\sqrt{\lambda_{\max}(\Sig^0_j)}$ ($\tau_w=4$ since tag H; $3.5$ in tag G, $5$ in tags C--F:
+the same radius to $1\%$ in the uniform case, $5\ell$), the a-priori guess of the row search (at the surrogate mean) with its fixed-frame entry. Logged per build: the flagged count, the median of
+$\det(\Sig^0)^{1/4}$ against the recipe's.
+
+\textbf{Parallel.} All per-node arithmetic is rank-local on the owned nodes. Collective: the node
+mean $\bar\bx$ (one allreduce), the medians (bisection on allreduced counts, no gather), the eighteen
+distributed CG solves (twelve in tag G), and, in tags C--F, the recipe's smoothing of $\log b$
+(\texttt{lgh\_fit\_smooth\_field}, width $s_{\rm sm}$, cutoff $3s_{\rm sm}$, with a halo plan of its own:
+balls of radius $3s_{\rm sm}$, 32 summary boxes per rank, separate from the fit's plan of
+\path{operator_fit.tex}; not run in tag G). The top-to-base map is
+element-local (no communication). The base weight $W_j$ is computed at the first build of a run and
+cached; $f_j$, the state fields and the moments are recomputed at every build.
+
+%--------------------------------------------------------------------
+\section{Configuration and variables}
+\begin{table}[H]\centering\footnotesize
+\caption{Production configuration.}\label{tab:cfg}
+\begin{tabular}{p{2.3cm}p{6.2cm}p{2.1cm}p{4.3cm}}
+\toprule
+Symbol & Meaning & Value & Source\\
+\midrule
+method, kernel & surrogate or local; \texttt{hessian} or \texttt{jacobian} & surrogate; hessian & \texttt{--apriori-method}, \texttt{--apriori-kernel}\\
+$\ell_{\max}$ & cap on the coupling length & 50\,km & \texttt{--pencil-ell-max-km}\\
+$\kappa$ & $a=\kappa H\eta$ (tags C--F: 4) & 2 & \texttt{--apriori-coef}\\
+fallback & flagged rows: isotropic $\sigma_{\rm f}^2 I$ (tags C--F: the recipe) & isotropic & \texttt{--apriori-fallback}\\
+$b_{\mathcal D}$ & screening on velocity-fixed nodes & $10^{30}$ & \texttt{--apriori-dirichlet-b}\\
+$\check b_j$ & screening coefficient of $\A$: $b_j$, or $b_{\mathcal D}$ on $\mathcal D$ & & Sec.~\ref{sec:surr}\\
+$c$ & calibration, $\Sig=c^2\bP\Sig_s\bP$ (tags C--F: $c^2/4$, i.e.\ $0.5$ in this convention) & 1 & \texttt{--apriori-calib}\\
+$r$, stretch-all & flow aspect ratio; $r_{\rm eff}=r$ at every node (tags C--F: 1.67) & 1 (none); yes & \texttt{--apriori-ratio}; \texttt{--apriori-stretch-all 1}\\
+$\varphi$ & eigenvalue floor factor ($\times$ lumped mass), surrogate and isotropic-fallback rows & 0.25 & \texttt{--apriori-floor}\\
+$s_{\rm sm}$, $c_{\rm rec}$, $(s_0,s_1)$ & the recipe's smoothing width, width factor, speed blend (tags C--F; \texttt{local} method) & 15\,km; 1.3; (0.01, 0.05)\,km/a & \texttt{--pencil-smooth-km}; fixed; fixed\\
+solver & CG + GAMG on $\A$; rtol; max iterations & $10^{-10}$; 500 & code defaults, prefix \texttt{apriori\_}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\footnotesize
+\begin{longtable}{>{$}l<{$} p{8.4cm} l}
+\caption{Variables.}\\
+\toprule
+\text{Symbol} & Meaning & \\
+\midrule
+\bx_j,\ m_j,\ \M & basal node coordinates (mesh frame, km); lumped mass; its diagonal matrix & given\\
+H_j,\ \eta_j,\ \bu_j & thickness; basal effective viscosity; basal velocity & state at $\beta_i$\\
+b_j,\ b'_j,\ C_0 & friction coefficient $B(\beta)$ and $B'(\beta)$ in Pa\,a\,km$^{-1}$; unit conversion & \\
+W,\ \chi,\ \mathcal D & misfit weight; data mask; velocity-fixed nodes & \path{continental_model.tex}\\
+\ell_j,\ \ell^{\rm s}_j & coupling length (capped); drag-smoothed length & \\
+\bar\sigma,\ r_{\rm eff},\ \sigma(t) & geometric-mean width $c_{\rm rec}\ell^{\rm s}$; effective aspect ratio; smoothstep & \\
+\hat{\mathbf c},\ \hat{\mathbf s} & unit flow direction and its normal & \\
+\Sig^{\rm rec}_j & the recipe's covariance & \\
+\mathbf J,\ \Hs^{\rm sym} & surrogate parameter-to-velocity map; symmetric surrogate Hessian & \\
+a,\ \A,\ \K(a) & diffusivity $\kappa H\eta$; surrogate operator; coefficient stiffness & \\
+f_j,\ W_j,\ \F,\ \W & normalized forcing amplitude and weight; their diagonal matrices & \\
+\Hs & surrogate Hessian & \\
+C,\ L^x,L^y,\ Q^{xx},Q^{xy},Q^{yy} & probe functions (constant, linear, quadratic; centred) & \\
+y_p,\ V,\ \bmu,\ \Sig_s & probe responses $\M^{-1}\Hs p$; zeroth, first, second moments & \\
+\bP_j,\ h & flow-stretch matrix ($I$ in tag G); the kernel's homogeneous-limit constant (4 hessian, 2 jacobian) & \\
+\sigma_{\rm f} & the isotropic fallback's width, $\sqrt{h\kappa/4}\,c\,\ell_j$ & tag G\\
+\Sig_j,\ \Sig^0_j & the covariance after Sec.~\ref{sec:stretch} ($=\Sig_{s,j}$ in tag G); the floored covariance handed to the fit & \\
+\bottomrule
+\end{longtable}
+\normalsize
+
+%--------------------------------------------------------------------
+\begin{thebibliography}{9}
+\footnotesize
+\bibitem{hindmarsh} R.~C.~A. Hindmarsh, The role of membrane-like stresses in determining the stability
+and sensitivity of the Antarctic ice sheets: back pressure and grounding line motion, Phil. Trans. R.
+Soc. A 364 (2006) 1733--1767 (the coupling length $\sqrt{4H\eta/\beta}$, with the literature's $\eta$, half of ours).
+\bibitem{psf} N.~Alger, T.~Hartland, N.~Petra, O.~Ghattas, Point spread function approximation of
+high-rank Hessians with locally supported nonnegative integral kernels, SIAM J. Sci. Comput. 46 (2024)
+A1658--A1689.
+\bibitem{pconv} N.~Alger, V.~Rao, A.~Myers, T.~Bui-Thanh, O.~Ghattas, Scalable matrix-free adaptive
+product-convolution approximation for locally varying kernels, SIAM J. Sci. Comput. 41 (2019)
+A2296--A2328.
+\bibitem{petsc} S.~Balay et al., PETSc/TAO Users Manual, Argonne National Laboratory, ANL-21/39.
+\bibitem{notes} N.~Alger, surrogate notes (\path{docs/history/notes/surrogate-notes.tex}), secs.~3--5: the homogeneous-limit constants $2\ell^2$, $4\ell^2$ and the stretch.
+\end{thebibliography}
+
+\end{document}

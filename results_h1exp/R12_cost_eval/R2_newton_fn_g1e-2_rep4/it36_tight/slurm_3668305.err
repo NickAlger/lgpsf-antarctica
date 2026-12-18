@@ -1,0 +1,2 @@
+/var/spool/slurmd/job3668305/slurm_script: line 17: $WORK/lgpsf-antarctica/results_h1exp/common/env.sh: Input/output error
+/var/spool/slurmd/job3668305/slurm_script: line 20: lga_env_check: command not found

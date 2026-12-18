@@ -1,0 +1,195 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newcommand{\Hd}{H_d}
+\newcommand{\Hr}{H_r}
+\newcommand{\Hdt}{\widetilde{H}_d}
+\newcommand{\Rhat}{\widehat{R}}
+
+\title{A smooth-plus-spike Hessian approximation from random matvecs:\\
+       notes from the PIG fast-baseline experiments}
+\author{Nick Alger}
+\date{2026-07-21}
+
+\begin{document}
+\maketitle
+\begin{center}\small\emph{Development note, archived with working-record details removed; see \texttt{docs/history/} for context.}\end{center}
+
+\begin{abstract}
+\noindent
+Working against a high-accuracy probed surrogate of the Pine Island Glacier
+basal-friction misfit Hessian, we found that the misfit kernel is well described as a
+\emph{smooth-plus-spike} operator: a smooth Gaussian part whose shape is known a priori
+from ice-sheet physics, plus a mesh-scale diagonal spike from under-resolution. This note
+records (1) a method that recovers both parts simultaneously from a handful of random
+Hessian matvecs, by solving an independent two-unknown least squares problem at every
+mesh node; (2) a proposed extension to richer per-node basis sets at no additional matvec
+cost; and (3) a low-rank deflation identity in the regularization-preconditioned space,
+which we verified exactly but which does not currently pay as a preconditioner
+correction --- we record it because it may become useful again for MCMC sampling in the
+prior-whitened space. The experiments (slices 16--23) are
+summarized in chapter 3 of \texttt{docs/history/}.
+\end{abstract}
+
+\section{Setup and the smooth-plus-spike observation}
+
+The operator of interest is the regularized Gauss--Newton Hessian $H = \Hd + \Hr$ of the
+basal-friction inversion, acting on the $n = 6557$-node basal mesh. Here $\Hd$ is the
+data-misfit term, and $\Hr = a\,R M^{-1} R$ is the bi-Laplacian regularization term, with
+$R$ the (symmetric, $\alpha$-free) shifted-Laplacian stiffness matrix, $M$ the diagonal
+lumped mass matrix, and $a$ the regularization weight ($a = \alpha^2$ in the convention
+of the inversion code, ymir; we use $a = 10^{-4}$ throughout, matching the $\alpha = 0.01$ studies). The
+misfit relates to its integral kernel $\Phi$ by $\Hd = M \Phi M$. All accuracy statements
+below are measured against an exhaustively probed surrogate of the true $\Hd$ (accurate to
+roughly $4\%$ on white-noise inputs; 692 Hessian applies, built once), so every method can
+be evaluated in seconds rather than Stokes solves.
+
+The empirical observation that drives everything: measured kernel columns carry between
+$31\%$ and $97\%$ of their mass-weighted $\ell^2$ norm \emph{on the source node itself}.
+That is, per column $x$,
+\begin{equation}
+\Phi(\cdot, x) \;\approx\; \underbrace{V_s(x)\, N\!\big(\cdot\,;\, x, \Sigma(x)\big)}_{\text{smooth part}}
+\;+\; \underbrace{\frac{s(x)}{m(x)}\,\delta_x}_{\text{spike part}},
+\label{eq:model}
+\end{equation}
+where $N(\cdot\,; x, \Sigma)$ is the normalized Gaussian density, $m(x)$ is the lumped
+mass at $x$ (so the spike carries mass $s(x)$), and $\Sigma(x)$ is the a-priori
+lengthscale covariance built from ice thickness, viscosity, and basal drag --- no Hessian
+matvecs required (see the companion note \texttt{lengthscale-notes.tex}). The spike is a
+discretization object, not physics: it is the part of the point spread function that the
+mesh cannot resolve, and its nodal value carries a factor $1/m(x)$ that no smooth
+interpolation can reproduce. The spikes are mass-negligible (a few percent of column
+mass) but curvature-dominant, and getting them right is worth roughly a factor of two in
+preconditioned CG iterations.
+
+\section{Recovering the split from random matvecs}
+
+The unknowns in \eqref{eq:model} are the two scalar fields $V_s$ and $s$; the shapes
+($N$ and $\delta$) are known. Apply $\Hd$ to $k$ independent Gaussian random vectors
+$z_1, \dots, z_k$ and write $y_\ell = \Hd z_\ell$. Under \eqref{eq:model}, viewed row-wise
+(the row and column models coincide after the symmetrization below), each probe
+contributes one linear equation \emph{at each node} $i$:
+\begin{equation}
+\frac{y_\ell(i)}{m(i)} \;=\; g_\ell(i)\, V_s(i) \;+\; z_\ell(i)\, s(i),
+\qquad
+g_\ell \;=\; G^{T}\!\left(M z_\ell\right),
+\label{eq:regression}
+\end{equation}
+where $G$ is the (known) matrix of a-priori Gaussian values, so that $g_\ell$ is simply
+the a-priori-smoothed probe --- a known regressor. That is, $k$ probes give $k$ equations
+in the two unknowns $\big(V_s(i), s(i)\big)$, independently at every node: $n$ decoupled
+$k \times 2$ least squares problems, solved in closed form. The two regressors are
+``colored'' ($g_\ell$) and ``white'' ($z_\ell$) versions of the same randomness, so they
+are nearly uncorrelated and the $2\times 2$ normal equations are well conditioned even for
+$k = 5$.
+
+Two familiar estimators are special cases. Dropping the smooth basis reduces
+\eqref{eq:regression} to the Hutchinson/Bekas diagonal estimator
+$s(i) = \sum_\ell z_\ell(i)\, y_\ell(i) / \sum_\ell z_\ell(i)^2$; taking the single probe
+$z \equiv 1$ reduces it to the volume probe $V = M^{-1}\Hd \mathbf{1}$. The joint fit is
+better than either: the smooth regressor absorbs the halo contribution that biases a pure
+diagonal estimator, and no constant probe is needed at all.
+
+After the fit we clamp $V_s, s \ge 0$, assemble the misfit approximation
+$\Hdt = \tfrac12\big(A + A^T\big) + \mathrm{diag}(m s)$ with
+$A = M (G\,\mathrm{diag}(V_s))^T M$, and flip negative eigenvalues,
+$\Hdt \leftarrow U|\Lambda|U^T$. (Symmetrization preserves the diagonal, so it commutes
+with the split; the flip does not, but flip-then-add and add-then-flip were an empirical
+tie, differing by one CG iteration.) The preconditioner is $(\Hdt + \Hr)^{-1}$.
+
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+method & matvecs & diag.\ rel-$\ell^2$ & white-input err & CG its to $10^{-2}$ / $10^{-6}$ \\
+\midrule
+$\Hr$ alone                    & 0  & ---   & ---   & 20 / 63 \\
+a-priori Gaussian + $V$ probe  & 1  & ---   & 0.28  & 9 / 44 \\
+random split, $k=5$            & 5  & 0.14  & 0.18  & 6 / 29 \\
+random split, $k=10$           & 10 & 0.094 & 0.14  & \textbf{5 / 23} \\
+random split, $k=40$           & 40 & 0.078 & 0.13  & 5 / 22 \\
+oracle split (exact diagonal)  & --- & 0    & 0.20  & 4 / 21 \\
+impulse-comb probing, 40 batches & 41 & --- & 0.093 & 5 / 21 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+Ten random matvecs reach the oracle-diagonal performance, and match the 41-matvec
+impulse-probing preconditioner at roughly a quarter of the cost. The mechanism of the win
+over our earlier comb-based estimate (which sampled the diagonal exactly at 600 points and
+interpolated, rel-$\ell^2$ error $0.24$) is that \eqref{eq:regression} estimates the
+fields \emph{at every node directly} --- there is no spatial interpolation step, so the
+error is least squares noise ($\sim 1/\sqrt{k}$) rather than an interpolation error
+between samples. One caution on reading the table: the white-input error metric is aligned
+with the least squares objective by construction; the CG and generalized-spectrum
+diagnostics are independent of the fit, and they tell the same story.
+
+\section{Proposed extension: richer per-node basis sets}
+
+Nothing in \eqref{eq:regression} is specific to two basis functions. With $m$ per-node
+shapes $\phi_1(\cdot\,; x), \dots, \phi_m(\cdot\,; x)$ (each with a known, precomputable
+smoothed-probe regressor), the same $k$ responses give $n$ decoupled $k \times m$ least
+squares problems --- \emph{the probe responses are reused; extra basis functions cost no
+additional matvecs}. Natural third shapes: a wider Gaussian (e.g.\ $c\Sigma(x)$ with
+$c \approx 4$) to absorb tail mass beyond the a-priori width; the resolved-fraction
+shape from the spikiness law; or a boundary-corrected Gaussian near the margins. The
+residual after the two-term fit is now dominated by smooth-model error, so this is the
+natural next lever. Untested; the main risk is collinearity of the smoothed regressors as
+$m$ grows (two nearby Gaussian widths produce nearly parallel $g_\ell$'s), which will
+require either a conservative basis or per-node regularization of the small least squares
+problems.
+
+\section{Deflation in the regularization-preconditioned space}
+
+Given any misfit approximation $\Hdt$, consider correcting it with the leading eigenpairs
+of the residual pencil
+\begin{equation}
+(\Hd - \Hdt)\, u \;=\; \lambda\, \Hr\, u.
+\label{eq:pencil}
+\end{equation}
+Factor $\Hr = R M^{-1} R = \Rhat^T \Rhat$ with $\Rhat = \sqrt{a}\, M^{-1/2} R$. Whitening
+$w = \Rhat u$ turns \eqref{eq:pencil} into the symmetric eigenproblem $S w = \lambda w$
+with $S = \Rhat^{-T}(\Hd - \Hdt)\Rhat^{-1}$, whose eigenvectors $W = \Rhat U$ are
+orthonormal. Then, exactly,
+\begin{equation}
+H \;=\; \Hdt \;+\; \Rhat^{T}\big(W \Lambda W^{T} + I\big)\Rhat,
+\label{eq:identity}
+\end{equation}
+and truncating to the leading-$|\lambda|$ pairs gives the natural low-rank-corrected
+approximation. We verified \eqref{eq:identity} numerically to $2.8\times 10^{-16}$
+relative Frobenius error. Two care points. First, the $W$ in \eqref{eq:identity} must be
+the \emph{whitened} eigenvectors $\Rhat U$, not the pencil eigenvectors $U$ themselves
+(with $U$, the identity reads $H = \Hdt + \Hr U \Lambda U^T \Hr + \Hr$). Second, the
+truncated operator can lose positive definiteness when a retained $\lambda_i < -1$ is not
+covered by $\Hdt$ in that direction --- not hypothetical: $\min_i \lambda_i = -13.9$ in
+our experiment, and the unguarded rank-20 correction was indefinite. Clamping
+$\lambda_i \ge -1 + \epsilon$ restores a guaranteed SPD correction whenever $\Hdt$ is
+positive semidefinite (which the eigenvalue flip provides).
+
+The hope was that whitening by $\Hr$ would concentrate the residual into few modes: the
+bi-Laplacian penalizes fine-scale error modes by $k^4$, so the local spike-error bulk that
+defeated deflation in the $\Hdt$-whitened metric should be crushed, leaving the smooth
+residual as a heavy head. The head is real --- $|\lambda|$ falls from $33$ to $12$ within
+the first 20 modes, unlike the flat $\Hdt$-whitened spectrum --- but the correction still
+does not pay: with the random-split base ($5/23$ CG iterations), deflating with 100
+\emph{exact} eigenpairs gives $5/22$, and coarse randomized versions are indistinguishable
+from the base. The mechanism is a metric mismatch: the top modes of \eqref{eq:pencil} are
+directions of low $\Hr$-energy, which are precisely the directions where $\Hdt$ already
+dominates the preconditioner; the modes that actually cost CG iterations (a band of
+roughly a thousand modes with generalized eigenvalues in $[0.23, 5.2]$) are flat in the
+$\Hr$ metric. Together with the companion experiment ($\Hdt$-whitened deflation, where the
+residual has no head at all), the conclusion is that after a good local-plus-split model,
+the residual has no usable low-rank structure in either natural metric.
+
+\emph{Why we are recording this anyway.} The identity \eqref{eq:identity} and its
+verified machinery are independent of the preconditioning verdict. If we end up running
+MCMC in the prior-whitened space, the sampler's natural coordinates are exactly the
+$\Rhat$-whitened ones, and the operator it sees is
+$\Rhat^{-T} H \Rhat^{-1} = \Rhat^{-T}\Hdt\Rhat^{-1} + S + I$: the pencil eigenpairs
+computed here live natively in that space, and a low-rank adjustment that is worthless for
+CG may still be exactly the right correction for a whitened proposal covariance. We may
+revisit \eqref{eq:pencil} in that setting.
+
+\end{document}

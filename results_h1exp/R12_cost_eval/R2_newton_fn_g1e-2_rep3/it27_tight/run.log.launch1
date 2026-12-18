@@ -1,0 +1,106 @@
+TACC:  Starting up job 3668296 
+TACC:  Starting parallel tasks... 
+/work2 is mounted not "FULL" nor "IDLE"!
+
+/work2 is mounted not "FULL" nor "IDLE"!
+
+/work2 is mounted not "FULL" nor "IDLE"!
+
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: exec: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: cannot execute: Cannot send after transport endpoint shutdown
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Input/output error
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+$WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/ant_map_solve: line 117: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve: Success
+TACC:  MPI job exited with code: 255 
+TACC:  Shutdown complete. Exiting. 

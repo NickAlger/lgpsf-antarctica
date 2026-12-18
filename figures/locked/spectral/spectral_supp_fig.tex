@@ -1,0 +1,27 @@
+\documentclass[12pt]{article}
+% the paper's text width (cas-sc: \textwidth 468.33 pt)
+\usepackage[textwidth=468.33pt, top=1in, bottom=1in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\usepackage{pgfplots}\pgfplotsset{compat=1.16}
+\input{../../../paper/macros}   % the paper's notation (the build directory is build/h1exp/<item>/)
+\begin{document}
+
+\section*{Supplementary: PCG with the physical right-hand side}
+
+\textcolor{red}{\textbf{H1EXP campaign (tag M).}  Not in the paper (Nick, 2026-11-02: the runs for LGPSF10 / 25 / 100 are not
+worth the SUs); kept as supplementary material.  R6 at the anchor run's first full-Hessian iterate (B1\_sweep/g1e-2, iterate
+21).}
+
+\begin{figure}[h]
+    \centering
+    \input{spectral_pcg_physical.tikz}
+    \caption{(Antarctica) PCG on $\mathbf{H}\mathbf{x} = \mathbf{b}$ with the Gauss--Newton Hessian at the first full-Newton
+    iterate of the $\gamma = 10^{-2}$ solve, $\mathbf{b}$ the gradient there (at the MAP the gradient vanishes); REG and
+    LGPSF55.  Lines: the recurrence residual, to the accuracy floor of the Hessian apply; crosses: the true residual
+    $\|\mathbf{b} - \mathbf{H}\mathbf{x}_j\| / \|\mathbf{b}\|$, computed every 25 iterations.  The two agree to plotting accuracy
+    wherever the line is drawn; each line ends at the first check where the true residual exceeds twice the recurrence one.  The
+    paper's figure is the random right-hand side at the MAP (spectral\_paper\_fig).}
+    \label{fig:pcg_physical}
+\end{figure}
+
+\end{document}

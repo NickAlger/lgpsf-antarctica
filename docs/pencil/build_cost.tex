@@ -1,0 +1,127 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array}
+\usepackage[T1]{fontenc}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\T}{\mathsf{T}}
+\newcommand{\B}{\mathbf B}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\bT}{\mathbf T}
+\newcommand{\bV}{\mathbf V}
+\newcommand{\bz}{\mathbf z}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\ks}{k_{\rm s}}
+\newcommand{\nnz}{\mathrm{nnz}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\title{Asymptotic cost of one preconditioner build:\\ row fits, sketch basis, reduced eigensolve}
+\author{}
+\date{2026-10-23. Derived from \texttt{glr.tex}, \texttt{operator\_fit.tex}, \texttt{single\_row\_fit.tex} (tag \texttt{paper-det-K}); not measured}
+
+\begin{document}
+\maketitle
+
+\textbf{Status.} The pencil documents state few big-O costs explicitly (\texttt{glr.tex}: $q{+}2$ applications of $\F$ per
+one-shot build, $O(n\ks^2)$ orthogonalization, one $\ks\times\ks$ eigensolve). The tables below are derived from the
+algorithms those documents describe. Points marked $\dagger$ are inferences, not read in the code.
+
+\textbf{Notation.} $n$ basal dofs, $P$ ranks, $n_p=n/P$; $\ks$ sketch width (ladder $4000\to8000\to16000\to32000\to48000$);
+$k\le100$ probes; $K_f\le250$ fit-batch size after coarsening; $M$ modes per row ($66$ at wedge level $\Lambda=10$,
+$N=2$); $\bar W$ mean window size, so $\nnz(\B)\approx n\bar W$; $\iota=$ nnz imbalance of $\B$ across ranks (27 on 8 nodes
+at albmap\_75; 38--63 in the notes); $\nnz(L)=O(n\log n)$ the prior's CHOLMOD factor (2D mesh, nested dissection).
+Flop counts are per build; $q=1$.
+
+\section{Row fits}
+Each row is an independent variable-projection/Levenberg--Marquardt fit with 3 nonlinear parameters. With
+$c_{\rm row}\approx n_{\rm cand}\,n_{\rm it}\,(K_fMk+kM^2)$ (forming $A$ and the Kaufman Jacobian: $O(K_fMk)$ GEMMs; QR/SVD of
+the $k\times M$ matrix: $O(kM^2)$):
+\begin{center}\small
+\begin{tabular}{@{}L{1.0cm}L{4.9cm}L{6.7cm}@{}}
+\toprule
+ & Serial & Parallel, per rank\\
+\midrule
+Flops & $O(n\,c_{\rm row})$; $c_{\rm row}$ is independent of $n$ ($K_f$ is capped) & $O(n_p\,c_{\rm row})$ plus load imbalance (row weight $K_f\times$ basis evaluations; \texttt{balance\_rows} water-fills it)\\
+Memory & probes $nk$; per row $O(K_f(M+k))$ & $n_pk$ plus the probe halo\\
+Comm. & none & halo of probe values, $O(k\sqrt{n_p}\,w)$ doubles ($w$ the window radius in nodes; 2D geometry assumed); migrated rows $8K_f(N{+}1{+}k)$ bytes each; sparse point-to-point symmetrization; one Allgatherv of the row energies, $O(n)$ per rank (small, non-scalable)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}\setlength\itemsep{0pt}
+\item The ladder refits every row from scratch at $k=10,25,\dots,100$ (seven rungs), so the total is up to $\approx3.85\times$ the last rung.
+\item The $k$ probe applications $\mathbf H\bz_l$ are ymir PDE solves: an $O(1)$ count in $n$, each expensive.
+\item Window search and coarsening are $O(|W|)$ per row, and $|W|$ is not capped. The deployed support is the full window, so $\nnz(\B)\approx n\bar W$, heavy-tailed across rows.
+\end{itemize}
+
+\section{Orthonormal basis}
+One-shot cost: $q{+}2=3$ applications of $\F$ to $\ks$ columns (6 blocked $\Z$ solves, $3\ks$ products with $\B$), with BCGS2 in between.
+An extension processes only the new columns, so the ladder total is about the one-shot cost at the final width.
+
+\subsection*{(i) Applies of the sparse matrix $\B$}
+\begin{center}\small
+\begin{tabular}{@{}L{1.0cm}L{4.9cm}L{6.7cm}@{}}
+\toprule
+ & Serial & Parallel, per rank\\
+\midrule
+Flops & $\approx6\,\nnz(\B)\,\ks$ & $\approx6\,\iota\,\nnz(\B)\,\ks/P$: the heaviest rank sets the pace\\
+Memory & $\approx12\,\nnz(\B)$ bytes & $\iota\,\nnz(\B)/P$\\
+Comm. & none & halo of the dense block per apply, $O(\ks\times\text{boundary strip})$ doubles, in 256-column tiles; I cannot size the strip without $w$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The measured $\iota$ makes the product bound by the heaviest rank's nonzeros rather than by communication.
+
+\subsection*{(ii) Regularization ($\Z$) solves}
+Exact triangular solves with the CHOLMOD factor, 6 blocked solves of $\ks$ columns.
+\begin{center}\small
+\begin{tabular}{@{}L{1.0cm}L{4.9cm}L{6.7cm}@{}}
+\toprule
+ & Serial & Parallel, per rank\\
+\midrule
+Flops & $\approx12\,\nnz(L)\,\ks$ & $\approx12\,\nnz(L)\,\ks/P$\\
+Memory & $\nnz(L)=O(n\log n)$ & the factor is replicated, shared per socket: \emph{does not shrink with $P$}\\
+Comm. & none & $\dagger$ a layout transpose of the $n\times\ks$ block, $O(n\ks/P)$ doubles per rank\\
+\bottomrule
+\end{tabular}
+\end{center}
+The factorization is $O(n^{3/2})$ flops (nested dissection); whether it is once per build or once per run was not checked.
+Per CG iteration, the single-vector apply all-gathers an $n$-vector: $O(n)$ per rank.
+
+\subsection*{(iii) Orthogonalization}
+BCGS2, panel width $b=128$, two sweeps, CholQR2 within each panel.
+\begin{center}\small
+\begin{tabular}{@{}L{1.0cm}L{4.9cm}L{6.7cm}@{}}
+\toprule
+ & Serial & Parallel, per rank\\
+\midrule
+Flops & $\approx4\,n\ks^2$ (GEMM) & $\approx4\,n_p\ks^2$\\
+Memory & $n\ks$ ($\Q$) & $n_p\ks$, plus two more slabs in a one-shot build\\
+Comm. & none & allreduces of $p_0\times b$ per panel and sweep: $\approx2\ks^2$ doubles in total, $O((\ks/b)\log P)$ latency\\
+\bottomrule
+\end{tabular}
+\end{center}
+The communication volume does not shrink with $P$ while the flops do. At $n_p\approx1033$ ($P=1152$) the GEMMs are short and wide.
+
+\section{Reduced eigendecomposition}
+Forming $\bT=\tfrac12(\Q^\T\mathbf Y+\mathbf Y^\T\Q)$, then the dense symmetric eigensolve (ELPA two-stage, near-square grid, $32\times36$ at $P=1152$).
+\begin{center}\small
+\begin{tabular}{@{}L{1.0cm}L{4.9cm}L{6.7cm}@{}}
+\toprule
+ & Serial & Parallel, per rank\\
+\midrule
+Flops & forming $\bT$: $2n\ks^2$; eigensolve $\Theta(\ks^3)$, $\approx9\ks^3$ with all eigenvectors (constant from memory) & $2n_p\ks^2$ and $\Theta(\ks^3/P)$\\
+Memory & $\bT$, $\bV$, workspace: a few $\ks^2$ & $\approx3$--$4\,\ks^2/P$, including the raw 1D-cyclic $\Q^\T\F\Q$ store\\
+Comm. & none & forming $\bT$: allreduce of $\ks\times b$ per panel, $\approx\ks^2$ doubles in total; eigensolve $\Omega(\ks^2/\sqrt P)$ words (2D-grid bound) plus latency\\
+\bottomrule
+\end{tabular}
+\end{center}
+The eigensolve and the border of $\bT$ are redone at every rung, so the ladder costs $\approx1.14\times$ the last rung's $\ks^3$.
+
+\section{Caveats}
+\begin{itemize}\setlength\itemsep{0pt}
+\item $\ks$ is not $O(1)$ in $n$: it is set by the data-informed rank, $r(\gamma)/0.7$. Asymptotics in $n$ at fixed $\ks$ understate the growth under mesh refinement and smaller $\gamma$.
+\item At the top rungs the cubic $\ks^3$ and quadratic $n\ks^2$ terms dominate; the $B$ applies and $\Z$ solves are the terms linear in $\ks$.
+\item Not verified in the code: the $\Z$-solve communication pattern, the factorization's cost placement, the eigensolve constant, and the halo sizes.
+\end{itemize}
+\end{document}

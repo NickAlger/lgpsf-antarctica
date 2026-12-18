@@ -1,0 +1,1624 @@
+TACC:  Starting up job 3644082 
+TACC:  Starting parallel tasks... 
+[libsc] This is libsc 2.3.3
+[libsc] CPP                      
+[libsc] CPPFLAGS                 
+[libsc] CC                       mpicc
+[libsc] CFLAGS                   -g -O2 -Wall -I/home1/apps/gcc13/gsl/2.8/include
+[libsc] LDFLAGS                  
+[libsc] LIBS                      -L/opt/intel/oneapi/mkl/2024.0/lib -Wl,--start-group -lmkl_intel_lp64 -lmkl_sequential -lmkl_core -Wl,--end-group -lpthread -llua -lz -lm   
+[p4est] This is p4est 2.3.3
+[p4est] CPP                      
+[p4est] CPPFLAGS                 
+[p4est] CC                       mpicc
+[p4est] CFLAGS                   -g -O2 -Wall -I/home1/apps/gcc13/gsl/2.8/include
+[p4est] LDFLAGS                  
+[p4est] LIBS                      -L/opt/intel/oneapi/mkl/2024.0/lib -Wl,--start-group -lmkl_intel_lp64 -lmkl_sequential -lmkl_core -Wl,--end-group -lpthread -llua -lz -lm   
+[mangll] This is mangll UNKNOWN
+[mangll] Compiler ID: Generic
+[mangll] CC                       mpicc
+[mangll] CFLAGS                   -g -O2 -Wall -I/home1/apps/gcc13/gsl/2.8/include
+[mangll] CPP                      
+[mangll] CPPFLAGS                 
+[mangll] F77                      mpif77
+[mangll] FFLAGS                   -g -O2
+[mangll] LDFLAGS                  
+[mangll] BLAS_LIBS                -L/opt/intel/oneapi/mkl/2024.0/lib -Wl,--start-group -lmkl_intel_lp64 -lmkl_sequential -lmkl_core -Wl,--end-group -lpthread
+[mangll] LAPACK_LIBS              
+[mangll] LIBS                     -lm  -L/opt/intel/oneapi/mkl/2024.0/lib -Wl,--start-group -lmkl_intel_lp64 -lmkl_sequential -lmkl_core -Wl,--end-group -lpthread -llua -lz -lm   
+[mangll] FLIBS                     -L/opt/apps/gcc/13.2.0/lib/gcc/x86_64-pc-linux-gnu/13.2.0 -L/opt/apps/gcc/13.2.0/lib/gcc/x86_64-pc-linux-gnu/13.2.0/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/opt/intel/oneapi/mkl/2024.0/lib -L/scratch/projects/compilers/intel23.1/ccl/2021.9.0/lib -L/scratch/projects/compilers/intel23.1/mpi/2021.9.0/lib -L/scratch/projects/compilers/intel23.1/mpi/2021.9.0/lib/release -L/opt/apps/gcc/13.2.0/lib/gcc/x86_64-pc-linux-gnu/13.2.0/../../../../x86_64-pc-linux-gnu/lib -L/opt/apps/gcc/13.2.0/lib/gcc/x86_64-pc-linux-gnu/13.2.0/../../.. -lgfortran -lm -lquadmath
+[ymir] This is ymir UNKNOWN.
+[ymir] CC                       mpicc
+[ymir] C_VERSION                
+[ymir] CFLAGS                   -g -O2 -Wall -I/home1/apps/gcc13/gsl/2.8/include
+[ymir] CPP                      
+[ymir] CPPFLAGS                 
+[ymir] LDFLAGS                  
+[ymir] LIBS                     -lm  -L/opt/intel/oneapi/mkl/2024.0/lib -Wl,--start-group -lmkl_intel_lp64 -lmkl_sequential -lmkl_core -Wl,--end-group -lpthread -llua -lz -lm   
+[ymir] [INVOCATION] mpirun -n 1152 $WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve -o $WORK/lgpsf-antarctica/results_h1exp/common/ini/antarctica_options_real_h1exp_albmap75_tacc.ini --reg-alpha 1e-2 --PETSc:file $WORK/lgpsf-antarctica/results_h1exp/common/ini/petsc.neumann_opt_local_tightface_cg_memview --connfile $WORK/ymir-uqice-tagL/example/antarctica/meshes/ymir_albmap_40_noshelves.p8c --lbfgs 0 --full-hessian 0 --load-beta $WORK/lgpsf-antarctica/results_h1exp/B1_sweep/g1e-2/beta/beta.petsc.it21 --optim-maxiter 1 --cg-maxiter 300 --strategy 0 --sfn 0 --full-hessian 0 --pencil-prec 1 --pencil-k 55 --pencil-build-gn 1 --pencil-engine 1 --pencil-cache 8000 --pencil-zsolve 4 --pencil-threads 1 --pencil-build-gn 1 --pencil-ell-max-km 50 --pencil-wedge-ellmax 10 --pencil-tau-window 4 --pencil-tau-assemble 4 --pencil-coarsen-above 250 --pencil-coarsen-eps 0.3 --pencil-k-step 15 --pencil-ladder-table 1 --pencil-apriori-mean 1 --pencil-frame-floor 0.3 --pencil-frame-ceiling 0 --pencil-balance 0.1 --apriori-method surrogate --apriori-kernel hessian --apriori-coef 2 --apriori-calib 1 --apriori-ratio 1 --apriori-fallback isotropic --zsolve-cheb-rtol 1e-2 --zsolve-hierarchy auto --zsolve-hypre-strong 0.1 --pencil-qc-fail 1 --pencil-chol-shared 2 --glr-adapt 1 --glr-rho 0.7 --glr-ell-max 48000 --glr-ell0 4000 --glr-growth 2.0 --glr-fixed-ladder 1 --glr-matvec-block 1 --glr-matvec-tile 256 --glr-balance 0 --pencil-zsolve 4 --spectral pcg --spectral-dir $WORK/lgpsf-antarctica/results_h1exp/R6_spectra/g1e-2/gn_lg55_pcg_gradient --spectral-steps 300 --spectral-seed 20260921 --spectral-ckpt 100 --spectral-rhs gradient --spectral-true-res-every 25
+[ymir] [INVOCATION] build: lgpsf=on (lgpsf-hessian 0.1.0) scalapack=on petsc=on
+[ymir] [FORCING] product: form=path default ratio=path default p=path default c=path default safeguard=path default
+[ymir] [CONFIG] beta-type=2 use-bilaplacian=0 reg-alpha=1.000000e-02 stiff-mass=2.000000e-07 basal-heat-flux-scale=1.000000e-03 netcdf-fill-missing=1 pencil-prec=1 pencil-zsolve=4 full-hessian=0 glr-adapt=1 glr-rho=0.700 glr-ell-max=48000 glr-ell0=4000 glr-growth=2.00 glr-balance=0 glr-matvec-block=1 glr-matvec-tile=256 glrd-grid2d=-1 apriori-coef=2 apriori-calib=1 apriori-ratio=1 apriori-fallback=isotropic pencil-tau-window=4 pencil-wedge-ellmax=10 pencil-frame-floor=0.3 pencil-frame-ceiling=0 pencil-tau-assemble=4 pencil-coarsen-above=250 pencil-coarsen-eps=0.3 pencil-k-step=15 pencil-ladder-per-guess=0 pencil-apriori-mean=1 pencil-reject-inadmissible=0 pencil-ladder-table=1 pencil-ladder-patience=0 pencil-qc-fail=1 glr-fixed-ladder=1 pencil-chol-shared=2 armijo-alpha0=1 glr-extend-deflate=0 glr-eigsolver=2 outer-cg=1 outer-cg-norm=1 rebuild-rule=1 rebuild-clock=0 reg-solve=1
+[ymir] [FILL] usrfe1: total 0, grounded 0
+[ymir] [FILL] thke1: total 0, grounded 0
+[p4est] Into p8est_new with min quadrants 0 level 0 uniform 1
+[p4est]  New p8est with 294277 trees on 1152 processors
+[p4est] Done p8est_new with 294277 total quadrants
+[p4est] Into p8est_refine with 294277 total quadrants, allowed level 29
+[p4est] Done p8est_refine with 294277 total quadrants
+[p4est] Into p8est_balance CORNER with 294277 total quadrants
+[p4est] Done p8est_balance with 294277 total quadrants
+[p4est] Into p8est_partition with 294277 total quadrants
+[p4est] Done p8est_partition shipped 0 quadrants 0%
+[p4est] Into p8est_ghost_new CORNER
+[p4est] Done p8est_ghost_new
+[mangll] Into mangll_p8est_cnodes_new ghost 1
+[p4est] Into p8est_lnodes_new, degree 2
+[p4est] Done p8est_lnodes_new with 3571209 global nodes
+[mangll] Done mangll_p8est_cnodes_new
+[mangll] Into mangll_p8est_mesh_new_full ghost 1
+[mangll] Done mangll_p8est_mesh_new_full
+[ymir] Into ymir_mesh_new
+[ymir] Constructing face mesh 0
+[ymir] sharing VCntoCna begin
+[ymir] sharing VCntoCna end
+[ymir] Count allgather start
+[ymir] Face mesh 0: 294277 faces, 1190403 nodes
+[ymir] shareall destroyed
+[ymir] VCntoCn destroyed
+[ymir] VCntoP destroyed
+[ymir] CntoG set
+[ymir] share CntoGa start
+[ymir] share CntoGa end
+[ymir] face sharers start
+[ymir] Constructing face mesh 1
+[ymir] sharing VCntoCna begin
+[ymir] sharing VCntoCna end
+[ymir] Count allgather start
+[ymir] Face mesh 1: 0 faces, 0 nodes
+[ymir] shareall destroyed
+[ymir] VCntoCn destroyed
+[ymir] VCntoP destroyed
+[ymir] CntoG set
+[ymir] share CntoGa start
+[ymir] share CntoGa end
+[ymir] face sharers start
+[ymir] Constructing face mesh 2
+[ymir] sharing VCntoCna begin
+[ymir] sharing VCntoCna end
+[ymir] Count allgather start
+[ymir] Face mesh 2: 294277 faces, 1190403 nodes
+[ymir] shareall destroyed
+[ymir] VCntoCn destroyed
+[ymir] VCntoP destroyed
+[ymir] CntoG set
+[ymir] share CntoGa start
+[ymir] share CntoGa end
+[ymir] face sharers start
+[ymir] Constructing face mesh 3
+[ymir] sharing VCntoCna begin
+[ymir] sharing VCntoCna end
+[ymir] Count allgather start
+[ymir] Face mesh 3: 11034 faces, 70722 nodes
+[ymir] shareall destroyed
+[ymir] VCntoCn destroyed
+[ymir] VCntoP destroyed
+[ymir] CntoG set
+[ymir] share CntoGa start
+[ymir] share CntoGa end
+[ymir] face sharers start
+[ymir] Constructing face mesh 4
+[ymir] sharing VCntoCna begin
+[ymir] sharing VCntoCna end
+[ymir] Count allgather start
+[ymir] Face mesh 4: 2260 faces, 18078 nodes
+[ymir] shareall destroyed
+[ymir] VCntoCn destroyed
+[ymir] VCntoP destroyed
+[ymir] CntoG set
+[ymir] share CntoGa start
+[ymir] share CntoGa end
+[ymir] face sharers start
+[ymir] [FILL] temp: total 0, grounded 0
+[ymir] [FILL] accr: total 613861, grounded 24
+[ymir] [FILL] ghffm: total 613861, grounded 24
+[ymir] [FILL] balvelmag: total 0, grounded 0
+[ymir] [TIME] setup: mesh and fields built: t=40.2 s
+[ymir] Creating dirichlet conditions.
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] [TIME] setup: dirichlet + forward problem set up: t=40.2 s
+[ymir] Solving the state problem.
+[ymir] [TIME] truth-beta state solve done: t=40.2 s
+[ymir] Just before optimization step
+[ymir] Creating observations from the state solution.
+[ymir] Observations created
+[ymir] [TIME] observations created: t=40.3 s
+[ymir] Setting initial beta for optimization.
+[ymir] [OBS-MASK] 45568 surface nodes (incl. shared) slower than 5.000e-04 km/a dropped from the misfit
+[ymir] Apply Tikhonov regularization.
+[ymir] [TIME] optimization start: t=40.4 s
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-02) * 3.429721e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 1.997598e+03, res0 = 1.997598e+03
+[ymir] u: max 0 km / a
+[ymir] visc: max 3.12831e+15 Pa s, min 4.47123e+14 Pa s
+[ymir] true_rtol 3.618360e-02
+[ymir] norm ratio 1.000000e+00
+[ymir] alpha 1.000000e+00 resnew 4.972821e+02 resprev 1.997598e+03
+[ymir] iter 1, res = 4.972821e+02, res0 = 1.997598e+03
+[ymir] u: max 1.22764 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 2.83669e+13 Pa s
+[ymir] true_rtol 4.034195e-02
+[ymir] norm ratio 2.582613e+00
+[ymir] alpha 1.000000e+00 resnew 1.088434e+02 resprev 4.972821e+02
+[ymir] iter 2, res = 1.088434e+02, res0 = 1.997598e+03
+[ymir] u: max 2.64605 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 1.18167e+13 Pa s
+[ymir] true_rtol 5.957293e-02
+[ymir] norm ratio 4.519107e+00
+[ymir] alpha 1.000000e+00 resnew 2.059632e+01 resprev 1.088434e+02
+[ymir] iter 3, res = 2.059632e+01, res0 = 1.997598e+03
+[ymir] u: max 3.37221 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 7.64094e+12 Pa s
+[ymir] true_rtol 7.111556e-02
+[ymir] norm ratio 8.370472e+00
+[ymir] alpha 1.000000e+00 resnew 3.450754e+00 resprev 2.059632e+01
+[ymir] iter 4, res = 3.450754e+00, res0 = 1.997598e+03
+[ymir] u: max 3.44265 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 5.2826e+12 Pa s
+[ymir] true_rtol 6.641997e-02
+[ymir] norm ratio 2.216546e+01
+[ymir] alpha 1.000000e+00 resnew 9.966495e-01 resprev 3.450754e+00
+[ymir] iter 5, res = 9.966495e-01, res0 = 1.997598e+03
+[ymir] u: max 3.43854 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.92028e+12 Pa s
+[ymir] true_rtol 9.026879e-02
+[ymir] norm ratio 8.937993e+01
+[ymir] alpha 1.000000e+00 resnew 5.161509e-01 resprev 9.966495e-01
+[ymir] iter 6, res = 5.161509e-01, res0 = 1.997598e+03
+[ymir] u: max 3.43924 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90516e+12 Pa s
+[ymir] true_rtol 2.146288e-01
+[ymir] norm ratio 9.408192e+02
+[ymir] alpha 1.000000e+00 resnew 4.370653e-01 resprev 5.161509e-01
+[ymir] iter 7, res = 4.370653e-01, res0 = 1.997598e+03
+[ymir] u: max 3.43919 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90527e+12 Pa s
+[ymir] true_rtol 2.300477e-01
+[ymir] norm ratio 8.158204e+02
+[ymir] alpha 1.000000e+00 resnew 3.680880e-01 resprev 4.370653e-01
+[ymir] iter 8, res = 3.680880e-01, res0 = 1.997598e+03
+[ymir] u: max 3.43915 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.9053e+12 Pa s
+[ymir] true_rtol 2.555924e-01
+[ymir] norm ratio 8.381603e+02
+[ymir] alpha 1.000000e+00 resnew 4.993554e-01 resprev 3.680880e-01
+[ymir] alpha 5.000000e-01 resnew 1.092505e-01 resprev 3.680880e-01
+[ymir] iter 9, res = 1.092505e-01, res0 = 1.997598e+03
+[ymir] u: max 3.43914 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.9053e+12 Pa s
+[ymir] true_rtol 7.284230e-02
+[ymir] norm ratio 4.200135e+01
+[ymir] alpha 1.000000e+00 resnew 1.500001e-02 resprev 1.092505e-01
+[ymir] iter 10, res = 1.500001e-02, res0 = 1.997598e+03
+[ymir] u: max 3.43905 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.9053e+12 Pa s
+[ymir] true_rtol 1.948198e-02
+[ymir] norm ratio 6.736331e+01
+[ymir] alpha 1.000000e+00 resnew 2.300907e-03 resprev 1.500001e-02
+[ymir] iter 11, res = 2.300907e-03, res0 = 1.997598e+03
+[ymir] u: max 3.43907 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.9053e+12 Pa s
+[ymir] true_rtol 2.669525e-02
+[ymir] norm ratio 9.714920e+02
+[ymir] alpha 1.000000e+00 resnew 6.173298e-05 resprev 2.300907e-03
+[ymir] iter 12, res = 6.173298e-05, res0 = 1.997598e+03
+[ymir] u: max 3.43907 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.9053e+12 Pa s
+[ymir] true_rtol 1.320494e-03
+[ymir] norm ratio 9.491847e+03
+[ymir] alpha 1.000000e+00 resnew 1.243623e-07 resprev 6.173298e-05
+[ymir] iter 13, res = 1.243623e-07, res0 = 1.997598e+03
+[ymir] u: max 3.43907 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.9053e+12 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  1.997598e+03  3.618360e-02  4
+[ymir]   1  4.972821e+02  4.034195e-02  6
+[ymir]   2  1.088434e+02  5.957293e-02  8
+[ymir]   3  2.059632e+01  7.111556e-02  11
+[ymir]   4  3.450754e+00  6.641997e-02  15
+[ymir]   5  9.966495e-01  9.026879e-02  11
+[ymir]   6  5.161509e-01  2.146288e-01  2
+[ymir]   7  4.370653e-01  2.300477e-01  2
+[ymir]   8  3.680880e-01  2.555924e-01  2
+[ymir]   9  1.092505e-01  7.284230e-02  25
+[ymir]  10  1.500001e-02  1.948198e-02  62
+[ymir]  11  2.300907e-03  2.669525e-02  43
+[ymir]  12  6.173298e-05  1.320494e-03  132
+[ymir]  13  1.243623e-07
+[ymir] misfit component of cost: 1.585051e+03 km^2 (avg. 1.295641e-04)
+[ymir] cost functional: 1.925204e+03 (misfit 1.585051e+03, regul. 3.401533e+02)
+[ymir] Optimization cost functional 1.925204e+03
+[ymir] Computing the optimization gradient.
+[ymir] Into ismip_solve_adjoint
+[ymir] Adjoint solve: tol = 1.000000e-10 (relative to ||b||), reszeroguess = 2.708288e+02, res0 (warm start) = 2.708288e+02
+[ymir] Adjoint equation solve: 294 iterations taken
+[ymir] Gradient norm: 4.010399e-01
+[ymir] [TIME] iter 0 start: t=96.7 s
+[ymir] [MEM] iter 0 start: anon GB max 0.78 (rank 0) mean 0.68 | node max 32.8 GB (holds rank 768) | shmem max 0.14 GB/rank | hwm max 0.94 GB/rank
+[ymir] Forcing gradient norm reference 4.010399e-01
+[ymir] Optimization iter 0, rtol 5.000000e-01
+[ymir] [APRIORI] ell cap 50 km: 4706 nodes capped (max ell before the cap 1027.6 km)
+[ymir] [APRIORI-SURR] column map (topological, one element layer): base->top pair distance max 4.410 km, max |distance - H|/H 4.25e-12; node visits with |distance - H|/H > 1e-6: 0, > 1e-2: 0; masked (W = 0) visits 213631
+[ymir] [APRIORI-SURR] W = 1/(|uobs|^2+eps) x mask on the base: median (pre-normalization) 1.0041e+00, normalized range 0.0751 .. 1, 0.00 s
+[ymir] [APRIORI-SURR] operator: n = 1190403, mpiaij (assembled), nnz 18886905, a = 2 H eta, dirichlet nodes 65384 (diagonal penalty), ksp prefix apriori_ (code defaults cg/gamg rtol 1e-10 maxits 500), setup 0.10 s
+[ymir] [APRIORI-SURR] kernel=1 (hessian-like A^-1 W A^-1, f-weighted) solves=12 ksp_its=670 (55.8/solve) t=0.62 s, flagged=87954 (V<1e-12max 4611, non-finite 0, non-PD 17959, dirichlet 65384)
+[ymir] [APRIORI-SURR] sigma: kernel 1, calib 1, ratio 1, stretch_all 1: sigbar median 1.48 km (local formula 0.70 km), sigbar ratio median +0.345 decades
+[ymir] [APRIORI-SURR] the fit takes the surrogate covariance (kernel 1, calib 1, floor 0.25): sigbar median 1.62 km (fallback 'isotropic' would give 1.60 km); 87954 flagged rows take the fallback's
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 53 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 58 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 26 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+[ymir] done with the incremental state solve: krylov_count = 28 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 26 
+[ymir] done with the incremental adjoint: krylov_count = 53 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+[ymir] done with the incremental state solve: krylov_count = 26 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 26 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 53 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 53 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 53 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 53 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+[ymir] done with the incremental state solve: krylov_count = 28 
+[ymir] done with the incremental adjoint: krylov_count = 59 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+[ymir] done with the incremental state solve: krylov_count = 26 
+[ymir] done with the incremental adjoint: krylov_count = 53 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 28 
+[ymir] done with the incremental adjoint: krylov_count = 58 
+[ymir] done with the incremental state solve: krylov_count = 26 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 28 
+[ymir] done with the incremental adjoint: krylov_count = 59 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+[LGH-LADDER] the a-priori guess is centred at the caller's centres (lgh_fit_set_prior_center); k0 55, step 15, k_max 55, table ladder
+[LGH-LADDER] rung 1: k=55 qcE=0.1691 qcM=0.1693
+[LGH-PRIOR-CHOL] mode A_IS_R (Z = P^T L P)  n 1190403  nnz(tril A) 10038654  nnz(L) 46921481 (39.4 per row)  supernodes 129618  ordering AMD  LL^T yes
+[LGH-PRIOR-CHOL] factor 586.1 MB x 2 copies per node (shared over 24 ranks each, sockets from the cpu topology; 12.6 MB per rank besides)  CHOLMOD peak 1014.1 MB on the leaders (incl. the gathered A)  gather 3.791 s  analyse 7.001 s  factor 2.454 s  (max over ranks)  symmetry probe 3.0e-19
+[ymir] [LGH-PRIOR] R-consistency rel diff = 3.091e-16 (max of 3 random v; R_lib = Z M'^-1 Z^T vs Laplacian J_reg, weight 1.000000e-02)
+[ymir] [LGH-PRIOR] delta_eff = 2.000000e-07 (1^T A 1 = 2.445544e+00, 1^T M_L 1 = 1.222772e+07)
+[ymir] [PENCIL-GLRD-ADAPT] iter 0 step 1: ell 4000 kept 3999 (kept/ell 1.000) next 6.641e-03 t_F 120.5s t_dense 10.0s
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 ell 4000: total max 132.700 mean 132.698 s | mem MB range 3137 T 3137 eig 3137 | nloc max 1218 mean 1033.3 | nnzB max 12033149 mean 264521.0
+[ymir] [PENCIL-GLRD-BAL] iter 0 step 1: balanced 0 blocked 1 | nnz per rank max/mean home 45.49 matvec layout 45.49 (predicted 0.00) | rows per rank max 1218
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row setup      max     0.0659 mean     0.0635 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row omega      max     0.1764 mean     0.1496 bytes 0.0000e+00 calls 4000
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row f_scale    max     0.4636 mean     0.1812 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row zt_solve   max     7.1231 mean     7.0480 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row matvec     max   100.0458 mean    74.4260 bytes 0.0000e+00 calls 12000
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row z_solve    max    67.4491 mean    38.7935 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row orth_local max     5.5584 mean     3.8049 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row orth_red   max     4.4162 mean     4.0186 bytes 2.8043e+08 calls 380
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row copy       max     0.0419 mean     0.0355 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row t_gemm     max     0.9069 mean     0.7706 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row t_red      max     0.9217 mean     0.8250 bytes 1.2800e+08 calls 32
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row t_scatter  max     0.0095 mean     0.0063 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row eig_work   max     0.0121 mean     0.0117 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row eig        max     0.5506 mean     0.5503 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row select     max     0.0008 mean     0.0006 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row bal_setup  max     1.9631 mean     1.9619 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row bal_exch   max     0.0586 mean     0.0454 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row check      max     0.0000 mean     0.0000 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row zs_exch    max    72.3016 mean    43.6882 bytes 4.6771e+08 calls 12
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row zs_copy    max     0.7712 mean     0.3988 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row zs_local   max     3.1012 mean     1.7544 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-ADAPT] iter 0 step 2: ell 8000 kept 7983 (kept/ell 0.998) next 9.799e-01 t_F 120.7s t_dense 28.4s
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 ell 8000: total max 151.971 mean 151.969 s | mem MB range 3137 T 3137 eig 3137 | nloc max 1218 mean 1033.3 | nnzB max 12033149 mean 264521.0
+[ymir] [PENCIL-GLRD-BAL] iter 0 step 2: balanced 0 blocked 1 | nnz per rank max/mean home 45.49 matvec layout 45.49 (predicted 0.00) | rows per rank max 1218
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row setup      max     0.1421 mean     0.1003 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row omega      max     0.1743 mean     0.1480 bytes 0.0000e+00 calls 4000
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row f_scale    max     0.7479 mean     0.1874 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row zt_solve   max     6.4132 mean     6.3443 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row matvec     max    99.3400 mean    74.2208 bytes 0.0000e+00 calls 12000
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row z_solve    max    69.1653 mean    40.0662 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row orth_local max    10.5915 mean     7.2714 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row orth_red   max    18.6123 mean    17.8184 bytes 5.3643e+08 calls 382
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row copy       max     0.0886 mean     0.0805 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row t_gemm     max     1.8332 mean     1.5311 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row t_red      max     2.6013 mean     2.4194 bytes 7.6800e+08 calls 95
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row t_scatter  max     0.1846 mean     0.1763 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row eig_work   max     0.0123 mean     0.0114 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row eig        max     1.5339 mean     1.5336 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row select     max     0.0012 mean     0.0008 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row bal_setup  max     0.0000 mean     0.0000 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row bal_exch   max     0.0609 mean     0.0458 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row check      max     0.0000 mean     0.0000 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row zs_exch    max    73.3477 mean    44.2736 bytes 4.6771e+08 calls 12
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row zs_copy    max     0.7637 mean     0.3836 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 2 row zs_local   max     3.7112 mean     1.7532 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-ADAPT] iter 0 step 3: ell 16000 kept 14369 (kept/ell 0.898) next 9.998e-01 t_F 244.7s t_dense 145.1s
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 ell 16000: total max 415.075 mean 415.071 s | mem MB range 3477 T 3488 eig 3488 | nloc max 1218 mean 1033.3 | nnzB max 12033149 mean 264521.0
+[ymir] [PENCIL-GLRD-BAL] iter 0 step 3: balanced 0 blocked 1 | nnz per rank max/mean home 45.49 matvec layout 45.49 (predicted 0.00) | rows per rank max 1218
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row setup      max     0.2327 mean     0.2006 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row omega      max     0.3488 mean     0.2968 bytes 0.0000e+00 calls 8000
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row f_scale    max     1.1287 mean     0.3826 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row zt_solve   max    15.3819 mean    14.4463 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row matvec     max   210.2819 mean   184.3104 bytes 0.0000e+00 calls 24000
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row z_solve    max    73.8023 mean    45.3765 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row orth_local max    42.7912 mean    28.4486 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row orth_red   max   108.9332 mean   105.6859 bytes 2.0970e+09 calls 754
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row copy       max     0.1730 mean     0.1516 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row t_gemm     max     9.6585 mean     6.0751 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row t_red      max    24.6990 mean    23.9180 bytes 3.0720e+09 calls 188
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row t_scatter  max     0.7561 mean     0.7231 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row eig_work   max     0.0138 mean     0.0130 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row eig        max     4.9345 mean     4.9342 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row select     max     0.0019 mean     0.0014 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row bal_setup  max     0.0000 mean     0.0000 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row bal_exch   max     0.2955 mean     0.0903 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row check      max     0.0000 mean     0.0000 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row zs_exch    max    84.8276 mean    56.5360 bytes 9.3542e+08 calls 12
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row zs_copy    max     1.5650 mean     0.8440 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 3 row zs_local   max     3.2838 mean     2.4422 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-ADAPT] iter 0 step 4: ell 32000 kept 15732 (kept/ell 0.492) next 1.000e+00 t_F 444.9s t_dense 273.2s
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 ell 32000: total max 759.019 mean 759.011 s | mem MB range 3978 T 3982 eig 3982 | nloc max 1218 mean 1033.3 | nnzB max 12033149 mean 264521.0
+[ymir] [PENCIL-GLRD-BAL] iter 0 step 4: balanced 0 blocked 1 | nnz per rank max/mean home 45.49 matvec layout 45.49 (predicted 0.00) | rows per rank max 1218
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row setup      max     0.4476 mean     0.4066 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row omega      max     0.7014 mean     0.5956 bytes 0.0000e+00 calls 16000
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row f_scale    max     2.1682 mean     0.7900 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row zt_solve   max    25.5324 mean    25.3690 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row matvec     max   391.7780 mean   368.2050 bytes 0.0000e+00 calls 48000
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row z_solve    max    76.2444 mean    50.3001 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row orth_local max   175.4521 mean   115.7767 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row orth_red   max    98.7023 mean    85.7358 bytes 8.2903e+09 calls 1498
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row copy       max     0.3576 mean     0.3250 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row t_gemm     max    29.8475 mean    24.4738 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row t_red      max    65.2125 mean    62.4892 bytes 1.2288e+10 calls 375
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row t_scatter  max     3.8302 mean     2.9307 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row eig_work   max     0.0711 mean     0.0254 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row eig        max    21.3799 mean    21.3686 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row select     max     0.0050 mean     0.0027 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row bal_setup  max     0.0000 mean     0.0000 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row bal_exch   max     0.3928 mean     0.1762 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row check      max     0.0000 mean     0.0000 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row zs_exch    max    41.6042 mean    41.0753 bytes 1.8708e+09 calls 24
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row zs_copy    max     2.0560 mean     1.8837 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 4 row zs_local   max     5.0717 mean     4.7874 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-ADAPT] iter 0: final ell 32000 kept 15732 status TOLERANCE steps 4 (ell0 4000 rho 0.70 ell_max 48000) t_F 930.7s t_dense 456.8s
+[ymir] [PENCIL-GLRD] iter 0: kept 15732 / ell 32000 (q=1, cut 1.00) |lam|max 1.4341e+06 next 1.000e+00 raw [-2.840e+01, 1.434e+06] neg 592 t_engine 1458.8s (F 930.7s dense 456.8s)
+[ymir] [LGH-PRIOR-CHOL] Z-work after build iter 0 (cumulative): single-vector 6 ops 3.635 s; blocked 27648 calls 221184000 cols 285.937 s (comm 271.618 s) (times max over ranks); setup gather 3.530 analyse 1.892 factor 2.385 s; n 1190403 nnz(L) 46921481 factor 586.1 MB peak 1014.1 MB
+[ymir] [PENCIL] iter 0: rc=0 qcE=0.1691 qcM=0.1693 nnz=304728175 fit=956588 fallback=233781 flips=0 floor=0.000e+00 rank=0 next=0.000e+00 hd=60 hr=0 t=376.2/199.9/0.0s sym=6.4s probe_rtol=1.0e-04
+[ymir] [PENCIL-TABLE] iter 0: the table (a-priori guess at the surrogate mean; circles h, sigma, 3 sigma); 956588 rows shipped a fitted-frame entry, 233781 a fixed-frame entry; 2233 rows had a guess not climbed (own frame inadmissible at its centre; frame-floor=0.3 quadrature spacings); patience 2
+[ymir] [PENCIL-CLAMP] iter 0: frame-floor=0.3 frame-ceiling=0: 0 rows ended in the clamped fallback, 0 of them shipped (the rest took the baseline)
+[ymir] [PENCIL-LADDER] iter 0: final k=55 rungs=1 qcE=0.1691 qcM=0.1693
+[ymir] [PENCIL-FIT] iter 0: fit wall per rank max=193.5 mean=193.4 min=193.4 s (max/mean 1.00) threads=1
+[ymir] [PENCIL-FIT] iter 0: window nodes per rank max=7.36e+07 mean=7.54e+05 (max/mean 97.6), total 8.68e+08, 730 per row; tau_window set
+[ymir] [PENCIL-FIT] iter 0: fit points per rank max=1.32e+06, total 2.09e+08 (24% of the window nodes); coarsen above 250, eps 0.3
+[ymir] [PENCIL-FIT] iter 0: LM evaluations total 4.27e+08; work (points x evals x modes) total 1.84e+12, busiest rank 1.38e+10 (max/mean 8.6), largest row 2.72e+07; row seconds busiest rank 415.6 s
+[ymir] [PENCIL-BALANCE] iter 0: tolerance 0.1: 39708 rows fitted elsewhere over the ladder (52 reverted by the byte cap), 13037.2 MB on the wire, predicted imbalance 1.10 on the last rung
+[ymir] [PENCIL-SPIKE] iter 0: mass_l1=6.937742e+04 max=6.217110e+04
+[ymir] [MEM] iter 0 after build: anon GB max 2.13 (rank 793) mean 1.31 | node max 66.4 GB (holds rank 432) | shmem max 0.93 GB/rank | hwm max 3.89 GB/rank
+[ymir] [TIME] iter 0 pencil build: dt=2063.0 s: t=2159.8 s
+[ymir] in ismip_cg_gauss_newton_hessian 
+[SPEC-PCG] start: 300 iterations, rhs gradient (seed 20260921), |b| 2.069592e+00, 1152 ranks, full_hessian 0, pencil_prec 1, pencil_k 55, true residual every 25
+  Residual norms for opt_ solve.
+  0 KSP Residual norm 2.069592224793e+00 % max 1.000000000000e+00 min 1.000000000000e+00 max/min 1.000000000000e+00
+[ymir] done with the incremental state solve: krylov_count = 0 
+[ymir] done with the incremental adjoint: krylov_count = 0 
+[SPEC-PCG] it=0 rel_res=1.000000e+00 true_rel_res=1.000000e+00
+[ymir] done with the incremental state solve: krylov_count = 287 
+[ymir] done with the incremental adjoint: krylov_count = 326 
+  1 KSP Residual norm 1.847645359363e+00 % max 1.683786795757e+00 min 1.683786795757e+00 max/min 1.000000000000e+00
+[SPEC-PCG] it=1 rel_res=8.927582e-01
+[ymir] done with the incremental state solve: krylov_count = 292 
+[ymir] done with the incremental adjoint: krylov_count = 314 
+  2 KSP Residual norm 7.554558960718e-01 % max 4.836900290561e+00 min 1.351407508399e+00 max/min 3.579157478776e+00
+[SPEC-PCG] it=2 rel_res=3.650264e-01
+[ymir] done with the incremental state solve: krylov_count = 301 
+[ymir] done with the incremental adjoint: krylov_count = 310 
+  3 KSP Residual norm 8.275281191990e-01 % max 6.085218951100e+00 min 1.130668753056e+00 max/min 5.381964376968e+00
+[SPEC-PCG] it=3 rel_res=3.998508e-01
+[ymir] done with the incremental state solve: krylov_count = 298 
+[ymir] done with the incremental adjoint: krylov_count = 304 
+  4 KSP Residual norm 4.659336887615e-01 % max 6.504817447203e+00 min 7.760943439970e-01 max/min 8.381477712750e+00
+[SPEC-PCG] it=4 rel_res=2.251331e-01
+[ymir] done with the incremental state solve: krylov_count = 297 
+[ymir] done with the incremental adjoint: krylov_count = 303 
+  5 KSP Residual norm 5.132518951148e-01 % max 6.583290629600e+00 min 5.015249445069e-01 max/min 1.312654674848e+01
+[SPEC-PCG] it=5 rel_res=2.479966e-01
+[ymir] done with the incremental state solve: krylov_count = 302 
+[ymir] done with the incremental adjoint: krylov_count = 303 
+  6 KSP Residual norm 3.430012356104e-01 % max 6.604138468682e+00 min 2.864019332067e-01 max/min 2.305898704921e+01
+[SPEC-PCG] it=6 rel_res=1.657337e-01
+[ymir] done with the incremental state solve: krylov_count = 299 
+[ymir] done with the incremental adjoint: krylov_count = 304 
+  7 KSP Residual norm 2.284551163090e-01 % max 6.606523386752e+00 min 2.125497940617e-01 max/min 3.108223847459e+01
+[SPEC-PCG] it=7 rel_res=1.103865e-01
+[ymir] done with the incremental state solve: krylov_count = 298 
+[ymir] done with the incremental adjoint: krylov_count = 299 
+  8 KSP Residual norm 1.705670979930e-01 % max 6.606664977645e+00 min 1.771367606923e-01 max/min 3.729697298191e+01
+[SPEC-PCG] it=8 rel_res=8.241580e-02
+[ymir] done with the incremental state solve: krylov_count = 316 
+[ymir] done with the incremental adjoint: krylov_count = 304 
+  9 KSP Residual norm 1.503692527204e-01 % max 6.606674596798e+00 min 1.558602250146e-01 max/min 4.238845796726e+01
+[SPEC-PCG] it=9 rel_res=7.265646e-02
+[ymir] done with the incremental state solve: krylov_count = 299 
+[ymir] done with the incremental adjoint: krylov_count = 296 
+ 10 KSP Residual norm 1.086155003420e-01 % max 6.606676152019e+00 min 1.410377633493e-01 max/min 4.684331341568e+01
+[SPEC-PCG] it=10 rel_res=5.248159e-02
+[ymir] done with the incremental state solve: krylov_count = 287 
+[ymir] done with the incremental adjoint: krylov_count = 296 
+ 11 KSP Residual norm 8.933043712257e-02 % max 6.606676417846e+00 min 1.291498355310e-01 max/min 5.115512838776e+01
+[SPEC-PCG] it=11 rel_res=4.316330e-02
+[ymir] done with the incremental state solve: krylov_count = 308 
+[ymir] done with the incremental adjoint: krylov_count = 299 
+ 12 KSP Residual norm 8.571950334589e-02 % max 6.606676436907e+00 min 1.178394478398e-01 max/min 5.606506613886e+01
+[SPEC-PCG] it=12 rel_res=4.141855e-02
+[ymir] done with the incremental state solve: krylov_count = 309 
+[ymir] done with the incremental adjoint: krylov_count = 304 
+ 13 KSP Residual norm 6.806855709860e-02 % max 6.606676438235e+00 min 1.051968612368e-01 max/min 6.280298062661e+01
+[SPEC-PCG] it=13 rel_res=3.288984e-02
+[ymir] done with the incremental state solve: krylov_count = 304 
+[ymir] done with the incremental adjoint: krylov_count = 297 
+ 14 KSP Residual norm 6.580878942069e-02 % max 6.606676438346e+00 min 9.559761621589e-02 max/min 6.910921736193e+01
+[SPEC-PCG] it=14 rel_res=3.179795e-02
+[ymir] done with the incremental state solve: krylov_count = 307 
+[ymir] done with the incremental adjoint: krylov_count = 294 
+ 15 KSP Residual norm 4.871690232853e-02 % max 6.606676438359e+00 min 8.881704301563e-02 max/min 7.438523299178e+01
+[SPEC-PCG] it=15 rel_res=2.353937e-02
+[ymir] done with the incremental state solve: krylov_count = 312 
+[ymir] done with the incremental adjoint: krylov_count = 293 
+ 16 KSP Residual norm 3.838539204765e-02 % max 6.606676438361e+00 min 8.451543637176e-02 max/min 7.817123974015e+01
+[SPEC-PCG] it=16 rel_res=1.854732e-02
+[ymir] done with the incremental state solve: krylov_count = 286 
+[ymir] done with the incremental adjoint: krylov_count = 299 
+ 17 KSP Residual norm 2.684616410817e-02 % max 6.606676438361e+00 min 8.095758960976e-02 max/min 8.160663466153e+01
+[SPEC-PCG] it=17 rel_res=1.297172e-02
+[ymir] done with the incremental state solve: krylov_count = 295 
+[ymir] done with the incremental adjoint: krylov_count = 299 
+ 18 KSP Residual norm 1.963906581204e-02 % max 6.606676438361e+00 min 7.881945308181e-02 max/min 8.382037910747e+01
+[SPEC-PCG] it=18 rel_res=9.489341e-03
+[ymir] done with the incremental state solve: krylov_count = 309 
+[ymir] done with the incremental adjoint: krylov_count = 300 
+ 19 KSP Residual norm 1.676565943566e-02 % max 6.606676438361e+00 min 7.723156058313e-02 max/min 8.554373870576e+01
+[SPEC-PCG] it=19 rel_res=8.100948e-03
+[ymir] done with the incremental state solve: krylov_count = 307 
+[ymir] done with the incremental adjoint: krylov_count = 301 
+ 20 KSP Residual norm 1.241728524873e-02 % max 6.606676438361e+00 min 7.595781753873e-02 max/min 8.697822887015e+01
+[SPEC-PCG] it=20 rel_res=5.999870e-03
+[ymir] done with the incremental state solve: krylov_count = 309 
+[ymir] done with the incremental adjoint: krylov_count = 301 
+ 21 KSP Residual norm 1.123984450250e-02 % max 6.606676438361e+00 min 7.511645972731e-02 max/min 8.795244693833e+01
+[SPEC-PCG] it=21 rel_res=5.430946e-03
+[ymir] done with the incremental state solve: krylov_count = 316 
+[ymir] done with the incremental adjoint: krylov_count = 307 
+ 22 KSP Residual norm 7.125562988754e-03 % max 6.606676438361e+00 min 7.437424170723e-02 max/min 8.883016870771e+01
+[SPEC-PCG] it=22 rel_res=3.442979e-03
+[ymir] done with the incremental state solve: krylov_count = 304 
+[ymir] done with the incremental adjoint: krylov_count = 304 
+ 23 KSP Residual norm 5.730835445995e-03 % max 6.606676438361e+00 min 7.378645823657e-02 max/min 8.953779048697e+01
+[SPEC-PCG] it=23 rel_res=2.769065e-03
+[ymir] done with the incremental state solve: krylov_count = 318 
+[ymir] done with the incremental adjoint: krylov_count = 313 
+ 24 KSP Residual norm 4.632349119935e-03 % max 6.606676438361e+00 min 7.331139817510e-02 max/min 9.011799805784e+01
+[SPEC-PCG] it=24 rel_res=2.238291e-03
+[ymir] done with the incremental state solve: krylov_count = 320 
+[ymir] done with the incremental adjoint: krylov_count = 312 
+ 25 KSP Residual norm 4.338706125804e-03 % max 6.606676438361e+00 min 7.294696169623e-02 max/min 9.056821949451e+01
+[ymir] done with the incremental state solve: krylov_count = 289 
+[ymir] done with the incremental adjoint: krylov_count = 328 
+[SPEC-PCG] it=25 rel_res=2.096406e-03 true_rel_res=2.096406e-03
+[ymir] done with the incremental state solve: krylov_count = 310 
+[ymir] done with the incremental adjoint: krylov_count = 303 
+ 26 KSP Residual norm 3.412079067106e-03 % max 6.606676438361e+00 min 7.261502822869e-02 max/min 9.098221951459e+01
+[SPEC-PCG] it=26 rel_res=1.648672e-03
+[ymir] done with the incremental state solve: krylov_count = 313 
+[ymir] done with the incremental adjoint: krylov_count = 310 
+ 27 KSP Residual norm 2.589180638462e-03 % max 6.606676438361e+00 min 7.236625540997e-02 max/min 9.129498826397e+01
+[SPEC-PCG] it=27 rel_res=1.251058e-03
+[ymir] done with the incremental state solve: krylov_count = 323 
+[ymir] done with the incremental adjoint: krylov_count = 299 
+ 28 KSP Residual norm 2.191009862920e-03 % max 6.606676438361e+00 min 7.220545656846e-02 max/min 9.149829877604e+01
+[SPEC-PCG] it=28 rel_res=1.058667e-03
+[ymir] done with the incremental state solve: krylov_count = 294 
+[ymir] done with the incremental adjoint: krylov_count = 296 
+ 29 KSP Residual norm 1.618000231077e-03 % max 6.606676438361e+00 min 7.207733559753e-02 max/min 9.166094145393e+01
+[SPEC-PCG] it=29 rel_res=7.817966e-04
+[ymir] done with the incremental state solve: krylov_count = 323 
+[ymir] done with the incremental adjoint: krylov_count = 308 
+ 30 KSP Residual norm 1.274738874537e-03 % max 6.606676438361e+00 min 7.200039488963e-02 max/min 9.175889171843e+01
+[SPEC-PCG] it=30 rel_res=6.159372e-04
+[ymir] done with the incremental state solve: krylov_count = 318 
+[ymir] done with the incremental adjoint: krylov_count = 302 
+ 31 KSP Residual norm 9.642923814426e-04 % max 6.606676438361e+00 min 7.192609232727e-02 max/min 9.185368236467e+01
+[SPEC-PCG] it=31 rel_res=4.659335e-04
+[ymir] done with the incremental state solve: krylov_count = 301 
+[ymir] done with the incremental adjoint: krylov_count = 297 
+ 32 KSP Residual norm 6.635660805074e-04 % max 6.606676438362e+00 min 7.186219791073e-02 max/min 9.193535169310e+01
+[SPEC-PCG] it=32 rel_res=3.206265e-04
+[ymir] done with the incremental state solve: krylov_count = 316 
+[ymir] done with the incremental adjoint: krylov_count = 297 
+ 33 KSP Residual norm 5.677533437006e-04 % max 6.606676438364e+00 min 7.181523728220e-02 max/min 9.199546904514e+01
+[SPEC-PCG] it=33 rel_res=2.743310e-04
+[ymir] done with the incremental state solve: krylov_count = 314 
+[ymir] done with the incremental adjoint: krylov_count = 297 
+ 34 KSP Residual norm 4.272003197047e-04 % max 6.606676438379e+00 min 7.177508766180e-02 max/min 9.204692956293e+01
+[SPEC-PCG] it=34 rel_res=2.064176e-04
+[ymir] done with the incremental state solve: krylov_count = 310 
+[ymir] done with the incremental adjoint: krylov_count = 297 
+ 35 KSP Residual norm 3.430768677391e-04 % max 6.606676438436e+00 min 7.173728688323e-02 max/min 9.209543217309e+01
+[SPEC-PCG] it=35 rel_res=1.657703e-04
+[ymir] done with the incremental state solve: krylov_count = 318 
+[ymir] done with the incremental adjoint: krylov_count = 304 
+ 36 KSP Residual norm 2.414519698451e-04 % max 6.606676438478e+00 min 7.170666780814e-02 max/min 9.213475734439e+01
+[SPEC-PCG] it=36 rel_res=1.166664e-04
+[ymir] done with the incremental state solve: krylov_count = 314 
+[ymir] done with the incremental adjoint: krylov_count = 298 
+ 37 KSP Residual norm 1.948514719543e-04 % max 6.606676438486e+00 min 7.168181066017e-02 max/min 9.216670697407e+01
+[SPEC-PCG] it=37 rel_res=9.414969e-05
+[ymir] done with the incremental state solve: krylov_count = 306 
+[ymir] done with the incremental adjoint: krylov_count = 295 
+ 38 KSP Residual norm 1.340040850713e-04 % max 6.606676438488e+00 min 7.166177959748e-02 max/min 9.219246962044e+01
+[SPEC-PCG] it=38 rel_res=6.474903e-05
+[ymir] done with the incremental state solve: krylov_count = 317 
+[ymir] done with the incremental adjoint: krylov_count = 315 
+ 39 KSP Residual norm 1.115320615491e-04 % max 6.606676438488e+00 min 7.164227123239e-02 max/min 9.221757385465e+01
+[SPEC-PCG] it=39 rel_res=5.389084e-05
+[ymir] done with the incremental state solve: krylov_count = 314 
+[ymir] done with the incremental adjoint: krylov_count = 297 
+ 40 KSP Residual norm 8.838496274888e-05 % max 6.606676438488e+00 min 7.162391081108e-02 max/min 9.224121335561e+01
+[SPEC-PCG] it=40 rel_res=4.270646e-05
+[ymir] done with the incremental state solve: krylov_count = 310 
+[ymir] done with the incremental adjoint: krylov_count = 303 
+ 41 KSP Residual norm 7.246118585294e-05 % max 6.606676438488e+00 min 7.160555254032e-02 max/min 9.226486220838e+01
+[SPEC-PCG] it=41 rel_res=3.501230e-05
+[ymir] done with the incremental state solve: krylov_count = 318 
+[ymir] done with the incremental adjoint: krylov_count = 298 
+ 42 KSP Residual norm 5.125218721037e-05 % max 6.606676438488e+00 min 7.158757482940e-02 max/min 9.228803258432e+01
+[SPEC-PCG] it=42 rel_res=2.476439e-05
+[ymir] done with the incremental state solve: krylov_count = 315 
+[ymir] done with the incremental adjoint: krylov_count = 308 
+ 43 KSP Residual norm 3.847968181951e-05 % max 6.606676438488e+00 min 7.157071155340e-02 max/min 9.230977721324e+01
+[SPEC-PCG] it=43 rel_res=1.859288e-05
+[ymir] done with the incremental state solve: krylov_count = 317 
+[ymir] done with the incremental adjoint: krylov_count = 299 
+ 44 KSP Residual norm 2.628173730828e-05 % max 6.606676438488e+00 min 7.155953053700e-02 max/min 9.232420040922e+01
+[SPEC-PCG] it=44 rel_res=1.269899e-05
+[ymir] done with the incremental state solve: krylov_count = 318 
+[ymir] done with the incremental adjoint: krylov_count = 318 
+ 45 KSP Residual norm 2.195317350326e-05 % max 6.606676438488e+00 min 7.155226725277e-02 max/min 9.233357225632e+01
+[SPEC-PCG] it=45 rel_res=1.060749e-05
+[ymir] done with the incremental state solve: krylov_count = 318 
+[ymir] done with the incremental adjoint: krylov_count = 307 
+ 46 KSP Residual norm 1.990825669241e-05 % max 6.606676438488e+00 min 7.154719040450e-02 max/min 9.234012406548e+01
+[SPEC-PCG] it=46 rel_res=9.619410e-06
+[ymir] done with the incremental state solve: krylov_count = 310 
+[ymir] done with the incremental adjoint: krylov_count = 302 
+ 47 KSP Residual norm 1.517786559988e-05 % max 6.606676438488e+00 min 7.154156532543e-02 max/min 9.234738446713e+01
+[SPEC-PCG] it=47 rel_res=7.333747e-06
+[ymir] done with the incremental state solve: krylov_count = 321 
+[ymir] done with the incremental adjoint: krylov_count = 321 
+ 48 KSP Residual norm 1.202026332106e-05 % max 6.606676438488e+00 min 7.153583529336e-02 max/min 9.235478150768e+01
+[SPEC-PCG] it=48 rel_res=5.808035e-06
+[ymir] done with the incremental state solve: krylov_count = 315 
+[ymir] done with the incremental adjoint: krylov_count = 300 
+ 49 KSP Residual norm 9.237316709871e-06 % max 6.606676438488e+00 min 7.153103083203e-02 max/min 9.236098461941e+01
+[SPEC-PCG] it=49 rel_res=4.463351e-06
+[ymir] done with the incremental state solve: krylov_count = 321 
+[ymir] done with the incremental adjoint: krylov_count = 320 
+ 50 KSP Residual norm 7.404780289045e-06 % max 6.606676438488e+00 min 7.152610532140e-02 max/min 9.236734488479e+01
+[ymir] done with the incremental state solve: krylov_count = 289 
+[ymir] done with the incremental adjoint: krylov_count = 328 
+[SPEC-PCG] it=50 rel_res=3.577893e-06 true_rel_res=3.577913e-06
+[ymir] done with the incremental state solve: krylov_count = 315 
+[ymir] done with the incremental adjoint: krylov_count = 308 
+ 51 KSP Residual norm 5.705210754349e-06 % max 6.606676438488e+00 min 7.152175204339e-02 max/min 9.237296696087e+01
+[SPEC-PCG] it=51 rel_res=2.756684e-06
+[ymir] done with the incremental state solve: krylov_count = 318 
+[ymir] done with the incremental adjoint: krylov_count = 306 
+ 52 KSP Residual norm 4.462817256682e-06 % max 6.606676438488e+00 min 7.151788442840e-02 max/min 9.237796239767e+01
+[SPEC-PCG] it=52 rel_res=2.156375e-06
+[ymir] done with the incremental state solve: krylov_count = 313 
+[ymir] done with the incremental adjoint: krylov_count = 315 
+ 53 KSP Residual norm 3.104205246047e-06 % max 6.606676438489e+00 min 7.151431338743e-02 max/min 9.238257525730e+01
+[SPEC-PCG] it=53 rel_res=1.499912e-06
+[ymir] done with the incremental state solve: krylov_count = 320 
+[ymir] done with the incremental adjoint: krylov_count = 299 
+ 54 KSP Residual norm 2.497316166071e-06 % max 6.606676438495e+00 min 7.151148379777e-02 max/min 9.238623068119e+01
+[SPEC-PCG] it=54 rel_res=1.206671e-06
+[ymir] done with the incremental state solve: krylov_count = 305 
+[ymir] done with the incremental adjoint: krylov_count = 308 
+ 55 KSP Residual norm 1.841656441198e-06 % max 6.606676438500e+00 min 7.150894754006e-02 max/min 9.238950740814e+01
+[SPEC-PCG] it=55 rel_res=8.898644e-07
+[ymir] done with the incremental state solve: krylov_count = 313 
+[ymir] done with the incremental adjoint: krylov_count = 302 
+ 56 KSP Residual norm 1.500523028383e-06 % max 6.606676438501e+00 min 7.150635259480e-02 max/min 9.239286019717e+01
+[SPEC-PCG] it=56 rel_res=7.250332e-07
+[ymir] done with the incremental state solve: krylov_count = 318 
+[ymir] done with the incremental adjoint: krylov_count = 306 
+ 57 KSP Residual norm 1.274575890807e-06 % max 6.606676438501e+00 min 7.150412737379e-02 max/min 9.239573547923e+01
+[SPEC-PCG] it=57 rel_res=6.158585e-07
+[ymir] done with the incremental state solve: krylov_count = 309 
+[ymir] done with the incremental adjoint: krylov_count = 304 
+ 58 KSP Residual norm 1.059991502971e-06 % max 6.606676438501e+00 min 7.150207233951e-02 max/min 9.239839101629e+01
+[SPEC-PCG] it=58 rel_res=5.121741e-07
+[ymir] done with the incremental state solve: krylov_count = 313 
+[ymir] done with the incremental adjoint: krylov_count = 306 
+ 59 KSP Residual norm 8.494161412047e-07 % max 6.606676438501e+00 min 7.149969995764e-02 max/min 9.240145682310e+01
+[SPEC-PCG] it=59 rel_res=4.104268e-07
+[ymir] done with the incremental state solve: krylov_count = 313 
+[ymir] done with the incremental adjoint: krylov_count = 312 
+ 60 KSP Residual norm 7.144661061893e-07 % max 6.606676438501e+00 min 7.149669698344e-02 max/min 9.240533783024e+01
+[SPEC-PCG] it=60 rel_res=3.452207e-07
+[ymir] done with the incremental state solve: krylov_count = 305 
+[ymir] done with the incremental adjoint: krylov_count = 306 
+ 61 KSP Residual norm 5.171531317314e-07 % max 6.606676438501e+00 min 7.149387858307e-02 max/min 9.240898059300e+01
+[SPEC-PCG] it=61 rel_res=2.498817e-07
+[ymir] done with the incremental state solve: krylov_count = 295 
+[ymir] done with the incremental adjoint: krylov_count = 301 
+ 62 KSP Residual norm 4.150365934632e-07 % max 6.606676438501e+00 min 7.149072398283e-02 max/min 9.241305823240e+01
+[SPEC-PCG] it=62 rel_res=2.005403e-07
+[ymir] done with the incremental state solve: krylov_count = 310 
+[ymir] done with the incremental adjoint: krylov_count = 304 
+ 63 KSP Residual norm 3.197807086848e-07 % max 6.606676438501e+00 min 7.148776707356e-02 max/min 9.241688066299e+01
+[SPEC-PCG] it=63 rel_res=1.545139e-07
+[ymir] done with the incremental state solve: krylov_count = 307 
+[ymir] done with the incremental adjoint: krylov_count = 301 
+ 64 KSP Residual norm 2.046016503203e-07 % max 6.606676438501e+00 min 7.148493530467e-02 max/min 9.242054161962e+01
+[SPEC-PCG] it=64 rel_res=9.886085e-08
+[ymir] done with the incremental state solve: krylov_count = 299 
+[ymir] done with the incremental adjoint: krylov_count = 296 
+ 65 KSP Residual norm 2.053304282677e-07 % max 6.606676438501e+00 min 7.148283069714e-02 max/min 9.242326267818e+01
+[SPEC-PCG] it=65 rel_res=9.921299e-08
+[ymir] done with the incremental state solve: krylov_count = 308 
+[ymir] done with the incremental adjoint: krylov_count = 307 
+ 66 KSP Residual norm 1.428388330567e-07 % max 6.606676438501e+00 min 7.148016006167e-02 max/min 9.242671578801e+01
+[SPEC-PCG] it=66 rel_res=6.901786e-08
+[ymir] done with the incremental state solve: krylov_count = 311 
+[ymir] done with the incremental adjoint: krylov_count = 299 
+ 67 KSP Residual norm 1.132804386408e-07 % max 6.606676438501e+00 min 7.147794562188e-02 max/min 9.242957923624e+01
+[SPEC-PCG] it=67 rel_res=5.473563e-08
+[ymir] done with the incremental state solve: krylov_count = 316 
+[ymir] done with the incremental adjoint: krylov_count = 300 
+ 68 KSP Residual norm 8.983599507974e-08 % max 6.606676438501e+00 min 7.147634587245e-02 max/min 9.243164795093e+01
+[SPEC-PCG] it=68 rel_res=4.340758e-08
+[ymir] done with the incremental state solve: krylov_count = 316 
+[ymir] done with the incremental adjoint: krylov_count = 307 
+ 69 KSP Residual norm 8.095525391297e-08 % max 6.606676438501e+00 min 7.147455998444e-02 max/min 9.243395747997e+01
+[SPEC-PCG] it=69 rel_res=3.911652e-08
+[ymir] done with the incremental state solve: krylov_count = 312 
+[ymir] done with the incremental adjoint: krylov_count = 300 
+ 70 KSP Residual norm 6.548526159709e-08 % max 6.606676438501e+00 min 7.147283798757e-02 max/min 9.243618449361e+01
+[SPEC-PCG] it=70 rel_res=3.164163e-08
+[ymir] done with the incremental state solve: krylov_count = 316 
+[ymir] done with the incremental adjoint: krylov_count = 313 
+ 71 KSP Residual norm 4.948553134219e-08 % max 6.606676438501e+00 min 7.147073065668e-02 max/min 9.243890999573e+01
+[SPEC-PCG] it=71 rel_res=2.391076e-08
+[ymir] done with the incremental state solve: krylov_count = 312 
+[ymir] done with the incremental adjoint: krylov_count = 303 
+ 72 KSP Residual norm 3.981253951419e-08 % max 6.606676438501e+00 min 7.146852739095e-02 max/min 9.244175974638e+01
+[SPEC-PCG] it=72 rel_res=1.923690e-08
+[ymir] done with the incremental state solve: krylov_count = 315 
+[ymir] done with the incremental adjoint: krylov_count = 316 
+ 73 KSP Residual norm 3.351980818097e-08 % max 6.606676438501e+00 min 7.146571377791e-02 max/min 9.244539918866e+01
+[SPEC-PCG] it=73 rel_res=1.619633e-08
+[ymir] done with the incremental state solve: krylov_count = 313 
+[ymir] done with the incremental adjoint: krylov_count = 310 
+ 74 KSP Residual norm 2.309882687128e-08 % max 6.606676438502e+00 min 7.146206433847e-02 max/min 9.245012020937e+01
+[SPEC-PCG] it=74 rel_res=1.116105e-08
+[ymir] done with the incremental state solve: krylov_count = 324 
+[ymir] done with the incremental adjoint: krylov_count = 313 
+ 75 KSP Residual norm 1.545285464213e-08 % max 6.606676438503e+00 min 7.145820794802e-02 max/min 9.245510947195e+01
+[ymir] done with the incremental state solve: krylov_count = 289 
+[ymir] done with the incremental adjoint: krylov_count = 328 
+[SPEC-PCG] it=75 rel_res=7.466618e-09 true_rel_res=7.489975e-09
+[ymir] done with the incremental state solve: krylov_count = 320 
+[ymir] done with the incremental adjoint: krylov_count = 315 
+ 76 KSP Residual norm 1.160847621369e-08 % max 6.606676438504e+00 min 7.145455594007e-02 max/min 9.245983480808e+01
+[SPEC-PCG] it=76 rel_res=5.609064e-09
+[ymir] done with the incremental state solve: krylov_count = 318 
+[ymir] done with the incremental adjoint: krylov_count = 300 
+ 77 KSP Residual norm 9.986619241498e-09 % max 6.606676438504e+00 min 7.145191385952e-02 max/min 9.246325369945e+01
+[SPEC-PCG] it=77 rel_res=4.825404e-09
+[ymir] done with the incremental state solve: krylov_count = 318 
+[ymir] done with the incremental adjoint: krylov_count = 313 
+ 78 KSP Residual norm 7.217879474476e-09 % max 6.606676438504e+00 min 7.144981640951e-02 max/min 9.246596801086e+01
+[SPEC-PCG] it=78 rel_res=3.487585e-09
+[ymir] done with the incremental state solve: krylov_count = 310 
+[ymir] done with the incremental adjoint: krylov_count = 307 
+ 79 KSP Residual norm 5.493749533477e-09 % max 6.606676438504e+00 min 7.144796845814e-02 max/min 9.246835957799e+01
+[SPEC-PCG] it=79 rel_res=2.654508e-09
+[ymir] done with the incremental state solve: krylov_count = 319 
+[ymir] done with the incremental adjoint: krylov_count = 313 
+ 80 KSP Residual norm 4.438490950009e-09 % max 6.606676438504e+00 min 7.144618906730e-02 max/min 9.247066253289e+01
+[SPEC-PCG] it=80 rel_res=2.144621e-09
+[ymir] done with the incremental state solve: krylov_count = 312 
+[ymir] done with the incremental adjoint: krylov_count = 311 
+ 81 KSP Residual norm 3.871464775128e-09 % max 6.606676438504e+00 min 7.144474888386e-02 max/min 9.247252655676e+01
+[SPEC-PCG] it=81 rel_res=1.870641e-09
+[ymir] done with the incremental state solve: krylov_count = 319 
+[ymir] done with the incremental adjoint: krylov_count = 308 
+ 82 KSP Residual norm 3.020230441867e-09 % max 6.606676438504e+00 min 7.144365016822e-02 max/min 9.247394867070e+01
+[SPEC-PCG] it=82 rel_res=1.459336e-09
+[ymir] done with the incremental state solve: krylov_count = 320 
+[ymir] done with the incremental adjoint: krylov_count = 304 
+ 83 KSP Residual norm 2.679668140275e-09 % max 6.606676438504e+00 min 7.144253470785e-02 max/min 9.247539250281e+01
+[SPEC-PCG] it=83 rel_res=1.294781e-09
+[ymir] done with the incremental state solve: krylov_count = 310 
+[ymir] done with the incremental adjoint: krylov_count = 297 
+ 84 KSP Residual norm 2.036183629948e-09 % max 6.606676438504e+00 min 7.144152510334e-02 max/min 9.247669935583e+01
+[SPEC-PCG] it=84 rel_res=9.838574e-10
+[ymir] done with the incremental state solve: krylov_count = 328 
+[ymir] done with the incremental adjoint: krylov_count = 320 
+ 85 KSP Residual norm 1.411888187149e-09 % max 6.606676438504e+00 min 7.144056024558e-02 max/min 9.247794832226e+01
+[SPEC-PCG] it=85 rel_res=6.822060e-10
+[ymir] done with the incremental state solve: krylov_count = 313 
+[ymir] done with the incremental adjoint: krylov_count = 300 
+ 86 KSP Residual norm 1.236296620172e-09 % max 6.606676438504e+00 min 7.143981658502e-02 max/min 9.247891098154e+01
+[SPEC-PCG] it=86 rel_res=5.973624e-10
+[ymir] done with the incremental state solve: krylov_count = 322 
+[ymir] done with the incremental adjoint: krylov_count = 302 
+ 87 KSP Residual norm 1.094220158035e-09 % max 6.606676438504e+00 min 7.143898064371e-02 max/min 9.247999312104e+01
+[SPEC-PCG] it=87 rel_res=5.287129e-10
+[ymir] done with the incremental state solve: krylov_count = 329 
+[ymir] done with the incremental adjoint: krylov_count = 317 
+ 88 KSP Residual norm 7.365484807426e-10 % max 6.606676438504e+00 min 7.143814357910e-02 max/min 9.248107674003e+01
+[SPEC-PCG] it=88 rel_res=3.558906e-10
+[ymir] done with the incremental state solve: krylov_count = 311 
+[ymir] done with the incremental adjoint: krylov_count = 305 
+ 89 KSP Residual norm 5.918684663118e-10 % max 6.606676438504e+00 min 7.143751114247e-02 max/min 9.248189547544e+01
+[SPEC-PCG] it=89 rel_res=2.859831e-10
+[ymir] done with the incremental state solve: krylov_count = 325 
+[ymir] done with the incremental adjoint: krylov_count = 316 
+ 90 KSP Residual norm 4.432585516261e-10 % max 6.606676438504e+00 min 7.143706825653e-02 max/min 9.248246883228e+01
+[SPEC-PCG] it=90 rel_res=2.141768e-10
+[ymir] done with the incremental state solve: krylov_count = 313 
+[ymir] done with the incremental adjoint: krylov_count = 294 
+ 91 KSP Residual norm 3.511037782145e-10 % max 6.606676438504e+00 min 7.143662930410e-02 max/min 9.248303710384e+01
+[SPEC-PCG] it=91 rel_res=1.696488e-10
+[ymir] done with the incremental state solve: krylov_count = 318 
+[ymir] done with the incremental adjoint: krylov_count = 299 
+ 92 KSP Residual norm 3.547706334836e-10 % max 6.606676438504e+00 min 7.143628441225e-02 max/min 9.248348360866e+01
+[SPEC-PCG] it=92 rel_res=1.714205e-10
+[ymir] done with the incremental state solve: krylov_count = 318 
+[ymir] done with the incremental adjoint: krylov_count = 310 
+ 93 KSP Residual norm 2.373080780467e-10 % max 6.606676438504e+00 min 7.143587777653e-02 max/min 9.248401005405e+01
+[SPEC-PCG] it=93 rel_res=1.146642e-10
+[ymir] done with the incremental state solve: krylov_count = 306 
+[ymir] done with the incremental adjoint: krylov_count = 300 
+ 94 KSP Residual norm 1.651360430325e-10 % max 6.606676438504e+00 min 7.143538673580e-02 max/min 9.248464578120e+01
+[SPEC-PCG] it=94 rel_res=7.979158e-11
+[ymir] done with the incremental state solve: krylov_count = 326 
+[ymir] done with the incremental adjoint: krylov_count = 305 
+ 95 KSP Residual norm 1.438842104022e-10 % max 6.606676438504e+00 min 7.143486395917e-02 max/min 9.248532260494e+01
+[SPEC-PCG] it=95 rel_res=6.952298e-11
+[ymir] done with the incremental state solve: krylov_count = 307 
+[ymir] done with the incremental adjoint: krylov_count = 295 
+ 96 KSP Residual norm 1.084254060625e-10 % max 6.606676438504e+00 min 7.143433364675e-02 max/min 9.248600919518e+01
+[SPEC-PCG] it=96 rel_res=5.238974e-11
+[ymir] done with the incremental state solve: krylov_count = 324 
+[ymir] done with the incremental adjoint: krylov_count = 311 
+ 97 KSP Residual norm 9.633563480963e-11 % max 6.606676438504e+00 min 7.143376062966e-02 max/min 9.248675108617e+01
+[SPEC-PCG] it=97 rel_res=4.654812e-11
+[ymir] done with the incremental state solve: krylov_count = 328 
+[ymir] done with the incremental adjoint: krylov_count = 302 
+ 98 KSP Residual norm 7.696322086015e-11 % max 6.606676438504e+00 min 7.143315705113e-02 max/min 9.248753255825e+01
+[SPEC-PCG] it=98 rel_res=3.718763e-11
+[ymir] done with the incremental state solve: krylov_count = 316 
+[ymir] done with the incremental adjoint: krylov_count = 295 
+ 99 KSP Residual norm 6.852124648217e-11 % max 6.606676438504e+00 min 7.143251063130e-02 max/min 9.248836951293e+01
+[SPEC-PCG] it=99 rel_res=3.310857e-11
+[ymir] done with the incremental state solve: krylov_count = 329 
+[ymir] done with the incremental adjoint: krylov_count = 314 
+100 KSP Residual norm 3.895228358531e-11 % max 6.606676438504e+00 min 7.143187680686e-02 max/min 9.248919017441e+01
+[ymir] done with the incremental state solve: krylov_count = 289 
+[ymir] done with the incremental adjoint: krylov_count = 328 
+[SPEC-PCG] it=100 rel_res=1.882124e-11 true_rel_res=1.320988e-09
+[ymir] done with the incremental state solve: krylov_count = 322 
+[ymir] done with the incremental adjoint: krylov_count = 315 
+101 KSP Residual norm 2.849958922909e-11 % max 6.606676438504e+00 min 7.143102318254e-02 max/min 9.249029545078e+01
+[SPEC-PCG] it=101 rel_res=1.377063e-11
+[ymir] done with the incremental state solve: krylov_count = 329 
+[ymir] done with the incremental adjoint: krylov_count = 319 
+102 KSP Residual norm 2.330532708568e-11 % max 6.606676438504e+00 min 7.143013404312e-02 max/min 9.249144674033e+01
+[SPEC-PCG] it=102 rel_res=1.126083e-11
+[ymir] done with the incremental state solve: krylov_count = 322 
+[ymir] done with the incremental adjoint: krylov_count = 316 
+103 KSP Residual norm 1.673621854033e-11 % max 6.606676438504e+00 min 7.142939172114e-02 max/min 9.249240794738e+01
+[SPEC-PCG] it=103 rel_res=8.086723e-12
+[ymir] done with the incremental state solve: krylov_count = 318 
+[ymir] done with the incremental adjoint: krylov_count = 314 
+104 KSP Residual norm 1.228946006032e-11 % max 6.606676438504e+00 min 7.142876097820e-02 max/min 9.249322469028e+01
+[SPEC-PCG] it=104 rel_res=5.938107e-12
+[ymir] done with the incremental state solve: krylov_count = 328 
+[ymir] done with the incremental adjoint: krylov_count = 322 
+105 KSP Residual norm 8.865076491689e-12 % max 6.606676438504e+00 min 7.142829311739e-02 max/min 9.249383052800e+01
+[SPEC-PCG] it=105 rel_res=4.283489e-12
+[ymir] done with the incremental state solve: krylov_count = 316 
+[ymir] done with the incremental adjoint: krylov_count = 312 
+106 KSP Residual norm 7.552184362098e-12 % max 6.606676438504e+00 min 7.142789355211e-02 max/min 9.249434793544e+01
+[SPEC-PCG] it=106 rel_res=3.649117e-12
+[ymir] done with the incremental state solve: krylov_count = 317 
+[ymir] done with the incremental adjoint: krylov_count = 312 
+107 KSP Residual norm 5.729765310325e-12 % max 6.606676438504e+00 min 7.142739695294e-02 max/min 9.249499100265e+01
+[SPEC-PCG] it=107 rel_res=2.768548e-12
+[ymir] done with the incremental state solve: krylov_count = 314 
+[ymir] done with the incremental adjoint: krylov_count = 311 
+108 KSP Residual norm 4.774651269939e-12 % max 6.606676438504e+00 min 7.142701665719e-02 max/min 9.249548346969e+01
+[SPEC-PCG] it=108 rel_res=2.307049e-12
+[ymir] done with the incremental state solve: krylov_count = 308 
+[ymir] done with the incremental adjoint: krylov_count = 316 
+109 KSP Residual norm 3.515878664057e-12 % max 6.606676438504e+00 min 7.142663700102e-02 max/min 9.249597511373e+01
+[SPEC-PCG] it=109 rel_res=1.698827e-12
+[ymir] done with the incremental state solve: krylov_count = 316 
+[ymir] done with the incremental adjoint: krylov_count = 305 
+110 KSP Residual norm 3.130686442946e-12 % max 6.606676438504e+00 min 7.142629787007e-02 max/min 9.249641428320e+01
+[SPEC-PCG] it=110 rel_res=1.512707e-12
+[ymir] done with the incremental state solve: krylov_count = 316 
+[ymir] done with the incremental adjoint: krylov_count = 309 
+111 KSP Residual norm 2.154453786895e-12 % max 6.606676438504e+00 min 7.142602772225e-02 max/min 9.249676412351e+01
+[SPEC-PCG] it=111 rel_res=1.041004e-12
+[ymir] done with the incremental state solve: krylov_count = 309 
+[ymir] done with the incremental adjoint: krylov_count = 308 
+112 KSP Residual norm 1.687571455667e-12 % max 6.606676438504e+00 min 7.142578266406e-02 max/min 9.249708147516e+01
+[SPEC-PCG] it=112 rel_res=8.154125e-13
+[ymir] done with the incremental state solve: krylov_count = 323 
+[ymir] done with the incremental adjoint: krylov_count = 319 
+113 KSP Residual norm 1.421998421323e-12 % max 6.606676438504e+00 min 7.142553993166e-02 max/min 9.249739581703e+01
+[SPEC-PCG] it=113 rel_res=6.870911e-13
+[ymir] done with the incremental state solve: krylov_count = 320 
+[ymir] done with the incremental adjoint: krylov_count = 294 
+114 KSP Residual norm 1.034217353080e-12 % max 6.606676438504e+00 min 7.142536819015e-02 max/min 9.249761822601e+01
+[SPEC-PCG] it=114 rel_res=4.997204e-13
+[ymir] done with the incremental state solve: krylov_count = 301 
+[ymir] done with the incremental adjoint: krylov_count = 302 
+115 KSP Residual norm 7.655261204593e-13 % max 6.606676438504e+00 min 7.142524592756e-02 max/min 9.249777655936e+01
+[SPEC-PCG] it=115 rel_res=3.698922e-13
+[ymir] done with the incremental state solve: krylov_count = 323 
+[ymir] done with the incremental adjoint: krylov_count = 312 
+116 KSP Residual norm 5.010860431021e-13 % max 6.606676438504e+00 min 7.142516547592e-02 max/min 9.249788074670e+01
+[SPEC-PCG] it=116 rel_res=2.421182e-13
+[ymir] done with the incremental state solve: krylov_count = 318 
+[ymir] done with the incremental adjoint: krylov_count = 300 
+117 KSP Residual norm 3.839888525424e-13 % max 6.606676438505e+00 min 7.142510409428e-02 max/min 9.249796023796e+01
+[SPEC-PCG] it=117 rel_res=1.855384e-13
+[ymir] done with the incremental state solve: krylov_count = 309 
+[ymir] done with the incremental adjoint: krylov_count = 302 
+118 KSP Residual norm 2.708672074070e-13 % max 6.606676438505e+00 min 7.142505591064e-02 max/min 9.249802263746e+01
+[SPEC-PCG] it=118 rel_res=1.308795e-13
+[ymir] done with the incremental state solve: krylov_count = 328 
+[ymir] done with the incremental adjoint: krylov_count = 319 
+119 KSP Residual norm 2.194008032409e-13 % max 6.606676438505e+00 min 7.142501716484e-02 max/min 9.249807281470e+01
+[SPEC-PCG] it=119 rel_res=1.060116e-13
+[ymir] done with the incremental state solve: krylov_count = 315 
+[ymir] done with the incremental adjoint: krylov_count = 311 
+120 KSP Residual norm 1.562580881684e-13 % max 6.606676438505e+00 min 7.142498874815e-02 max/min 9.249810961539e+01
+[SPEC-PCG] it=120 rel_res=7.550187e-14
+[ymir] done with the incremental state solve: krylov_count = 326 
+[ymir] done with the incremental adjoint: krylov_count = 320 
+121 KSP Residual norm 1.065151708528e-13 % max 6.606676438505e+00 min 7.142496811209e-02 max/min 9.249813633990e+01
+[SPEC-PCG] it=121 rel_res=5.146674e-14
+[ymir] done with the incremental state solve: krylov_count = 309 
+[ymir] done with the incremental adjoint: krylov_count = 307 
+122 KSP Residual norm 8.304876850051e-14 % max 6.606676438505e+00 min 7.142495362504e-02 max/min 9.249815510119e+01
+[SPEC-PCG] it=122 rel_res=4.012808e-14
+[ymir] done with the incremental state solve: krylov_count = 317 
+[ymir] done with the incremental adjoint: krylov_count = 320 
+123 KSP Residual norm 5.611912898020e-14 % max 6.606676438505e+00 min 7.142494279885e-02 max/min 9.249816912155e+01
+[SPEC-PCG] it=123 rel_res=2.711603e-14
+[ymir] done with the incremental state solve: krylov_count = 315 
+[ymir] done with the incremental adjoint: krylov_count = 307 
+124 KSP Residual norm 4.001246774673e-14 % max 6.606676438505e+00 min 7.142493621932e-02 max/min 9.249817764230e+01
+[SPEC-PCG] it=124 rel_res=1.933350e-14
+[ymir] done with the incremental state solve: krylov_count = 315 
+[ymir] done with the incremental adjoint: krylov_count = 316 
+125 KSP Residual norm 3.324285305412e-14 % max 6.606676438505e+00 min 7.142493175825e-02 max/min 9.249818341956e+01
+[ymir] done with the incremental state solve: krylov_count = 289 
+[ymir] done with the incremental adjoint: krylov_count = 328 
+[SPEC-PCG] it=125 rel_res=1.606251e-14 true_rel_res=1.322327e-09
+[ymir] done with the incremental state solve: krylov_count = 312 
+[ymir] done with the incremental adjoint: krylov_count = 307 
+126 KSP Residual norm 2.872492380837e-14 % max 6.606676438505e+00 min 7.142492863932e-02 max/min 9.249818745871e+01
+[SPEC-PCG] it=126 rel_res=1.387951e-14
+[ymir] done with the incremental state solve: krylov_count = 318 
+[ymir] done with the incremental adjoint: krylov_count = 297 
+127 KSP Residual norm 2.068786488703e-14 % max 6.606676438505e+00 min 7.142492519702e-02 max/min 9.249819191663e+01
+[SPEC-PCG] it=127 rel_res=9.996107e-15
+[ymir] done with the incremental state solve: krylov_count = 310 
+[ymir] done with the incremental adjoint: krylov_count = 306 
+128 KSP Residual norm 1.768308658426e-14 % max 6.606676438505e+00 min 7.142492231773e-02 max/min 9.249819564542e+01
+[SPEC-PCG] it=128 rel_res=8.544237e-15
+[ymir] done with the incremental state solve: krylov_count = 315 
+[ymir] done with the incremental adjoint: krylov_count = 300 
+129 KSP Residual norm 1.263792901448e-14 % max 6.606676438505e+00 min 7.142491948883e-02 max/min 9.249819930897e+01
+[SPEC-PCG] it=129 rel_res=6.106483e-15
+[ymir] done with the incremental state solve: krylov_count = 293 
+[ymir] done with the incremental adjoint: krylov_count = 290 
+130 KSP Residual norm 9.187869987295e-15 % max 6.606676438505e+00 min 7.142491730987e-02 max/min 9.249820213080e+01
+[SPEC-PCG] it=130 rel_res=4.439459e-15
+[ymir] done with the incremental state solve: krylov_count = 312 
+[ymir] done with the incremental adjoint: krylov_count = 303 
+131 KSP Residual norm 7.500862995032e-15 % max 6.606676438505e+00 min 7.142491576370e-02 max/min 9.249820413316e+01
+[SPEC-PCG] it=131 rel_res=3.624319e-15
+[ymir] done with the incremental state solve: krylov_count = 309 
+[ymir] done with the incremental adjoint: krylov_count = 310 
+132 KSP Residual norm 5.301710603072e-15 % max 6.606676438505e+00 min 7.142491457251e-02 max/min 9.249820567581e+01
+[SPEC-PCG] it=132 rel_res=2.561717e-15
+[ymir] done with the incremental state solve: krylov_count = 321 
+[ymir] done with the incremental adjoint: krylov_count = 313 
+133 KSP Residual norm 4.165289922809e-15 % max 6.606676438505e+00 min 7.142491367501e-02 max/min 9.249820683810e+01
+[SPEC-PCG] it=133 rel_res=2.012614e-15
+[ymir] done with the incremental state solve: krylov_count = 305 
+[ymir] done with the incremental adjoint: krylov_count = 306 
+134 KSP Residual norm 3.103072442217e-15 % max 6.606676438505e+00 min 7.142491301719e-02 max/min 9.249820769000e+01
+[SPEC-PCG] it=134 rel_res=1.499364e-15
+[ymir] done with the incremental state solve: krylov_count = 322 
+[ymir] done with the incremental adjoint: krylov_count = 304 
+135 KSP Residual norm 2.597882173081e-15 % max 6.606676438505e+00 min 7.142491254511e-02 max/min 9.249820830137e+01
+[SPEC-PCG] it=135 rel_res=1.255263e-15
+[ymir] done with the incremental state solve: krylov_count = 317 
+[ymir] done with the incremental adjoint: krylov_count = 305 
+136 KSP Residual norm 2.055549492849e-15 % max 6.606676438505e+00 min 7.142491217219e-02 max/min 9.249820878432e+01
+[SPEC-PCG] it=136 rel_res=9.932147e-16
+[ymir] done with the incremental state solve: krylov_count = 315 
+[ymir] done with the incremental adjoint: krylov_count = 313 
+137 KSP Residual norm 1.708914883712e-15 % max 6.606676438505e+00 min 7.142491187857e-02 max/min 9.249820916457e+01
+[SPEC-PCG] it=137 rel_res=8.257254e-16
+[ymir] done with the incremental state solve: krylov_count = 326 
+[ymir] done with the incremental adjoint: krylov_count = 322 
+138 KSP Residual norm 1.241025615889e-15 % max 6.606676438505e+00 min 7.142491157160e-02 max/min 9.249820956211e+01
+[SPEC-PCG] it=138 rel_res=5.996474e-16
+[ymir] done with the incremental state solve: krylov_count = 315 
+[ymir] done with the incremental adjoint: krylov_count = 301 
+139 KSP Residual norm 1.159830095201e-15 % max 6.606676438505e+00 min 7.142491129401e-02 max/min 9.249820992159e+01
+[SPEC-PCG] it=139 rel_res=5.604148e-16
+[ymir] done with the incremental state solve: krylov_count = 313 
+[ymir] done with the incremental adjoint: krylov_count = 315 
+140 KSP Residual norm 9.254211013512e-16 % max 6.606676438505e+00 min 7.142491105925e-02 max/min 9.249821022562e+01
+[SPEC-PCG] it=140 rel_res=4.471514e-16
+[ymir] done with the incremental state solve: krylov_count = 318 
+[ymir] done with the incremental adjoint: krylov_count = 308 
+141 KSP Residual norm 9.221676302026e-16 % max 6.606676438505e+00 min 7.142491080367e-02 max/min 9.249821055660e+01
+[SPEC-PCG] it=141 rel_res=4.455794e-16
+[ymir] done with the incremental state solve: krylov_count = 310 
+[ymir] done with the incremental adjoint: krylov_count = 301 
+142 KSP Residual norm 5.795247686193e-16 % max 6.606676438505e+00 min 7.142491051720e-02 max/min 9.249821092759e+01
+[SPEC-PCG] it=142 rel_res=2.800188e-16
+[ymir] done with the incremental state solve: krylov_count = 316 
+[ymir] done with the incremental adjoint: krylov_count = 318 
+143 KSP Residual norm 4.207808398887e-16 % max 6.606676438505e+00 min 7.142491012327e-02 max/min 9.249821143775e+01
+[SPEC-PCG] it=143 rel_res=2.033158e-16
+[ymir] done with the incremental state solve: krylov_count = 307 
+[ymir] done with the incremental adjoint: krylov_count = 308 
+144 KSP Residual norm 3.087775098530e-16 % max 6.606676438505e+00 min 7.142490969199e-02 max/min 9.249821199627e+01
+[SPEC-PCG] it=144 rel_res=1.491973e-16
+[ymir] done with the incremental state solve: krylov_count = 316 
+[ymir] done with the incremental adjoint: krylov_count = 309 
+145 KSP Residual norm 2.549683229231e-16 % max 6.606676438505e+00 min 7.142490942495e-02 max/min 9.249821234211e+01
+[SPEC-PCG] it=145 rel_res=1.231974e-16
+[ymir] done with the incremental state solve: krylov_count = 313 
+[ymir] done with the incremental adjoint: krylov_count = 313 
+146 KSP Residual norm 1.931851257304e-16 % max 6.606676438505e+00 min 7.142490903355e-02 max/min 9.249821284899e+01
+[SPEC-PCG] it=146 rel_res=9.334454e-17
+[ymir] done with the incremental state solve: krylov_count = 312 
+[ymir] done with the incremental adjoint: krylov_count = 302 
+147 KSP Residual norm 1.566039996623e-16 % max 6.606676438505e+00 min 7.142490863370e-02 max/min 9.249821336681e+01
+[SPEC-PCG] it=147 rel_res=7.566901e-17
+[ymir] done with the incremental state solve: krylov_count = 310 
+[ymir] done with the incremental adjoint: krylov_count = 310 
+148 KSP Residual norm 1.330509816278e-16 % max 6.606676438505e+00 min 7.142490832699e-02 max/min 9.249821376400e+01
+[SPEC-PCG] it=148 rel_res=6.428850e-17
+[ymir] done with the incremental state solve: krylov_count = 309 
+[ymir] done with the incremental adjoint: krylov_count = 298 
+149 KSP Residual norm 9.566042129708e-17 % max 6.606676438505e+00 min 7.142490809286e-02 max/min 9.249821406722e+01
+[SPEC-PCG] it=149 rel_res=4.622187e-17
+[ymir] done with the incremental state solve: krylov_count = 314 
+[ymir] done with the incremental adjoint: krylov_count = 311 
+150 KSP Residual norm 6.720258943250e-17 % max 6.606676438505e+00 min 7.142490785602e-02 max/min 9.249821437393e+01
+[ymir] done with the incremental state solve: krylov_count = 289 
+[ymir] done with the incremental adjoint: krylov_count = 328 
+[SPEC-PCG] it=150 rel_res=3.247142e-17 true_rel_res=1.322324e-09
+[ymir] done with the incremental state solve: krylov_count = 323 
+[ymir] done with the incremental adjoint: krylov_count = 321 
+151 KSP Residual norm 5.317448418338e-17 % max 6.606676438505e+00 min 7.142490764222e-02 max/min 9.249821465081e+01
+[SPEC-PCG] it=151 rel_res=2.569322e-17
+[ymir] done with the incremental state solve: krylov_count = 317 
+[ymir] done with the incremental adjoint: krylov_count = 315 
+152 KSP Residual norm 4.422968381216e-17 % max 6.606676438505e+00 min 7.142490746978e-02 max/min 9.249821487413e+01
+[SPEC-PCG] it=152 rel_res=2.137121e-17
+[ymir] done with the incremental state solve: krylov_count = 317 
+[ymir] done with the incremental adjoint: krylov_count = 311 
+153 KSP Residual norm 3.890652237160e-17 % max 6.606676438505e+00 min 7.142490730426e-02 max/min 9.249821508849e+01
+[SPEC-PCG] it=153 rel_res=1.879912e-17
+[ymir] done with the incremental state solve: krylov_count = 317 
+[ymir] done with the incremental adjoint: krylov_count = 315 
+154 KSP Residual norm 3.066463771636e-17 % max 6.606676438505e+00 min 7.142490713724e-02 max/min 9.249821530478e+01
+[SPEC-PCG] it=154 rel_res=1.481675e-17
+[ymir] done with the incremental state solve: krylov_count = 313 
+[ymir] done with the incremental adjoint: krylov_count = 306 
+155 KSP Residual norm 2.264568856423e-17 % max 6.606676438505e+00 min 7.142490697956e-02 max/min 9.249821550898e+01
+[SPEC-PCG] it=155 rel_res=1.094210e-17
+[ymir] done with the incremental state solve: krylov_count = 321 
+[ymir] done with the incremental adjoint: krylov_count = 317 
+156 KSP Residual norm 1.662462528985e-17 % max 6.606676438505e+00 min 7.142490680052e-02 max/min 9.249821574085e+01
+[SPEC-PCG] it=156 rel_res=8.032802e-18
+[ymir] done with the incremental state solve: krylov_count = 312 
+[ymir] done with the incremental adjoint: krylov_count = 309 
+157 KSP Residual norm 1.313528078408e-17 % max 6.606676438505e+00 min 7.142490659932e-02 max/min 9.249821600141e+01
+[SPEC-PCG] it=157 rel_res=6.346797e-18
+[ymir] done with the incremental state solve: krylov_count = 320 
+[ymir] done with the incremental adjoint: krylov_count = 316 
+158 KSP Residual norm 1.127889989843e-17 % max 6.606676438505e+00 min 7.142490644679e-02 max/min 9.249821619894e+01
+[SPEC-PCG] it=158 rel_res=5.449817e-18
+[ymir] done with the incremental state solve: krylov_count = 307 
+[ymir] done with the incremental adjoint: krylov_count = 309 
+159 KSP Residual norm 7.505788811283e-18 % max 6.606676438505e+00 min 7.142490632118e-02 max/min 9.249821636162e+01
+[SPEC-PCG] it=159 rel_res=3.626699e-18
+[ymir] done with the incremental state solve: krylov_count = 326 
+[ymir] done with the incremental adjoint: krylov_count = 317 
+160 KSP Residual norm 5.215715669797e-18 % max 6.606676438505e+00 min 7.142490618620e-02 max/min 9.249821653642e+01
+[SPEC-PCG] it=160 rel_res=2.520166e-18
+[ymir] done with the incremental state solve: krylov_count = 322 
+[ymir] done with the incremental adjoint: krylov_count = 315 
+161 KSP Residual norm 3.965043277419e-18 % max 6.606676438505e+00 min 7.142490608285e-02 max/min 9.249821667026e+01
+[SPEC-PCG] it=161 rel_res=1.915857e-18
+[ymir] done with the incremental state solve: krylov_count = 325 
+[ymir] done with the incremental adjoint: krylov_count = 311 
+162 KSP Residual norm 3.017291308100e-18 % max 6.606676438505e+00 min 7.142490599691e-02 max/min 9.249821678156e+01
+[SPEC-PCG] it=162 rel_res=1.457916e-18
+[ymir] done with the incremental state solve: krylov_count = 323 
+[ymir] done with the incremental adjoint: krylov_count = 314 
+163 KSP Residual norm 2.702234075573e-18 % max 6.606676438505e+00 min 7.142490593280e-02 max/min 9.249821686458e+01
+[SPEC-PCG] it=163 rel_res=1.305684e-18
+[ymir] done with the incremental state solve: krylov_count = 324 
+[ymir] done with the incremental adjoint: krylov_count = 314 
+164 KSP Residual norm 2.076883623551e-18 % max 6.606676438505e+00 min 7.142490588767e-02 max/min 9.249821692302e+01
+[SPEC-PCG] it=164 rel_res=1.003523e-18
+[ymir] done with the incremental state solve: krylov_count = 326 
+[ymir] done with the incremental adjoint: krylov_count = 319 
+165 KSP Residual norm 1.476811247212e-18 % max 6.606676438505e+00 min 7.142490584633e-02 max/min 9.249821697657e+01
+[SPEC-PCG] it=165 rel_res=7.135760e-19
+[ymir] done with the incremental state solve: krylov_count = 321 
+[ymir] done with the incremental adjoint: krylov_count = 310 
+166 KSP Residual norm 9.579334755474e-19 % max 6.606676438505e+00 min 7.142490582352e-02 max/min 9.249821700611e+01
+[SPEC-PCG] it=166 rel_res=4.628610e-19
+[ymir] done with the incremental state solve: krylov_count = 322 
+[ymir] done with the incremental adjoint: krylov_count = 317 
+167 KSP Residual norm 8.167841336719e-19 % max 6.606676438505e+00 min 7.142490580510e-02 max/min 9.249821702996e+01
+[SPEC-PCG] it=167 rel_res=3.946595e-19
+[ymir] done with the incremental state solve: krylov_count = 318 
+[ymir] done with the incremental adjoint: krylov_count = 315 
+168 KSP Residual norm 6.281471840443e-19 % max 6.606676438505e+00 min 7.142490579083e-02 max/min 9.249821704844e+01
+[SPEC-PCG] it=168 rel_res=3.035125e-19
+[ymir] done with the incremental state solve: krylov_count = 324 
+[ymir] done with the incremental adjoint: krylov_count = 310 
+169 KSP Residual norm 3.993615555962e-19 % max 6.606676438505e+00 min 7.142490577936e-02 max/min 9.249821706330e+01
+[SPEC-PCG] it=169 rel_res=1.929663e-19
+[ymir] done with the incremental state solve: krylov_count = 325 
+[ymir] done with the incremental adjoint: krylov_count = 320 
+170 KSP Residual norm 2.854842094997e-19 % max 6.606676438505e+00 min 7.142490577073e-02 max/min 9.249821707447e+01
+[SPEC-PCG] it=170 rel_res=1.379423e-19
+[ymir] done with the incremental state solve: krylov_count = 331 
+[ymir] done with the incremental adjoint: krylov_count = 317 
+171 KSP Residual norm 1.961851170619e-19 % max 6.606676438505e+00 min 7.142490576533e-02 max/min 9.249821708146e+01
+[SPEC-PCG] it=171 rel_res=9.479409e-20
+[ymir] done with the incremental state solve: krylov_count = 328 
+[ymir] done with the incremental adjoint: krylov_count = 321 
+172 KSP Residual norm 1.272793061822e-19 % max 6.606676438505e+00 min 7.142490576218e-02 max/min 9.249821708554e+01
+[SPEC-PCG] it=172 rel_res=6.149970e-20
+[ymir] done with the incremental state solve: krylov_count = 325 
+[ymir] done with the incremental adjoint: krylov_count = 310 
+173 KSP Residual norm 9.618209746191e-20 % max 6.606676438505e+00 min 7.142490576015e-02 max/min 9.249821708818e+01
+[SPEC-PCG] it=173 rel_res=4.647394e-20
+[ymir] done with the incremental state solve: krylov_count = 328 
+[ymir] done with the incremental adjoint: krylov_count = 317 
+174 KSP Residual norm 7.303880783727e-20 % max 6.606676438505e+00 min 7.142490575892e-02 max/min 9.249821708976e+01
+[SPEC-PCG] it=174 rel_res=3.529140e-20
+[ymir] done with the incremental state solve: krylov_count = 330 
+[ymir] done with the incremental adjoint: krylov_count = 323 
+175 KSP Residual norm 5.538558347613e-20 % max 6.606676438505e+00 min 7.142490575809e-02 max/min 9.249821709084e+01
+[ymir] done with the incremental state solve: krylov_count = 289 
+[ymir] done with the incremental adjoint: krylov_count = 328 
+[SPEC-PCG] it=175 rel_res=2.676159e-20 true_rel_res=1.322324e-09
+[ymir] done with the incremental state solve: krylov_count = 317 
+[ymir] done with the incremental adjoint: krylov_count = 312 
+176 KSP Residual norm 4.109017049075e-20 % max 6.606676438505e+00 min 7.142490575759e-02 max/min 9.249821709149e+01
+[SPEC-PCG] it=176 rel_res=1.985424e-20
+[ymir] done with the incremental state solve: krylov_count = 326 
+[ymir] done with the incremental adjoint: krylov_count = 318 
+177 KSP Residual norm 3.053389812499e-20 % max 6.606676438505e+00 min 7.142490575726e-02 max/min 9.249821709191e+01
+[SPEC-PCG] it=177 rel_res=1.475358e-20
+[ymir] done with the incremental state solve: krylov_count = 329 
+[ymir] done with the incremental adjoint: krylov_count = 312 
+178 KSP Residual norm 2.252740959726e-20 % max 6.606676438505e+00 min 7.142490575698e-02 max/min 9.249821709228e+01
+[SPEC-PCG] it=178 rel_res=1.088495e-20
+[ymir] done with the incremental state solve: krylov_count = 328 
+[ymir] done with the incremental adjoint: krylov_count = 324 
+179 KSP Residual norm 1.776770075332e-20 % max 6.606676438505e+00 min 7.142490575679e-02 max/min 9.249821709253e+01
+[SPEC-PCG] it=179 rel_res=8.585122e-21
+[ymir] done with the incremental state solve: krylov_count = 329 
+[ymir] done with the incremental adjoint: krylov_count = 319 
+180 KSP Residual norm 1.310922228334e-20 % max 6.606676438505e+00 min 7.142490575663e-02 max/min 9.249821709273e+01
+[SPEC-PCG] it=180 rel_res=6.334205e-21
+[ymir] done with the incremental state solve: krylov_count = 330 
+[ymir] done with the incremental adjoint: krylov_count = 321 
+181 KSP Residual norm 9.686336202037e-21 % max 6.606676438505e+00 min 7.142490575653e-02 max/min 9.249821709286e+01
+[SPEC-PCG] it=181 rel_res=4.680311e-21
+[ymir] done with the incremental state solve: krylov_count = 334 
+[ymir] done with the incremental adjoint: krylov_count = 328 
+182 KSP Residual norm 7.641938274736e-21 % max 6.606676438505e+00 min 7.142490575646e-02 max/min 9.249821709295e+01
+[SPEC-PCG] it=182 rel_res=3.692485e-21
+[ymir] done with the incremental state solve: krylov_count = 318 
+[ymir] done with the incremental adjoint: krylov_count = 310 
+183 KSP Residual norm 5.613421787223e-21 % max 6.606676438505e+00 min 7.142490575639e-02 max/min 9.249821709304e+01
+[SPEC-PCG] it=183 rel_res=2.712332e-21
+[ymir] done with the incremental state solve: krylov_count = 333 
+[ymir] done with the incremental adjoint: krylov_count = 320 
+184 KSP Residual norm 4.407387766363e-21 % max 6.606676438505e+00 min 7.142490575634e-02 max/min 9.249821709311e+01
+[SPEC-PCG] it=184 rel_res=2.129592e-21
+[ymir] done with the incremental state solve: krylov_count = 327 
+[ymir] done with the incremental adjoint: krylov_count = 315 
+185 KSP Residual norm 3.455267213350e-21 % max 6.606676438505e+00 min 7.142490575630e-02 max/min 9.249821709316e+01
+[SPEC-PCG] it=185 rel_res=1.669540e-21
+[ymir] done with the incremental state solve: krylov_count = 317 
+[ymir] done with the incremental adjoint: krylov_count = 312 
+186 KSP Residual norm 2.909288160516e-21 % max 6.606676438505e+00 min 7.142490575626e-02 max/min 9.249821709321e+01
+[SPEC-PCG] it=186 rel_res=1.405730e-21
+[ymir] done with the incremental state solve: krylov_count = 332 
+[ymir] done with the incremental adjoint: krylov_count = 314 
+187 KSP Residual norm 2.275376454442e-21 % max 6.606676438505e+00 min 7.142490575623e-02 max/min 9.249821709325e+01
+[SPEC-PCG] it=187 rel_res=1.099432e-21
+[ymir] done with the incremental state solve: krylov_count = 319 
+[ymir] done with the incremental adjoint: krylov_count = 313 
+188 KSP Residual norm 1.533236919390e-21 % max 6.606676438505e+00 min 7.142490575621e-02 max/min 9.249821709328e+01
+[SPEC-PCG] it=188 rel_res=7.408401e-22
+[ymir] done with the incremental state solve: krylov_count = 328 
+[ymir] done with the incremental adjoint: krylov_count = 322 
+189 KSP Residual norm 1.138257503460e-21 % max 6.606676438505e+00 min 7.142490575619e-02 max/min 9.249821709330e+01
+[SPEC-PCG] it=189 rel_res=5.499912e-22
+[ymir] done with the incremental state solve: krylov_count = 318 
+[ymir] done with the incremental adjoint: krylov_count = 317 
+190 KSP Residual norm 9.856938595324e-22 % max 6.606676438505e+00 min 7.142490575618e-02 max/min 9.249821709332e+01
+[SPEC-PCG] it=190 rel_res=4.762744e-22
+[ymir] done with the incremental state solve: krylov_count = 319 
+[ymir] done with the incremental adjoint: krylov_count = 309 
+191 KSP Residual norm 7.415801086059e-22 % max 6.606676438505e+00 min 7.142490575617e-02 max/min 9.249821709333e+01
+[SPEC-PCG] it=191 rel_res=3.583218e-22
+[ymir] done with the incremental state solve: krylov_count = 329 
+[ymir] done with the incremental adjoint: krylov_count = 330 
+192 KSP Residual norm 5.600599646307e-22 % max 6.606676438505e+00 min 7.142490575616e-02 max/min 9.249821709334e+01
+[SPEC-PCG] it=192 rel_res=2.706137e-22
+[ymir] done with the incremental state solve: krylov_count = 311 
+[ymir] done with the incremental adjoint: krylov_count = 300 
+193 KSP Residual norm 4.473251553124e-22 % max 6.606676438505e+00 min 7.142490575615e-02 max/min 9.249821709335e+01
+[SPEC-PCG] it=193 rel_res=2.161417e-22
+[ymir] done with the incremental state solve: krylov_count = 326 
+[ymir] done with the incremental adjoint: krylov_count = 325 
+194 KSP Residual norm 3.314926406674e-22 % max 6.606676438505e+00 min 7.142490575615e-02 max/min 9.249821709336e+01
+[SPEC-PCG] it=194 rel_res=1.601729e-22
+[ymir] done with the incremental state solve: krylov_count = 311 
+[ymir] done with the incremental adjoint: krylov_count = 294 
+195 KSP Residual norm 2.324121600936e-22 % max 6.606676438505e+00 min 7.142490575614e-02 max/min 9.249821709336e+01
+[SPEC-PCG] it=195 rel_res=1.122985e-22
+[ymir] done with the incremental state solve: krylov_count = 330 
+[ymir] done with the incremental adjoint: krylov_count = 320 
+196 KSP Residual norm 1.682110403701e-22 % max 6.606676438505e+00 min 7.142490575614e-02 max/min 9.249821709336e+01
+[SPEC-PCG] it=196 rel_res=8.127738e-23
+[ymir] done with the incremental state solve: krylov_count = 324 
+[ymir] done with the incremental adjoint: krylov_count = 316 
+197 KSP Residual norm 1.308653722637e-22 % max 6.606676438505e+00 min 7.142490575614e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=197 rel_res=6.323244e-23
+[ymir] done with the incremental state solve: krylov_count = 324 
+[ymir] done with the incremental adjoint: krylov_count = 320 
+198 KSP Residual norm 1.013498301765e-22 % max 6.606676438505e+00 min 7.142490575614e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=198 rel_res=4.897092e-23
+[ymir] done with the incremental state solve: krylov_count = 320 
+[ymir] done with the incremental adjoint: krylov_count = 318 
+199 KSP Residual norm 7.580724622546e-23 % max 6.606676438505e+00 min 7.142490575614e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=199 rel_res=3.662907e-23
+[ymir] done with the incremental state solve: krylov_count = 302 
+[ymir] done with the incremental adjoint: krylov_count = 288 
+200 KSP Residual norm 5.555652813766e-23 % max 6.606676438505e+00 min 7.142490575614e-02 max/min 9.249821709337e+01
+[ymir] done with the incremental state solve: krylov_count = 289 
+[ymir] done with the incremental adjoint: krylov_count = 328 
+[SPEC-PCG] it=200 rel_res=2.684419e-23 true_rel_res=1.322324e-09
+[ymir] done with the incremental state solve: krylov_count = 329 
+[ymir] done with the incremental adjoint: krylov_count = 323 
+201 KSP Residual norm 4.372190835735e-23 % max 6.606676438505e+00 min 7.142490575614e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=201 rel_res=2.112586e-23
+[ymir] done with the incremental state solve: krylov_count = 327 
+[ymir] done with the incremental adjoint: krylov_count = 310 
+202 KSP Residual norm 3.250548120018e-23 % max 6.606676438505e+00 min 7.142490575614e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=202 rel_res=1.570623e-23
+[ymir] done with the incremental state solve: krylov_count = 320 
+[ymir] done with the incremental adjoint: krylov_count = 300 
+203 KSP Residual norm 2.674387406613e-23 % max 6.606676438505e+00 min 7.142490575614e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=203 rel_res=1.292229e-23
+[ymir] done with the incremental state solve: krylov_count = 330 
+[ymir] done with the incremental adjoint: krylov_count = 319 
+204 KSP Residual norm 1.869169379909e-23 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=204 rel_res=9.031583e-24
+[ymir] done with the incremental state solve: krylov_count = 310 
+[ymir] done with the incremental adjoint: krylov_count = 299 
+205 KSP Residual norm 1.575986370102e-23 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=205 rel_res=7.614961e-24
+[ymir] done with the incremental state solve: krylov_count = 319 
+[ymir] done with the incremental adjoint: krylov_count = 311 
+206 KSP Residual norm 1.357713492969e-23 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=206 rel_res=6.560295e-24
+[ymir] done with the incremental state solve: krylov_count = 322 
+[ymir] done with the incremental adjoint: krylov_count = 309 
+207 KSP Residual norm 8.975120878263e-24 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=207 rel_res=4.336661e-24
+[ymir] done with the incremental state solve: krylov_count = 321 
+[ymir] done with the incremental adjoint: krylov_count = 322 
+208 KSP Residual norm 7.437398210991e-24 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=208 rel_res=3.593654e-24
+[ymir] done with the incremental state solve: krylov_count = 318 
+[ymir] done with the incremental adjoint: krylov_count = 306 
+209 KSP Residual norm 7.266729236553e-24 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=209 rel_res=3.511189e-24
+[ymir] done with the incremental state solve: krylov_count = 322 
+[ymir] done with the incremental adjoint: krylov_count = 316 
+210 KSP Residual norm 4.737831518368e-24 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=210 rel_res=2.289258e-24
+[ymir] done with the incremental state solve: krylov_count = 325 
+[ymir] done with the incremental adjoint: krylov_count = 320 
+211 KSP Residual norm 3.069186983784e-24 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=211 rel_res=1.482991e-24
+[ymir] done with the incremental state solve: krylov_count = 324 
+[ymir] done with the incremental adjoint: krylov_count = 316 
+212 KSP Residual norm 2.673478978817e-24 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=212 rel_res=1.291790e-24
+[ymir] done with the incremental state solve: krylov_count = 326 
+[ymir] done with the incremental adjoint: krylov_count = 318 
+213 KSP Residual norm 2.212195373355e-24 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=213 rel_res=1.068904e-24
+[ymir] done with the incremental state solve: krylov_count = 325 
+[ymir] done with the incremental adjoint: krylov_count = 314 
+214 KSP Residual norm 1.190074455636e-24 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=214 rel_res=5.750285e-25
+[ymir] done with the incremental state solve: krylov_count = 323 
+[ymir] done with the incremental adjoint: krylov_count = 320 
+215 KSP Residual norm 7.949083794174e-25 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=215 rel_res=3.840894e-25
+[ymir] done with the incremental state solve: krylov_count = 316 
+[ymir] done with the incremental adjoint: krylov_count = 316 
+216 KSP Residual norm 6.039516495863e-25 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=216 rel_res=2.918216e-25
+[ymir] done with the incremental state solve: krylov_count = 331 
+[ymir] done with the incremental adjoint: krylov_count = 322 
+217 KSP Residual norm 4.510068234727e-25 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=217 rel_res=2.179206e-25
+[ymir] done with the incremental state solve: krylov_count = 322 
+[ymir] done with the incremental adjoint: krylov_count = 316 
+218 KSP Residual norm 3.926143063466e-25 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=218 rel_res=1.897061e-25
+[ymir] done with the incremental state solve: krylov_count = 330 
+[ymir] done with the incremental adjoint: krylov_count = 313 
+219 KSP Residual norm 2.610403912427e-25 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=219 rel_res=1.261313e-25
+[ymir] done with the incremental state solve: krylov_count = 328 
+[ymir] done with the incremental adjoint: krylov_count = 316 
+220 KSP Residual norm 2.336932525060e-25 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=220 rel_res=1.129175e-25
+[ymir] done with the incremental state solve: krylov_count = 323 
+[ymir] done with the incremental adjoint: krylov_count = 302 
+221 KSP Residual norm 2.019963404889e-25 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=221 rel_res=9.760200e-26
+[ymir] done with the incremental state solve: krylov_count = 326 
+[ymir] done with the incremental adjoint: krylov_count = 314 
+222 KSP Residual norm 1.167625670442e-25 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=222 rel_res=5.641815e-26
+[ymir] done with the incremental state solve: krylov_count = 318 
+[ymir] done with the incremental adjoint: krylov_count = 319 
+223 KSP Residual norm 8.024439999817e-26 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=223 rel_res=3.877305e-26
+[ymir] done with the incremental state solve: krylov_count = 325 
+[ymir] done with the incremental adjoint: krylov_count = 320 
+224 KSP Residual norm 6.813580489921e-26 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=224 rel_res=3.292233e-26
+[ymir] done with the incremental state solve: krylov_count = 333 
+[ymir] done with the incremental adjoint: krylov_count = 304 
+225 KSP Residual norm 4.463585623705e-26 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[ymir] done with the incremental state solve: krylov_count = 289 
+[ymir] done with the incremental adjoint: krylov_count = 328 
+[SPEC-PCG] it=225 rel_res=2.156746e-26 true_rel_res=1.322324e-09
+[ymir] done with the incremental state solve: krylov_count = 326 
+[ymir] done with the incremental adjoint: krylov_count = 324 
+226 KSP Residual norm 3.508812405452e-26 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=226 rel_res=1.695412e-26
+[ymir] done with the incremental state solve: krylov_count = 328 
+[ymir] done with the incremental adjoint: krylov_count = 318 
+227 KSP Residual norm 3.497646394393e-26 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=227 rel_res=1.690017e-26
+[ymir] done with the incremental state solve: krylov_count = 326 
+[ymir] done with the incremental adjoint: krylov_count = 303 
+228 KSP Residual norm 2.364138714794e-26 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=228 rel_res=1.142321e-26
+[ymir] done with the incremental state solve: krylov_count = 327 
+[ymir] done with the incremental adjoint: krylov_count = 322 
+229 KSP Residual norm 1.571548229576e-26 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=229 rel_res=7.593516e-27
+[ymir] done with the incremental state solve: krylov_count = 327 
+[ymir] done with the incremental adjoint: krylov_count = 317 
+230 KSP Residual norm 9.898308771096e-27 % max 6.606676438505e+00 min 7.142490575614e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=230 rel_res=4.782734e-27
+[ymir] done with the incremental state solve: krylov_count = 310 
+[ymir] done with the incremental adjoint: krylov_count = 311 
+231 KSP Residual norm 7.783702698095e-27 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=231 rel_res=3.760984e-27
+[ymir] done with the incremental state solve: krylov_count = 320 
+[ymir] done with the incremental adjoint: krylov_count = 316 
+232 KSP Residual norm 5.433256598159e-27 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=232 rel_res=2.625279e-27
+[ymir] done with the incremental state solve: krylov_count = 315 
+[ymir] done with the incremental adjoint: krylov_count = 319 
+233 KSP Residual norm 3.991528179779e-27 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=233 rel_res=1.928654e-27
+[ymir] done with the incremental state solve: krylov_count = 302 
+[ymir] done with the incremental adjoint: krylov_count = 314 
+234 KSP Residual norm 2.840425760455e-27 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=234 rel_res=1.372457e-27
+[ymir] done with the incremental state solve: krylov_count = 327 
+[ymir] done with the incremental adjoint: krylov_count = 320 
+235 KSP Residual norm 2.605662341350e-27 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=235 rel_res=1.259022e-27
+[ymir] done with the incremental state solve: krylov_count = 315 
+[ymir] done with the incremental adjoint: krylov_count = 309 
+236 KSP Residual norm 1.660139645472e-27 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=236 rel_res=8.021578e-28
+[ymir] done with the incremental state solve: krylov_count = 327 
+[ymir] done with the incremental adjoint: krylov_count = 317 
+237 KSP Residual norm 1.309522691627e-27 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=237 rel_res=6.327443e-28
+[ymir] done with the incremental state solve: krylov_count = 325 
+[ymir] done with the incremental adjoint: krylov_count = 315 
+238 KSP Residual norm 9.345235069519e-28 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=238 rel_res=4.515496e-28
+[ymir] done with the incremental state solve: krylov_count = 319 
+[ymir] done with the incremental adjoint: krylov_count = 318 
+239 KSP Residual norm 6.928269841101e-28 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=239 rel_res=3.347650e-28
+[ymir] done with the incremental state solve: krylov_count = 327 
+[ymir] done with the incremental adjoint: krylov_count = 322 
+240 KSP Residual norm 5.561911094044e-28 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=240 rel_res=2.687443e-28
+[ymir] done with the incremental state solve: krylov_count = 318 
+[ymir] done with the incremental adjoint: krylov_count = 319 
+241 KSP Residual norm 4.009953772903e-28 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=241 rel_res=1.937557e-28
+[ymir] done with the incremental state solve: krylov_count = 325 
+[ymir] done with the incremental adjoint: krylov_count = 315 
+242 KSP Residual norm 2.827588601510e-28 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=242 rel_res=1.366254e-28
+[ymir] done with the incremental state solve: krylov_count = 323 
+[ymir] done with the incremental adjoint: krylov_count = 318 
+243 KSP Residual norm 2.145098337528e-28 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=243 rel_res=1.036484e-28
+[ymir] done with the incremental state solve: krylov_count = 331 
+[ymir] done with the incremental adjoint: krylov_count = 323 
+244 KSP Residual norm 1.486841295941e-28 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=244 rel_res=7.184223e-29
+[ymir] done with the incremental state solve: krylov_count = 331 
+[ymir] done with the incremental adjoint: krylov_count = 312 
+245 KSP Residual norm 1.186470120083e-28 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=245 rel_res=5.732869e-29
+[ymir] done with the incremental state solve: krylov_count = 323 
+[ymir] done with the incremental adjoint: krylov_count = 320 
+246 KSP Residual norm 8.594482474404e-29 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=246 rel_res=4.152742e-29
+[ymir] done with the incremental state solve: krylov_count = 334 
+[ymir] done with the incremental adjoint: krylov_count = 314 
+247 KSP Residual norm 5.972785804276e-29 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=247 rel_res=2.885972e-29
+[ymir] done with the incremental state solve: krylov_count = 327 
+[ymir] done with the incremental adjoint: krylov_count = 306 
+248 KSP Residual norm 4.540807023736e-29 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=248 rel_res=2.194059e-29
+[ymir] done with the incremental state solve: krylov_count = 337 
+[ymir] done with the incremental adjoint: krylov_count = 332 
+249 KSP Residual norm 2.879401456323e-29 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=249 rel_res=1.391289e-29
+[ymir] done with the incremental state solve: krylov_count = 334 
+[ymir] done with the incremental adjoint: krylov_count = 321 
+250 KSP Residual norm 1.896641070958e-29 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[ymir] done with the incremental state solve: krylov_count = 289 
+[ymir] done with the incremental adjoint: krylov_count = 328 
+[SPEC-PCG] it=250 rel_res=9.164323e-30 true_rel_res=1.322324e-09
+[ymir] done with the incremental state solve: krylov_count = 332 
+[ymir] done with the incremental adjoint: krylov_count = 324 
+251 KSP Residual norm 1.403491022352e-29 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=251 rel_res=6.781486e-30
+[ymir] done with the incremental state solve: krylov_count = 328 
+[ymir] done with the incremental adjoint: krylov_count = 323 
+252 KSP Residual norm 9.073464029411e-30 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=252 rel_res=4.384180e-30
+[ymir] done with the incremental state solve: krylov_count = 324 
+[ymir] done with the incremental adjoint: krylov_count = 315 
+253 KSP Residual norm 6.817113869656e-30 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=253 rel_res=3.293941e-30
+[ymir] done with the incremental state solve: krylov_count = 325 
+[ymir] done with the incremental adjoint: krylov_count = 322 
+254 KSP Residual norm 4.550642273406e-30 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=254 rel_res=2.198811e-30
+[ymir] done with the incremental state solve: krylov_count = 328 
+[ymir] done with the incremental adjoint: krylov_count = 298 
+255 KSP Residual norm 3.355128160160e-30 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=255 rel_res=1.621154e-30
+[ymir] done with the incremental state solve: krylov_count = 326 
+[ymir] done with the incremental adjoint: krylov_count = 316 
+256 KSP Residual norm 2.515422929204e-30 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=256 rel_res=1.215420e-30
+[ymir] done with the incremental state solve: krylov_count = 319 
+[ymir] done with the incremental adjoint: krylov_count = 294 
+257 KSP Residual norm 1.735384155492e-30 % max 6.606676438505e+00 min 7.142490575613e-02 max/min 9.249821709337e+01
+[SPEC-PCG] it=257 rel_res=8.385150e-31
+[ymir] done with the incremental state solve: krylov_count = 289 
+[ymir] done with the incremental adjoint: krylov_count = 328 
+[SPEC-PCG] done: its 257 reason CONVERGED_RTOL (2) final true_rel_res 1.322324e-09
+[SPEC-SOLVES] failed=0 total=658 max_its=337 max_relres=0.000e+00
+[SPEC] done
+[ymir] [SPECTRAL] driver done at iteration 0; leaving the Newton loop
+[ymir] [NEWTON] status: ended (no status) after 0 iterations (|g|/|g0| 1.000e+00, rtol 1.0e-03)
+[ymir]     |            CG            |     Line Search      |   Gradient   |      Norms                                     | Totals
+[ymir] --- | ------------------------ | -------------------- | ------------ | ---------------------------------------------- | -------------
+[ymir] it  | cg-rtol #cg inc-tol #kry | #ls sta-tol #pc #kry | adj-tol #kry | cost         misfit       reg          grad    | #pc #kry  #cg
+[ymir] --- | ------- --- ------- ---- | --- ------- --- ---- | ------- ---- | ------------ ------------ ------------ ------- | --- ----- ---
+[ymir]   0 |                          |   1 1.0E-10  14  323 | 1.0E-10  294 |                                                |  14   617
+[ymir]   1 | 5.0E-01   0 1.0E-11    1 |   1 1.0E-10   0    0 | 1.0E-10    0 | 0.000000E+00 0.000000E+00 0.000000E+00 0.0E+00 |   0     1   0
+[ymir] ---------------------------------------------------------------------- ---------------------------------------------- | -------------
+[ymir]                                                                                                                       |  14   618   0
+[ymir] state dofs: 11007904
+[ymir] beta dofs: 1190403
+[ymir] Done optimizing
+[ymir] [INC-SOLVES run] incremental solves 658, not converged 0 (max its 0; worst reached rel_res 0.000e+00; run max its 337)
+[ymir] [REG-INNER run] regularization solves not converged 0
+[ymir] [LGH-PRIOR-CHOL] Z-work end of run (cumulative): single-vector 520 ops 73.613 s; blocked 27648 calls 221184000 cols 285.937 s (comm 271.618 s) (times max over ranks); setup gather 3.530 analyse 1.892 factor 2.385 s; n 1190403 nnz(L) 46921481 factor 586.1 MB peak 1014.1 MB
+[ymir] [TIME] optimization done: t=13471.1 s
+Summary of Memory Usage in PETSc
+Maximum (over computational time) process memory:        total 3.1916e+12 max 4.1751e+09 min 2.6209e+09
+Current process memory:                                  total 2.5007e+12 max 3.0397e+09 min 2.0589e+09
+WARNING! There are options you set that were not used!
+WARNING! could be spelling mistake, etc!
+There are 42 unused database options. They are:
+Option left: name:-bbt_ksp_type value: preonly source: file
+Option left: name:-bbt_mg_coarse_ksp_type value: preonly source: file
+Option left: name:-bbt_mg_coarse_pc_asm_overlap value: 0 source: file
+Option left: name:-bbt_mg_coarse_pc_type value: asm source: file
+Option left: name:-bbt_mg_coarse_sub_pc_type value: cholesky source: file
+Option left: name:-bbt_mg_levels_est_ksp_monitor_singular_value (no value) source: file
+Option left: name:-bbt_mg_levels_est_ksp_type value: gmres source: file
+Option left: name:-bbt_mg_levels_ksp_chebyshev_estimate_eigenvalues (no value) source: file
+Option left: name:-bbt_mg_levels_ksp_chebyshev_estimate_eigenvalues_random (no value) source: file
+Option left: name:-bbt_mg_levels_ksp_max_it value: 1 source: file
+Option left: name:-bbt_mg_levels_ksp_type value: chebyshev source: file
+Option left: name:-bbt_mg_levels_pc_asm_overlap value: 0 source: file
+Option left: name:-bbt_mg_levels_pc_type value: asm source: file
+Option left: name:-bbt_mg_levels_sub_pc_factor_levels value: 0 source: file
+Option left: name:-bbt_mg_levels_sub_pc_factor_shift_type value: positive_definite source: file
+Option left: name:-bbt_mg_levels_sub_pc_type value: icc source: file
+Option left: name:-bbt_pc_ml_maxCoarseSize value: 128 source: file
+Option left: name:-bbt_pc_ml_PrintLevel value: 0 source: file
+Option left: name:-bbt_pc_type value: ml source: file
+Option left: name:-schur_ksp_atol value: 0. source: file
+Option left: name:-schur_ksp_max_it value: 1 source: file
+Option left: name:-schur_ksp_rtol value: 2.3e-16 source: file
+Option left: name:-stiff_face_mg_coarse_ksp_type value: preonly source: file
+Option left: name:-stiff_face_mg_coarse_pc_type value: sor source: file
+Option left: name:-stiff_face_mg_levels_est_ksp_monitor_singular_value (no value) source: file
+Option left: name:-stiff_face_mg_levels_est_ksp_type value: cg source: file
+Option left: name:-stiff_face_mg_levels_ksp_chebyshev_estimate_eigenvalues (no value) source: file
+Option left: name:-stiff_face_mg_levels_ksp_max_it value: 1 source: file
+Option left: name:-stiff_face_mg_levels_ksp_type value: chebyshev source: file
+Option left: name:-stiff_face_mg_levels_pc_type value: sor source: file
+Option left: name:-stiff_face_pc_gamg_verbose value: 0 source: file
+Option left: name:-stiff_mg_levels_est_ksp_type value: gmres source: file
+Option left: name:-stiff_mg_levels_ksp_chebyshev_estimate_eigenvalues (no value) source: file
+Option left: name:-stiff_pc_gamg_verbose value: 0 source: file
+Option left: name:-stress_mg_levels_est_ksp_pc_side value: right source: file
+Option left: name:-stress_mg_levels_est_ksp_type value: gmres source: file
+Option left: name:-stress_mg_levels_ksp_chebyshev_estimate_eigenvalues (no value) source: file
+Option left: name:-stress_mg_levels_ksp_chebyshev_estimate_eigenvalues_random (no value) source: file
+Option left: name:-stress_mg_levels_sub_pc_factor_in_place (no value) source: file
+Option left: name:-stress_mg_levels_sub_pc_factor_levels value: 1 source: file
+Option left: name:-stress_mg_levels_sub_pc_type value: icc source: file
+Option left: name:-stress_pc_gamg_verbose value: 10 source: file
+TACC:  Shutdown complete. Exiting. 

@@ -1,0 +1,87 @@
+
+Lmod is automatically replacing "intel/24.0" with "gcc/13.2.0".
+
+
+Inactive Modules:
+  1) impi
+
+Lmod has detected the following error: These module(s) or extension(s) exist
+but cannot be loaded as requested: "impi/21.9"
+   Try: "module spider impi/21.9" to see how to load the module(s).
+   Or load any one of these options:
+      module load intel/23.1 impi/21.9
+      module load intel_sysgcc/23.1 impi/21.9
+
+
+
+Lmod is automatically replacing "intel/24.0" with "gcc/13.2.0".
+
+
+Inactive Modules:
+  1) impi
+
+Lmod has detected the following error: These module(s) or extension(s) exist
+but cannot be loaded as requested: "impi/21.9"
+   Try: "module spider impi/21.9" to see how to load the module(s).
+   Or load any one of these options:
+      module load intel/23.1 impi/21.9
+      module load intel_sysgcc/23.1 impi/21.9
+
+
+
+Lmod is automatically replacing "intel/24.0" with "gcc/13.2.0".
+
+
+Inactive Modules:
+  1) impi
+
+Lmod has detected the following error: These module(s) or extension(s) exist
+but cannot be loaded as requested: "impi/21.9"
+   Try: "module spider impi/21.9" to see how to load the module(s).
+   Or load any one of these options:
+      module load intel/23.1 impi/21.9
+      module load intel_sysgcc/23.1 impi/21.9
+
+
+
+Lmod is automatically replacing "intel/24.0" with "gcc/13.2.0".
+
+
+Inactive Modules:
+  1) impi
+
+Lmod has detected the following error: These module(s) or extension(s) exist
+but cannot be loaded as requested: "impi/21.9"
+   Try: "module spider impi/21.9" to see how to load the module(s).
+   Or load any one of these options:
+      module load intel/23.1 impi/21.9
+      module load intel_sysgcc/23.1 impi/21.9
+
+
+
+Lmod is automatically replacing "intel/24.0" with "gcc/13.2.0".
+
+
+Inactive Modules:
+  1) impi
+
+Lmod has detected the following error: These module(s) or extension(s) exist
+but cannot be loaded as requested: "impi/21.9"
+   Try: "module spider impi/21.9" to see how to load the module(s).
+   Or load any one of these options:
+      module load intel/23.1 impi/21.9
+      module load intel_sysgcc/23.1 impi/21.9
+
+
+module load failed 5 times
+
+Currently Loaded Modules:
+  1) autotools/1.4   3) xalt/3.1.1       5) TACC
+  2) cmake/4.1.1     4) python/3.12.11   6) gcc/13.2.0
+
+Inactive Modules:
+  1) impi
+
+ 
+
+falling back on the recorded environment: # environment/59_env_snapshot_LOGIN_NODE.sh on login4.stampede3.tacc.utexas.edu 2026-10-10T02:24:54Z; modules: xalt/3.1.1 python/3.12.11 TACC gcc/13.2.0 impi/21.9 mkl/24.0 eigen/3.4.0 hdf5/1.14.6 netcdf/4.10.0 gsl/2.8 autotools/1.4 cmake/3.31.9 gmp/6.3.0 mpfr/4.2.2 suitesparse/7.9.0 

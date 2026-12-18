@@ -1,0 +1,1066 @@
+# I7 impulse points for the albmap_40 MAP run (2026-10-08): the 31 of points_dev.txt (23 typed + 8 random albmap_75
+# nodes, mapped to their albmap_40 nodes by the dev job) and 500 RANDOM albmap_40 NODES (uniform over the node
+# index, seed 20261008, without replacement, none coinciding with the 31).  Same format and frame as points.txt
+# (km, the mesh's own frame); the label is the line ABOVE each point; index k in impulse.txt = the rank here.
+# 0: Pine Island trunk, albmap40 node 320672, 3483 m/a (albmap_75 point)
+-1609.760,-272.926
+# 1: Pine Island shear margin, albmap40 node 320830, 1511 m/a (albmap_75 point)
+-1621.637,-258.330
+# 2: Thwaites trunk, albmap40 node 309392, 2719 m/a (albmap_75 point)
+-1552.030,-467.631
+# 3: Thwaites shear margin, albmap40 node 309325, 460 m/a (albmap_75 point)
+-1529.023,-501.978
+# 4: Whillans trunk, albmap40 node 328092, 588 m/a (albmap_75 point)
+-429.351,-565.535
+# 5: Whillans shear margin, albmap40 node 327908, 74 m/a (albmap_75 point)
+-485.547,-563.518
+# 6: Byrd trunk, albmap40 node 344433, 825 m/a (albmap_75 point)
+395.471,-994.104
+# 7: Byrd shear margin, albmap40 node 347246, 358 m/a (albmap_75 point)
+385.421,-984.130
+# 8: Totten trunk, albmap40 node 604862, 1314 m/a (albmap_75 point)
+2252.513,-1095.417
+# 9: Totten shear margin, albmap40 node 605483, 635 m/a (albmap_75 point)
+2259.696,-1046.439
+# 10: Lambert trunk, albmap40 node 1026297, 753 m/a (albmap_75 point)
+1701.664,715.237
+# 11: Lambert shear margin, albmap40 node 1027658, 292 m/a (albmap_75 point)
+1669.194,734.183
+# 12: Recovery trunk, albmap40 node 781206, 315 m/a (albmap_75 point)
+-484.272,817.221
+# 13: Recovery shear margin, albmap40 node 781233, 198 m/a (albmap_75 point)
+-471.553,815.019
+# 14: Slessor trunk, albmap40 node 982391, 377 m/a (albmap_75 point)
+-453.883,1019.929
+# 15: Slessor shear margin, albmap40 node 982394, 242 m/a (albmap_75 point)
+-448.160,1016.693
+# 16: Pine Island grounding line, albmap40 node 320672, 3483 m/a (albmap_75 point)
+-1609.760,-272.926
+# 17: Thwaites grounding line, albmap40 node 309392, 2719 m/a (albmap_75 point)
+-1552.030,-467.631
+# 18: Byrd grounding line, albmap40 node 344151, 820 m/a (albmap_75 point)
+384.626,-1004.521
+# 19: Totten grounding line, albmap40 node 604862, 1314 m/a (albmap_75 point)
+2252.513,-1095.417
+# 20: slow interior A, albmap40 node 600301, 3 m/a (albmap_75 point)
+1199.623,-834.647
+# 21: slow interior B, albmap40 node 1000206, 4 m/a (albmap_75 point)
+584.057,369.693
+# 22: slow interior C, albmap40 node 752233, 105 m/a (albmap_75 point)
+-572.561,216.970
+# 23: random 001, albmap40 node 716430, 2 m/a (albmap_75 point)
+-1447.010,595.593
+# 24: random 002, albmap40 node 426048, 3 m/a (albmap_75 point)
+148.545,-593.383
+# 25: random 003, albmap40 node 1036577, 80 m/a (albmap_75 point)
+1772.486,750.203
+# 26: random 004, albmap40 node 846931, 97 m/a (albmap_75 point)
+-1853.152,986.085
+# 27: random 005, albmap40 node 69254, 3 m/a (albmap_75 point)
+464.061,-1961.827
+# 28: random 006, albmap40 node 205257, 28 m/a (albmap_75 point)
+473.691,-1463.926
+# 29: random 007, albmap40 node 683937, 16 m/a (albmap_75 point)
+-1249.640,121.846
+# 30: random 008, albmap40 node 1092112, 39 m/a (albmap_75 point)
+-221.025,2005.523
+# 31: random40 001, albmap40 node 1185561
+1954.135,1605.660
+# 32: random40 002, albmap40 node 921648
+-2373.113,1173.080
+# 33: random40 003, albmap40 node 592740
+2056.556,-1509.860
+# 34: random40 004, albmap40 node 679192
+-1286.253,116.586
+# 35: random40 005, albmap40 node 584298
+1821.127,-1801.862
+# 36: random40 006, albmap40 node 1036033
+1700.302,765.530
+# 37: random40 007, albmap40 node 839042
+-1823.931,954.579
+# 38: random40 008, albmap40 node 200566
+514.493,-1583.956
+# 39: random40 009, albmap40 node 118757
+610.688,-1984.883
+# 40: random40 010, albmap40 node 1093183
+-273.133,2083.756
+# 41: random40 011, albmap40 node 876457
+-2354.996,1100.723
+# 42: random40 012, albmap40 node 364004
+274.987,-860.170
+# 43: random40 013, albmap40 node 473385
+-329.263,-382.149
+# 44: random40 014, albmap40 node 958324
+-2390.037,1363.073
+# 45: random40 015, albmap40 node 1036321
+1739.361,737.020
+# 46: random40 016, albmap40 node 362597
+284.380,-883.586
+# 47: random40 017, albmap40 node 159871
+508.553,-1813.509
+# 48: random40 018, albmap40 node 309580
+-1381.740,-553.431
+# 49: random40 019, albmap40 node 724875
+-1430.784,680.909
+# 50: random40 020, albmap40 node 626263
+2446.897,-713.981
+# 51: random40 021, albmap40 node 1137222
+788.622,1956.959
+# 52: random40 022, albmap40 node 309261
+-1542.556,-509.765
+# 53: random40 023, albmap40 node 213899
+476.584,-1397.330
+# 54: random40 024, albmap40 node 379190
+205.934,-759.488
+# 55: random40 025, albmap40 node 486622
+-172.349,-420.331
+# 56: random40 026, albmap40 node 676348
+-1271.090,90.182
+# 57: random40 027, albmap40 node 1034217
+1756.778,701.778
+# 58: random40 028, albmap40 node 20410
+-849.171,-1233.437
+# 59: random40 029, albmap40 node 1015850
+1984.703,649.977
+# 60: random40 030, albmap40 node 4295
+-1082.294,-1192.582
+# 61: random40 031, albmap40 node 88193
+417.972,-1883.665
+# 62: random40 032, albmap40 node 301519
+-1853.834,-410.117
+# 63: random40 033, albmap40 node 337530
+441.004,-1068.294
+# 64: random40 034, albmap40 node 641113
+2545.754,-524.541
+# 65: random40 035, albmap40 node 217323
+435.622,-1355.223
+# 66: random40 036, albmap40 node 158245
+449.669,-1790.350
+# 67: random40 037, albmap40 node 166926
+480.782,-1739.308
+# 68: random40 038, albmap40 node 619237
+2389.042,-910.168
+# 69: random40 039, albmap40 node 533622
+-20.073,-529.211
+# 70: random40 040, albmap40 node 381086
+116.658,-709.014
+# 71: random40 041, albmap40 node 975989
+-2414.895,1558.301
+# 72: random40 042, albmap40 node 107014
+448.176,-1857.011
+# 73: random40 043, albmap40 node 384793
+216.745,-743.519
+# 74: random40 044, albmap40 node 72998
+537.297,-2003.237
+# 75: random40 045, albmap40 node 23562
+-866.887,-1166.539
+# 76: random40 046, albmap40 node 291858
+-1435.236,-615.468
+# 77: random40 047, albmap40 node 391390
+-35.936,-615.129
+# 78: random40 048, albmap40 node 906211
+-1713.394,919.756
+# 79: random40 049, albmap40 node 25764
+-818.563,-1174.234
+# 80: random40 050, albmap40 node 111378
+565.379,-1894.622
+# 81: random40 051, albmap40 node 1107484
+250.548,1989.396
+# 82: random40 052, albmap40 node 1060421
+1949.605,907.992
+# 83: random40 053, albmap40 node 669288
+-1368.256,77.686
+# 84: random40 054, albmap40 node 877054
+-2358.951,1103.462
+# 85: random40 055, albmap40 node 947314
+-2373.601,1297.726
+# 86: random40 056, albmap40 node 645176
+2532.408,-501.776
+# 87: random40 057, albmap40 node 1043182
+1615.956,945.641
+# 88: random40 058, albmap40 node 77157
+586.412,-1969.608
+# 89: random40 059, albmap40 node 192059
+570.318,-1679.865
+# 90: random40 060, albmap40 node 177959
+632.436,-1823.647
+# 91: random40 061, albmap40 node 966648
+-2423.156,1437.506
+# 92: random40 062, albmap40 node 225831
+362.924,-1294.586
+# 93: random40 063, albmap40 node 582673
+1786.086,-1855.426
+# 94: random40 064, albmap40 node 407590
+132.534,-679.959
+# 95: random40 065, albmap40 node 868435
+-2079.714,999.565
+# 96: random40 066, albmap40 node 568318
+964.488,-2088.385
+# 97: random40 067, albmap40 node 968949
+-2412.671,1458.534
+# 98: random40 068, albmap40 node 1017519
+2085.188,642.704
+# 99: random40 069, albmap40 node 290922
+-1511.046,-583.501
+# 100: random40 070, albmap40 node 460529
+-508.310,-503.523
+# 101: random40 071, albmap40 node 117693
+644.062,-2006.807
+# 102: random40 072, albmap40 node 393332
+-89.363,-587.218
+# 103: random40 073, albmap40 node 1044158
+1334.324,1167.095
+# 104: random40 074, albmap40 node 829267
+-1848.118,921.628
+# 105: random40 075, albmap40 node 697418
+-1446.407,267.240
+# 106: random40 076, albmap40 node 513627
+-318.593,-298.209
+# 107: random40 077, albmap40 node 114419
+648.110,-2051.155
+# 108: random40 078, albmap40 node 471933
+-154.507,-443.816
+# 109: random40 079, albmap40 node 770510
+-602.177,522.644
+# 110: random40 080, albmap40 node 390212
+30.669,-642.891
+# 111: random40 081, albmap40 node 961758
+-2426.307,1400.332
+# 112: random40 082, albmap40 node 73741
+550.858,-1998.877
+# 113: random40 083, albmap40 node 597242
+2155.926,-1275.262
+# 114: random40 084, albmap40 node 310565
+-1463.945,-338.974
+# 115: random40 085, albmap40 node 907427
+-1651.145,880.323
+# 116: random40 086, albmap40 node 432155
+258.906,-786.639
+# 117: random40 087, albmap40 node 620609
+2359.015,-875.648
+# 118: random40 088, albmap40 node 853486
+-2254.924,964.193
+# 119: random40 089, albmap40 node 523783
+-60.005,-557.168
+# 120: random40 090, albmap40 node 336257
+424.477,-1056.611
+# 121: random40 091, albmap40 node 1024190
+1703.967,661.438
+# 122: random40 092, albmap40 node 544259
+80.500,-499.782
+# 123: random40 093, albmap40 node 771145
+-557.615,471.657
+# 124: random40 094, albmap40 node 810802
+-2119.077,951.190
+# 125: random40 095, albmap40 node 769828
+-662.367,521.141
+# 126: random40 096, albmap40 node 906731
+-1697.215,921.433
+# 127: random40 097, albmap40 node 734441
+-1517.026,743.871
+# 128: random40 098, albmap40 node 400665
+30.352,-607.472
+# 129: random40 099, albmap40 node 178039
+644.980,-1821.904
+# 130: random40 100, albmap40 node 1113783
+683.972,1790.014
+# 131: random40 101, albmap40 node 496979
+-232.189,-358.447
+# 132: random40 102, albmap40 node 1118299
+496.513,1930.544
+# 133: random40 103, albmap40 node 1185794
+1948.693,1625.848
+# 134: random40 104, albmap40 node 450682
+405.093,-815.134
+# 135: random40 105, albmap40 node 425116
+176.006,-607.529
+# 136: random40 106, albmap40 node 949216
+-2424.299,1317.370
+# 137: random40 107, albmap40 node 443833
+242.344,-718.552
+# 138: random40 108, albmap40 node 698641
+-1303.519,295.657
+# 139: random40 109, albmap40 node 992214
+-288.110,1627.124
+# 140: random40 110, albmap40 node 682169
+-1211.165,88.011
+# 141: random40 111, albmap40 node 80931
+424.417,-1945.627
+# 142: random40 112, albmap40 node 71588
+488.753,-1965.856
+# 143: random40 113, albmap40 node 207954
+481.818,-1426.447
+# 144: random40 114, albmap40 node 190043
+506.362,-1679.957
+# 145: random40 115, albmap40 node 851736
+-2301.187,977.599
+# 146: random40 116, albmap40 node 112615
+502.464,-1862.401
+# 147: random40 117, albmap40 node 283343
+-1577.558,-622.261
+# 148: random40 118, albmap40 node 418588
+59.205,-586.312
+# 149: random40 119, albmap40 node 363066
+300.925,-886.197
+# 150: random40 120, albmap40 node 488721
+-226.231,-379.706
+# 151: random40 121, albmap40 node 770875
+-607.558,552.409
+# 152: random40 122, albmap40 node 914457
+-1615.906,929.994
+# 153: random40 123, albmap40 node 47190
+375.094,-1971.525
+# 154: random40 124, albmap40 node 182138
+587.811,-1779.877
+# 155: random40 125, albmap40 node 801005
+-2113.883,898.198
+# 156: random40 126, albmap40 node 50525
+410.989,-1988.291
+# 157: random40 127, albmap40 node 833131
+-1819.357,910.014
+# 158: random40 128, albmap40 node 60023
+477.020,-2035.318
+# 159: random40 129, albmap40 node 1128970
+835.210,1811.687
+# 160: random40 130, albmap40 node 259863
+408.727,-1185.611
+# 161: random40 131, albmap40 node 768060
+-668.060,450.247
+# 162: random40 132, albmap40 node 389526
+7.429,-636.715
+# 163: random40 133, albmap40 node 915787
+-1690.119,929.400
+# 164: random40 134, albmap40 node 123838
+818.820,-2098.971
+# 165: random40 135, albmap40 node 733950
+-1487.087,729.744
+# 166: random40 136, albmap40 node 991617
+-324.317,1642.450
+# 167: random40 137, albmap40 node 913514
+-1580.267,872.912
+# 168: random40 138, albmap40 node 368220
+255.267,-834.073
+# 169: random40 139, albmap40 node 962028
+-2435.055,1412.513
+# 170: random40 140, albmap40 node 410345
+145.510,-687.067
+# 171: random40 141, albmap40 node 1022947
+1591.794,694.181
+# 172: random40 142, albmap40 node 651256
+2007.291,58.290
+# 173: random40 143, albmap40 node 472103
+-396.223,-432.096
+# 174: random40 144, albmap40 node 44980
+386.757,-1979.159
+# 175: random40 145, albmap40 node 196139
+537.681,-1636.080
+# 176: random40 146, albmap40 node 435698
+357.170,-810.394
+# 177: random40 147, albmap40 node 60797
+500.420,-2031.393
+# 178: random40 148, albmap40 node 523995
+-45.778,-555.713
+# 179: random40 149, albmap40 node 504343
+-536.277,-232.436
+# 180: random40 150, albmap40 node 66325
+518.662,-2012.325
+# 181: random40 151, albmap40 node 577771
+1498.927,-1983.142
+# 182: random40 152, albmap40 node 1175383
+1970.161,1592.017
+# 183: random40 153, albmap40 node 19409
+-859.761,-1250.519
+# 184: random40 154, albmap40 node 57729
+441.219,-1961.229
+# 185: random40 155, albmap40 node 959555
+-2400.098,1387.766
+# 186: random40 156, albmap40 node 83292
+354.049,-1880.769
+# 187: random40 157, albmap40 node 954164
+-2395.571,1338.193
+# 188: random40 158, albmap40 node 544959
+103.339,-541.746
+# 189: random40 159, albmap40 node 1014460
+2038.296,517.949
+# 190: random40 160, albmap40 node 369023
+324.577,-856.053
+# 191: random40 161, albmap40 node 450895
+440.685,-781.630
+# 192: random40 162, albmap40 node 362445
+400.672,-905.185
+# 193: random40 163, albmap40 node 580717
+1667.518,-1920.635
+# 194: random40 164, albmap40 node 720124
+-1427.855,653.617
+# 195: random40 165, albmap40 node 593877
+2059.330,-1482.314
+# 196: random40 166, albmap40 node 1086600
+-185.053,1937.399
+# 197: random40 167, albmap40 node 685470
+-1234.614,129.437
+# 198: random40 168, albmap40 node 1047419
+1938.934,760.893
+# 199: random40 169, albmap40 node 511833
+-361.018,-264.469
+# 200: random40 170, albmap40 node 263574
+419.458,-1155.167
+# 201: random40 171, albmap40 node 623922
+2407.140,-758.013
+# 202: random40 172, albmap40 node 852536
+-2265.019,952.226
+# 203: random40 173, albmap40 node 864373
+-2182.075,988.973
+# 204: random40 174, albmap40 node 664988
+-1788.462,280.913
+# 205: random40 175, albmap40 node 783861
+-519.502,895.109
+# 206: random40 176, albmap40 node 1035598
+1706.931,750.629
+# 207: random40 177, albmap40 node 200380
+517.741,-1592.457
+# 208: random40 178, albmap40 node 129914
+853.139,-2092.139
+# 209: random40 179, albmap40 node 1012732
+2475.202,219.774
+# 210: random40 180, albmap40 node 928100
+-2298.986,1193.903
+# 211: random40 181, albmap40 node 74982
+560.433,-1988.710
+# 212: random40 182, albmap40 node 291953
+-1446.291,-586.164
+# 213: random40 183, albmap40 node 778902
+-547.518,850.554
+# 214: random40 184, albmap40 node 792218
+-407.643,916.861
+# 215: random40 185, albmap40 node 947111
+-2386.158,1295.967
+# 216: random40 186, albmap40 node 560054
+-128.104,-319.047
+# 217: random40 187, albmap40 node 16559
+-950.595,-1257.465
+# 218: random40 188, albmap40 node 1058669
+1918.920,874.373
+# 219: random40 189, albmap40 node 1141435
+448.522,1971.986
+# 220: random40 190, albmap40 node 709188
+-1727.131,758.705
+# 221: random40 191, albmap40 node 480231
+-300.521,-378.968
+# 222: random40 192, albmap40 node 702831
+-1068.350,256.861
+# 223: random40 193, albmap40 node 881222
+-2314.615,1141.358
+# 224: random40 194, albmap40 node 527690
+-130.809,-504.665
+# 225: random40 195, albmap40 node 219751
+451.273,-1349.009
+# 226: random40 196, albmap40 node 320643
+-1621.873,-267.818
+# 227: random40 197, albmap40 node 363268
+286.385,-876.138
+# 228: random40 198, albmap40 node 1068521
+2187.380,1060.333
+# 229: random40 199, albmap40 node 260440
+403.155,-1178.978
+# 230: random40 200, albmap40 node 332449
+242.364,-837.273
+# 231: random40 201, albmap40 node 299874
+-1840.075,-433.797
+# 232: random40 202, albmap40 node 1170170
+2052.437,1487.496
+# 233: random40 203, albmap40 node 1165382
+2100.227,1315.844
+# 234: random40 204, albmap40 node 240204
+440.834,-1311.866
+# 235: random40 205, albmap40 node 1040080
+1612.995,861.062
+# 236: random40 206, albmap40 node 681564
+-1253.564,106.238
+# 237: random40 207, albmap40 node 299647
+-1534.432,-555.689
+# 238: random40 208, albmap40 node 93280
+468.465,-1946.071
+# 239: random40 209, albmap40 node 514963
+-318.895,-281.511
+# 240: random40 210, albmap40 node 579840
+1455.286,-1858.105
+# 241: random40 211, albmap40 node 1163188
+1876.873,1563.865
+# 242: random40 212, albmap40 node 630904
+2510.950,-644.961
+# 243: random40 213, albmap40 node 470836
+-180.841,-449.039
+# 244: random40 214, albmap40 node 41471
+327.551,-1978.896
+# 245: random40 215, albmap40 node 1029196
+1624.515,780.383
+# 246: random40 216, albmap40 node 892224
+-1668.013,858.952
+# 247: random40 217, albmap40 node 355310
+328.195,-911.182
+# 248: random40 218, albmap40 node 348257
+381.265,-957.268
+# 249: random40 219, albmap40 node 220959
+491.294,-1385.533
+# 250: random40 220, albmap40 node 852913
+-2269.331,957.627
+# 251: random40 221, albmap40 node 599969
+897.002,-661.518
+# 252: random40 222, albmap40 node 1108165
+293.793,1965.985
+# 253: random40 223, albmap40 node 708105
+-1734.932,667.661
+# 254: random40 224, albmap40 node 472617
+-334.160,-394.776
+# 255: random40 225, albmap40 node 883199
+-2063.993,1001.162
+# 256: random40 226, albmap40 node 420164
+85.461,-580.716
+# 257: random40 227, albmap40 node 256626
+412.595,-1215.954
+# 258: random40 228, albmap40 node 250758
+383.231,-1245.660
+# 259: random40 229, albmap40 node 696765
+-1346.965,216.486
+# 260: random40 230, albmap40 node 524017
+-59.221,-555.126
+# 261: random40 231, albmap40 node 604724
+1960.854,-564.307
+# 262: random40 232, albmap40 node 226920
+358.652,-1284.619
+# 263: random40 233, albmap40 node 1156281
+1482.607,1739.292
+# 264: random40 234, albmap40 node 1166919
+2072.856,1395.889
+# 265: random40 235, albmap40 node 920300
+-2408.978,1177.759
+# 266: random40 236, albmap40 node 349547
+433.307,-971.850
+# 267: random40 237, albmap40 node 567835
+991.089,-2097.398
+# 268: random40 238, albmap40 node 177825
+625.595,-1831.330
+# 269: random40 239, albmap40 node 657959
+2517.040,95.550
+# 270: random40 240, albmap40 node 689057
+-1139.202,108.933
+# 271: random40 241, albmap40 node 25511
+-797.703,-1194.501
+# 272: random40 242, albmap40 node 591898
+1933.871,-1527.467
+# 273: random40 243, albmap40 node 256919
+455.293,-1270.996
+# 274: random40 244, albmap40 node 412466
+181.298,-665.830
+# 275: random40 245, albmap40 node 473800
+-361.223,-368.382
+# 276: random40 246, albmap40 node 1174885
+1958.002,1585.316
+# 277: random40 247, albmap40 node 411581
+141.201,-662.141
+# 278: random40 248, albmap40 node 683610
+-1248.801,117.914
+# 279: random40 249, albmap40 node 577491
+1486.679,-2002.930
+# 280: random40 250, albmap40 node 300723
+-1834.790,-427.496
+# 281: random40 251, albmap40 node 542174
+74.976,-540.185
+# 282: random40 252, albmap40 node 1049434
+1944.608,791.212
+# 283: random40 253, albmap40 node 718064
+-1511.153,626.694
+# 284: random40 254, albmap40 node 952285
+-2373.930,1305.532
+# 285: random40 255, albmap40 node 269001
+447.205,-1088.726
+# 286: random40 256, albmap40 node 347569
+369.936,-968.287
+# 287: random40 257, albmap40 node 168833
+475.468,-1710.868
+# 288: random40 258, albmap40 node 980072
+-734.244,1190.594
+# 289: random40 259, albmap40 node 828421
+-1945.133,998.428
+# 290: random40 260, albmap40 node 661084
+-1582.125,-114.423
+# 291: random40 261, albmap40 node 311620
+-1761.076,-305.175
+# 292: random40 262, albmap40 node 539513
+-60.370,-454.136
+# 293: random40 263, albmap40 node 286479
+-1568.840,-597.377
+# 294: random40 264, albmap40 node 87562
+374.014,-1859.520
+# 295: random40 265, albmap40 node 106573
+434.830,-1853.861
+# 296: random40 266, albmap40 node 392391
+-29.198,-606.177
+# 297: random40 267, albmap40 node 122914
+763.293,-2091.899
+# 298: random40 268, albmap40 node 206044
+466.801,-1437.578
+# 299: random40 269, albmap40 node 136423
+842.001,-2023.694
+# 300: random40 270, albmap40 node 5429
+-1092.286,-1150.874
+# 301: random40 271, albmap40 node 612293
+2366.465,-1038.153
+# 302: random40 272, albmap40 node 454533
+246.047,-636.184
+# 303: random40 273, albmap40 node 897967
+-1651.050,865.507
+# 304: random40 274, albmap40 node 887104
+-2025.262,1020.623
+# 305: random40 275, albmap40 node 408409
+89.517,-652.451
+# 306: random40 276, albmap40 node 372786
+342.934,-851.887
+# 307: random40 277, albmap40 node 489734
+-186.701,-399.226
+# 308: random40 278, albmap40 node 417705
+110.599,-614.387
+# 309: random40 279, albmap40 node 1110745
+203.755,1987.801
+# 310: random40 280, albmap40 node 505499
+-419.548,-307.200
+# 311: random40 281, albmap40 node 1124123
+818.455,1774.360
+# 312: random40 282, albmap40 node 792701
+-408.571,944.201
+# 313: random40 283, albmap40 node 1150485
+1240.061,1618.840
+# 314: random40 284, albmap40 node 645620
+2528.845,-493.420
+# 315: random40 285, albmap40 node 339971
+396.741,-1027.764
+# 316: random40 286, albmap40 node 658029
+-1838.240,-99.533
+# 317: random40 287, albmap40 node 811946
+-2010.330,809.625
+# 318: random40 288, albmap40 node 1092428
+-131.203,1993.643
+# 319: random40 289, albmap40 node 996046
+-440.243,1840.143
+# 320: random40 290, albmap40 node 778137
+-564.244,846.508
+# 321: random40 291, albmap40 node 895395
+-1623.787,849.615
+# 322: random40 292, albmap40 node 880820
+-2305.637,1133.678
+# 323: random40 293, albmap40 node 663476
+-1791.747,191.314
+# 324: random40 294, albmap40 node 556214
+-133.889,-376.562
+# 325: random40 295, albmap40 node 932485
+-2399.578,1222.812
+# 326: random40 296, albmap40 node 360630
+347.900,-900.752
+# 327: random40 297, albmap40 node 684119
+-1275.920,127.002
+# 328: random40 298, albmap40 node 81142
+429.783,-1942.383
+# 329: random40 299, albmap40 node 717645
+-1562.025,664.729
+# 330: random40 300, albmap40 node 591310
+1930.872,-1584.760
+# 331: random40 301, albmap40 node 893527
+-1650.169,843.572
+# 332: random40 302, albmap40 node 911951
+-1589.243,849.075
+# 333: random40 303, albmap40 node 685146
+-1234.856,124.694
+# 334: random40 304, albmap40 node 232547
+315.389,-1238.311
+# 335: random40 305, albmap40 node 963303
+-2422.247,1417.099
+# 336: random40 306, albmap40 node 38324
+470.789,-2053.130
+# 337: random40 307, albmap40 node 72659
+538.613,-2008.402
+# 338: random40 308, albmap40 node 1160942
+1800.961,1556.065
+# 339: random40 309, albmap40 node 552854
+-142.998,-416.150
+# 340: random40 310, albmap40 node 1157679
+1959.592,1306.557
+# 341: random40 311, albmap40 node 452392
+272.396,-682.542
+# 342: random40 312, albmap40 node 475819
+-346.418,-339.275
+# 343: random40 313, albmap40 node 202672
+475.719,-1503.399
+# 344: random40 314, albmap40 node 1168226
+2118.491,1402.267
+# 345: random40 315, albmap40 node 258206
+580.607,-1311.815
+# 346: random40 316, albmap40 node 140307
+597.789,-1926.885
+# 347: random40 317, albmap40 node 350162
+461.123,-1044.083
+# 348: random40 318, albmap40 node 906310
+-1712.303,925.328
+# 349: random40 319, albmap40 node 787119
+-523.178,929.855
+# 350: random40 320, albmap40 node 499336
+-212.440,-353.145
+# 351: random40 321, albmap40 node 778296
+-552.768,838.971
+# 352: random40 322, albmap40 node 512314
+-454.916,-238.036
+# 353: random40 323, albmap40 node 1002059
+1335.571,409.869
+# 354: random40 324, albmap40 node 619186
+2388.838,-915.578
+# 355: random40 325, albmap40 node 1164541
+1901.455,1591.446
+# 356: random40 326, albmap40 node 843464
+-1924.631,989.008
+# 357: random40 327, albmap40 node 940627
+-2421.981,1256.374
+# 358: random40 328, albmap40 node 680617
+-1238.882,94.827
+# 359: random40 329, albmap40 node 722163
+-1534.742,689.098
+# 360: random40 330, albmap40 node 473061
+-344.876,-376.841
+# 361: random40 331, albmap40 node 1102649
+129.969,1984.991
+# 362: random40 332, albmap40 node 317493
+-1646.892,-263.383
+# 363: random40 333, albmap40 node 1154944
+1446.707,1730.608
+# 364: random40 334, albmap40 node 1179674
+1740.127,1684.474
+# 365: random40 335, albmap40 node 491733
+-170.694,-377.751
+# 366: random40 336, albmap40 node 630947
+2514.700,-644.457
+# 367: random40 337, albmap40 node 926827
+-2339.947,1193.772
+# 368: random40 338, albmap40 node 750745
+-984.668,345.148
+# 369: random40 339, albmap40 node 72292
+511.527,-1959.923
+# 370: random40 340, albmap40 node 75281
+543.122,-1968.647
+# 371: random40 341, albmap40 node 690720
+-1167.118,130.342
+# 372: random40 342, albmap40 node 364657
+311.976,-883.986
+# 373: random40 343, albmap40 node 938672
+-2340.146,1233.298
+# 374: random40 344, albmap40 node 973779
+-2416.308,1514.451
+# 375: random40 345, albmap40 node 185276
+561.834,-1727.730
+# 376: random40 346, albmap40 node 799955
+-2129.107,895.260
+# 377: random40 347, albmap40 node 156006
+409.791,-1786.310
+# 378: random40 348, albmap40 node 864365
+-2187.619,988.972
+# 379: random40 349, albmap40 node 452823
+204.260,-658.884
+# 380: random40 350, albmap40 node 575850
+1014.151,-1755.466
+# 381: random40 351, albmap40 node 1040640
+1641.327,845.298
+# 382: random40 352, albmap40 node 1154397
+1405.960,1714.201
+# 383: random40 353, albmap40 node 808794
+-2109.073,920.134
+# 384: random40 354, albmap40 node 1115190
+501.303,1891.323
+# 385: random40 355, albmap40 node 472909
+-335.536,-387.774
+# 386: random40 356, albmap40 node 908379
+-1661.017,899.914
+# 387: random40 357, albmap40 node 981617
+-702.995,1339.893
+# 388: random40 358, albmap40 node 927306
+-2334.011,1197.611
+# 389: random40 359, albmap40 node 509479
+-353.596,-301.424
+# 390: random40 360, albmap40 node 182812
+531.233,-1748.199
+# 391: random40 361, albmap40 node 834106
+-1822.654,927.773
+# 392: random40 362, albmap40 node 173596
+483.813,-1660.265
+# 393: random40 363, albmap40 node 986645
+-663.895,1414.722
+# 394: random40 364, albmap40 node 68567
+482.818,-1977.574
+# 395: random40 365, albmap40 node 215113
+482.384,-1390.826
+# 396: random40 366, albmap40 node 1149881
+1154.478,1615.594
+# 397: random40 367, albmap40 node 117268
+633.149,-2007.238
+# 398: random40 368, albmap40 node 751664
+-820.474,391.631
+# 399: random40 369, albmap40 node 1079801
+-132.163,1681.170
+# 400: random40 370, albmap40 node 234357
+344.271,-1217.893
+# 401: random40 371, albmap40 node 256007
+386.190,-1214.546
+# 402: random40 372, albmap40 node 436769
+339.340,-768.315
+# 403: random40 373, albmap40 node 333720
+404.774,-1085.332
+# 404: random40 374, albmap40 node 841973
+-1912.206,974.509
+# 405: random40 375, albmap40 node 1169902
+2038.545,1477.925
+# 406: random40 376, albmap40 node 58753
+480.259,-2046.067
+# 407: random40 377, albmap40 node 894683
+-1591.224,832.302
+# 408: random40 378, albmap40 node 100811
+525.682,-1925.426
+# 409: random40 379, albmap40 node 319079
+-1827.433,-155.990
+# 410: random40 380, albmap40 node 857292
+-2293.622,1008.126
+# 411: random40 381, albmap40 node 314161
+-1700.177,-292.605
+# 412: random40 382, albmap40 node 553952
+-158.579,-401.565
+# 413: random40 383, albmap40 node 623325
+2416.357,-779.103
+# 414: random40 384, albmap40 node 643947
+2417.378,-383.860
+# 415: random40 385, albmap40 node 1178600
+2052.845,1590.224
+# 416: random40 386, albmap40 node 938193
+-2365.390,1233.699
+# 417: random40 387, albmap40 node 1130627
+831.738,1816.435
+# 418: random40 388, albmap40 node 81358
+435.681,-1944.527
+# 419: random40 389, albmap40 node 838247
+-1838.161,949.401
+# 420: random40 390, albmap40 node 772523
+-660.608,607.215
+# 421: random40 391, albmap40 node 138266
+583.132,-1939.246
+# 422: random40 392, albmap40 node 881939
+-2061.577,982.813
+# 423: random40 393, albmap40 node 889537
+-1999.207,1029.347
+# 424: random40 394, albmap40 node 244922
+459.850,-1309.378
+# 425: random40 395, albmap40 node 825933
+-1978.699,973.873
+# 426: random40 396, albmap40 node 172284
+450.123,-1667.670
+# 427: random40 397, albmap40 node 890259
+-1909.867,1011.004
+# 428: random40 398, albmap40 node 161758
+441.154,-1767.476
+# 429: random40 399, albmap40 node 1172994
+1976.394,1550.262
+# 430: random40 400, albmap40 node 414524
+156.468,-642.439
+# 431: random40 401, albmap40 node 112288
+550.218,-1879.996
+# 432: random40 402, albmap40 node 124084
+819.838,-2094.508
+# 433: random40 403, albmap40 node 769361
+-610.439,494.344
+# 434: random40 404, albmap40 node 1107685
+304.458,1951.650
+# 435: random40 405, albmap40 node 342571
+353.937,-999.804
+# 436: random40 406, albmap40 node 532453
+-5.729,-544.594
+# 437: random40 407, albmap40 node 920001
+-2385.661,1173.096
+# 438: random40 408, albmap40 node 81545
+445.560,-1945.166
+# 439: random40 409, albmap40 node 161121
+420.087,-1766.137
+# 440: random40 410, albmap40 node 717904
+-1553.178,705.323
+# 441: random40 411, albmap40 node 281274
+-1507.958,-659.400
+# 442: random40 412, albmap40 node 489054
+-211.328,-381.396
+# 443: random40 413, albmap40 node 550096
+26.815,-453.355
+# 444: random40 414, albmap40 node 622161
+2407.465,-792.069
+# 445: random40 415, albmap40 node 781822
+-455.149,808.463
+# 446: random40 416, albmap40 node 864662
+-2186.082,997.546
+# 447: random40 417, albmap40 node 184256
+561.267,-1749.270
+# 448: random40 418, albmap40 node 350723
+464.254,-1035.325
+# 449: random40 419, albmap40 node 985817
+-576.920,1328.704
+# 450: random40 420, albmap40 node 251296
+410.545,-1257.064
+# 451: random40 421, albmap40 node 592235
+1987.872,-1507.367
+# 452: random40 422, albmap40 node 770476
+-623.629,525.092
+# 453: random40 423, albmap40 node 493131
+-305.136,-351.065
+# 454: random40 424, albmap40 node 650581
+2519.565,-219.220
+# 455: random40 425, albmap40 node 560003
+-150.235,-308.434
+# 456: random40 426, albmap40 node 1076196
+982.538,1624.880
+# 457: random40 427, albmap40 node 362644
+278.784,-878.337
+# 458: random40 428, albmap40 node 839066
+-1824.502,957.003
+# 459: random40 429, albmap40 node 88735
+390.213,-1861.851
+# 460: random40 430, albmap40 node 395312
+-63.267,-591.794
+# 461: random40 431, albmap40 node 1067605
+2137.243,1116.445
+# 462: random40 432, albmap40 node 109004
+518.653,-1897.739
+# 463: random40 433, albmap40 node 181411
+531.877,-1753.411
+# 464: random40 434, albmap40 node 663465
+-1794.063,189.589
+# 465: random40 435, albmap40 node 68949
+486.301,-1971.407
+# 466: random40 436, albmap40 node 253924
+446.653,-1261.066
+# 467: random40 437, albmap40 node 566198
+985.533,-2108.880
+# 468: random40 438, albmap40 node 720336
+-1528.898,679.183
+# 469: random40 439, albmap40 node 968371
+-2401.177,1452.661
+# 470: random40 440, albmap40 node 360659
+350.516,-901.165
+# 471: random40 441, albmap40 node 90999
+397.878,-1849.119
+# 472: random40 442, albmap40 node 549284
+18.656,-483.439
+# 473: random40 443, albmap40 node 296669
+-560.566,-1028.962
+# 474: random40 444, albmap40 node 748880
+-314.313,76.938
+# 475: random40 445, albmap40 node 36449
+-645.517,-1086.706
+# 476: random40 446, albmap40 node 918111
+-2370.100,1142.152
+# 477: random40 447, albmap40 node 22022
+-827.095,-1218.227
+# 478: random40 448, albmap40 node 1186026
+1988.622,1610.339
+# 479: random40 449, albmap40 node 1019130
+2228.124,488.438
+# 480: random40 450, albmap40 node 78725
+329.003,-1902.462
+# 481: random40 451, albmap40 node 930327
+-2404.604,1210.078
+# 482: random40 452, albmap40 node 1088450
+50.966,1919.545
+# 483: random40 453, albmap40 node 508053
+-393.202,-292.038
+# 484: random40 454, albmap40 node 773004
+-559.524,612.825
+# 485: random40 455, albmap40 node 330869
+-166.865,-677.254
+# 486: random40 456, albmap40 node 166897
+468.370,-1729.778
+# 487: random40 457, albmap40 node 27153
+-922.919,-1116.353
+# 488: random40 458, albmap40 node 396303
+-42.418,-591.755
+# 489: random40 459, albmap40 node 1111272
+264.043,2025.974
+# 490: random40 460, albmap40 node 117931
+608.828,-1996.623
+# 491: random40 461, albmap40 node 868014
+-2084.721,992.501
+# 492: random40 462, albmap40 node 1128852
+825.488,1810.668
+# 493: random40 463, albmap40 node 811798
+-1985.743,804.128
+# 494: random40 464, albmap40 node 396198
+-38.744,-595.979
+# 495: random40 465, albmap40 node 720585
+-1509.208,686.854
+# 496: random40 466, albmap40 node 1181516
+1807.317,1631.916
+# 497: random40 467, albmap40 node 622316
+2407.891,-786.535
+# 498: random40 468, albmap40 node 1124066
+818.122,1772.907
+# 499: random40 469, albmap40 node 777319
+-552.285,786.873
+# 500: random40 470, albmap40 node 51747
+433.767,-2000.902
+# 501: random40 471, albmap40 node 338703
+386.811,-1037.615
+# 502: random40 472, albmap40 node 868586
+-2151.317,1014.023
+# 503: random40 473, albmap40 node 1095507
+73.393,1960.167
+# 504: random40 474, albmap40 node 130412
+858.543,-2085.743
+# 505: random40 475, albmap40 node 297397
+-829.274,-897.592
+# 506: random40 476, albmap40 node 203310
+469.034,-1482.590
+# 507: random40 477, albmap40 node 678591
+-1297.433,113.197
+# 508: random40 478, albmap40 node 156420
+430.954,-1790.927
+# 509: random40 479, albmap40 node 787546
+-512.854,932.383
+# 510: random40 480, albmap40 node 60117
+487.447,-2036.164
+# 511: random40 481, albmap40 node 208664
+484.370,-1419.085
+# 512: random40 482, albmap40 node 980739
+-716.548,1233.118
+# 513: random40 483, albmap40 node 744677
+-1547.191,831.374
+# 514: random40 484, albmap40 node 858700
+-2323.939,1025.328
+# 515: random40 485, albmap40 node 1183385
+1872.575,1654.641
+# 516: random40 486, albmap40 node 971646
+-2426.290,1499.728
+# 517: random40 487, albmap40 node 716234
+-1462.852,595.483
+# 518: random40 488, albmap40 node 844882
+-1890.333,1003.333
+# 519: random40 489, albmap40 node 446931
+299.215,-731.128
+# 520: random40 490, albmap40 node 129721
+829.111,-2086.453
+# 521: random40 491, albmap40 node 1180948
+1830.228,1610.335
+# 522: random40 492, albmap40 node 240637
+450.851,-1319.601
+# 523: random40 493, albmap40 node 149495
+633.526,-1869.105
+# 524: random40 494, albmap40 node 156507
+406.476,-1783.775
+# 525: random40 495, albmap40 node 938561
+-2343.818,1233.873
+# 526: random40 496, albmap40 node 707293
+-1731.221,581.934
+# 527: random40 497, albmap40 node 65476
+474.125,-1986.396
+# 528: random40 498, albmap40 node 1032725
+1755.486,690.545
+# 529: random40 499, albmap40 node 652393
+2522.879,-194.191
+# 530: random40 500, albmap40 node 313453
+-1757.597,-310.147

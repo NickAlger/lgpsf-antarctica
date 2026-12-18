@@ -1,0 +1,38 @@
+# manifest: gn_reg_pcg_gradient
+
+written 2026-10-28T08:31:50Z on login4.stampede3.tacc.utexas.edu by <user>
+
+configuration: h1exp
+law: exp
+gamma: 1e-2
+
+| repo | commit | tag |
+|---|---|---|
+| ymir-uqice | 7deedebce964 +untracked | paper-det-L |
+| lgpsf | fef583eaf094  | paper-det-L |
+| lgpsf-hessian | 7b81e9133981  | paper-det-L |
+| ellipsoid_tree | b96414cfcf46  | paper-det-L |
+| lgpsf-antarctica | 7c0bf7951564 +untracked | - |
+
+binary: $WORK/ymir-uqice-tagL/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve
+sha256 (submit time): 9b22befd0ac9b243165259584adee86dad4b4abf810275ec86c498c5171635e3
+in-job checks: env_check.txt (sha256 at job start, libcholmod, BLAS, SuiteSparse module), config_check.txt ([CONFIG], delta_eff)
+
+nodes 24, ranks 1152, walltime 12:00:00
+
+inputs:
+- 7f42b8fe4a9c89ea  $WORK/lgpsf-antarctica/results_h1exp/common/ini/antarctica_options_real_h1exp_albmap75_tacc.ini
+- 9f02853e25055577  $WORK/lgpsf-antarctica/results_h1exp/common/ini/petsc.neumann_opt_local_tightface_cg
+- 45316cc4edbbca37  $WORK/ymir-uqice-tagL/example/antarctica/meshes/ymir_albmap_40_noshelves.p8c
+- faa9c551439fd887  $WORK/lgpsf-antarctica/results_h1exp/B1_sweep/g1e-2/beta/beta.petsc.it21
+
+notes:
+- pair gn_reg (full_hessian 0, reg), mode pcg, cap K 300, gamma 1e-2, seed 20260921, ckpt 100, rhs gradient, ini inc-rtol (tight, 1e-11), segments 1
+- MAP: $WORK/lgpsf-antarctica/results_h1exp/B1_sweep/g1e-2/beta/beta.petsc.it21
+
+command:
+
+```
+ibrun -n 1152 ./ant_map_solve -o $WORK/lgpsf-antarctica/results_h1exp/common/ini/antarctica_options_real_h1exp_albmap75_tacc.ini --reg-alpha 1e-2 --PETSc:file $WORK/lgpsf-antarctica/results_h1exp/common/ini/petsc.neumann_opt_local_tightface_cg --connfile $WORK/ymir-uqice-tagL/example/antarctica/meshes/ymir_albmap_40_noshelves.p8c --lbfgs 0 --full-hessian 0 --load-beta $WORK/lgpsf-antarctica/results_h1exp/B1_sweep/g1e-2/beta/beta.petsc.it21 --optim-maxiter 1 --cg-maxiter 300 --strategy 0 --sfn 0 --full-hessian 0 --pencil-prec 0 --pencil-engine 0 --spectral pcg --spectral-dir $WORK/lgpsf-antarctica/results_h1exp/R6_spectra/g1e-2/gn_reg_pcg_gradient --spectral-steps 300 --spectral-seed 20260921 --spectral-ckpt 100 --spectral-rhs gradient --spectral-true-res-every 25 
+```
+job 3652231 submitted 2026-10-28T08:31:52Z (24 nodes, 1152 ranks, 12:00:00)

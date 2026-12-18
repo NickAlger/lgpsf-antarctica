@@ -1,0 +1,7 @@
+N = 55
+continent: 1190403 rows, qcE 0.1725
+r300: 22285 rows, qcE 0.1568; the continental fit over its 19875 rows inside the circle 0.1863
+r500: 67383 rows, qcE 0.1545; the continental fit over its 64937 rows inside the circle 0.1715
+r1000: 176339 rows, qcE 0.1625; the continental fit over its 173901 rows inside the circle 0.1579
+r2000: 656211 rows, qcE 0.1716; the continental fit over its 653416 rows inside the circle 0.1688
+wrote qc_maps40_k55.png

@@ -1,0 +1,40 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\begin{document}
+
+\section*{Convergence vs wall clock (F1), and the wall-clock breakdown (T2) -- old configuration}
+
+\textcolor{red}{\textbf{OLD CONFIGURATION (isaac2015 setup: arctan law, bilaplacian prior, heat-flux units bug) -- superseded by h1exp; kept as the record.}  The same two runs as the convergence table: R2 rep6 (job 3519850) and R3 segments 1+2 (jobs 3513294, 3524856, joined by the parser).  R3 is \textbf{unconverged}: both 48 h segments ended on the walltime.  Its curve ends at the last completed iteration (77 h); the table's 84.1 h is the budget spent, including the iteration the walltime cut off.  $J^*$ is the lowest cost reached by either run.}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{wall_convergence.pdf}
+    \caption{(Antarctica) Convergence against wall clock on four Stampede3 SKX nodes
+    ($192$ ranks) for the two runs of Table~\ref{tab:newton_convergence_table}.  Left:
+    gradient norm at the start of each Newton iteration; middle: cost gap $J - J^*$, where
+    $J^*$ is the lowest cost reached by any run.  Squares mark pencil builds (the
+    preconditioner is always built from the Gauss--Newton Hessian, in both phases), open
+    circles the switch from Gauss--Newton to the full Hessian.  The time axis is truncated; REG-GN-FN continues to its budget and its final
+    value is annotated.  Unlike counts of Stokes solves, wall clock accounts for the different
+    cost of probe solves (tolerance $10^{-4}$, warm-started) and Hessian applies (tolerance
+    $10^{-10}$), and for the fit and GLR stages of the pencil build, which perform no Stokes
+    solves; Table~\ref{tab:wall_breakdown} gives the breakdown.}
+    \label{fig:wall_convergence}
+\end{figure}
+
+\begin{table}[h]
+    \centering
+    \small
+    \input{wall_breakdown_body}
+    \caption{(Antarctica) Wall clock by component for the runs of
+    Figure~\ref{fig:wall_convergence}, in hours and as a percentage of the run.  The pencil
+    build is split into the Hessian probes (linearized Stokes solves at tolerance $10^{-4}$),
+    the LG-PSF row fits, the global low-rank (GLR) stage, and the rest (halo exchange,
+    assembly, QC).  ``Newton system solves'' is the inner Krylov solve of every Newton system,
+    each iteration of which costs one Hessian apply (two linearized Stokes solves at
+    $10^{-10}$).  ``Other'' is setup and the initial nonlinear state solve.}
+    \label{tab:wall_breakdown}
+\end{table}
+
+\end{document}

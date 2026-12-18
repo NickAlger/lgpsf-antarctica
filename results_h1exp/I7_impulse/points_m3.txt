@@ -1,0 +1,17 @@
+# I7 points for the paper's M3 (2026-11-03, Nick): the 7 rows A..G, recomputed at the ANCHOR MAP (B1_sweep/g1e-2).
+# The nodes of albmap40_map/impulse.txt (the Oct-9 MAP run) at their exact mesh-frame coordinates, so the same 7 nodes
+# are hit; the label is the line ABOVE each point; index k in the new impulse.txt = the row (0 = A, ..., 6 = G).
+# 0: Pine Island trunk, albmap40 node 320672 (M3 row A; was impulse 0 of albmap40_map)
+-1609.759899,-272.926325
+# 1: Pine Island shear margin, albmap40 node 320830 (M3 row B; was impulse 1 of albmap40_map)
+-1621.636945,-258.330382
+# 2: random, albmap40 node 652393 (M3 row C; was impulse 529 of albmap40_map)
+2522.879343,-194.191168
+# 3: Slessor trunk, albmap40 node 982391 (M3 row D; was impulse 14 of albmap40_map)
+-453.883498,1019.928596
+# 4: Lambert shear margin, albmap40 node 1027658 (M3 row E; was impulse 11 of albmap40_map)
+1669.193580,734.182623
+# 5: random, albmap40 node 256919 (M3 row F; was impulse 273 of albmap40_map)
+455.293163,-1270.996037
+# 6: slow interior B, albmap40 node 1000206 (M3 row G; was impulse 21 of albmap40_map)
+584.057420,369.692554

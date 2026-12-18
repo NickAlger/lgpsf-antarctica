@@ -1,0 +1,445 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array}
+\usepackage[T1]{fontenc}
+\usepackage{url}
+\usepackage{algorithm,algpseudocode}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\T}{\mathsf{T}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\M}{\mathbf M_L}
+\newcommand{\Hd}{\mathbf H_d}
+\newcommand{\B}{\mathbf B}
+\newcommand{\K}{\mathbf K}
+\newcommand{\bR}{\mathbf R}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Mp}{\mathbf M_R}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\F}{\mathbf F}
+\newcommand{\U}{\mathbf U}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\bV}{\mathbf V}
+\newcommand{\bT}{\mathbf T}
+\newcommand{\Om}{\boldsymbol\Omega}
+\newcommand{\Y}{\mathbf Y}
+\newcommand{\Lam}{\boldsymbol\Lambda}
+\newcommand{\G}{\mathbf G}
+\newcommand{\bv}{\mathbf v}
+\newcommand{\bx}{\mathbf x}
+\newcommand{\by}{\mathbf y}
+\newcommand{\bw}{\mathbf w}
+\newcommand{\bxi}{\boldsymbol\xi}
+\newcommand{\Ht}{\tilde{\mathbf H}}
+
+\title{Sparse-to-GLR: the global low-rank Hessian approximation\\ and its operations\\[2pt]
+\large equations as implemented}
+\author{}
+\date{tag \texttt{paper-det-K}: lgpsf-hessian \texttt{7b81e91} (the fixed sketch ladder of tag I, ELPA as the eigensolver), ymir-uqice \texttt{h1exp} @ \texttt{ea17c718}, program \texttt{ant\_map\_solve}; 2026-10-22 (versions 2026-09-25, 09-26 tag C, 09-30 tag F, 10-12 tag I)\\
+configuration H1EXP (Laplacian regularization, exp law, fixed sketch ladder); the earlier isaac2015 configuration where marked}
+
+\begin{document}
+\sloppy
+\maketitle
+\vspace{-2em}
+
+\textbf{Scope.} From the sparse approximation $\B\approx\Hd$ of \path{operator_fit.tex} to the
+preconditioner of the Newton-CG solve and the operations it supports. Call path in the continental run:
+the Newton system is solved by PETSc CG (\texttt{ismip\_cg\_gauss\_newton\_hessian}, prefix
+\texttt{opt\_}) with a shell preconditioner \texttt{ismip\_prec\_hessian} $\to$ \texttt{ismip\_prec\_pencil}
+$\to$ \texttt{ismip\_prec\_pencil\_glre} $\to$ \texttt{lgh\_glr\_solve} (lgpsf-hessian
+\path{impl/glr_common_impl.h}). The build: \texttt{ismip\_pencil\_rebuild} $\to$ the fit $\to$
+\texttt{ismip\_pencil\_engine\_certify} $\to$ \texttt{lgh\_glr\_compute} (ScaLAPACK backend,
+\path{impl/glr_scalapack_impl.h}); the prior wrapper \texttt{ismip\_lgh\_prior\_get} $\to$
+\texttt{lgh\_prior\_create\_ksp} (\path{impl/zsolve_impl.h}) or \texttt{lgh\_prior\_create\_cholmod}
+(\path{impl/cholmod_impl.h}). Everything runs on PETSc \cite{petsc}. Sections~\ref{sec:setting}--\ref{sec:zsolve} are single-process
+mathematics; Sec.~\ref{sec:par} is the distributed-memory implementation. Not here: the fit, the
+rebuild schedule, the Newton loop.
+
+%--------------------------------------------------------------------
+\section{Setting}\label{sec:setting}
+Newton system at iterate $\beta_i$ ($n=409\,545$ basal dofs; \path{continental_model.tex}):
+\[
+\big(\Hd+\bR\big)\,\delta\beta=-\mathbf g,\qquad
+\bR=\alpha\,\K,\quad \K=\K_\Gamma+\delta\,\mathbf M_\Gamma,\quad \M=\mathrm{diag}(m),
+\]
+$\Hd$ the Gauss--Newton or full misfit Hessian (phase-dependent); $\alpha$ the H$^1$ weight
+(\texttt{reg-alpha}, entering linearly; \path{continental_model.tex} writes it $\gamma$, which here is the shift),
+chosen by the L-curve sweep; $\delta=2\times10^{-7}$\,km$^{-2}$ ($10^{-8}$ before tag K).
+\emph{isaac2015:} $\bR=\alpha^2\,\K\,\M^{-1}\K$ (bilaplacian), $\alpha=10$, $\delta=10^{-5}$.
+Given: $\B=\B^\T\approx\Hd$ (sparse, \path{operator_fit.tex}), $\K$ (assembled, symmetric positive
+definite), $\M$, $\alpha$, and a solver for $\K$ (Sec.~\ref{sec:zsolve}).
+Preconditioner sought: $\Ht(\gamma)^{-1}$ with
+\[
+\Ht(\gamma)=\B+\gamma\,\bR,\qquad \gamma=\frac{a_0+\mu_{\rm LM}}{a_0}=1\ \text{(no Levenberg--Marquardt damping in the paper runs)},
+\]
+$a_0=\alpha$ (\emph{isaac2015}: $\alpha^2$), the weight inside $\bR$ (\texttt{ismip\_pencil\_shift}).
+The regularization-only alternative (\texttt{--pencil-prec 0}, the REG baseline) is
+$\bR^{-1}=\alpha^{-1}\K^{-1}$ applied by the regularization operator's KSP (\texttt{ant\_reg\_ksp\_solve}; its
+non-converged solves are counted and logged, never an abort) in the Newton runs, and by the exact CHOLMOD
+factor of Sec.~\ref{sec:zsolve} in the spectral runs; not treated further here.
+
+%--------------------------------------------------------------------
+\section{Prior preconditioning: the regularization square root factored out}\label{sec:prior}
+Square-root structure of the regularization, in the library's variables (\texttt{LGH\_CHOL\_A\_IS\_R}):
+\[
+\bR=\Z\,\Mp^{-1}\Z^\T,\qquad \Z=\Pi^\T L\,\Pi,\quad \Pi\K\Pi^\T=LL^\T,\quad \Mp=\alpha^{-1}I
+\quad(\Z\ne\Z^\T,\ \Z\Z^\T=\K),
+\]
+\[
+\bS=\Z\Mp^{-1/2}=\sqrt\alpha\,\Pi^\T L\,\Pi,\qquad \bR=\bS\bS^\T ,
+\]
+$L$ the CHOLMOD Cholesky factor of $\K$ under the fill-reducing permutation $\Pi$ (\path{prior_solves.tex}).
+\emph{isaac2015:} $\Z=\K$, $\Mp=\alpha^{-2}\M$ ($\Z=\Z^\T$), $\bS=\alpha\,\K\M^{-1/2}$.
+Congruence (the prior-preconditioned data-misfit Hessian of \cite{bui-thanh,isaac,hippylib}):
+\[
+\Ht(\gamma)=\bS\,(\F+\gamma I)\,\bS^\T,\qquad
+\F=\bS^{-1}\B\bS^{-\T}=\Mp^{1/2}\Z^{-1}\B\Z^{-\T}\Mp^{1/2}
+\]
+\[
+\phantom{\F}=\alpha^{-1}\,\Pi^\T L^{-1}\Pi\,\B\,\Pi^\T L^{-\T}\Pi
+\qquad(\text{\emph{isaac2015}: }\alpha^{-2}\,\M^{1/2}\K^{-1}\B\K^{-1}\M^{1/2}),
+\]
+$\F=\F^\T$ (Euclidean), never formed: one action $\F\bx$ costs two $\Z$ solves and one $\B$ matvec.
+Whitened (regularization-preconditioned) coordinates: $\hat\bv=\bS^\T\bv$, so
+$\bv^\T\Ht(\gamma)\bv=\hat\bv^\T(\F+\gamma I)\hat\bv$. The eigenvalues of $\F$ are the generalized eigenvalues
+$\B\bv=\lambda\bR\bv$.
+
+The whitening carries no mass matrix in H1EXP ($\Mp\propto I$); any $\Z$ with $\Z\Z^\T=\K$ gives the
+same $\F$ up to an orthogonal change of the whitened frame, which leaves the spectrum, the GLR and every
+operation of Sec.~\ref{sec:ops} unchanged.
+
+%--------------------------------------------------------------------
+\section{Global low-rank approximation}\label{sec:glr}
+\[
+\F\approx\U\Lam\U^\T,\qquad \U\in\R^{n\times r},\ \U^\T\U=I,\ \Lam=\mathrm{diag}(\lambda_1,\dots,\lambda_r),\ \lambda_i>0,
+\qquad
+\Ht_{\rm GLR}(\gamma)=\bS\,(\U\Lam\U^\T+\gamma I)\,\bS^\T .
+\]
+Computed by randomized subspace iteration on $\F$ (Algorithm~\ref{alg:glr};
+\cite{halko,saibaba}), not by Lanczos (the Lanczos-based pencil of \texttt{lgpsf/corrections} is the retired
+serial bridge, $n=1$ only): a hashed Gaussian sketch, $q$ power passes with block
+re-orthonormalization, Rayleigh--Ritz on the projected $k_{\rm s}\times k_{\rm s}$ matrix, then truncation
+and eigenvalue treatment. The sketch width $k_{\rm s}$ is chosen adaptively (Algorithm~\ref{alg:adapt}):
+Algorithm~\ref{alg:glr} runs at a start width, and the sketch is widened in place (Sec.~\ref{sec:extend})
+until the kept count leaves enough spare columns, or a ceiling is reached.
+\begin{algorithm}[H]
+\caption{One-shot GLR build at width $k_{\rm s}$ (\texttt{lgh\_glr\_compute}); deterministic at a fixed rank count}\label{alg:glr}
+\begin{algorithmic}[1]
+\Require $\B$, $\Z$-solves, $\Mp$; sketch width $k_{\rm s}$; power passes $q$; seed $\varsigma$; cut $\tau_{\rm abs},\tau_{\rm rel}$; treatment
+\State $\Om_{ij}\leftarrow\mathcal N(\varsigma,\,g_i,\,j)$, $i=1..n$, $j=0..k_{\rm s}-1$ (the hashed normal of \path{operator_fit.tex}, Alg.~1, keyed by global row and column)
+\State $\Y\leftarrow\F\,\Om$ \Comment{$\F X=\Mp^{1/2}\Z^{-1}\big(\B\,(\Z^{-\T}\Mp^{1/2}X)\big)$, blocked $\Z$ solves, column-wise $\B$ matvecs}
+\For{$p=1,\dots,q$} $\Q\leftarrow\mathrm{orth}(\Y)$; $\Y\leftarrow\F\Q$
+\EndFor
+\State $\Q\leftarrow\mathrm{orth}(\Y)$; $\Y\leftarrow\F\Q$ \Comment{orth = panel-blocked BCGS2 with CholQR2 panels (Sec.~\ref{sec:par})}
+\State $\bT\leftarrow\tfrac12\big(\Q^\T\Y+\Y^\T\Q\big)\in\R^{k_{\rm s}\times k_{\rm s}}$
+\State $\bT=\bV\,\mathrm{diag}(\lambda^{\rm raw})\,\bV^\T$ \Comment{dense symmetric eigensolve: ELPA (Sec.~\ref{sec:par})}
+\State order by $|\lambda^{\rm raw}|$ descending; $\mathrm{cut}\leftarrow\max(\tau_{\rm abs},\ \tau_{\rm rel}\max_i|\lambda^{\rm raw}_i|)$; $r\leftarrow\#\{i:\ |\lambda^{\rm raw}_i|>\mathrm{cut}\}$
+\State $\lambda_i\leftarrow|\lambda^{\rm raw}_i|$ (FLIP) for the $r$ kept modes \Comment{alternatives, not used: $\max(\lambda^{\rm raw}_i,0)$ (RELU); none (raw signs kept, then $\gamma>-\min_i\lambda_i$ is required)}
+\State $\U\leftarrow\Q\,\bV_{:,\rm kept}$ (implicit: stored as $\Q$ and $\bV$)
+\Ensure $\U$, $\lambda$, $r$; $|\lambda^{\rm raw}|$ of the first mode not kept; number of negative $\lambda^{\rm raw}$
+\end{algorithmic}
+\end{algorithm}
+Production values: $q=1$, $\tau_{\rm abs}=1$, $\tau_{\rm rel}=0$, FLIP,
+$\varsigma=\texttt{0x5A17ED5EED}\oplus(\varsigma_0+i)$ ($\varsigma_0$ the probe seed, $i$ the Newton
+iteration of the build), self-checks off; the width $k_{\rm s}$ by Algorithm~\ref{alg:adapt}
+(\texttt{--pencil-cache 8000}, the isaac2015 runs' fixed width less $200$ oversampling, is still passed
+and inert under \texttt{--glr-adapt 1}). The $\Z$ solves are exact triangular solves with the CHOLMOD factor
+in the build and in every operation of Sec.~\ref{sec:ops}, so the Ritz pairs are those of the same $\F$ that
+the preconditioner applies. \emph{isaac2015:} fixed $k_{\rm s}=8200$; the build used the blocked iterative solves of
+\path{prior_solves.tex} (fixed-count Chebyshev, $\epsilon_{\rm ch}=10^{-2}$) while the solve of
+Sec.~\ref{sec:ops} applied $\Z^{-1}$ at $10^{-12}$, so the build's $\F$ was an approximation of the applied one
+(the self-checks that would measure the difference are off). Cost of a one-shot build: $q+2=3$ block applications of $\F$, i.e.\ $6$
+blocked $\Z$ solves of $k_{\rm s}$ columns and $3k_{\rm s}$ matvecs with $\B$, plus $O(nk_{\rm s}^2)$
+orthogonalization and one $k_{\rm s}\times k_{\rm s}$ eigensolve. Reported per build: the kept rank $r$, the
+largest $|\lambda^{\rm raw}|$ of the modes not kept (which should sit well below the cut), the number of
+negative $\lambda^{\rm raw}$ (flipped), and, from Algorithm~\ref{alg:adapt}, the final width, the number of
+widening steps and the stop status.
+
+\subsection*{Adaptive width}\label{sec:extend}
+\begin{algorithm}[H]
+\caption{Adaptive GLR build (\texttt{lgh\_glr\_compute\_adaptive})}\label{alg:adapt}
+\begin{algorithmic}[1]
+\Require start width $k_{\rm s}^{(0)}$, oversampling ratio $\varrho$, ceiling $k_{\rm s}^{\max}$, growth $g$; the inputs of Algorithm~\ref{alg:glr}
+\State $k_{\rm s}\leftarrow\min(k_{\rm s}^{(0)},k_{\rm s}^{\max},n)$; Algorithm~\ref{alg:glr} at width $k_{\rm s}$ $\to$ kept $r$
+\Loop
+  \If{$r\le\varrho\,k_{\rm s}$} \textbf{stop}: TOLERANCE (the sketch holds at least $1/\varrho$ times the kept count)
+  \ElsIf{$k_{\rm s}\ge k_{\rm s}^{\max}$} \textbf{stop}: RANK-CAPPED ($r$ is a lower bound on the rank at the cut)
+  \EndIf
+  \State $k'\leftarrow\min\big(\lceil g\,k_{\rm s}\rceil,\,k_{\rm s}^{\max}\big)$ \Comment{the FIXED LADDER (tag I, 2026-10-12); tag H: $\lceil g\,k_{\rm s}\rceil$ only while saturated ($r\ge k_{\rm s}$), else $\lceil1.1\,r/\varrho\rceil$}
+  \State extend the sketch by $k_{\rm new}=k'-k_{\rm s}$ columns (below); $k_{\rm s}\leftarrow k'$; re-select $\to r$
+\EndLoop
+\Ensure $\U$, $\lambda$, $r$; the final $k_{\rm s}$, the step count, the status
+\end{algorithmic}
+\end{algorithm}
+Production (tag I, 2026-10-12; \texttt{--glr-fixed-ladder 1}): $k_{\rm s}^{(0)}=4000$, $\varrho=0.7$, $k_{\rm s}^{\max}=48\,000$, $g=2$:
+EVERY build climbs the same ladder $4000\to8000\to16\,000\to32\,000\to48\,000$ from $4000$ and stops at the
+first rung with $r\le0.7\,k_{\rm s}$ or at the ceiling (the last step is $\times1.5$), so the memory of
+every rung is known in advance; on the continent (albmap\_40) the top rungs are $4000$ at $\alpha\ge10^{-0.5}$,
+$8000$ at $10^{-1}$, $16\,000$ at $10^{-1.5}$, $32\,000$ at $10^{-2}$, the ceiling at $\alpha\le10^{-2.5}$ (tag I's sweep; the tag K
+1e-2 run's four builds all stopped at $32\,000$).
+The oversampling condition, not ``the first dropped
+$|\lambda|$ is below the cut'', is the stop: with $q=1$ the last Ritz values of a sketch are biased low,
+so that test fires before every eigenvalue above the cut is resolved. \emph{Tag H} grew by $g$ only while
+saturated and otherwise jumped to $\lceil1.1\,r/\varrho\rceil$, and a later build of a run warm-started at
+$\max(k_{\rm s}^{(0)},\lceil r_{\rm prev}/\varrho\rceil)$: from $4000$ the widths ran $4000$, $6285$, $9858$,
+$15\,415$, $21\,971$ at $\alpha=10^{-2}$, and at a capped $\alpha$ every later build was a ONE-SHOT build at
+the ceiling, which holds three $n_p\times k_{\rm s}$ slabs through the eigensolve -- the out-of-memory of
+the $3.16\times10^{-3}$ run on 24 nodes (2026-10-11; \path{dev/GLR-MEMORY-REDESIGN.md}). Logged per step and per build (\texttt{[PENCIL-GLRD-ADAPT]}): width, kept, kept/width,
+the first dropped $|\lambda|$, the $\F$ and dense times; the summary line carries the final width, the
+status and the step count, and the job's \texttt{[CONFIG]} check requires \texttt{glr-adapt=1}.
+
+\textbf{Extension by $k_{\rm new}$ columns} (\texttt{lgh\_glr\_extend} $\to$ \texttt{lgh\_glrd\_extend\_incr}).
+The new columns are the hashed sketch continued at column indices $k_{\rm s},\dots,k_{\rm s}+k_{\rm new}-1$
+(the same $\varsigma$), so the widened sketch is the one-shot sketch of the final width. The new block
+alone receives the $q+2$ applications of $\F$ of Algorithm~\ref{alg:glr} (BCGS2 inside the block between
+them); it is then orthogonalized against the old $\Q$ and within itself, and applied once more; the old
+columns are not touched. The border $\Q_{\rm all}^\T\F\Q_{\rm new}$ is formed in column panels of width
+$b$ over the new block, as $\bT$ is in the one-shot build: per panel one local GEMM and one allreduce
+of $k'\times b$ doubles, then written into the 1D-cyclic column store of $\Q^\T\F\Q$ (the owned new
+columns whole, the owned old columns' new rows by symmetry); $\bT$ is rebuilt block-cyclic from that
+store in panels of width $b$ through the same two buffers, the eigensolve is redone at $k'$, and the
+modes re-selected. The result spans the same subspace as a one-shot build at $k'$; the two agree to
+rounding, not bitwise (the orthogonalization order and the reduction sizes differ). Memory during an
+extension from $k_{\rm s}$ to $k'$, per rank (tag I): the new $\Q$ slab plus three $n_p\times k_{\rm new}$
+blocks, i.e.\ $(k'+3k_{\rm new})$ slab columns -- the old $\Q$ is destroyed as soon as its columns are
+copied (tag H held it through the step: $(k_{\rm s}+k'+3k_{\rm new})$) -- plus two $k'\times b$ panel
+buffers ($61$\,MB at $k'=30\,000$, $98$\,MB at $48\,000$); at the eigensolve the extension holds $\Q$, the
+block-cyclic $\bT$ and $\bV$ and the eigensolver workspace ($\approx0.4$\,GB per rank at $48\,000$ on the
+$1\times P$ grid). A one-shot build at width $k_{\rm s}$ holds $\Q$, $\Y$ and $\mathbf{W}$ ($3k_{\rm s}$ slab
+columns) through the range finder; since tag I $\Y$ and $\mathbf{W}$ are freed as soon as $\bT$ is formed, before
+the eigensolver's workspace (tag H held all three through the eigensolve: $\approx1.75$\,GB per rank at
+$48\,000$ against $\approx1$\,GB for an extension step). With the fixed ladder a one-shot build above
+$4000$ no longer occurs. The ceiling $48\,000$ dates from 2026-10-02 (Nick): on 8 nodes (384 ranks,
+192\,GB per node) the tag H one-shot build at $64\,000$ ran out of memory at the eigensolve workspace
+(three sweep runs, the ranks at $3.5$\,GB each), the one at $47\,612$ did not. \emph{Tag E} formed
+the border as one replicated $k'\times k_{\rm new}$ block, twice: $2.3$\,GB per rank at $P=384$ for the
+extension $15\,415\to21\,971$ ($110$\,GB per node of 48 ranks), which is where the first A4 test
+(2026-09-30) ran out of memory at both of its $\alpha$; tag F (lgpsf-hessian, 2026-09-30) is the
+panelled form.
+
+%--------------------------------------------------------------------
+\section{Operations with the GLR approximation}\label{sec:ops}
+Master formula (whitened frame; the truncated tail of $\F$ acts as $0$):
+\[
+f(\U\Lam\U^\T+\gamma I)=f(\gamma)\,I+\U\,\mathrm{diag}\big(f(\lambda_i+\gamma)-f(\gamma)\big)\U^\T .
+\]
+Factor $\G=\bS\,(\U\Lam\U^\T+\gamma I)^{1/2}$, so $\G\G^\T=\Ht_{\rm GLR}(\gamma)$. With $\bS^{-1}=\Mp^{1/2}\Z^{-1}$:
+\begin{center}\footnotesize
+\begin{tabular}{p{2.6cm}p{7.4cm}p{2.3cm}p{2.8cm}}
+\toprule
+Operation & Formula & Library call & In the paper's runs\\
+\midrule
+solve (preconditioner) & $\Ht_{\rm GLR}(\gamma)^{-1}\mathbf r=\Z^{-\T}\Mp^{1/2}\,(\U\Lam\U^\T+\gamma I)^{-1}\,\Mp^{1/2}\Z^{-1}\mathbf r$, inner factor by the master formula with $f(\lambda)=1/\lambda$ & \texttt{lgh\_glr\_solve} & every CG iteration\\
+apply & $\Ht(\gamma)\bv=\B\bv+\gamma\,\bR\bv$ (exact sparse action; no truncation) & \texttt{lgh\_glr\_apply} & timing instrument of the paper's campaign only; the CG applies $\Hd+\bR$ itself\\
+square-root factor & $\G\bx=\Z\Mp^{-1/2}(\U\Lam\U^\T+\gamma I)^{1/2}\bx$;\ \ $\G^\T\bx=(\U\Lam\U^\T+\gamma I)^{1/2}\Mp^{-1/2}\Z^\T\bx$ & \texttt{lgh\_glr\_factor} (G, GT) & implemented, not called\\
+inverse square-root factor & $\G^{-1}\bx=(\U\Lam\U^\T+\gamma I)^{-1/2}\Mp^{1/2}\Z^{-1}\bx$;\ \ $\G^{-\T}\bx=\Z^{-\T}\Mp^{1/2}(\U\Lam\U^\T+\gamma I)^{-1/2}\bx$ & \texttt{lgh\_glr\_factor} (GINV, GINVT) & implemented, not called\\
+sample & $\bx=\G^{-\T}\bxi$, $\bxi\sim\mathcal N(0,I)$ $\Rightarrow$ $\mathrm{cov}(\bx)=\Ht_{\rm GLR}(\gamma)^{-1}$ & \texttt{lgh\_glr\_sample} & implemented, not called\\
+power, whitened frame & $(\U\Lam\U^\T+\gamma I)^p\hat\bv$, $p\in\{-1,-\tfrac12,\tfrac12,1\}$ & \texttt{lgh\_glr\_pow} & optional self-check only (off)\\
+spectral function, whitened frame & $f(\gamma)\hat\bv+\U\,\mathrm{diag}(f_i-f(\gamma))\U^\T\hat\bv$, $f_i=f(\lambda_i+\gamma)$ supplied & \texttt{lgh\_glr\_filter} & implemented, not called\\
+log-determinant, whitened frame & $\log\det(\U\Lam\U^\T+\gamma I)-n\log\gamma=\sum_{i=1}^{r}\big[\log(\lambda_i+\gamma)-\log\gamma\big]$ $=\log\det\Ht_{\rm GLR}(\gamma)-\log\det(\gamma\bR)$ & \texttt{lgh\_glr\_logdet} & optional self-check only (off)\\
+kept spectrum & $(\lambda_i)_{i=1}^r$, $|\lambda|$-descending & the build report ($r$, the first dropped $|\lambda|$, negatives); \texttt{lgh\_glr\_eigs} only for \texttt{--glrd-lam-dump} & build report; the A3 rank study\\
+\bottomrule
+\end{tabular}
+\end{center}
+The symmetric square root $\Ht_{\rm GLR}(\gamma)^{1/2}$ is not implemented; only the factor $\G$.
+All shift-taking operations require $\gamma>0$ (after the optional correction of the next paragraph,
+$\gamma>\max(0,-\min_i\lambda_i)$). One build serves every $\gamma$; the shift is passed per call.
+\textbf{Correction against the true Hessian} (\texttt{lgh\_glr\_correct}, ``stage 2.5'': a rank-$r_c$ deflation of $\U\Lam\U^\T$ toward $\F_{\rm true}=\bS^{-1}\Hd\bS^{-\T}$ from extra Hessian applications)
+is implemented in the library and never called by \texttt{ant\_map\_solve}.
+Operation counts (single vector): solve, $\G^{-1}$, $\G^{-\T}$: two $\Z$ solves; $\G$, $\G^\T$: two $\Z$
+applies; whitened-frame operations: none; each plus $O(nk_{\rm s})$ for $\U^\T\bx$ and $\U\bw$ ($\U$ is implicit, Sec.~\ref{sec:par}).
+
+%--------------------------------------------------------------------
+\section{Regularization solves}\label{sec:zsolve}
+Generic requirement: $\Z^{-1}$ and $\Z^{-\T}$ applied to single vectors (the operations of
+Sec.~\ref{sec:ops}) and to blocks of $k_{\rm s}$ columns (the build); the library composes
+$\Mp^{\pm1/2}$ itself and takes the solves as callbacks. The two providers, with every
+parameter, are in \path{prior_solves.tex}:
+
+\textbf{(a) Sparse direct} (\texttt{--pencil-zsolve 4}; H1EXP, the only provider the Laplacian path
+accepts): CHOLMOD supernodal $LL^\T$ of the assembled $\K$, exact; $\Z=\Pi^\T L\Pi$ (\texttt{A\_IS\_R}).
+One factorization per run: $\K$ depends only on the mesh and $\delta$, not on $\beta$ or $\alpha$.
+
+\textbf{(b) Iterative} (\texttt{--pencil-zsolve 3}; \emph{isaac2015}, bilaplacian): $\Z=\K$; single
+vectors by ymir's GAMG-preconditioned GMRES on the assembled $\K$ (relative tolerance $10^{-12}$);
+blocks by a fixed-count Chebyshev iteration (accuracy $10^{-2}$) around a block multigrid V-cycle on
+a hypre BoomerAMG hierarchy, with constant deflation. (The sparse direct provider also serves the
+bilaplacian, as \texttt{A\_IS\_Z}: $\Z=\K$ solved as $\Pi^\T L^{-\T}L^{-1}\Pi$.)
+
+%--------------------------------------------------------------------
+\section{Distributed-memory implementation}\label{sec:par}
+\textbf{Layout.} $P$ MPI ranks (the paper's Newton runs: 1152 on 24 Stampede3 nodes on albmap\_40; 384 on 8 for the
+albmap\_75 campaign; Table~\ref{tab:ranks}); rank $p$ owns rows $[g_p,g_{p+1})$ of every vector
+and of $\B$ (MPIAIJ), $\K$ (AIJ), and the tall dense blocks $\Om,\Y,\Q\in\R^{n\times k_{\rm s}}$
+(MATDENSE row slabs, $n_p\times k_{\rm s}$ per rank, column-major). Sketch entries are hashed per
+(seed, global row, column): no communication, and the sketch is the same for every $P$.
+
+\textbf{$\F$ on a block.} $\Mp^{1/2}$: local scaling. $\Z^{-\T}$, $\Z^{-1}$: the blocked provider of
+\path{prior_solves.tex}, in CHOLMOD tiles of $\max(2048,8P)$ columns. $\B$: blocked products
+(\texttt{--glr-matvec-block 1}): the block is cut into tiles of $256$ columns (\texttt{--glr-matvec-tile}),
+each multiplied by one \texttt{MatMatMult} (the symbolic product set up once per build; a short last tile
+zero-padded), so a block application costs $\lceil k_{\rm s}/256\rceil$ sparse-dense products; a non-AIJ
+(shell) $\B$ falls back to one \texttt{MatMult} per column, the isaac2015 path. The nonzero balance of
+$\B$ across ranks (\texttt{--glr-balance 1}: the rows re-split so that nonzeros per rank are even, a
+sub-matrix view of $\B$, tile moves between the two layouts) is implemented and OFF in every paper run
+(\texttt{--glr-balance 0}, required by the job's \texttt{[CONFIG]} check); the rank holding the most
+nonzeros sets the matvec's pace (max/mean 27 on 8 nodes at albmap\_75; \texttt{[PENCIL-GLRD-BAL]} reports it).
+
+\textbf{Orthogonalization} (\texttt{lgh\_glrd\_bcgs2}): the $k_{\rm s}$ columns in panels of width
+$b=128$; for each panel, two sweeps of: project out all previous columns
+($C=\Q_{\rm prev}^\T Y_{\rm panel}$ by a local GEMM and one \texttt{MPI\_Allreduce} of $p_0\times b$
+doubles, then a local GEMM update), followed by CholQR2 of the panel (Gram $b\times b$ by local GEMM
+plus allreduce, Cholesky, triangular solve; twice) \cite{bcgs2,cholqr2}. No $k_{\rm s}\times k_{\rm s}$ Gram
+matrix is formed.
+
+\textbf{Projected matrix and eigensolve.} A near-square BLACS process grid $P_r\times P_c$ ($P_r$ the largest divisor
+of $P$ not above $\sqrt P$: $32\times36$ at $P=1152$; option \texttt{grid2d -1}, automatic for ELPA). $\bT$ is block-cyclic
+with block size $n_b=64$. $\bT$ is formed in column panels of width $b$: $C=\Q^\T\Y_{\rm panel}$ (local GEMM + allreduce of
+$k_{\rm s}\times b$), and each entry is scattered to its owner as $\tfrac12(C_{ij}+C_{ji})$. Eigensolve by ELPA's two-stage
+solver \cite{elpa} (\texttt{elpa\_eigenvectors}, ELPA 2026.02.002; lgpsf-hessian \texttt{eigsolver 2}, the default of an ELPA
+build) on the same block-cyclic layout: ELPA reads the full $\bT$ and overwrites it (a copy is passed); when a process row or
+column of the grid owns no block of $\bT$ it runs on the sub-grid of the owning rows and columns and the idle ranks receive
+$\lambda^{\rm raw}$ by broadcast. $\bV$ stays block-cyclic, $\lambda^{\rm raw}$ is replicated. Before tag K the eigensolve was
+ScaLAPACK \texttt{pdsyevd} \cite{scalapack} on a $1\times P$ grid; in MKL 2024.0 its eigenvectors lose orthonormality
+($\sim10^{-2}$) from $k_{\rm s}\approx32\,000$ on 1152 ranks, which made the preconditioner indefinite in the
+$\alpha=10^{-3}$ run (\path{dev/ELPA-ADOPTION.md}); ELPA's are orthonormal to $\sim10^{-13}$ there. The raw unsymmetrized $\Q^\T\F\Q$ is
+also stored 1D-cyclic by column: the extension of Sec.~\ref{sec:extend} borders it and rebuilds $\bT$ from it.
+
+\textbf{Implicit $\U$.} $\U=\Q\bV_{\rm kept}$ is never formed:
+$\U^\T\bx=\bV_{\rm kept}^\T(\Q^\T\bx)$: local GEMV $\Q_p^\T\bx_p$, allreduce of $k_{\rm s}$ doubles, a local
+partial product with the owned block-cyclic entries of $\bV$, allreduce of $r$ doubles;
+$\U\bw=\Q(\bV_{\rm kept}\bw)$: local partial $\bV_{\rm kept}\bw$, allreduce of $k_{\rm s}$ doubles, local
+GEMV with $\Q_p$. Block forms (GEMM instead of GEMV) serve the library's own block sweeps.
+Coefficient traffic per application is $O(k_{\rm s})$; the $\lambda_i$ and the kept-index map are
+replicated. Memory per rank: $\Q_p$ ($n_p k_{\rm s}$ doubles; at $P=1152$ on albmap\_40, $n_p\approx1033$: $264$\,MB at
+$k_{\rm s}=32\,000$, $397$\,MB at $48\,000$), the local
+$\bV$ block ($\approx k_{\rm s}^2/P$ entries), the raw-$\bT$ column store; during a one-shot build two more
+$n_p\times k_{\rm s}$ slabs, during an extension the blocks and border buffers of Sec.~\ref{sec:extend}.
+
+\textbf{Preconditioner apply} (\texttt{lgh\_glr\_solve}, per CG iteration): one single-vector
+$\Z^{-1}$ (a triangular solve with the replicated CHOLMOD factor on the all-gathered vector,
+\path{prior_solves.tex}; \emph{isaac2015}: the \texttt{stiff\_face\_} KSP), local scaling, $\U^\T\bx$ and $\U\bw$ as above (two allreduces
+of $k_{\rm s}$ and one of $r$ doubles; $O(n_pk_{\rm s})$ flops per rank), local scaling, one $\Z^{-\T}$ solve.
+The outer solve is ymir's own preconditioned CG (\texttt{--outer-cg 1}, left preconditioning by this shell, the stopping
+test in the $\mathbf M_L^{-1}$ norm; \path{../model/newton_cg.tex}), not a flexible variant; through tag J it was PETSc CG
+(\texttt{-opt\_ksp\_type cg}, \texttt{PCMAT}). (\emph{isaac2015}: a \texttt{stiff\_face\_} solve
+that reaches its 500 iterations returns its current iterate, no convergence check.)
+
+\textbf{Determinism} (\path{overview.tex}, Sec.~8): at a fixed $P$ and a fixed build history the build is
+reproducible (hashed sketch, fixed panel order; every rank factors the same gathered $\K$ with
+single-threaded BLAS, so the factor is identical on all ranks). The final width of
+Algorithm~\ref{alg:adapt} is a function of the operator alone since tag I (every build climbs the ladder from $4000$; through
+tag H it depended on the previous build's kept count), and a widened sketch agrees with a one-shot build at the final width to rounding.
+Across $P$ the allreduced Gram matrices are not partition-invariant, and neither,
+to the last bits, is the assembled $\K$ (shared-node sums; \emph{isaac2015}: nor the blocked solves on the
+hypre hierarchy), so the spectrum agrees only to round-off; eigenvector
+signs and near-degenerate rotations depend on $P$ and on the backend, so cross-$P$ comparisons use
+invariants (spectrum, filtered applies, log-determinant).
+
+%--------------------------------------------------------------------
+\section{Configuration and variables}
+\begin{table}[H]\centering\footnotesize
+\caption{Production configuration (H1EXP; the isaac2015 values where marked).}
+\begin{tabular}{p{2.3cm}p{5.5cm}p{2.1cm}p{4.3cm}}
+\toprule
+Symbol & Meaning & Value & Source\\
+\midrule
+$\alpha,\ \delta$ & H$^1$ weight; mass shift in $\K$ & L-curve sweep; $2\times10^{-7}$ ($10^{-8}$ before tag K; \emph{isaac2015}: $10$, $10^{-5}$) & \texttt{reg-alpha}; \texttt{[Stiff] mass}\\
+$\gamma$ & shift, $(a_0+\mu_{\rm LM})/a_0$, $a_0=\alpha$ (\emph{isaac2015}: $\alpha^2$) & $1$ & \texttt{--lm-damping} off\\
+$k_{\rm s}$ & sketch width & the fixed ladder (Alg.~\ref{alg:adapt}) & \texttt{--glr-adapt 1}, \texttt{--glr-fixed-ladder 1}; \texttt{--pencil-cache 8000} ($+200$) is passed and inert (\emph{isaac2015}: the fixed width, $8200$)\\
+$k_{\rm s}^{(0)},\ g,\ \varrho,\ k_{\rm s}^{\max}$ & start width; growth; oversampling ratio; ceiling & $4000$; $2$; $0.7$; $48\,000$ & \texttt{--glr-ell0}, \texttt{--glr-growth}, \texttt{--glr-rho}, \texttt{--glr-ell-max} (explicit in the flag block; the ymir default ceiling is $30\,000$; three sweep runs whose builds stay below $26\,000$ ran with $64\,000$, same results)\\
+matvec & blocked product; tile; nnz balance & on; $256$; off & \texttt{--glr-matvec-block 1}, \texttt{--glr-matvec-tile 256}, \texttt{--glr-balance 0} (explicit; ymir defaults 0, 256, 0)\\
+$q$ & power passes & $1$ & \texttt{--glr-eig-q} (default)\\
+$\tau_{\rm abs},\ \tau_{\rm rel}$ & truncation of treated $|\lambda|$ & $1$; $0$ & \texttt{--pencil-engine-trunc}\\
+treatment & negative $\lambda^{\rm raw}$ & FLIP ($|\lambda|$) & fixed\\
+$\varsigma$ & sketch seed & $\texttt{0x5A17ED5EED}\oplus(\varsigma_0+i)$ & salted from \texttt{--pencil-seed}\\
+backend & eigensolve & ELPA two-stage, near-square grid (through tag J: ScaLAPACK \texttt{pdsyevd}, $1\times P$) & \texttt{--pencil-glr-dist 1}, \texttt{--glr-eigsolver 2}, \texttt{--glrd-grid2d -1}\\
+$n_b,\ b$ & block-cyclic block; orthogonalization panel & $64$; $128$ & \texttt{--glrd-block}, \texttt{--glrd-panel}\\
+checks & build self-checks (\texttt{--glrd-extend}, the one-extension gate, is exclusive with \texttt{--glr-adapt}) & off & \texttt{--glrd-gate2/-gate4}\\
+instruments & per-region build times, bytes and calls; the fitted $\B$ saved / loaded (skips the fit); the kept $\lambda$ written & off unless asked & \texttt{[PENCIL-GLRD-TIME]}; \texttt{--pencil-save-B/-load-B}; \texttt{--glrd-lam-dump}\\
+$\Z$ provider & sparse direct, CHOLMOD, \texttt{A\_IS\_R}; AMD ordering & mode 4 & \texttt{--pencil-zsolve 4}\\
+\multicolumn{4}{l}{\emph{isaac2015} only (\texttt{--pencil-zsolve 3}, the iterative provider):}\\
+$\epsilon_{\rm ch}$, tile & Chebyshev accuracy; block width & $10^{-2}$; $128$ & \texttt{--zsolve-cheb-rtol}; fixed\\
+hierarchy & source; strength; coarsening; interpolation & hypre; $0.1$; HMIS; ext+i & \texttt{--zsolve-hierarchy auto},\newline \texttt{--zsolve-hypre-strong 0.1}\\
+$\nu$, smoother interval & steps per level; $[0.1,1.1]\,s_l$ & $2$ & \texttt{--zsolve-nu}, \texttt{--zsolve-smoother-top}\\
+single-vector $\K^{-1}$ & KSP \texttt{stiff\_face\_} & GMRES + GAMG, rtol $10^{-12}$, at most 500 its & PETSc options file\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering\footnotesize
+\caption{Ranks per run family (48 ranks per Stampede3 node). The first row is the albmap\_40 campaign (tags H--K); the
+others are the albmap\_75 campaign of tags A--G, kept for the record.}\label{tab:ranks}
+\begin{tabular}{p{9.6cm}p{5.4cm}}
+\toprule
+Runs & nodes / ranks\\
+\midrule
+Newton runs on albmap\_40: the sweep (B1), the repeats (R2), the REG baseline (R3) & 24 / 1152 (albmap\_75: 8 / 384; the A1, A2 smoke runs 4 / 192)\\
+build-only and spectral runs at albmap\_75: A3, I3, R4 (continent), R6, R8, I7 & 4 / 192 (the R4 disc rungs: 1--2 nodes)\\
+R7, the REG Lanczos spectra on the full Hessian & 16 / 768\\
+the mesh studies (R9, B3, B2): albmap\_150 / 50 / 40 & 2 / 96, 8 / 384, 12 / 576\\
+R10, strong scaling & 1 to 64 nodes (48 to 3072)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\footnotesize
+\begin{longtable}{>{$}l<{$} p{9.0cm} l}
+\toprule
+\text{Symbol} & Meaning & \\
+\midrule
+\Hd,\ \B & misfit Hessian; its sparse approximation & \path{operator_fit.tex}\\
+\K,\ \M,\ \bR & regularization operator $\K_\Gamma+\delta\mathbf M_\Gamma$; lumped mass; $\alpha\K$ (\emph{isaac2015}: $\alpha^2\K\M^{-1}\K$) & \\
+L,\ \Pi & CHOLMOD factor and permutation, $\Pi\K\Pi^\T=LL^\T$ & \path{prior_solves.tex}\\
+\Z,\ \Mp,\ \bS & library square-root variables: $\bR=\Z\Mp^{-1}\Z^\T$, $\bS=\Z\Mp^{-1/2}$ & \\
+\F & prior-preconditioned misfit approximation $\bS^{-1}\B\bS^{-\T}$ & \\
+\Ht(\gamma),\ \Ht_{\rm GLR}(\gamma) & $\B+\gamma\bR$; its low-rank form $\bS(\U\Lam\U^\T+\gamma I)\bS^\T$ & \\
+\gamma,\ \mu_{\rm LM} & shift; Levenberg--Marquardt damping (0) & \\
+\Om,\ \Y,\ \Q,\ \bT,\ \bV & sketch; $\F$-image; orthonormal basis; projected matrix; its eigenvectors & \\
+k_{\rm s},\ q,\ r & sketch width (the final one, after Alg.~\ref{alg:adapt}); power passes; kept modes & \\
+k_{\rm s}^{(0)},\ k_{\rm s}^{\max},\ \varrho,\ g,\ k_{\rm new} & start width; ceiling; oversampling ratio; growth; columns added by one extension & \\
+\lambda^{\rm raw},\ \lambda_i,\ \Lam & Ritz values; treated kept eigenvalues; their diagonal matrix & \\
+\U & kept eigenvector approximations $\Q\bV_{\rm kept}$ & \\
+\G & factor $\bS(\U\Lam\U^\T+\gamma I)^{1/2}$, $\G\G^\T=\Ht_{\rm GLR}(\gamma)$ & \\
+\hat\bv & whitened coordinates $\bS^\T\bv$ & \\
+\mathcal V,\ n_{\rm it},\ \epsilon_{\rm ch} & block V-cycle; Chebyshev count; its accuracy target & \\
+\lambda_{\min},\lambda_{\max},\ e_{\min},e_{\max} & margined interval; Lanczos extreme Ritz values of $\mathcal V\K$ & \\
+\K_l,\ \mathbf P_l,\ s_l,\ \nu & level operators; prolongators; smoother spectral bound; smoother steps & \\
+P,\ n_p,\ n_b,\ b & ranks; owned rows; block-cyclic block; panel width & \\
+\bottomrule
+\end{longtable}
+\normalsize
+
+%--------------------------------------------------------------------
+\begin{thebibliography}{9}
+\footnotesize
+\bibitem{halko} N.~Halko, P.~G. Martinsson, J.~A. Tropp, Finding structure with randomness: probabilistic
+algorithms for constructing approximate matrix decompositions, SIAM Review 53 (2011) 217--288.
+\bibitem{bcgs2} J.~L. Barlow, A.~Smoktunowicz, Reorthogonalized block classical Gram--Schmidt,
+Numer. Math. 123 (2013) 395--423.
+\bibitem{cholqr2} Y.~Yamamoto, Y.~Nakatsukasa, Y.~Yanagisawa, T.~Fukaya, Roundoff error analysis of the
+CholeskyQR2 algorithm, Electron. Trans. Numer. Anal. 44 (2015) 306--326.
+\bibitem{scalapack} L.~S. Blackford et al., ScaLAPACK Users' Guide, SIAM, 1997.
+\bibitem{elpa} A.~Marek, V.~Blum, R.~Johanni, V.~Havu, B.~Lang, T.~Auckenthaler, A.~Heinecke, H.-J.~Bungartz, H.~Lederer, The ELPA library: scalable parallel eigenvalue solutions for electronic structure theory and computational science, J.~Phys.: Condens.\ Matter 26 (2014) 213201.
+\bibitem{hypre} V.~E. Henson, U.~M. Yang, BoomerAMG: a parallel algebraic multigrid solver and
+preconditioner, Appl. Numer. Math. 41 (2002) 155--177.
+\bibitem{cholmod} Y.~Chen, T.~A. Davis, W.~W. Hager, S.~Rajamanickam, Algorithm 887: CHOLMOD,
+supernodal sparse Cholesky factorization and update/downdate, ACM Trans. Math. Softw. 35 (2008) 22.
+\bibitem{bui-thanh} T.~Bui-Thanh, O.~Ghattas, J.~Martin, G.~Stadler, A computational framework for
+infinite-dimensional Bayesian inverse problems Part I: the linearized case, with application to global
+seismic inversion, SIAM J. Sci. Comput. 35 (2013) A2494--A2523.
+\bibitem{isaac} T.~Isaac, N.~Petra, G.~Stadler, O.~Ghattas, Scalable and efficient algorithms for the
+propagation of uncertainty from data through inference to prediction for large-scale problems, with
+application to flow of the Antarctic ice sheet, J. Comput. Phys. 296 (2015) 348--368.
+\bibitem{hippylib} U.~Villa, N.~Petra, O.~Ghattas, hIPPYlib: an extensible software framework for
+large-scale inverse problems governed by PDEs, ACM Trans. Math. Softw. 47 (2021) 16.
+\bibitem{saibaba} A.~K. Saibaba, J.~Lee, P.~K. Kitanidis, Randomized algorithms for generalized
+Hermitian eigenvalue problems with application to computing Karhunen--Lo\`eve expansion, Numer. Linear
+Algebra Appl. 23 (2016) 314--339.
+\bibitem{petsc} S.~Balay et al., PETSc/TAO Users Manual, Argonne National Laboratory, ANL-21/39.
+\bibitem{lgpsf-hessian} N.~Alger, lgpsf-hessian (software), \url{https://github.com/NickAlger/lgpsf-hessian},
+commit \texttt{ac89624} (tag \texttt{paper-det-F}), 2026.
+\end{thebibliography}
+
+\end{document}

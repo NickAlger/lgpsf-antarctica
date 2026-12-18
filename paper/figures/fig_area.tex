@@ -1,0 +1,13 @@
+\documentclass[../main.tex]{subfiles}
+
+\begin{document}
+
+\begin{figure}[t!]
+    \centering
+    \begin{minipage}{0.405\linewidth}\input{figures/area_map.tikz}\end{minipage}\hfill
+    \begin{minipage}{0.585\linewidth}\scriptsize\input{figures/area_table_body}\end{minipage}
+    \caption{Area scalability study: we cut out discs of increasing area from the Antarctica mesh, and construct the LGPSF Hessian approximation on each one. Natural traction-free boundary conditions (free standing stress-free ice cliff) are used on the cut boundaries. Left: illustration of the four discs which cut out the subdomains. Right: qcE for the symmetrized sparse LGPSF Hessian approximation on each cut-out subdomain, computed from 100 held-out probes.}
+    \label{fig:area}
+\end{figure}
+
+\end{document}

@@ -1,0 +1,31 @@
+\documentclass[12pt]{article}
+% the paper's text width (cas-sc: \textwidth 468.33 pt), so this preview shows the paper's size
+\usepackage[textwidth=468.33pt, top=1in, bottom=1in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\usepackage{pgfplots}\pgfplotsset{compat=1.16}
+\input{../../../paper/macros}   % the paper's notation (the build directory is build/h1exp/<item>/)
+\begin{document}
+
+\section*{The cost of a build (the paper's F8)}
+
+\textcolor{red}{\textbf{H1EXP campaign.}  From the seven B1\_sweep logs alone (tag K, 24 nodes); no run is made for this
+figure.  For Overleaf: build\_cost\_h1exp.tikz.}
+
+\begin{figure}[h]
+    \centering
+    \input{build_cost_h1exp.tikz}
+    \caption{(Antarctica) Preconditioner build costs.  A build first increases the probe count through the sequence
+    $10, 25, 40, 55, \dots$ until the held-out error reaches $\mathrm{qcE} \le 0.25$ or 100 probes, then increases the sketch
+    width of the global low-rank (GLR) stage through the sequence $4$k, $8$k, $16$k, $32$k, $48$k, stopping at the final width
+    $\nsketch$.  The probes, sparse matvecs, prior solves, orthogonalization and projected matrix are updated incrementally;
+    the row fits and the eigensolve are repeated from scratch at each level.  Reported times are cumulative over all
+    levels of both sequences.  (a) Wall time (in seconds) of each component of the last build of the Newton solve for
+    each regularization parameter $\gamma \in \{10^0, 10^{-0.5}, \dots, 10^{-3}\}$; the bracket marks the builds whose
+    sketch reached the width cap.  (c) Wall time of each component of the build's GLR stage against its final sketch
+    width $\nsketch$, for all builds of the Newton solves for all seven $\gamma$, one dot per build, with lines through the
+    medians and guides $\propto \nsketch$, $\nsketch^2$, $\nsketch^3$.  (b) Percentage breakdown of each Newton solve's wall time
+    into preconditioner builds, Hessian solves, and line search (including the gradient).}
+    \label{fig:build_cost}
+\end{figure}
+
+\end{document}

@@ -1,0 +1,227 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\newcommand{\Hd}{H_{\mathrm{d}}}
+\newcommand{\Ht}{\widetilde{H}}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+
+\title{Scale-aware symmetrization of probe-fitted sparse Hessian
+approximations\\[2mm]
+\large or: why the deployed operator failed in the bay while every row fit
+was fine}
+\author{Nick Alger\thanks{Slice 40 of the Pine Island Glacier experiment
+record; see chapter 5 of \texttt{docs/history/}.}}
+\date{July 29, 2026}
+
+\begin{document}
+\maketitle
+\begin{center}\small\emph{Development note, archived with working-record details removed; see \texttt{docs/history/} for context.}\end{center}
+
+\begin{abstract}
+\noindent
+The lgpsf operator fit produces one model per row, so the assembled sparse
+matrix is not exactly symmetric, and deployment symmetrizes it.  We found
+that the plain average $\tfrac12(A + A^T)$ can be catastrophically wrong for
+weak rows that sit near strong rows: on the Pine Island Glacier data-misfit
+Hessian at the rough-$\beta$ MAP, rows in the fast-flow bay whose own fitted
+models match their measured point spread functions to $13$--$24\%$ are
+corrupted to $200$--$1000\%$ error in the symmetrized operator, because the
+transpose average imports tail error from neighboring rows three to four
+orders of magnitude stronger.  Replacing the plain average with the
+per-entry convex combination
+$\widetilde H_{ij} = (w_i^2 A_{ij} + w_j^2 A_{ji})/(w_i^2 + w_j^2)$,
+with weights $w_i = (\norm{A_{i,:}}^2 + \delta^2)^{-1/2}$ computed from the
+fitted rows themselves, repairs the bay ($2$--$9 \to 0.12$--$0.19$),
+improves the strong rows too, and dominates both the plain average and the
+unsymmetrized matrix on every metric we track: held-out operator error
+$0.046 \to 0.036$, per-row median $0.089 \to 0.048$, per-row p99
+$1.9 \to 0.15$, rows above $50\%$ error $213 \to 0$ (of $5076$ live rows).
+The weighting is exactly symmetric by construction, costs one sparse pass,
+has no data dependence beyond the fit itself, and is insensitive to
+$\delta$ over two decades.  It is now the standard in the PIG experiments,
+and is a candidate \texttt{Symmetrize::Weighted} mode for lgpsf.
+\end{abstract}
+
+\section{The setting}
+
+The lgpsf method fits the data-misfit Hessian $\Hd$ of the ice-sheet inverse
+problem from $k$ random matvec pairs $(z_\ell,\, \Hd z_\ell)$, one row at a
+time: row $i$ gets its own ellipsoid, its own Laguerre--Gaussian
+coefficients, and its own diagonal spike, fitted only to the probe equations
+that row participates in.  Per-row fitting is what makes the method
+embarrassingly parallel and lets each row adapt its ellipsoid to the local
+physics; the price is that the assembled sparse matrix $A$ is not exactly
+symmetric, even though $\Hd$ is.  Deployment therefore symmetrizes, and
+until now we used the obvious choice
+\begin{equation}
+  \Ht^{\mathrm{plain}} \;=\; \tfrac12\,(A + A^{T}).
+  \label{eq:plain}
+\end{equation}
+The slice-38 record already contained a warning about
+\eqref{eq:plain}: symmetrization helped the global (energy) error by
+$\sim$20\% but \emph{worsened} the per-row tails, ``small rows contaminated
+by large transpose partners.''  At the time this read as a mild tradeoff and
+a consumer's choice.  It is not mild, and it is not a tradeoff; it is a
+bug in the deployment convention, and it is fixable.
+
+\section{The symptom, and the diagnosis}
+
+At the rough-$\beta$ MAP ($\alpha = 0.01$), the held-out per-row errors of
+the symmetrized operator refused to improve in the fast-flow bay near
+$(-1615, -275)$\,km no matter the probe budget: a cluster of rows sat at
+$200$--$1000\%$ error even at $k = 200$, while the field-wide median dropped
+to $9\%$.  The natural suspects --- a wrong a-priori ellipsoid, PSFs outside
+the Laguerre--Gaussian family, too few probes --- are all innocent.
+Measuring the actual impulse responses at twelve nodes (eight bay rows, two
+channel-edge rows, two strong controls) shows that the \emph{row models
+are fine}: the fitted columns match the measured PSFs to $13$--$24\%$, the
+fitted ellipsoids track the measured second-moment ellipses, and
+cross-validation correctly ships the searched fit over the a-priori
+baseline everywhere.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/slice40_bay_psfs.png}
+\caption{\textbf{(Bay PSF forensics, $k=200$, plain symmetrization.)}
+One row per node; node 887 and 1592 are weak bay rows, 1763 channel-edge,
+1684 a strong control.  \emph{Left to right:} the measured kernel column
+$\varphi(\cdot,x_j)$ from a paid impulse apply; the row's own fitted model;
+the plain-symmetrized deployed column; the difference (symmetrized $-$
+measured).  Ellipses on the left panels: fitted $2\sigma$ (solid black),
+smoothed a-priori (dashed), measured second moments (dotted orange).  The
+fitted model matches the measurement at every node.  The symmetrized
+column at the weak nodes is dominated by a checkerboard of foreign entries
+imported from ${\sim}15$\,km away --- the territory of the two strongest
+rows in the domain (1684/1679 and their surroundings, visible as the red
+plume in the bottom row).  At the strong control the symmetrization is
+harmless: its own scale dominates the average.}
+\label{fig:psfs}
+\end{figure}
+
+What is wrong is the \emph{averaging}.  The bay rows have row norms of
+order $10^{-3}$--$10^{-2}$; they sit at the foot of the two strongest rows
+in the domain (norms ${\sim}10$, three to four orders larger).  Entry
+$(i,j)$ with $i$ weak and $j$ strong is estimated twice: once by row $i$,
+which resolves it (the entry is core mass at row $i$'s scale), and once by
+row $j$, for which the same entry is far-tail detail, fitted to relative
+accuracy at row $j$'s scale.  A tail error that is invisible at the strong
+row's scale is catastrophic at the weak row's scale, and the plain average
+\eqref{eq:plain} charges half of it to the weak row regardless.
+Figure~\ref{fig:psfs} shows the result: the deployed column of node 887 is
+not a corrupted version of its own PSF; it is its own (correct) PSF plus a
+checkerboard of the neighbors' tail error at ten times its amplitude.
+That is, the per-row error map of the symmetrized operator does not show
+where the \emph{fits} are bad; in the bay it shows where weak rows live
+next to strong ones.
+
+Two side observations close the loop.  First, the same mechanism explains
+why the slice-38 per-row p99 worsened under symmetrization at smooth
+$\beta$.  Second, the dead rows ($\norm{\Hd e_i} = 0$; ocean and no-data
+nodes) acquire nonzero entries under \eqref{eq:plain} purely from their
+neighbors' tails --- by symmetry of $\Hd$ the true entries are zero, so
+this is pure noise injection, though energetically negligible
+(${\sim}10^{-3}$ of operator energy).
+
+\section{The fix: let the row that resolves an entry own it}
+
+Symmetrize by a per-entry convex combination that weights each row's
+estimate by how well that row resolves the entry:
+\begin{equation}
+  \Ht_{ij}
+  \;=\;
+  \frac{w_i^2\, A_{ij} \;+\; w_j^2\, A_{ji}}{w_i^2 + w_j^2},
+  \qquad
+  w_i \;=\; \bigl(\norm{A_{i,:}}_2^2 + \delta^2\bigr)^{-1/2},
+  \label{eq:weighted}
+\end{equation}
+with $\delta$ a small floor (we use $10^{-2}$ times the median live row
+norm) that keeps dead rows from acquiring infinite weight.  The weights
+come from the fitted rows themselves --- no probe data, no extra applies,
+no oracle.  Since $\Ht_{ij} = \Ht_{ji}$ termwise, \eqref{eq:weighted} is
+exactly symmetric by construction; equal weights recover the plain average;
+and as $w_i/w_j \to \infty$ the weak row simply keeps its own entry.  It is
+also the closest symmetric matrix to $A$ in the row-weighted Frobenius norm
+$\norm{W(\,\cdot\,)}_F$ with $W = \mathrm{diag}(w)$ --- the projection
+that plain symmetrization is in the unweighted norm: the minimizer of
+$\sum_i w_i^2 \norm{S_{i,:} - A_{i,:}}^2$, the sum of the rows' squared
+\emph{relative} errors, over symmetric $S$.  Entry $(i,j)$ enters that sum
+twice, through row $i$ with coefficient $w_i^2$ and through row $j$ with
+$w_j^2$, which is where the squares in \eqref{eq:weighted} come from; the
+same weights are inverse-variance weights if each row's entries carry an
+error proportional to the row's own norm.  (Not the two-sided norm
+$\norm{W(\,\cdot\,)W}_F$, as an earlier version of this note said: that
+gives both estimates of an entry the coefficient $w_i^2 w_j^2$ and
+reproduces the plain average.)  In sparse form it is
+one pass over the union pattern:
+$N = W^2 A + A^T W^2$ divided elementwise by $W^2 P + P\, W^2$, where $P$
+is the pattern indicator.  The inverse-row-norm choice makes the relative
+error of the kept entry commensurate with the owning row's relative error
+budget; a dead row's entries revert to (correctly) zero.
+
+\section{Results}
+
+All numbers at the rough-$\beta$ $\alpha=0.01$ MAP, $k = 200$ fit
+(200 probe pairs), 30 held-out pairs, 5076 live rows of 6557.
+
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+ & held-out & \multicolumn{3}{c}{per-row relative error (live rows)} &
+ rows $>50\%$ \\
+\cmidrule(lr){3-5}
+deployment & energy err & p50 & p90 & p99 & \\
+\midrule
+unsymmetrized $A$            & 0.063 & 0.056 & 0.099 & 0.156 & 0 \\
+plain $\tfrac12(A{+}A^T)$    & 0.046 & 0.089 & 0.279 & 1.911 & 213 \\
+weighted \eqref{eq:weighted} & \textbf{0.036} & \textbf{0.048} &
+  \textbf{0.090} & \textbf{0.146} & \textbf{0} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The weighted form dominates \emph{both} alternatives on every metric ---
+the energy-versus-tails tradeoff that plain symmetrization forced is gone.
+The improvement is not confined to the pathology: it beats the
+unsymmetrized matrix at the median too (0.048 vs 0.056), i.e.\ averaging
+two estimates of each entry genuinely denoises once the average respects
+scale.  At the twelve forensic nodes the symmetrized-column error against
+the measured PSFs moves from $2$--$9$ (plain) to $0.12$--$0.19$ (weighted)
+at the bay rows, and improves the strong controls as well (node 1684:
+$0.055 \to 0.010$; node 1679: $0.067 \to 0.025$) --- the strong rows'
+windows also contain weak-side entries that are now taken from the
+appropriate rows.  Sweeping the floor $\delta$ over
+$[10^{-3}, 10^{-1}]\times$ median changes the energy error in the fourth
+digit; the choice is not delicate.
+
+Two honest caveats.  First, these are operator-accuracy metrics; the
+preconditioning consequence (the GLR-Woodbury iteration counts, and the
+negative-eigenvalue mass of the prior-preconditioned spectrum that the
+checkerboards plausibly feed) was being measured when this note was
+written (slice 40; see chapter 5 of \texttt{docs/history/}).  Second, the weights use the fitted row
+norms as a stand-in for the true row scales; rows whose fit is badly wrong
+in norm get miscalibrated weights.  We have not seen this matter --- the
+fit pool constrains every live row's scale --- but a probe-measured row
+norm is available at zero extra applies if it ever does.
+
+\section{Status and recommendation}
+
+The weighted symmetrization \eqref{eq:weighted} is the standard for the
+PIG experiments from slice 40 on.  We recommend upstreaming it to lgpsf as a
+third \texttt{Symmetrize} mode (\texttt{Weighted}), with the floor
+$\delta = 10^{-2}\times$ median live row norm as the default and the plain
+average retained for reproducibility of earlier records.
+
+\paragraph{Reproducibility.}
+State: the PIG $\alpha=0.01$ rough-$\beta$ MAP on the 6557-node basal mesh.
+Probes: an extended 240-slot batch (slots 0--99 and 140--239 fit; 100--129
+held out; seeds 20260722/20260740); twelve impulse applies at the forensic
+nodes.  lgpsf at its main branch of the time (defaults: wedge ladder, spike,
+ball window, $\tau_{\mathrm{window}} = 5$, $\tau_{\mathrm{sparse}} = 6$,
+$\mu$ pinned).
+
+\end{document}

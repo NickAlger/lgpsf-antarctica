@@ -1,0 +1,41 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\begin{document}
+
+\section*{Regularization sweep (F6) and solver cost per rung (T3) -- old configuration}
+
+\textcolor{red}{\textbf{OLD CONFIGURATION (isaac2015 setup: arctan law, bilaplacian prior,
+heat-flux units bug) -- superseded by h1exp; kept as the record.}  R5 continuation rungs
+$\alpha = 100 \to 31.6 \to 10$ (jobs 3519851, 3519852, 3519854; each warm-started from the
+previous rung's MAP, judged against the cold-start gradient reference); the $3.16$ and $1$ rungs
+were cancelled when the configuration changed.  R2 rep6 (job 3519850) is the cold start at
+$\alpha = 10$.  \textbf{Finding: the warm and cold runs at $\alpha = 10$ converge to different
+stationary points} of the same objective (identical ini and flags apart from the start and the
+probe seed): $J = 3110.1$ (warm, $\|g\| = 1.5\cdot10^{-4}$) against $3067.9$ (cold,
+$\|g\| = 5.5\cdot10^{-5}$), misfit $2674$ against $2601$ km$^2$.  The two MAPs differ by $0.27$ decades in $\log_{10}\beta$ on average (max $4.7$) and by
+more than $0.1$ decade on $26\%$ of the basal nodes.  The continuation path ends in a
+different basin, 1.4\% higher in cost; the h1exp L-curve uses cold starts.}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{reg_sweep.pdf}
+    \caption{(Antarctica, old configuration) MAP $\log_{10}$ basal drag coefficient at each
+    regularization weight $\alpha$ (shared colour scale), and the L-curve: the misfit against
+    the regularization seminorm at each MAP.  Open square: the cold-start MAP at $\alpha = 10$.}
+    \label{fig:reg_sweep}
+\end{figure}
+
+\begin{table}[h]
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \input{reg_sweep_body}
+    \caption{(Antarctica, old configuration) Solver cost per rung: Newton iterations, CG
+    iterations, linearized Stokes solves (probe solves in parentheses), pencil builds, the GLR
+    kept rank against the sketch size $\ell$ at the last build, wall clock, and the two terms of
+    the cost at the MAP.  The first rung starts cold; each later rung starts from the previous rung's MAP.}
+    \label{tab:reg_sweep}
+\end{table}
+
+\end{document}

@@ -1,0 +1,211 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,url}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newcommand{\Sig}{\Sigma}
+\newcommand{\dv}{\operatorname{div}}
+\title{A-priori PSF ellipsoids: the formulas in play\\[2pt]
+\large local formula, the shipped recipe, and the screened-Poisson surrogate}
+\author{Nick Alger}
+\date{2026-09-06 (terse by design)}
+\begin{document}
+\maketitle
+\begin{center}\small\emph{Development note, archived with working-record details removed; see \texttt{docs/history/} for context.}\end{center}
+
+\noindent\textbf{Purpose.} One page each for: what the pencil's fit actually receives as its
+a-priori ellipsoid today, the surrogate that replaces the local formula's homogeneity
+assumption, how the two are compared, and what lgpsf does with the prior. The context is
+chapter 7 of \texttt{docs/history/}; the physics of the local formula is in the companion note
+\texttt{lengthscale-notes.tex}.
+
+\section{Notation and units}
+Basal node fields on the beta space, all dimensional: thickness $H$ [km], basal-trace
+viscosity $\eta$ [Pa\,a] (the secant viscosity of the forward solve), basal velocity $u_b$
+[km/a], Robin coefficient $b$ [Pa/(km/a)] with $b = C_0\,\beta_{\rm phys}$, $C_0 = p_{\log}
+t_{\log}/l_{\log} \approx 1.004\times10^{6}$, so $1$~Pa\,s/m $= 3.169\times10^{-5}$ Pa/(km/a).
+Sliding laws: $b = \beta'$, $\beta'^2$, $e^{\beta'}$, or the bounded arctan
+$b = \exp\!\big((u-l)\arctan(s\beta')/\pi + (u+l)/2\big)$ with $l,u$ the logs of the bounds
+($3.15\times10^{-1}$, $3.15\times10^{14}$ Pa\,s/m in the Isaac-2015 configs). Lumped basal mass
+$m_i$ [km$^2$]. $\Sig$ is a $2\times2$ covariance [km$^2$]; $\bar\sigma = (\det\Sig)^{1/4}$.
+
+\section{The local formula and what the fit actually receives}
+\textbf{Coupling length} (Hindmarsh 2006):
+\begin{equation}
+\ell = \sqrt{4H\eta/b},
+\end{equation}
+the decay length of the longitudinal mode of the constant-coefficient linearized membrane
+balance ($4\mu u_{xx} + \mu u_{yy} + 3\mu v_{xy} - bu$, $\mu = H\eta$). It diverges as $b\to0$:
+with the arctan law $b$ reaches $\sim10^{6}$ Pa\,s/m in the streams and $\ell$ reaches
+thousands of km (a continental run at real data: 817 rows above 200~km). The cap \texttt{--pencil-ell-max-km}
+(scripts: 50) is the stopgap.
+
+\textbf{The inversion code's (ymir) $\Sig$}:
+\begin{equation}
+\bar\sigma = c\,\ell,\quad r_{\rm eff} = 1 + (r-1)\,S\!\left(\tfrac{|u_b| - s_0}{s_1 - s_0}\right),\quad
+\Sig = R(\theta)\,\mathrm{diag}(\bar\sigma^2 r_{\rm eff},\ \bar\sigma^2/r_{\rm eff})\,R(\theta)^T,
+\label{eq:aniso}
+\end{equation}
+$\theta$ the flow direction, $S$ the smoothstep, $c = 0.627$, $r = 1.67$, $s_0 = 0.01$, $s_1 =
+0.05$ km/a. This is what \texttt{--apriori-dump} writes as \texttt{Sxx,Sxy,Syy} and what
+\texttt{[APRIORI]} reports.
+
+\textbf{The shipped recipe} (``slice 40'': the fit sees THIS, not the above). From the same $\ell$, $u_b$, $b$, $m$:
+\begin{align}
+\log b_s(x_i) &= \frac{\sum_j m_j\, e^{-|x_j-x_i|^2/2s^2}\,\log b_j}{\sum_j m_j\, e^{-|x_j-x_i|^2/2s^2}},
+\qquad \ell_s = \ell\sqrt{b/b_s}\ \ \big(= \sqrt{4H\eta/b_s}\big),
+\label{eq:smooth}\\
+\Sig_{\rm fit} &= \text{Eq.~\eqref{eq:aniso} with } c = 1.3,\ \ell \to \ell_s,
+\ \text{then eigenvalues floored at } 0.25\,m_i .
+\label{eq:recipe}
+\end{align}
+$s = $ \texttt{--pencil-smooth-km} (default 15; 0 switches the smoothing off; the sum is cut at
+$3s$). So the fit's prior is $2.1\times$ wider than the inversion code's $\Sig$ ($1.3/0.627$) with a
+geometric-mean smoothing of $b$ over 15~km. (Tested off, same run: the unsmoothed recipe's error
+grows to $+0.95$ decades on the 12--20~km rows against $+0.32$ smoothed, so the smoothing was
+compensating the local formula's width bias by hand; the fit's result is identical either way and
+only the work changes, 526 vs 324 window nodes per row.) The fit window is $\tau_{\rm window}\,\Sig_{\rm
+fit}$ with $\tau = 5$ and ball windows (\texttt{lgpsf-hessian fit\_impl.hpp};
+\texttt{--pencil-tau-window}).
+
+\section{The screened-Poisson surrogate}
+Keep the physics, drop the homogeneity assumption: the response to a perturbation at $x$ is
+screened by the $b$ \emph{field} around $x$, not by $b(x)$. Solve on the basal mesh
+\begin{equation}
+A u \equiv -\dv(a\nabla u) + b\,u = \text{rhs},\qquad a = 4H\eta,
+\label{eq:A}
+\end{equation}
+with the natural boundary condition everywhere (the mesh is grounded ice only, floating
+cells are ``empty'' in the classifier, and every lateral face is a traction boundary in
+the inversion code, so the linearized problem has $n\cdot a\nabla\delta u = 0$ there), and $u = 0$ at the
+mountain-Dirichlet nodes (ALBMAP thickness zero, \texttt{--mountain-dirichlet 1}; dumped as
+\texttt{mtdir}). Six polynomial probes $p \in \{1, x, y, x^2, xy, y^2\}$ (coordinates centred
+on the domain):
+\begin{equation}
+u_p = A^{-1} M p,\qquad u_p(x_i) = \sum_j G(x_i,x_j)\, m_j\, p(x_j),
+\end{equation}
+$M = \mathrm{diag}(m)$, $G$ the discrete Green's function. Per node
+\begin{equation}
+m_0 = u_1,\quad \mu = (u_x, u_y)/m_0,\quad
+\Sig_s = \frac{1}{m_0}\begin{pmatrix} u_{xx} & u_{xy}\\ u_{xy} & u_{yy}\end{pmatrix} - \mu\mu^T .
+\label{eq:moments}
+\end{equation}
+\textbf{Homogeneous limit.} $G = \tfrac{1}{2\pi a}K_0(r/\ell)$ with $\ell^2 = a/b$, and
+$\int_0^\infty r^{\mu-1}K_0 = 2^{\mu-2}\Gamma(\mu/2)^2$ gives $\langle r^2\rangle = 4\ell^2$,
+i.e.\ $\Sig_s = 2\ell^2 I$. Hence
+\begin{equation}
+\Sig_{\rm surr} = \frac{c^2}{2}\, P\,\Sig_s\,P,\qquad
+P = R(\theta)\,\mathrm{diag}(\sqrt{r_{\rm eff}}, 1/\sqrt{r_{\rm eff}})\,R(\theta)^T,
+\label{eq:calib}
+\end{equation}
+then the same floor $0.25\,m_i$, reproduces Eq.~\eqref{eq:aniso}/\eqref{eq:recipe} exactly
+where the coefficients are smooth (verified to $3\times10^{-4}$ on a homogeneous square) and
+changes only what the local formula gets wrong. Positivity: $A$ is an M-matrix (Delaunay P1 with
+the repair below, or up to the mild positive off-diagonals of the inversion code's spectral stiffness), so
+$G\ge0$ and Eq.~\eqref{eq:moments} is a proper covariance --- the property the Stokes Hessian
+lacks (negative lobes), which is why the GPSF-era polynomial probing failed there.
+
+\textbf{Boundary behaviour.} Natural BC $=$ mirror image: a row at the grounding line gets its
+centre shifted inland by $\sim0.8\,\sigma_n$ and its normal width reduced to $\sim0.6\,\sigma_n$
+(the moments do this by themselves). A stream of half-width $W$ with sticky margins: along-flow
+decay $4W/\pi$ (longitudinal mode) or $2W/\pi$ (shear mode), transverse extent $W$. Isolated
+sticky spots barely screen (zero capacity in 2D); the solve gets that right, an arithmetic
+average of $b$ would not.
+
+\textbf{Discretizations} (prototype script). (i) Delaunay:
+P1 on the Delaunay triangulation of the basal nodes, element coefficient $=$ mean of the nodal
+$a$, lumped mass from the triangulation; slivers (quality $<0.01$) dropped; positive
+off-diagonals $k$ (obtuse angle opposite a boundary edge) lumped as $K \leftarrow K +
+k(e_i-e_j)(e_i-e_j)^T$ (zeroes the entry, keeps zero row sums and positive semidefiniteness);
+Delaunay bridges across bays and the mesh's real holes (nunataks) dropped when an edge exceeds
+$4\times$ the local node spacing and 10~km. (ii) the inversion code's operator: $L = Z - 10^{-3}M$ from
+the prior dump ($Z$ is exactly $L + 10^{-3}M_{\rm lumped}$; the dump's mass is in the inversion code's
+internal unit, 10~km, so $M$ is taken from the a-priori dump), coefficient by symmetric
+diagonal scaling $A = D_a^{1/2} L D_a^{1/2} + \mathrm{diag}(m b)$ --- the model's own
+connectivity, and what the inversion code would do. The two agree to 0.01 decades. Direct solve (SuperLU):
+continent 409,545 nodes, factor 3--6~s, six solves 1~s, 0.9~GB; the second moments lose five
+digits to cancellation at continental coordinates, harmless with a direct solve (origin shift
+of 1000~km moves $\Sig$ by $10^{-9}$ km$^2$).
+
+\section{Jacobian-like versus Hessian-like kernel}
+In the membrane picture the misfit Hessian's row is
+\begin{equation}
+H_d(x,y) = f(x)\,f(y)\,[G W G](x,y),\qquad f = u_b\,\frac{db}{d\beta'},\qquad
+W = \frac{1}{|d|^2 + \varepsilon},
+\label{eq:hess}
+\end{equation}
+$d$ the observed surface velocity, $\varepsilon = 10^{-9}$ SI $= (1\ \text{km/a})^2$
+(\texttt{scale-misfit-eps}; the misfit's $1/\sigma^2$ up to a global constant), $W = 0$ where
+$|d| <$ \texttt{obs-min-speed}. The fit models this row as a function of $y$, so the object
+whose moments we want is $f(y)[GWG](x,y)$: two hops, columns weighted by $f$. Twelve solves:
+\begin{equation}
+u_p^{(1)} = A^{-1}M(fp),\qquad u_p^{(2)} = A^{-1}M(W u_p^{(1)}),
+\end{equation}
+moments as in Eq.~\eqref{eq:moments} from $u^{(2)}$; homogeneous limit $\Sig_s = 4\ell^2 I$, so
+the calibration is $(c/2)^2$ instead of $(c/\sqrt2)^2$. $f$ is bounded: $u_b\,b' = \tau_b\,(b'/b)$
+with $\tau_b$ the basal shear stress, $b'/b = 1$ (exp law) or $(u-l)s/(\pi(1+s^2\beta'^2))$
+(arctan). \texttt{--apriori-dump} writes \texttt{bprime} $= C_0\,db/d\beta'$; $W$ comes from the
+surface field dump (\texttt{--field-dump}, uobs joined to the basal nodes by column).
+$W$ is flat below 1~km/a, so it matters only on the fastest trunks.
+
+\section{Comparing a prior with a fitted ellipsoid}
+Generalized eigenvalues $\lambda_{\max}\ge\lambda_{\min}$ of $(\Sig_{\rm prior}, \Sig_{\rm fit})$,
+i.e.\ of $\Sig_{\rm fit}^{-1}\Sig_{\rm prior}$:
+\begin{equation}
+\text{worst direction } \tfrac12\log_{10}\lambda_{\max},\qquad
+\text{area } \tfrac14\log_{10}(\lambda_{\max}\lambda_{\min}),\qquad
+\text{shape } \tfrac12\log_{10}(\lambda_{\max}/\lambda_{\min}),
+\end{equation}
+in decades of width; positive worst-direction means the prior is too wide somewhere. Searched-fit
+rows only (\texttt{RowStatus} 0 in the v3 dump): baseline-fallback rows carry the prior itself.
+Use percentiles, not rms: the fit's own noise has a heavy tail (rung k10 vs k15 of the same build:
+p50 0.10, p84 0.39, 12\% of rows move $>0.5$ decades; identical $n=4$ runs agree bit for bit on
+99.7\% of rows, the rest are local-minimum flips).
+
+\section{What lgpsf does with the prior (\texttt{operator\_fit.hpp}, \texttt{probe\_fit.hpp})}
+Per row: gate $\to$ window $\to$ fit $\to$ baseline guard $\to$ status. The \emph{baseline} is a
+linear least-squares fit at the exact prior $\Sig$, centre pinned at the node, for every mode set
+of the ladder, scored by $K$-fold cross-validation ($K=5$) on the same folds as the search; the
+best is the bar. The \emph{search} runs VarPro from the prior (``sigma0'', jittered warm starts of
+$0.05\,U(-1,1)$ because an exact warm start sits on the enrichment saddle), then \texttt{num\_rungs}
+$=3$ isotropic default starts spanning the window, each across the mode ladder, pinned and released
+centres; admissibility (axes and centre inside the window); early exits \texttt{target\_score}
+$=0.05$ and \texttt{mode\_patience} $=2$; tie-break \texttt{tie\_delta} $=0$. The searched fit ships
+only if its score is \emph{strictly} below the baseline's; otherwise the prior ships
+(\texttt{FallbackBaseline}). So the fit is never worse than the prior in the CV metric, and an
+excellent prior mostly ships as is. Consequences: a relative margin in the guard would stop CV
+noise from displacing a good prior; \texttt{num\_rungs} $=0$ drops the default starts;
+\texttt{InitialGuess.mu} can carry the surrogate's centre; the dump should carry
+\texttt{score}/\texttt{baseline\_score}.
+
+\section{Numbers (2026-09-06)}
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+sub-mesh, real data, build at it~1, k=15, 6116 rows & worst p50/p84 & area p50 & shape p50 & $>0.5$ \\
+\midrule
+fit noise (k10 vs k15) & 0.10 / 0.39 & 0.07 & 0.17 & 12\% \\
+recipe as shipped ($c$ 1.3, 15-km smoothing, blend) & 0.18 / 0.36 & 0.13 & 0.17 & 6.6\% \\
+recipe rescaled, stretch at all speeds & 0.13 / 0.29 & 0.11 & 0.15 & 4.9\% \\
+one-hop surrogate, $c$ 1.0, stretch all, floor & 0.10 / 0.24 & 0.09 & 0.16 & 4.2\% \\
+two-hop ($W=f=1$), $c$ 1.0, stretch all, floor & 0.11 / 0.27 & 0.10 & 0.18 & 4.6\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+Findings: the recipe's error grows with the prior's width ($+0.16\to+0.32$ decades from $<3$ to
+12--20~km), the surrogate's does not ($+0.07\to-0.10$); the fitted ellipsoids are flow-aligned
+at every speed (axis-to-flow 9--14$^\circ$, aspect 1.6--1.7 even below 2~m/a), while the blend
+leaves half the rows isotropic; the surrogate's own anisotropy is weak (1.05--1.33) and misaligned
+(45--60$^\circ$): size from the surrogate, orientation from the flow. Continent (nominal $H$,
+$\eta$, real $b$ at iteration 4 of a continental real-data run): the 817 stream rows go from 31~km (50-km cap) to a median
+$\sigma_{\max}$ of 10~km, max 24~km; interior rows unchanged to 0.01 decades.
+
+\section{Open}
+The two-hop kernel with $W$ and $f$ was tested the same evening: 0.099 / 0.253 (p50 / p84) against the
+one-hop's 0.093 / 0.236, with $W$-only and $f$-only in between --- the Jacobian-like kernel is the
+choice (six solves), the two-hop stays available for the continental trunks. Still open: the continental validation
+against the fit dumps of a continental run; the 15-km smoothing (keep, drop, or let the surrogate replace it);
+the calibration $c$ (0.63 moment field / 1.0 this fit / 1.3 impulses; tangent vs secant $\eta$
+is the suspect); implementing the surrogate in the inversion code
+(its nonlinear stiffness with $k = 4H\eta$ or the diagonal-scaled stiffness, six KSP solves);
+the work-balanced row assignment in the fit (the 79$\times$ rank imbalance survives any prior).
+\end{document}

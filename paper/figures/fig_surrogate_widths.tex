@@ -1,0 +1,13 @@
+\documentclass[../main.tex]{subfiles}
+
+\begin{document}
+
+\begin{figure}[t!]
+    \centering
+    \begin{minipage}{0.53\linewidth}\input{figures/surrogate_widths.tikz}\end{minipage}\hfill
+    \begin{minipage}{0.45\linewidth}\scriptsize\input{figures/surrogate_widths_body}\end{minipage}
+    \caption{Comparison of the predicted and true impulse response widths for the length-scale formula (left) and the screened Poisson surrogate (center). The region between the dashed lines corresponds to deviations from the truth by at most a factor of two. Color shows the impulse response energy in the Hilbert-Schmidt norm. The table on the right shows the median and quartiles of the ratio of predicted to true width, grouped in rows of the table by the ratio of the lengthscale $\ell$ to the ice thickness $\hice$. The energy column shows each group's share of the total Hessian energy, estimated from 100 held-out probes.}
+    \label{fig:surrogate_widths}
+\end{figure}
+
+\end{document}

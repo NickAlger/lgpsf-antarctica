@@ -1,0 +1,703 @@
+### global
+
+  #-info _SCRIPTNAME_.info
+  #-info_exclude null
+  #-log_trace _SCRIPTNAME_.trace
+  #-log_summary _SCRIPTNAME_.logsummary
+  #-on_error_attach_debugger
+  #-malloc_dump _SCRIPTNAME_.mallocdump
+
+### stress KSP
+
+  ### KSP type
+  
+    #### stand alone cg
+    #-stress_ksp_type cg
+    #  #-stress_ksp_norm_type unpreconditioned
+
+    #### stand alone richardson
+    #-stress_ksp_type richardson
+
+    ### just preconditioner
+    -stress_ksp_type preonly
+
+  ### tolerances
+
+    #-stress_ksp_rtol 4.e-13
+    #-stress_ksp_atol 0
+    #-stress_ksp_max_it 1
+
+  ### viewing, stats & debugging
+  
+    ### show iteratons
+    #-stress_ksp_monitor_singular_value
+    #-stress_ksp_monitor
+
+    #### description of ksp
+    #-stress_ksp_view
+
+    #### eigenvalue estimate
+    #-stress_ksp_compute_eigenvalues
+    
+### stress PC
+
+  ### AMG options ###
+  
+    ### Galerkin coarse grid generation
+    
+      -stress_pc_use_amat
+    
+      ### GAMG
+      -stress_pc_type gamg
+        -stress_pc_gamg_verbose 10
+        -stress_pc_gamg_repartition
+        #-stress_pc_gamg_threshold 0.0001
+        -stress_pc_gamg_agg_nsmooths 1
+        #-stress_pc_gamg_mat_partitioning_type parmetis
+        -stress_pc_gamg_reuse_interpolation
+        -stress_pc_gamg_process_eq_limit 5000
+
+      #### ML
+      #-stress_pc_type ml
+      #  -stress_pc_ml_PrintLevel 0
+      #  -stress_pc_ml_maxCoarseSize 128
+      #  -stress_pc_ml_repartition
+      #    #-stress_pc_ml_repartitionType ParMETIS
+      #    -stress_pc_ml_repartitionType Zoltan	
+      #  #-stress_pc_ml_Reusable
+      #  #-stress_pc_ml_KeepAggInfo
+      #  -stress_pc_ml_BlockScaling
+      #  #-stress_pc_ml_Aux
+      #  #  -stress_pc_ml_AuxThreshold 0.001
+      #  #-stress_pc_ml_EnergyMinimization 3
+      #  #-stress_pc_ml_EnergyMinimizationDropTol 0.001
+      #  #-stress_pc_ml_Threshold 0.001
+
+    ### coarse KSP
+
+      ### type
+      
+        ### direct solve
+        -stress_mg_coarse_ksp_type preonly
+
+        #### cg
+        #-stress_mg_coarse_ksp_type cg
+    
+      ### viewing, stats & debugging
+
+        #### eigenvalue estimate
+        #-stress_mg_coarse_ksp_compute_eigenvalues
+        #-stress_mg_coarse_ksp_monitor_singular_values
+
+        #### description of ksp
+        #-stress_mg_coarse_ksp_view
+
+    ### coarse PC
+
+        ### cholesky
+        -stress_mg_coarse_pc_type asm
+          -stress_mg_coarse_pc_asm_overlap 0
+          -stress_mg_coarse_sub_pc_type cholesky
+
+    ### smoothing KSP
+ 
+      ### type
+    
+        ### Chebyshev smoother
+        -stress_mg_levels_ksp_type chebyshev
+          -stress_mg_levels_ksp_chebyshev_estimate_eigenvalues
+          -stress_mg_levels_ksp_chebyshev_estimate_eigenvalues_random
+          -stress_mg_levels_est_ksp_type gmres
+            -stress_mg_levels_est_ksp_pc_side right
+           #-stress_mg_levels_est_ksp_monitor_singular_value
+
+        #### Richardson
+        #-stress_mg_levels_ksp_type richardson
+
+        #### cg
+        #-stress_mg_levels_ksp_type cg
+        #  -stress_mg_levels_ksp_norm_type none
+
+      ### viewing, stats & debugging
+      
+        #-stress_mg_levels_ksp_monitor
+        #-stress_mg_levels_ksp_compute_eigenvalues
+        #-stress_mg_levels_ksp_max_it 100
+        #-stress_mg_levels_ksp_norm_type preconditioned
+ 
+      ### tolerances
+
+        -stress_mg_levels_ksp_max_it 2
+
+    ### smoothing PC
+
+        #### point block jacobi
+        #-stress_mg_levels_pc_type pbjacobi
+
+        ### symmetric Gauss-Seidel
+        -stress_mg_levels_pc_type sor
+          #-stress_mg_levels_pc_sor_slow_richardson
+        
+        #### other processor block methods
+        #-stress_mg_levels_pc_type asm
+        #  -stress_mg_levels_pc_asm_overlap 1
+
+          ### ICC(k)
+          -stress_mg_levels_sub_pc_type icc
+            -stress_mg_levels_sub_pc_factor_levels 1
+            -stress_mg_levels_sub_pc_factor_in_place
+            #-stress_mg_levels_sub_pc_factor_shift_type positive_definite
+            #-stress_mg_levels_sub_pc_factor_shift_type none
+            #-stress_mg_levels_sub_pc_factor_mat_ordering_type nd
+
+          #### cholesky
+          #-stress_mg_levels_sub_pc_type cholesky
+          #  -stress_mg_levels_sub_pc_factor_fill 50
+
+  #### ICC options
+  #  -stress_pc_type icc
+  #    -stress_pc_factor_levels 1
+  #    -stress_pc_factor_shift_type positive_definite
+
+  #### SOR options
+  #  -stress_pc_type sor
+  #    -stress_pc_sor_slow_richardson
+
+  #### Jacobi
+  #  -stress_pc_type pbjacobi
+
+### Stokes KSP
+
+  ### KSP type
+
+    ### fgmres (use if inner krylov cycles are used anywhere)
+    -stokes_ksp_type fgmres
+       -stokes_ksp_pc_side right
+       -stokes_ksp_gmres_restart 100
+
+    #### gmres
+    #-stokes_ksp_type gmres
+    #   -stokes_ksp_pc_side right
+
+    #### minres
+    #-stokes_ksp_type minres
+
+  ### tolerances
+
+    #-stokes_ksp_rtol 1.e-14
+    #-stokes_ksp_atol 0
+    -stokes_ksp_max_it 1000
+
+  ### viewing, stats & debugging
+
+    #-stokes_ksp_monitor
+    #-stokes_ksp_monitor _SCRIPTNAME_.ksp
+    #-stokes_ksp_view
+
+### Stokes PC
+
+  ### Schur KSP
+
+    ### KSP type
+
+      ### just preconditioner
+      -schur_ksp_type preonly
+
+    ### tolerances
+
+      -schur_ksp_rtol 2.3e-16
+      -schur_ksp_atol 0.
+      -schur_ksp_max_it 1
+
+  ### viewing, stats & debugging
+
+      #-schur_ksp_monitor_singular_value
+
+  #### Schur inner KSP (invert stress block when applying Schur complement)
+ 
+  #  ### KSP type
+
+  #    ### cg
+  #    -schur_inner_ksp_type cg
+
+  #  ### tolerances
+
+  #    -schur_inner_ksp_rtol 1.e-16
+  #    -schur_inner_ksp_atol 0.
+  #    -schur_inner_ksp_max_it 1000
+
+  #### viewing, stats & debugging
+
+  #    -schur_inner_ksp_monitor_singular_value
+
+  ### BBT KSP
+
+    ### KSP type
+
+      -bbt_ksp_type preonly
+
+      #-bbt_ksp_type gmres
+      #  -bbt_ksp_pc_side right
+      #  -bbt_ksp_rtol 4.4e-13
+      #  -bbt_ksp_monitor
+
+  ### bbt PC
+
+    ### AMG options ###
+
+      ### Galerkin coarse grid generation
+
+        #### GAMG
+        #-bbt_pc_type gamg
+        #  -bbt_pc_gamg_verbose 10
+        #  -bbt_pc_gamg_threshold 0.
+        #  -bbt_pc_gamg_repartition
+
+        ### ML
+        -bbt_pc_type ml
+          -bbt_pc_ml_PrintLevel 0
+          -bbt_pc_ml_maxCoarseSize 128
+          #-bbt_pc_ml_repartition
+          #  -bbt_pc_ml_repartitionType Zoltan
+        #  -bbt_pc_ml_Reusable
+        #  -bbt_pc_ml_KeepAggInfo
+        #  -bbt_pc_ml_BlockScaling
+        #  #-bbt_pc_ml_Aux
+        #  #  -bbt_pc_ml_AuxThreshold 0.1
+        #  #-bbt_pc_ml_EnergyMinimization 3
+        #  #-bbt_pc_ml_EnergyMinimizationDropTol 0.001
+        #  #-bbt_pc_ml_Threshold 0.1
+
+      ### coarse KSP
+
+        ### type
+
+          ### direct solve
+          -bbt_mg_coarse_ksp_type preonly
+
+          #### cg
+          #-bbt_mg_coarse_ksp_type cg
+
+        ### viewing, stats & debugging
+
+          #### eigenvalue estimate
+          #-bbt_mg_coarse_ksp_compute_eigenvalues
+          #-bbt_mg_coarse_ksp_monitor_singular_values
+
+          #### description of ksp
+          #-bbt_mg_coarse_ksp_view
+
+      ### coarse PC
+
+          ### cholesky
+          -bbt_mg_coarse_pc_type asm
+            -bbt_mg_coarse_pc_asm_overlap 0
+            -bbt_mg_coarse_sub_pc_type cholesky
+
+          #### point block jacobi
+          #-bbt_mg_coarse_pc_type pbjacobi
+
+      ### smoothing KSP
+
+        ### type
+
+          ### Chebyshev smoother
+          -bbt_mg_levels_ksp_type chebyshev
+            -bbt_mg_levels_ksp_chebyshev_estimate_eigenvalues
+            -bbt_mg_levels_ksp_chebyshev_estimate_eigenvalues_random
+            -bbt_mg_levels_est_ksp_type gmres
+            -bbt_mg_levels_est_ksp_monitor_singular_value
+
+          ### Richardson
+          #-bbt_mg_levels_ksp_type richardson
+
+          #### cg
+          #-bbt_mg_levels_ksp_type cg
+
+        ### viewing, stats & debugging
+
+          #-bbt_mg_levels_ksp_monitor
+          #-bbt_mg_levels_ksp_compute_eigenvalues
+          #-bbt_mg_levels_ksp_max_it 100
+          #-bbt_mg_levels_ksp_norm_type preconditioned
+
+        ### tolerances
+
+          -bbt_mg_levels_ksp_max_it 1
+
+      ### smoothing PC
+
+          #### point block jacobi
+          #-bbt_mg_levels_pc_type pbjacobi
+
+          #### symmetric Gauss-Seidel
+          #-bbt_mg_levels_pc_type sor
+          #  -bbt_mg_levels_pc_sor_slow_richardson
+
+          ### other processor block methods
+          -bbt_mg_levels_pc_type asm
+            -bbt_mg_levels_pc_asm_overlap 0
+
+            ### ICC(k)
+            -bbt_mg_levels_sub_pc_type icc
+              -bbt_mg_levels_sub_pc_factor_levels 0
+              -bbt_mg_levels_sub_pc_factor_shift_type positive_definite
+              #-bbt_mg_levels_sub_pc_factor_shift_type none
+              #-bbt_mg_levels_sub_pc_factor_mat_ordering_type nd
+
+            #### cholesky
+            #-bbt_mg_levels_sub_pc_type cholesky
+            #  -bbt_mg_levels_sub_pc_factor_fill 50
+
+    #### Cholesky options
+    #  -bbt_pc_type cholesky
+
+    #### ICC options
+    #  -bbt_pc_type icc
+    #    -bbt_pc_factor_levels 1
+    #    -bbt_pc_factor_shift_type positive_definite
+
+    #### SOR options
+    #  -bbt_pc_type sor
+    #    -bbt_pc_sor_slow_richardson
+
+    #### Jacobi
+    #  -bbt_pc_type pbjacobi
+
+### stiff KSP
+
+  ### KSP type
+
+    ### stand alone gmres
+    -stiff_ksp_type gmres
+      -stiff_ksp_pc_side right
+
+    #### stand alone cg
+    #-stiff_ksp_type cg
+    ##  -stiff_ksp_norm_type unpreconditioned
+
+    #### stand alone richardson
+    #-stiff_ksp_type richardson
+
+    #### just preconditioner
+    #-stiff_ksp_type preonly
+
+  ### tolerances
+
+    -stiff_ksp_rtol 4.4e-16
+    -stiff_ksp_atol 0
+    -stiff_ksp_max_it 1000
+    -stiff_ksp_initial_guess_nonzero
+
+  ### viewing, stats & debugging
+
+    ### show iteratons
+    #-stiff_ksp_monitor_singular_value
+    #-stiff_ksp_monitor_true_residual
+    #-stiff_ksp_monitor
+
+    #### description of ksp
+    #-stiff_ksp_view
+
+    #### eigenvalue estimate
+    #-stiff_ksp_compute_eigenvalues
+
+### stiff PC
+
+  ### AMG options ###
+
+    ### Galerkin coarse grid generation
+
+      #### GAMG
+      -stiff_pc_type gamg
+        -stiff_pc_gamg_verbose 0
+        -stiff_pc_gamg_threshold 0.
+
+      ### ML
+      #-stiff_pc_type ml
+      #  -stiff_pc_ml_PrintLevel 0
+      #  -stiff_pc_ml_maxCoarseSize 128
+      #  -stiff_pc_ml_repartition
+      #    -stiff_pc_ml_repartitionType ParMETIS
+          #-stiff_pc_ml_repartitionType Zoltan
+        #-stiff_pc_ml_Reusable
+        #-stiff_pc_ml_KeepAggInfo
+        #-stiff_pc_ml_BlockScaling
+        #-stiff_pc_ml_Aux
+        #  -stiff_pc_ml_AuxThreshold 0.1
+        #-stiff_pc_ml_EnergyMinimization 3
+        #-stiff_pc_ml_EnergyMinimizationDropTol 0.001
+        #-stiff_pc_ml_Threshold 0.1
+
+    ### coarse KSP
+
+      ### type
+
+        ### direct solve
+        -stiff_mg_coarse_ksp_type preonly
+
+        #### cg
+        #-stiff_mg_coarse_ksp_type cg
+
+      ### viewing, stats & debugging
+
+        #### eigenvalue estimate
+        #-stiff_mg_coarse_ksp_compute_eigenvalues
+        #-stiff_mg_coarse_ksp_monitor_singular_values
+
+        #### description of ksp
+        #-stiff_mg_coarse_ksp_view
+
+    ### coarse PC
+
+        ### cholesky
+        -stiff_mg_coarse_pc_type asm
+          -stiff_mg_coarse_pc_asm_overlap 0
+          -stiff_mg_coarse_sub_pc_type cholesky
+
+    ### smoothing KSP
+
+      ### type
+
+        ### Chebyshev smoother
+        -stiff_mg_levels_ksp_type chebyshev
+          -stiff_mg_levels_ksp_chebyshev_estimate_eigenvalues
+          -stiff_mg_levels_est_ksp_type gmres
+          #-stiff_mg_levels_est_ksp_monitor_singular_value
+
+        ### Richardson
+        #-stiff_mg_levels_ksp_type richardson
+
+        #### cg
+        #-stiff_mg_levels_ksp_type cg
+
+      ### viewing, stats & debugging
+
+        #-stiff_mg_levels_ksp_monitor
+        #-stiff_mg_levels_ksp_compute_eigenvalues
+        #-stiff_mg_levels_ksp_max_it 100
+        #-stiff_mg_levels_ksp_norm_type preconditioned
+
+      ### tolerances
+
+        -stiff_mg_levels_ksp_max_it 1
+
+    ### smoothing PC
+
+        #### point block jacobi
+        #-stiff_mg_levels_pc_type pbjacobi
+
+        #### symmetric Gauss-Seidel
+        #-stiff_mg_levels_pc_type sor
+        #  -stiff_mg_levels_pc_sor_slow_richardson
+
+        ### other processor block methods
+        -stiff_mg_levels_pc_type asm
+          -stiff_mg_levels_pc_asm_overlap 0
+
+          ### ICC(k)
+          -stiff_mg_levels_sub_pc_type icc
+            -stiff_mg_levels_sub_pc_factor_levels 0
+            -stiff_mg_levels_sub_pc_factor_shift_type positive_definite
+            #-stiff_mg_levels_sub_pc_factor_shift_type none
+            #-stiff_mg_levels_sub_pc_factor_mat_ordering_type nd
+
+          #### cholesky
+          #-stiff_mg_levels_sub_pc_type cholesky
+          #  -stiff_mg_levels_sub_pc_factor_fill 50
+
+  #### Cholesky options
+  #  -stiff_pc_type cholesky
+
+  #### ICC options
+  #  -stiff_pc_type icc
+  #    -stiff_pc_factor_levels 1
+  #    -stiff_pc_factor_shift_type positive_definite
+
+  #### SOR options
+  #  -stiff_pc_type sor
+  #    -stiff_pc_sor_slow_richardson
+
+  #### Jacobi
+  #  -stiff_pc_type pbjacobi
+  #
+### stiff_face KSP
+
+  ### KSP type
+
+    #### stand alone gmres
+    #-stiff_face_ksp_type gmres
+    #  -stiff_face_ksp_pc_side right
+
+    #### stand alone cg
+    #-stiff_face_ksp_type cg
+    ##  -stiff_face_ksp_norm_type unpreconditioned
+
+    #### stand alone richardson
+    #-stiff_face_ksp_type richardson
+
+    ### just preconditioner
+    -stiff_face_ksp_type gmres
+      -stiff_face_ksp_pc_side right
+      -stiff_face_ksp_rtol 1e-12
+      -stiff_face_ksp_atol 0
+
+  ### tolerances
+
+    #-stiff_face_ksp_rtol 4.4e-16
+    #-stiff_face_ksp_atol 0
+    -stiff_face_ksp_max_it 500
+    #-stiff_face_ksp_initial_guess_nonzero
+
+  ### viewing, stats & debugging
+
+    #### show iteratons
+    #-stiff_face_ksp_monitor_singular_value
+    #-stiff_face_ksp_monitor_true_residual
+    #-stiff_face_ksp_monitor
+
+    #### description of ksp
+    #-stiff_face_ksp_view
+
+    #### eigenvalue estimate
+    #-stiff_face_ksp_compute_eigenvalues
+
+### stiff PC
+
+  ### AMG options ###
+
+    ### Galerkin coarse grid generation
+
+      ### GAMG
+      -stiff_face_pc_type gamg
+        -stiff_face_pc_gamg_verbose 0
+        -stiff_face_pc_gamg_threshold 0.01
+
+      #### ML
+      #-stiff_face_pc_type ml
+      #  -stiff_face_pc_ml_PrintLevel 10
+      #  -stiff_face_pc_ml_maxCoarseSize 128
+      #  -stiff_face_pc_ml_repartition
+      #    -stiff_face_pc_ml_repartitionType Zoltan
+      #  #-stiff_face_pc_ml_Reusable
+      #  #-stiff_face_pc_ml_KeepAggInfo
+      #  #-stiff_face_pc_ml_BlockScaling
+      #  #-stiff_face_pc_ml_Aux
+      #  #  -stiff_face_pc_ml_AuxThreshold 0.1
+      #  #-stiff_face_pc_ml_EnergyMinimization 3
+      #  #-stiff_face_pc_ml_EnergyMinimizationDropTol 0.001
+      #  -stiff_face_pc_ml_Threshold 0.01
+
+    ### coarse KSP
+
+      ### type
+
+        ### direct solve
+        -stiff_face_mg_coarse_ksp_type preonly
+
+        #### cg
+        #-stiff_face_mg_coarse_ksp_type cg
+
+      ### viewing, stats & debugging
+
+        #### eigenvalue estimate
+        #-stiff_face_mg_coarse_ksp_compute_eigenvalues
+        #-stiff_face_mg_coarse_ksp_monitor_singular_values
+
+        #### description of ksp
+        #-stiff_face_mg_coarse_ksp_view
+
+    ### coarse PC
+
+        #### cholesky
+        #-stiff_face_mg_coarse_pc_type asm
+        #  -stiff_face_mg_coarse_pc_asm_overlap 0
+        #  -stiff_face_mg_coarse_sub_pc_type cholesky
+
+        ### sor
+        -stiff_face_mg_coarse_pc_type sor
+
+
+    ### smoothing KSP
+
+      ### type
+
+        ### Chebyshev smoother
+        -stiff_face_mg_levels_ksp_type chebyshev
+          -stiff_face_mg_levels_ksp_chebyshev_estimate_eigenvalues
+          -stiff_face_mg_levels_est_ksp_type cg
+          -stiff_face_mg_levels_est_ksp_monitor_singular_value
+
+        ### Richardson
+        #-stiff_face_mg_levels_ksp_type richardson
+
+        #### cg
+        #-stiff_face_mg_levels_ksp_type cg
+
+      ### viewing, stats & debugging
+
+        #-stiff_face_mg_levels_ksp_monitor
+        #-stiff_face_mg_levels_ksp_compute_eigenvalues
+        #-stiff_face_mg_levels_ksp_max_it 100
+        #-stiff_face_mg_levels_ksp_norm_type preconditioned
+
+      ### tolerances
+
+        -stiff_face_mg_levels_ksp_max_it 1
+
+    ### smoothing PC
+
+        #### point block jacobi
+        #-stiff_face_mg_levels_pc_type pbjacobi
+
+        #### symmetric Gauss-Seidel
+        -stiff_face_mg_levels_pc_type sor
+        #  -stiff_face_mg_levels_pc_sor_slow_richardson
+
+        #### other processor block methods
+        #-stiff_face_mg_levels_pc_type asm
+        #  -stiff_face_mg_levels_pc_asm_overlap 1
+
+        #  ### ICC(k)
+        #  -stiff_face_mg_levels_sub_pc_type icc
+        #    -stiff_face_mg_levels_sub_pc_factor_levels 0
+        #    -stiff_face_mg_levels_sub_pc_factor_shift_type positive_definite
+        #    #-stiff_face_mg_levels_sub_pc_factor_shift_type none
+        #    #-stiff_face_mg_levels_sub_pc_factor_mat_ordering_type nd
+
+        #  #### cholesky
+        #  #-stiff_face_mg_levels_sub_pc_type cholesky
+        #  #  -stiff_face_mg_levels_sub_pc_factor_fill 50
+
+  #### Cholesky options
+  #  -stiff_face_pc_type cholesky
+
+  #### ICC options
+  #  -stiff_face_pc_type icc
+  #    -stiff_face_pc_factor_levels 1
+  #    -stiff_face_pc_factor_shift_type positive_definite
+
+  #### SOR options
+  #  -stiff_face_pc_type sor
+  #    -stiff_face_pc_sor_slow_richardson
+
+  #### Jacobi
+  #  -stiff_face_pc_type pbjacobi
+
+  ### Optimization problem: the outer Newton Hessian solve (KSP prefix opt_)
+  # CG since 2026-09-03.  Until then this was right-preconditioned FGMRES(100)
+  # with CGS re-orthogonalization -- see petsc.neumann_opt_local_tightface_ro,
+  # kept unchanged so the pre-2026-09-03 golden runs stay reproducible.
+  #   - PETSc CG is left-preconditioned only: do NOT set -opt_ksp_pc_side right.
+  #   - norm_type unpreconditioned keeps the convergence test on ||b - Ax||,
+  #     the same quantity FGMRES-right tested, so the forcing constants
+  #     (c = 1e-2 etc.) keep their calibrated meaning.  CG's own default would
+  #     be the preconditioned residual ||P^-1 r||.
+  #   - A negative-curvature exit under the full Hessian returns the last
+  #     iterate with reason KSP_DIVERGED_INDEFINITE_MAT; ant_optimize.c prints
+  #     the reason after every solve ([KSP] opt solve: ...).
+  #   - the singular-value monitor still works (Lanczos tridiagonal).
+  -opt_ksp_type cg
+  -opt_ksp_norm_type unpreconditioned
+  -opt_ksp_monitor_singular_value
+-log_view

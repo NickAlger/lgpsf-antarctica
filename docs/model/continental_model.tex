@@ -1,0 +1,353 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array}
+\usepackage[T1]{fontenc}
+\usepackage{url}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\bu}{\mathbf{u}}
+\newcommand{\bv}{\mathbf{v}}
+\newcommand{\bn}{\mathbf{n}}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\bev}{\mathbf{e}_v}
+\newcommand{\T}{\mathsf{T}}
+\newcommand{\eps}{\boldsymbol{\varepsilon}}
+\newcommand{\dd}{\,\mathrm{d}}
+
+\title{Continental Antarctica inverse problem in ymir:\\ equations as implemented}
+\author{}
+\date{ymir-uqice \texttt{h1exp} tag \texttt{paper-det-K} (\texttt{ea17c718}; the forward model and its solves are those of tag F,
+\texttt{1a789a93}, with $\delta=2\times10^{-7}$ since tag K and the outer loop of \path{newton_cg.tex}); program \texttt{ant\_map\_solve};
+2026-10-22 (versions: 2026-09-23 \texttt{psf-hessian} @ \texttt{640c264f}; 2026-09-26 tag C; 2026-09-30 tag F)}
+
+\begin{document}
+\sloppy
+\maketitle
+\vspace{-2em}
+
+Configuration \textbf{H1EXP} (the paper's): \path{antarctica_options_real_h1exp_albmap75.ini} plus the
+shared flags of \path{results_h1exp/common/flags.sh} (which set no friction-law options), the mesh
+\path{ymir_albmap_40_noshelves.p8c} (\path{--connfile}, overriding the ini's albmap\_75 mesh), and the
+regularization weight $\gamma$ on the command line (\path{--reg-alpha}); 24 nodes / 1152 MPI ranks on
+Stampede3 for the Newton runs (the albmap\_75 campaign of tags A--G: 8 / 384).
+Where the earlier \textbf{isaac2015} configuration differs
+(\path{antarctica_options_real_isaacprior_albmap75.ini} plus
+\texttt{-{}-beta-type 3 -{}-low-bound 3.15e-1 -{}-up-bound 3.15e+14 -{}-scale-bound 1.0}; the old runs under
+\path{results/}), it is given in a paragraph marked \emph{isaac2015}. In the model the two differ in
+exactly four places: heat-flux units and missing-data fill (Sec.~2), friction law (Sec.~4),
+regularization (Sec.~7); the initial parameter of Sec.~8 follows from the law. The runs' solver flags also
+differ (regularization solver, pencil QC targets; \path{docs/pencil/}). All quantities below are as computed by the code. Unknowns: velocity $\bu$, pressure
+$\tilde p$, basal parameter $m$.
+
+%--------------------------------------------------------------------
+\section{Units}
+The code works in scaled units: length $L_0=1$\,km, time $t_0=1$\,a $=31\,557\,600$\,s,
+mass $M_0=10^{24}$\,kg, temperature 1\,K, amount 1\,mol. Derived:
+pressure $M_0/(t_0^2L_0)=1.004135\times10^{6}$\,Pa;
+viscosity $M_0/(t_0L_0)=3.168809\times10^{13}$\,Pa\,s;
+friction $M_0/(L_0^2t_0)=3.168809\times10^{10}$\,Pa\,s\,m$^{-1}$;
+velocity km\,a$^{-1}$. Every SI input is divided by its unit. Costs are in km$^2$.
+
+%--------------------------------------------------------------------
+\section{Data and geometry}
+Gridded data (file \texttt{ymir\_albmap.nc}, $1160\times1120$ grid, 5\,km spacing, $x,y\in$ polar
+stereographic coordinates, variables \texttt{x1}, \texttt{y1}) are evaluated at a point by bilinear
+interpolation on the grid cell containing its $(x,y)$:
+\begin{gather*}
+s=\texttt{usrfe1},\quad H=\texttt{thke1},\quad \text{mask}=\texttt{mask},\quad T_s=\texttt{temp}+273.15,\\
+a=\texttt{accr},\quad G=\texttt{ghffm},\quad (u^d_x,u^d_y)=(\texttt{surfvelxrignot},\,\texttt{surfvelyrignot}).
+\end{gather*}
+Units assumed by the code: $s,H$ in m; $T_s$ in $^\circ$C; $a$ and $u^d$ in m\,a$^{-1}$; $G$ in
+W\,m$^{-2}$, obtained as $G=10^{-3}\,\texttt{ghffm}$ (the file's unit is mW\,m$^{-2}$;
+\texttt{basal-heat-flux-scale 1e-3}).
+Mask codes: grounded $=1$, floating $=2$, empty $=0$.
+
+\textbf{Missing data} (\texttt{netcdf-fill-missing 1}; applied to the grids of $s$, $H$, $T_s$, $a$, $G$
+and \texttt{balvelmag}, before the thickness floor and any unit conversion): every value exactly
+$-9999$ is replaced by that of the nearest valid cell in the 4-neighbour (Manhattan) grid distance,
+ties to the valid cell first in row-major order (a breadth-first flood from all valid cells seeded in
+row-major order). In \texttt{ymir\_albmap.nc} only $a$ and $G$ have missing values:
+$613\,861$ cells each, $24$ of them grounded. The velocity data $u^d$ are not filled.
+(\texttt{balvelmag}, the balance-velocity magnitude, only feeds a friction initialization that the
+initial guess of Sec.~8 overwrites; with synthetic observations it would define the true friction, but the
+continental runs use the real data. It has no missing values.)
+
+\emph{isaac2015:} $G=\texttt{ghffm}$ read as W\,m$^{-2}$ (no factor $10^{-3}$: the heat flux is
+$1000\times$ too large; the temperature cap $T_{\max}$ of Sec.~3 hides most of the effect), and no
+fill: the $-9999$ values enter the interpolation.
+
+\textbf{Thickness floor} (applied to grid values before interpolation):
+if $H<400$\,m then $s\leftarrow s+\tfrac{\rho_w-\rho_i}{\rho_w}(400-H)$, $H\leftarrow400$\,m.
+The thickness before the floor (after the fill) is kept as $H^{\rm true}$.
+
+\textbf{Map.} Polar stereographic on WGS84 (semi-axes $6\,378\,137$\,m, $6\,356\,752.3142$\,m),
+south pole, true scale at $71^\circ$S, central meridian $0^\circ$, no false easting/northing:
+$(x,y)\mapsto(\phi,\lambda)$.
+
+\textbf{Domain.} Mesh: p8est connectivity \texttt{ymir\_albmap\_40\_noshelves.p8c}, $294\,277$
+hexahedra (albmap\_75: $99\,984$), one element through the thickness, no refinement (level 0; the grounding-line
+refinement threshold $10^{10}$\,m$^2$ is never exceeded).
+A reference point $(x,y,\zeta)$, $\zeta\in[0,1]$, is mapped to
+\[
+h = s(x,y) + (\zeta-1)\,H(x,y),\qquad
+\bx = X_{\rm WGS84}\big(\phi(x,y),\lambda(x,y),h\big)\in\mathbb R^3 ,
+\]
+with $h$ the height above the ellipsoid; this map is evaluated at the element nodes
+(isoparametric). $\bev(\bx)$ is the upward unit normal of the ellipsoid through $\bx$.
+Relative height $\zeta_r=(h-(s-H))/H$.
+
+\textbf{Boundary.}
+$\partial\Omega=\Gamma_t\cup\Gamma_b\cup\Gamma_g\cup\Gamma_f$:
+$\Gamma_t$ = all top faces ($\zeta=1$); $\Gamma_b$ = all bottom faces ($\zeta=0$);
+a lateral face is in $\Gamma_g$ if at least one of its first $N{+}1$ nodes has
+$\mathrm{interp}(\mathbf 1[\text{mask}=1])>0.5$, otherwise in $\Gamma_f$.
+(Counts: $|\Gamma_t|=|\Gamma_b|=294\,277$ faces on albmap\_40; on albmap\_75 $|\Gamma_t|=|\Gamma_b|=99\,984$, $|\Gamma_g|=8\,299$, $|\Gamma_f|=1\,309$.)
+
+\textbf{Ice-free set.} $\Omega_0=\{\bx:\ \mathrm{interp}(\mathbf 1[H^{\rm true}>0])\le 0.5\}$
+(evaluated at nodes).
+
+%--------------------------------------------------------------------
+\section{Nonlinear Stokes equations}
+\begin{align}
+-\nabla\cdot\big(\eta\,\eps(\bu)\big) + \nabla\tilde p &= \mathbf f && \text{in }\Omega,\\
+\nabla\cdot\bu &= 0 && \text{in }\Omega,
+\end{align}
+\[
+\eps(\bu)=\tfrac12(\nabla\bu+\nabla\bu^\T),\qquad
+\dot\varepsilon_{II}=\tfrac12\,\eps(\bu):\eps(\bu),\qquad
+\eta = A(T^*)^{-1/n}\,\big(\dot\varepsilon_{II}+\varepsilon_{\rm reg}\big)^{\frac{1-n}{2n}},\quad n=3 .
+\]
+($\eta\,\eps$ equals $2\eta_{\rm Glen}\eps$ with $\eta_{\rm Glen}=\tfrac12A^{-1/n}\dot\varepsilon_e^{(1-n)/n}$.)
+Physical pressure: $p=\tilde p+p_h$.
+
+\textbf{Body force.}
+$\mathbf f = -\rho_i g\,\bev - \nabla p_h$, where $p_h$ solves
+\begin{align*}
+-\Delta p_h &= 0 &&\text{in }\Omega, &
+p_h &= \rho_i g\,(s-h) &&\text{on }\Gamma_t\cup\Gamma_f,\\
+\nabla p_h\cdot\bn &= -\rho_i g\,\bev\cdot\bn &&\text{on }\Gamma_b, &
+\nabla p_h\cdot\bn &= 0 &&\text{on }\Gamma_g .
+\end{align*}
+$p_h$ is computed once (continuous $Q_2$); $\nabla p_h$ is its elementwise gradient.
+
+\textbf{Rate factor.}
+\[
+T^*=\min\!\Big(0,\ \max\!\big(-50,\ T-273.15+(1-\zeta_r)\rho_i g H\beta_{\rm pmp}\big)\Big)\ [^\circ\mathrm C],
+\]
+\[
+A(T^*)=\begin{cases}
+A_c\,e^{-Q_c/(R\,(T^*+273.16))}, & T^*<-10,\\
+A_w\,e^{-Q_w/(R\,(T^*+273.16))}, & T^*\ge-10 .
+\end{cases}
+\]
+
+\textbf{Temperature} $T$ [K], pointwise:
+\[
+T_b=273.16-\rho_i g\beta_{\rm pmp}H,\qquad \alpha_T=\frac{\kappa}{aH},\qquad
+\theta=\sqrt{\tfrac{\pi}{2}\,\alpha_T\,\mathrm{erf}\!\big(\tfrac1{2\alpha_T}\big)},\qquad
+\ell=\sqrt{2\kappa H/a}.
+\]
+If $\alpha_T>0$, $\theta GH/k_i+T_s<T_b$ and the point is grounded
+($\mathrm{interp}(\mathbf 1[\text{mask}=1])>0.5$):
+\[
+T=T_s-\tfrac{\sqrt\pi}{2}\,\ell\,\tfrac{G}{k_i}\Big(\mathrm{erf}\big(\tfrac{H\zeta_r}{\ell}\big)-\mathrm{erf}\big(\tfrac H\ell\big)\Big).
+\]
+Otherwise
+$T=T_b+\zeta_r(T_s-T_b)$ if $\alpha_T>\tfrac13$;
+$T=T_b+\tfrac{\zeta_r}{3\alpha_T}(T_s-T_b)$ if $\zeta_r<3\alpha_T$;
+$T=T_s$ else.
+Finally $T\leftarrow\min(T,\ T_{\max})$, $T_{\max}=263.15$\,K.
+
+%--------------------------------------------------------------------
+\section{Boundary conditions}
+With $\boldsymbol\sigma_h=\eta\,\eps(\bu)-\tilde p\,\mathbf I$ and $\mathbf P=\mathbf I-\bn\bn^\T$:
+\begin{align}
+\boldsymbol\sigma_h\bn &= \mathbf 0 && \text{on }\Gamma_t\cup\Gamma_g\cup\Gamma_f,\\
+\bu\cdot\bn = 0,\quad \mathbf P\boldsymbol\sigma_h\bn + \beta\,\mathbf P\bu &= \mathbf 0 && \text{on }\Gamma_b,\\
+\bu &= \mathbf 0 && \text{on }\overline{\Omega}_0 .
+\end{align}
+(In physical stress: $\boldsymbol\sigma\bn=-p_h\bn$ on $\Gamma_t\cup\Gamma_g\cup\Gamma_f$.)
+$\bn$ on $\Gamma_b$ is the nodal normal.
+
+\textbf{Friction law} ($m$ is a scalar field on $\Gamma_b$; $\beta$ evaluated pointwise;
+\texttt{beta-type 2}):
+\[
+\beta = B(m)=\beta_0\,e^{m},\qquad B'(m)=B''(m)=B(m),
+\]
+$\beta_0=3.168809\times10^{10}$\,Pa\,s\,m$^{-1}$ (the friction unit, Sec.~1); in code units simply
+$B(m)=e^m$. No bounds and no clamp.
+
+\emph{isaac2015} (\texttt{beta-type 3}): the bounded arctan law
+\[
+\beta = B(m)=\sqrt{\beta_{lo}\beta_{up}}\;\Big(\frac{\beta_{up}}{\beta_{lo}}\Big)^{\arctan(s_b m)/\pi}
+\ \in(\beta_{lo},\beta_{up}),
+\]
+in code units $B(m)=\exp\!\big(\tfrac{\ell_u-\ell_l}{\pi}\arctan(s_b m)+\tfrac{\ell_u+\ell_l}{2}\big)$,
+$\ell_l=\ln(0.315/\beta_0)=-25.33439$, $\ell_u=\ln(3.15\times10^{14}/\beta_0)=9.204387$, $s_b=1$.
+
+%--------------------------------------------------------------------
+\section{Weak form}
+Find $\bu\in V$, $\tilde p\in Q$ such that for all $\bv\in V$, $q\in Q$:
+\begin{align}
+\int_\Omega \eta\,\eps(\bu):\eps(\bv)\dd\bx-\int_\Omega\tilde p\,\nabla\cdot\bv\dd\bx
++\int_{\Gamma_b}\beta\,\bu\cdot\bv\dd s &= \int_\Omega\mathbf f\cdot\bv\dd\bx,\\
+-\int_\Omega q\,\nabla\cdot\bu\dd\bx &= 0,
+\end{align}
+$V=\{\bv\in[Q_2]^3 \text{ continuous}:\ \bv\cdot\bn=0 \text{ at nodes of }\Gamma_b,\ \bv=\mathbf 0\text{ at nodes in }\overline\Omega_0\}$,
+$Q=$ discontinuous piecewise constants ($Q_{N-2}$, $N=2$).
+
+%--------------------------------------------------------------------
+\section{Misfit}
+Observations on $\Gamma_t$ (nodal, $Q_2$):
+$\bu^{\rm obs}=u^d_x\,\mathbf e_x+u^d_y\,\mathbf e_y$, with $\mathbf e_x,\mathbf e_y$ the unit
+vectors orthogonal to $\bev$ along the map $x$ and $y$ axes.
+\[
+J_{\rm mis}(\bu)=\frac12\int_{\Gamma_t} W\,\big|\,\mathcal I_h\big[\chi\,(\bu-\bu^{\rm obs})\big]\big|^2\dd s,
+\qquad
+W=\frac{1}{|\bu^{\rm obs}|^2+\varepsilon_W},
+\]
+$\chi$ = nodal indicator on $\Gamma_t$: $\chi_i=0$ if $|\bu^{\rm obs}_i|<u_{\min}$ or node $i\in\overline\Omega_0$, else $1$;
+$\mathcal I_h$ = nodal $Q_2$ interpolant. All three components of $\bu$ enter.
+With GLL quadrature (Sec.~\ref{sec:disc}):
+$J_{\rm mis}=\tfrac12\sum_{i\in\Gamma_t}w_i\,W_i\,\chi_i\,|\bu_i-\bu^{\rm obs}_i|^2$,
+$w_i$ = diagonal of the $\Gamma_t$ mass matrix.
+
+%--------------------------------------------------------------------
+\section{Regularization}
+Laplacian (H1) regularization (\texttt{use-bilaplacian 0}). Continuous:
+\[
+R(m)=\frac{\gamma}{2}\int_{\Gamma_b}\big(|\nabla_\Gamma m|^2+\delta\,m^2\big)\dd s ,
+\]
+$\nabla_\Gamma$ = surface gradient on the curved surface $\Gamma_b$ (natural boundary condition
+$\nabla_\Gamma m\cdot\boldsymbol\nu=0$ on $\partial\Gamma_b$, $\boldsymbol\nu$ = in-surface conormal).
+Discrete ($m\in$ continuous $Q_2$ on $\Gamma_b$):
+\[
+R(m)=\frac{\gamma}{2}\,\mathbf m^\T\mathbf K\mathbf m,\qquad
+\mathbf K=\mathbf K_\Gamma+\delta\,\mathbf M_\Gamma,
+\]
+$(\mathbf K_\Gamma)_{ij}=\int_{\Gamma_b}\nabla_\Gamma\phi_i\cdot\nabla_\Gamma\phi_j\dd s$,
+$(\mathbf M_\Gamma)_{ij}=\int_{\Gamma_b}\phi_i\phi_j\dd s$, $\mathbf M_L=\mathrm{diag}(\mathbf M_\Gamma\mathbf 1)$.
+Gradient $\gamma\,\mathbf K\mathbf m$, Hessian $\gamma\,\mathbf K$: $\gamma$ (\path{reg-alpha}) enters
+linearly (the pencil documents, \path{docs/pencil/}, write this weight $\alpha$, since there $\gamma$ is a shift).
+$\delta=2\times10^{-7}$\,km$^{-2}$ makes $\mathbf K$ positive definite; the constant mode has
+$\mathbf 1^\T\mathbf K\mathbf 1=\delta\,\mathbf 1^\T\mathbf M_L\mathbf 1$ (Sec.~\ref{sec:disc}: GLL
+quadrature, so $\mathbf M_\Gamma$ is diagonal and equals $\mathbf M_L$).
+The value is half the smallest nonzero eigenvalue of $\mathbf K_\Gamma\mathbf v=\mu\,\mathbf M_L\mathbf v$ on the albmap\_40
+basal mesh ($\mu_2=4.18\times10^{-7}$\,km$^{-2}$, a wavelength of $\approx 9700$\,km): the mean of $m$ is regularized
+about as strongly as its smoothest non-constant variation (correlation length $\delta^{-1/2}\approx 2200$\,km).
+(Before 2026-10-16: $\delta=10^{-8}$, which left the mean 42 times less regularized than that mode and made it the
+pencil's top eigenvector, $\lambda_{\max}\propto 1/\delta$.)
+
+\emph{isaac2015} (\texttt{use-bilaplacian 1}): the bilaplacian
+\[
+R(m)=\frac{\alpha^2}{2}\int_{\Gamma_b}\big(-\Delta_\Gamma m+\delta\,m\big)^2\dd s
+\quad\longrightarrow\quad
+R(m)=\frac{\alpha^2}{2}\,(\mathbf K\mathbf m)^\T\mathbf M_L^{-1}(\mathbf K\mathbf m),
+\]
+same $\mathbf K$ with $\delta=10^{-5}$\,km$^{-2}$, $\Delta_\Gamma$ the Laplace--Beltrami operator;
+gradient $\alpha^2\,\mathbf K\mathbf M_L^{-1}\mathbf K\mathbf m$; $\alpha$ (\path{reg-alpha}) enters
+squared, $\alpha=10$.
+
+%--------------------------------------------------------------------
+\section{Inverse problem}
+\[
+\min_m\ J(m)=J_{\rm mis}\big(\bu(m)\big)+R(m),\qquad \bu(m)\text{ solves Secs.~3--5 with }\beta=B(m).
+\]
+Initial guess (constant; $\beta_{\rm init}=1.5\times$\path{beta-max}$=1.5\times10^{11}$\,Pa\,s\,m$^{-1}$):
+$m_0\equiv\ln(\beta_{\rm init}/\beta_0)=1.554694$.
+\emph{isaac2015:} $m_0\equiv\tan\!\big(\pi\ln(\beta_{\rm init}/\sqrt{\beta_{lo}\beta_{up}})/\ln(\beta_{up}/\beta_{lo})\big)=1.197403$.
+
+Termination of the paper's Newton runs: $\|\mathbf g\|_{\mathbf M_L^{-1}}<10^{-5}\,\|\mathbf g_0\|_{\mathbf M_L^{-1}}$
+with $\|\mathbf g\|^2_{\mathbf M_L^{-1}}=\mathbf g^\T\mathbf M_L^{-1}\mathbf g$ and $\mathbf g_0$ the gradient at $m_0$
+(\texttt{--optim-rtol 1e-5}), at most 250 iterations. The outer loop itself (Gauss--Newton, then the full
+Hessian once the ratio is below $10^{-1}$; the CG and its exits; the preconditioner's rebuild rule; the Armijo line
+search) is set by the flag block \path{results_h1exp/common/flags.sh} and described in \path{newton_cg.pdf} (tag K).
+
+%--------------------------------------------------------------------
+\section{Discretization}\label{sec:disc}
+Continuous $Q_N$, $N=2$, on the hexahedral mesh (Sec.~2); $3\,571\,209$ volume nodes;
+$1\,190\,403$ nodes on $\Gamma_b$ ($=\dim m$) and on $\Gamma_t$ (albmap\_75: $1\,228\,635$ and $409\,545$).
+Pressure: discontinuous piecewise constant.
+All integrals (volume and face): tensor-product $(N{+}1)$-point Gauss--Lobatto quadrature at the
+element nodes; coefficients ($\eta$, $\beta$, $W$, $\mathbf f$) are evaluated at these nodes.
+\textbf{Solves and tolerances.} Every linearized Stokes system is solved by right-preconditioned
+FGMRES(100) with the block preconditioner of the ini (\texttt{[Stokes:PC]}: \texttt{block-type 1},
+\texttt{schur-type 0}, \texttt{use-scaling 1}): upper block-triangular, on the diagonally rescaled
+system; the velocity block by one GAMG V-cycle (\texttt{-stress\_ksp\_type preonly}) on the trilinear
+GLL sub-mesh stress matrix with the rigid-body modes as near-null space; the Schur complement by the
+lumped pressure mass matrix weighted by $1/\eta$ (diagonal; the pressure scaling makes it the identity
+on the scaled system). The \texttt{bbt\_} options of the PETSc file serve only the BFBT and Laplacian
+Schur types and are inert here. Capped at $1000$ Krylov iterations (\texttt{-stokes\_ksp\_max\_it} in the PETSc options
+file; it overrides the ini's \texttt{inc-maxiter} and \texttt{adjoint-maxiter} $300$, which are dead).
+All residual norms below are Euclidean norms of the $(\bu,\tilde p)$ coefficient residual of the scaled
+system; every tolerance is relative to the right-hand side, $\|\mathbf r\|\le\epsilon\|\mathbf b\|$.
+\begin{itemize}\setlength\itemsep{0pt}
+\item \emph{Nonlinear state solve}: inexact Newton (with $\partial\eta/\partial\dot\varepsilon_{II}$),
+stopped at $10^{-10}$ of the residual at $\bu=\mathbf 0$ (\texttt{state-rtol}), at most $30$ Newton
+steps (\texttt{state-maxiter}; at the cap the non-converged state is returned and the run continues,
+with a log line: the cold-start A1 run did so on its first two solves). Each Newton step's linear
+system is solved to an adaptive relative tolerance between $10^{-10}$ and $0.5$
+(\texttt{newton-rtol-*}, an Eisenstat--Walker-type rule) and accepted by a residual-halving line
+search. Warm-started from the previous state when that guess beats zero.
+\item \emph{Adjoint solve}: $\epsilon=10^{-10}$, warm-started from the previous Newton iterate's
+adjoint when that guess beats zero (the gradient is evaluated once per accepted iterate). Before tag F
+(2026-09-30) a warm-started solve also multiplied $\epsilon$ by $\|\mathbf b\|/\|\mathbf r_{\rm warm}\|$,
+on the assumption that PETSc measures convergence against the initial residual; PETSc measures against
+$\|\mathbf b\|$, so those solves stopped at $10^{-10}\|\mathbf b\|^2/\|\mathbf r_{\rm warm}\|$: up to
+$3.8\times10^{-7}\|\mathbf b\|$ in the A1 run (24 of its 34 adjoint solves were warm-started). Every run
+before tag F, in both configurations, has this. The Hessian applications are unaffected (next item),
+but in the full-Newton phase the second-order terms of the Hessian take the adjoint as a coefficient.
+\item \emph{Regularization solves} (REG preconditioning, \texttt{--pencil-prec 0}): $(\gamma\mathbf K)^{-1}$ by the exact
+CHOLMOD factor of $\mathbf K$ that the LGPSF preconditioner's prior solves use (\texttt{--reg-solve 1}, since tag L,
+2026-10-26; \path{../pencil/prior_solves.tex}); before, by GMRES + GAMG to $10^{-12}$ (about 50 iterations per apply).
+\item \emph{Incremental (Hessian-application) solves}: $\epsilon=10^{-11}$, both the incremental state
+and the incremental adjoint, from a zero guess. A solve that ends with a negative converged reason
+(the cap, or a breakdown) is logged (\texttt{[INC-SOLVE]}) and counted in the run summary
+(\texttt{[INC-SOLVES run]}); the run continues. A failed adjoint or state Newton step is recorded but not
+logged.
+\end{itemize}
+
+%--------------------------------------------------------------------
+\clearpage
+\section{Variables and parameters}
+\footnotesize
+\begin{longtable}{>{$}l<{$} p{5.6cm} p{4.3cm} l}
+\toprule
+\text{Symbol} & Meaning & Value (SI) & Code units\\
+\midrule
+\bu,\ \tilde p & velocity; pressure minus $p_h$ & & km/a; $1.004\times10^6$ Pa\\
+m & basal parameter on $\Gamma_b$ (inversion variable) & dimensionless & \\
+\beta=B(m) & basal friction coefficient & Pa\,s\,m$^{-1}$ & $3.169\times10^{10}$ Pa\,s/m\\
+\eta & effective viscosity ($\eta\eps$ = deviatoric stress) & Pa\,s & $3.169\times10^{13}$ Pa\,s\\
+n & Glen exponent & 3 & \\
+\varepsilon_{\rm reg} & strain-rate regularization & $10^{-20}$\,s$^{-2}$ & $9.958821\times10^{-6}$\,a$^{-2}$\\
+\rho_i,\ \rho_w & ice, sea-water density & 917, 1025\,kg\,m$^{-3}$ & \\
+g & gravity & 9.81\,m\,s$^{-2}$ & \\
+R & gas constant & 8.314472\,J\,mol$^{-1}$K$^{-1}$ & \\
+A_c & cold rate prefactor & $3.613\times10^{-13}$\,Pa$^{-3}$s$^{-1}$ & \\
+Q_c & cold activation energy & $6\times10^4$\,J\,mol$^{-1}$ & \\
+A_w & warm rate prefactor & $1.733\times10^{3}$\,Pa$^{-3}$s$^{-1}$ & \\
+Q_w & warm activation energy & $1.39\times10^5$\,J\,mol$^{-1}$ & \\
+\beta_{\rm pmp} & pressure-melting coefficient & $9.7456\times10^{-8}$\,K\,Pa$^{-1}$ & \\
+k_i & thermal conductivity & 2.1\,W\,m$^{-1}$K$^{-1}$ & \\
+\kappa & thermal diffusivity & $1.09\times10^{-6}$\,m$^2$s$^{-1}$ & \\
+T_{\max} & temperature cap & $-10\,^\circ$C & \\
+s,\ H & surface elevation, thickness (after floor) & m & km\\
+h,\ \zeta_r & height above ellipsoid; relative height & m; -- & km\\
+T_s,\ a,\ G & surface temp., accumulation, geothermal flux ($G=10^{-3}\,$\texttt{ghffm}) & $^\circ$C, m/a, W\,m$^{-2}$ & \\
+\bev & upward ellipsoid normal & & \\
+\beta_0 & friction unit; $B(m)=\beta_0e^m$ & $3.168809\times10^{10}$\,Pa\,s\,m$^{-1}$ & 1\\
+\beta_{lo},\ \beta_{up} & \emph{isaac2015}: friction bounds & 0.315, $3.15\times10^{14}$\,Pa\,s\,m$^{-1}$ & $\ell_l,\ell_u$ above\\
+s_b & \emph{isaac2015}: arctan scale & 1 & \\
+\beta_{\rm init} & initial friction (constant) & $1.5\times10^{11}$\,Pa\,s\,m$^{-1}$ & \\
+\varepsilon_W & misfit-weight shift & $10^{-9}$\,m$^2$s$^{-2}$ & $0.9958821$\,(km/a)$^2$\\
+u_{\min} & observation speed cutoff & 0.5\,m\,a$^{-1}$ & $5\times10^{-4}$\,km/a\\
+\gamma & regularization weight (enters linearly) & chosen by the L-curve sweep (smoke test $10^{-2}$) & km$^2$\\
+\delta & mass shift in $\mathbf K$ & & $2\times10^{-7}$\,km$^{-2}$ ($10^{-8}$ before 2026-10-16)\\
+\alpha & \emph{isaac2015}: bilaplacian weight (enters as $\alpha^2$) & & $10$\,km$^2$\\
+\delta & \emph{isaac2015}: mass shift & & $10^{-5}$\,km$^{-2}$\\
+N & polynomial order & 2 & \\
+\bottomrule
+\end{longtable}
+
+\end{document}

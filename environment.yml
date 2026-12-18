@@ -1,0 +1,21 @@
+# The Python environment `make locked-check` passes in (every locked figure and table bit for bit).
+#   conda env create -f environment.yml && conda activate lgpsf-antarctica && make data && make locked-check
+# The packages are pip wheels (matplotlib's bundles its own FreeType, which fixes the PNGs' pixels); LaTeX
+# (pdflatex with TikZ/pgfplots) comes from the system.
+name: lgpsf-antarctica
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - numpy==2.4.6
+      - scipy==1.17.1
+      - matplotlib==3.11.1
+      - contourpy==1.3.3
+      - cycler==0.12.1
+      - fonttools==4.63.0
+      - kiwisolver==1.5.0
+      - pillow==12.3.0
+      - pyparsing==3.3.2
+      - python-dateutil==2.9.0.post0

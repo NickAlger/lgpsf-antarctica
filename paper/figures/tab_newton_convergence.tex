@@ -1,0 +1,22 @@
+\documentclass[../main.tex]{subfiles}
+
+\begin{document}
+
+\begin{table}[p]
+    \caption{Inexact Newton-CG convergence for LGPSF and regularization Hessian preconditioning.
+    \#CG: the number of CG iterations per Hessian solve. \#Stokes: the number of linearized Stokes solves per iteration, including those within the nonlinear forward solves and the gradient computation. 
+    Solves for Hessian probes are performed to a much looser tolerance and are indicated in parentheses. In the wall time column, preconditioner build time is reported separately and indicated in parentheses. 
+    $^*$: the CG solve stopped because it reached the $300$ iteration limit. $^\dagger$: the solve stopped due to negative curvature. $^\ddagger$: the solve was stopped by the rebuild rule. Horizontal dashed line: the switch from Gauss-Newton to full Newton. Krylov: the total number of Krylov iterations within linearized Stokes solves across the entire run. LGPSF converged to tolerance $||\mathbf{g}|| < 10^{-5}||\mathbf{g}_0||$ in 6.2 hours. Regularization preconditioning did not converge within its 48 hour budget.}
+    {\scriptsize
+        \begin{center}
+            \begingroup
+            \setlength{\tabcolsep}{3pt}
+            \renewcommand{\arraystretch}{1.1}
+            \input{figures/newton_table_body}
+            \endgroup
+        \end{center}
+    }
+    \label{tab:newton_convergence_table}
+\end{table}
+
+\end{document}

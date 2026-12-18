@@ -1,0 +1,51 @@
+cff-version: 1.2.0
+message: "If you use this repository or its data, please cite the paper and the dataset."
+title: "lgpsf-antarctica: data, figures and reproduction scripts for the LGPSF ice-sheet inversion paper"
+abstract: >-
+  The run records, figure and table generators, and reproduction scripts behind "Fast continental scale ice
+  sheet inversion via high-rank Laguerre-Gaussian point spread function Hessian approximation". The binary
+  output of the runs is the dataset 10.18738/T8/NTOOUN in the Texas Data Repository.
+type: software
+authors:
+  - family-names: Alger
+    given-names: Nick
+    orcid: "https://orcid.org/0000-0002-6232-4946"
+  - family-names: Hartland
+    given-names: Tucker
+    orcid: "https://orcid.org/0000-0002-4638-3209"
+  - family-names: Eswar
+    given-names: Srinivas
+    orcid: "https://orcid.org/0000-0002-3418-7796"
+  - family-names: Petra
+    given-names: Noemi
+    orcid: "https://orcid.org/0000-0002-9491-0034"
+  - family-names: Ghattas
+    given-names: Omar
+    orcid: "https://orcid.org/0000-0001-7742-2509"
+license: MIT
+repository-code: "https://github.com/NickAlger/lgpsf-antarctica"
+identifiers:
+  - type: doi
+    value: 10.18738/T8/NTOOUN
+    description: "The dataset (Texas Data Repository)"
+keywords:
+  - Antarctic ice sheet
+  - PDE-constrained inverse problems
+  - Hessian approximation
+  - point spread function
+  - preconditioning
+references:
+  - type: dataset
+    title: "Data for: Fast continental scale ice sheet inversion via high-rank Laguerre-Gaussian point spread function Hessian approximation"
+    doi: 10.18738/T8/NTOOUN
+    authors:
+      - family-names: Alger
+        given-names: Nick
+      - family-names: Hartland
+        given-names: Tucker
+      - family-names: Eswar
+        given-names: Srinivas
+      - family-names: Petra
+        given-names: Noemi
+      - family-names: Ghattas
+        given-names: Omar

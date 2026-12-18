@@ -1,0 +1,48 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor,booktabs}
+\begin{document}
+
+\section*{Spectral study (F7) and condition numbers (T4) -- old configuration}
+
+\textcolor{red}{\textbf{OLD CONFIGURATION (isaac2015 setup: arctan law, bilaplacian prior,
+heat-flux units bug) -- superseded by h1exp; kept as the record.  SPECTRAL ESTIMATES FROM THE
+PRE-FIX ESTIMATOR -- POSSIBLY INACCURATE.}  Data: R6a/R8 at $\alpha = 10$ at R2 rep6's MAP (tag B;
+jobs 3528173--80 Lanczos, 3528181--92 PCG).  Caveats:
+(1) the Ritz values are uncertified (no residual check of the extremes; the fix, dev/SPECTRAL-PLAN.md,
+came later);
+(2) the REG Lanczos runs (R7, $K = 8000$) were cancelled part way: GN at 1000 steps, full at 800
+(their last checkpoints), so the REG curves stop there;
+(3) the table uses the old rule, $\kappa = \theta_{\max}/\theta_{\min}$ with every tridiagonal
+truncated to $K = 200$; the REG count row is capped by that truncation and is not the count of
+outlying eigenvalues;
+(4) the left column is the CG recurrence residual.  The ``true residual'' the old driver logged
+equals it by construction (PETSc's \texttt{KSPBuildResidual} for CG returns the recurrence
+vector), so those markers are omitted; recurrence values below $\sim 10^{-9}$ (the floor the fixed driver measured on a laptop test problem, 2026-09-26; the continental floor may differ) are below the
+accuracy of the Hessian apply and carry no information about $b - Hx$;
+(5) only the $\alpha = 10$ column exists (R6b never ran).}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{spectral.pdf}
+    \caption{(Antarctica, old configuration) Spectral properties of the preconditioned Newton
+    system at the MAP, $\alpha = 10$.  Left column: CG recurrence residual on
+    $\mathbf{H}\mathbf{x} = \mathbf{b}$, $\mathbf{b}$ i.i.d.\ standard normal (the same for every
+    preconditioner), for regularization preconditioning (REG) and the LG-PSF preconditioners
+    built from $10$, $25$, $50$ and $100$ probes.  Right column: the $500$ largest deviations
+    $|\mu_k - 1|$ of the Ritz values of $\widetilde{\mathbf{H}}^{-1}\mathbf{H}$ from $1$.  Top row:
+    the Gauss--Newton Hessian; bottom row: the full Hessian.}
+    \label{fig:spectral}
+\end{figure}
+
+\begin{table}[h]
+    \centering
+    \small
+    \input{kappa_body}
+    \caption{(Antarctica, old configuration, old estimator) $\kappa = \theta_{\max}/\theta_{\min}$
+    from the extreme Ritz values after $200$ Lanczos steps, $\alpha = 10$; possibly inaccurate
+    (see the red note).}
+    \label{tab:kappa}
+\end{table}
+
+\end{document}

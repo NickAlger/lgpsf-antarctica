@@ -1,0 +1,2380 @@
+[libsc] This is libsc 2.3.3
+[libsc] CPP                      <repos>/petsc/arch-linux-c-debug/bin/mpicc -E
+[libsc] CPPFLAGS                 
+[libsc] CC                       <repos>/petsc/arch-linux-c-debug/bin/mpicc
+[libsc] CFLAGS                   -g -O2 -Wall
+[libsc] LDFLAGS                  
+[libsc] LIBS                     -lopenblas -lopenblas -lz -lm   
+[p4est] This is p4est 2.3.3
+[p4est] CPP                      <repos>/petsc/arch-linux-c-debug/bin/mpicc -E
+[p4est] CPPFLAGS                 
+[p4est] CC                       <repos>/petsc/arch-linux-c-debug/bin/mpicc
+[p4est] CFLAGS                   -g -O2 -Wall
+[p4est] LDFLAGS                  
+[p4est] LIBS                     -lopenblas -lopenblas -lz -lm   
+[mangll] This is mangll UNKNOWN
+[mangll] Compiler ID: Generic
+[mangll] CC                       <repos>/petsc/arch-linux-c-debug/bin/mpicc
+[mangll] CFLAGS                   -g -O2 -Wall
+[mangll] CPP                      <repos>/petsc/arch-linux-c-debug/bin/mpicc -E
+[mangll] CPPFLAGS                 
+[mangll] F77                      <repos>/petsc/arch-linux-c-debug/bin/mpif77
+[mangll] FFLAGS                   -g -O2
+[mangll] LDFLAGS                  
+[mangll] BLAS_LIBS                -lopenblas
+[mangll] LAPACK_LIBS              -lopenblas
+[mangll] LIBS                     -lgsl -lgslcblas -lm -lopenblas -lopenblas -lz -lm   
+[mangll] FLIBS                     -L<repos>/petsc/arch-linux-c-debug/lib -L/usr/lib/gcc/x86_64-linux-gnu/9 -L/usr/lib/gcc/x86_64-linux-gnu/9/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/9/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/9/../../.. -lmpifort -lmpi -lgfortran -lm -lquadmath
+[ymir] This is ymir UNKNOWN.
+[ymir] CC                       <repos>/petsc/arch-linux-c-debug/bin/mpicc
+[ymir] C_VERSION                
+[ymir] CFLAGS                   -g -O2 -Wall
+[ymir] CPP                      <repos>/petsc/arch-linux-c-debug/bin/mpicc -E
+[ymir] CPPFLAGS                 
+[ymir] LDFLAGS                  
+[ymir] LIBS                     -lgsl -lgslcblas -lm -lopenblas -lopenblas -lz -lm   
+[ymir] [INVOCATION] mpirun -n 1 .libs/ant_map_solve -o <repos>/ymir-uqice/example/antarctica/antarctica_options_a001_tight_2457.ini --PETSc:file <repos>/ymir-uqice/example/antarctica/petsc.neumann_opt_local_tightface_ro --forcing quadratic --pencil-prec 1 --pencil-engine 1 --strategy 1 --strategy-qc2 0.3 --strategy-qc3 0.2 --strategy-stage2-iter 2 --strategy-refit-iters 4 --strategy-stage3-iter 7 --strategy-drift 1e9 --pencil-cache 2000 --pencil-zsolve 3 --optim-rtol 1e-5 --sfn 0 --pencil-build-gn 0
+[ymir] [INVOCATION] build: lgpsf=on (lgpsf-hessian 0.1.0) scalapack=on petsc=on
+[ymir] [FORCING] mode 3 (quadratic), expa 2.0000
+[ymir] [FORCING] product: form=power ratio=initial p=1.0000 c=path default safeguard=path default
+[p4est] Into p8est_new with min quadrants 0 level 0 uniform 1
+[p4est]  New p8est with 2457 trees on 1 processors
+[p4est] Done p8est_new with 2457 total quadrants
+[p4est] Into p8est_refine with 2457 total quadrants, allowed level 29
+[p4est] Done p8est_refine with 2457 total quadrants
+[p4est] Into p8est_balance CORNER with 2457 total quadrants
+[p4est] Done p8est_balance with 2457 total quadrants
+[p4est] Into p8est_partition with 2457 total quadrants
+[p4est] Done p8est_partition no shipping
+[p4est] Into p8est_ghost_new CORNER
+[p4est] Done p8est_ghost_new
+[mangll] Into mangll_p8est_cnodes_new ghost 1
+[p4est] Into p8est_lnodes_new, degree 2
+[p4est] Done p8est_lnodes_new with 31113 global nodes
+[mangll] Done mangll_p8est_cnodes_new
+[mangll] Into mangll_p8est_mesh_new_full ghost 1
+[mangll] Done mangll_p8est_mesh_new_full
+[ymir] Into ymir_mesh_new
+[ymir] Constructing face mesh 0
+[ymir] sharing VCntoCna begin
+[ymir] sharing VCntoCna end
+[ymir] Count allgather start
+[ymir] Face mesh 0: 2457 faces, 10371 nodes
+[ymir] shareall destroyed
+[ymir] VCntoCn destroyed
+[ymir] VCntoP destroyed
+[ymir] CntoG set
+[ymir] share CntoGa start
+[ymir] share CntoGa end
+[ymir] face sharers start
+[ymir] Constructing face mesh 1
+[ymir] sharing VCntoCna begin
+[ymir] sharing VCntoCna end
+[ymir] Count allgather start
+[ymir] Face mesh 1: 0 faces, 0 nodes
+[ymir] shareall destroyed
+[ymir] VCntoCn destroyed
+[ymir] VCntoP destroyed
+[ymir] CntoG set
+[ymir] share CntoGa start
+[ymir] share CntoGa end
+[ymir] face sharers start
+[ymir] Constructing face mesh 2
+[ymir] sharing VCntoCna begin
+[ymir] sharing VCntoCna end
+[ymir] Count allgather start
+[ymir] Face mesh 2: 2457 faces, 10371 nodes
+[ymir] shareall destroyed
+[ymir] VCntoCn destroyed
+[ymir] VCntoP destroyed
+[ymir] CntoG set
+[ymir] share CntoGa start
+[ymir] share CntoGa end
+[ymir] face sharers start
+[ymir] Constructing face mesh 3
+[ymir] sharing VCntoCna begin
+[ymir] sharing VCntoCna end
+[ymir] Count allgather start
+[ymir] Face mesh 3: 531 faces, 3216 nodes
+[ymir] shareall destroyed
+[ymir] VCntoCn destroyed
+[ymir] VCntoP destroyed
+[ymir] CntoG set
+[ymir] share CntoGa start
+[ymir] share CntoGa end
+[ymir] face sharers start
+[ymir] Constructing face mesh 4
+[ymir] sharing VCntoCna begin
+[ymir] sharing VCntoCna end
+[ymir] Count allgather start
+[ymir] Face mesh 4: 11 faces, 96 nodes
+[ymir] shareall destroyed
+[ymir] VCntoCn destroyed
+[ymir] VCntoP destroyed
+[ymir] CntoG set
+[ymir] share CntoGa start
+[ymir] share CntoGa end
+[ymir] face sharers start
+[ymir] [TIME] setup: mesh and fields built: t=4.8 s
+[ymir] Creating dirichlet conditions.
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] [TIME] setup: dirichlet + forward problem set up: t=4.8 s
+[ymir] Solving the state problem.
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 1.983317e+02, res0 = 1.983317e+02
+[ymir] u: max 0 km / a
+[ymir] visc: max 1.54034e+15 Pa s, min 4.61528e+14 Pa s
+[ymir] true_rtol 4.253098e-04
+[ymir] norm ratio 1.000000e+00
+[ymir] alpha 1.000000e+00 resnew 5.957738e+01 resprev 1.983317e+02
+[ymir] iter 1, res = 5.957738e+01, res0 = 1.983317e+02
+[ymir] u: max 0.545585 km / a
+[ymir] visc: max 1.5393e+15 Pa s, min 1.05422e+14 Pa s
+[ymir] true_rtol 2.626649e-02
+[ymir] norm ratio 2.285021e+00
+[ymir] alpha 1.000000e+00 resnew 1.219588e+01 resprev 5.957738e+01
+[ymir] iter 2, res = 1.219588e+01, res0 = 1.983317e+02
+[ymir] u: max 1.32257 km / a
+[ymir] visc: max 1.53928e+15 Pa s, min 3.27236e+13 Pa s
+[ymir] true_rtol 1.948376e-02
+[ymir] norm ratio 3.672577e+00
+[ymir] alpha 1.000000e+00 resnew 2.423770e+00 resprev 1.219588e+01
+[ymir] iter 3, res = 2.423770e+00, res0 = 1.983317e+02
+[ymir] u: max 1.95011 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.22519e+13 Pa s
+[ymir] true_rtol 3.121514e-02
+[ymir] norm ratio 2.374611e+01
+[ymir] alpha 1.000000e+00 resnew 1.506280e-01 resprev 2.423770e+00
+[ymir] iter 4, res = 1.506280e-01, res0 = 1.983317e+02
+[ymir] u: max 2.05734 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.14323e+13 Pa s
+[ymir] true_rtol 4.499670e-03
+[ymir] norm ratio 1.350773e+02
+[ymir] alpha 1.000000e+00 resnew 1.835385e-03 resprev 1.506280e-01
+[ymir] iter 5, res = 1.835385e-03, res0 = 1.983317e+02
+[ymir] u: max 2.07829 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.13282e+13 Pa s
+[ymir] true_rtol 4.171608e-04
+[ymir] norm ratio 2.917851e+04
+[ymir] alpha 1.000000e+00 resnew 1.023933e-06 resprev 1.835385e-03
+[ymir] iter 6, res = 1.023933e-06, res0 = 1.983317e+02
+[ymir] u: max 2.07841 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.13277e+13 Pa s
+[ymir] true_rtol 1.023242e-02
+[ymir] norm ratio 5.861890e+07
+[ymir] alpha 1.000000e+00 resnew 1.047744e-08 resprev 1.023933e-06
+[ymir] iter 7, res = 1.047744e-08, res0 = 1.983317e+02
+[ymir] u: max 2.07841 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.13277e+13 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  1.983317e+02  4.253098e-04  13
+[ymir]   1  5.957738e+01  2.626649e-02  6
+[ymir]   2  1.219588e+01  1.948376e-02  7
+[ymir]   3  2.423770e+00  3.121514e-02  6
+[ymir]   4  1.506280e-01  4.499670e-03  10
+[ymir]   5  1.835385e-03  4.171608e-04  17
+[ymir]   6  1.023933e-06  1.023242e-02  13
+[ymir]   7  1.047744e-08
+[ymir] [TIME] truth-beta state solve done: t=44.9 s
+[ymir] Just before optimization step
+[ymir] Creating observations from the state solution.
+[ymir] true velocity L2 norm 3.877180e+01 (km / a) km (avg. 7.290254e-02 km / a)
+[ymir] surface area 2.828437e+05 km^2
+[ymir] standard deviation 7.290254e-05
+[ymir] Observations created
+[ymir] [TIME] observations created: t=45.0 s
+[ymir] Setting initial beta for optimization.
+[ymir] Apply bilaplacian regularization.
+[ymir] Apply bilaplacian but also the laplacian for prior sqrt.
+[ymir] [TIME] optimization start: t=45.0 s
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-04) * 3.445681e+17 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 1.983317e+02, res0 = 1.983317e+02
+[ymir] u: max 0 km / a
+[ymir] visc: max 1.54034e+15 Pa s, min 4.61528e+14 Pa s
+[ymir] true_rtol 4.857287e-04
+[ymir] norm ratio 1.000000e+00
+[ymir] alpha 1.000000e+00 resnew 5.309614e+01 resprev 1.983317e+02
+[ymir] iter 1, res = 5.309614e+01, res0 = 1.983317e+02
+[ymir] u: max 0.0460911 km / a
+[ymir] visc: max 1.5393e+15 Pa s, min 2.02388e+14 Pa s
+[ymir] true_rtol 2.891911e-02
+[ymir] norm ratio 9.828212e+00
+[ymir] alpha 1.000000e+00 resnew 6.523882e+00 resprev 5.309614e+01
+[ymir] iter 2, res = 6.523882e+00, res0 = 1.983317e+02
+[ymir] u: max 0.0582144 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 1.4915e+14 Pa s
+[ymir] true_rtol 5.936678e-03
+[ymir] norm ratio 1.398718e+01
+[ymir] alpha 1.000000e+00 resnew 4.314240e-01 resprev 6.523882e+00
+[ymir] iter 3, res = 4.314240e-01, res0 = 1.983317e+02
+[ymir] u: max 0.0692586 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 1.33011e+14 Pa s
+[ymir] true_rtol 4.047973e-03
+[ymir] norm ratio 2.024217e+02
+[ymir] alpha 1.000000e+00 resnew 5.048608e-03 resprev 4.314240e-01
+[ymir] iter 4, res = 5.048608e-03, res0 = 1.983317e+02
+[ymir] u: max 0.0709753 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 1.28876e+14 Pa s
+[ymir] true_rtol 2.927181e-04
+[ymir] norm ratio 8.830062e+03
+[ymir] alpha 1.000000e+00 resnew 3.955050e-06 resprev 5.048608e-03
+[ymir] iter 5, res = 3.955050e-06, res0 = 1.983317e+02
+[ymir] u: max 0.0710068 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 1.28801e+14 Pa s
+[ymir] true_rtol 1.928742e-03
+[ymir] norm ratio 8.256636e+06
+[ymir] alpha 1.000000e+00 resnew 7.627806e-09 resprev 3.955050e-06
+[ymir] iter 6, res = 7.627806e-09, res0 = 1.983317e+02
+[ymir] u: max 0.0710069 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 1.28801e+14 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  1.983317e+02  4.857287e-04  8
+[ymir]   1  5.309614e+01  2.891911e-02  2
+[ymir]   2  6.523882e+00  5.936678e-03  5
+[ymir]   3  4.314240e-01  4.047973e-03  6
+[ymir]   4  5.048608e-03  2.927181e-04  12
+[ymir]   5  3.955050e-06  1.928742e-03  10
+[ymir]   6  7.627806e-09
+[ymir] misfit component of cost: 5.684533e+02 (km / a)^2 km^2 (avg. 2.009779e-03 (km / a))
+[ymir] cost functional: 6.026269e+02 (misfit 5.684533e+02, regul. 3.417362e+01)
+[ymir] Optimization cost functional 6.026269e+02
+[ymir] Computing the optimization gradient.
+[ymir] Into ismip_solve_adjoint
+[ymir] Adjoint solve: ini tol = 1.000000e-10, reszeroguess = 1.848438e+02, res0 = 1.848438e+02
+[ymir] Adjoint solve: current tol = 1.000000e-10
+[ymir] Adjoint equation solve: 35 iterations taken
+[ymir] Gradient norm: 8.749692e-01
+[ymir] [TIME] iter 0 start: t=83.9 s
+[ymir] Forcing gradient norm reference 8.749692e-01
+[ymir] Optimization iter 0, rtol 5.000000e-01
+[ymir] in ismip_cg_gauss_newton_hessian 
+  Residual norms for opt_ solve.
+  0 KSP Residual norm 4.653664842644e+00 % max 1.000000000000e+00 min 1.000000000000e+00 max/min 1.000000000000e+00
+[ymir] done with the incremental state solve: krylov_count = 32 
+[ymir] done with the incremental adjoint: krylov_count = 34 
+  1 KSP Residual norm 1.109955618478e+00 % max 7.434918536220e+00 min 7.434918536220e+00 max/min 1.000000000000e+00
+[ymir] [KSP] opt solve: reason CONVERGED_RTOL (2) its 1 kappa_est 1.000e+00 lam_max_est 7.435e+00
+[ymir] [STRAT] cg budget: 1 its, 0.62 decades -> 1.6 its/decade (budget 0, kmin 8, threshold )
+[ymir] [STRAT] cg budget: threshold was 0.0 (fresh-pencil rate 0.0 x 2.0)
+[ymir] [TIME] iter 0 Hessian solve: dt=18.5 s (1 outer its): t=102.4 s
+[ymir] search/descent inner product 9.654828e+02
+[ymir] basal friction: max 4.31809e+06 (Pa / (km / a)) 
+[ymir] basal friction: min 1.54394e-09 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-04) * 3.763501e+17 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 7.649595e+01, res0 = 1.983317e+02
+[ymir] u: max 0.0710069 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 1.28801e+14 Pa s
+[ymir] true_rtol 8.512919e-04
+[ymir] norm ratio 1.213561e+00
+[ymir] alpha 1.000000e+00 resnew 5.440873e+01 resprev 7.649595e+01
+[ymir] iter 1, res = 5.440873e+01, res0 = 1.983317e+02
+[ymir] u: max 1.44588 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 4.17618e+13 Pa s
+[ymir] true_rtol 2.343547e-01
+[ymir] norm ratio 2.006643e+00
+[ymir] alpha 1.000000e+00 resnew 1.587542e+01 resprev 5.440873e+01
+[ymir] iter 2, res = 1.587542e+01, res0 = 1.983317e+02
+[ymir] u: max 3.00992 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.19739e+13 Pa s
+[ymir] true_rtol 6.459838e-02
+[ymir] norm ratio 1.396423e+00
+[ymir] alpha 1.000000e+00 resnew 2.256458e+01 resprev 1.587542e+01
+[ymir] alpha 5.000000e-01 resnew 1.465351e+01 resprev 1.587542e+01
+[ymir] iter 3, res = 1.465351e+01, res0 = 1.983317e+02
+[ymir] u: max 6.90128 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 1.14423e+13 Pa s
+[ymir] true_rtol 3.533490e-01
+[ymir] norm ratio 2.429105e+00
+[ymir] alpha 1.000000e+00 resnew 6.965487e+00 resprev 1.465351e+01
+[ymir] iter 4, res = 6.965487e+00, res0 = 1.983317e+02
+[ymir] u: max 11.6546 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 7.58864e+12 Pa s
+[ymir] true_rtol 1.574358e-01
+[ymir] norm ratio 2.481447e+00
+[ymir] alpha 1.000000e+00 resnew 4.089265e+00 resprev 6.965487e+00
+[ymir] iter 5, res = 4.089265e+00, res0 = 1.983317e+02
+[ymir] u: max 19.8297 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 5.29545e+12 Pa s
+[ymir] true_rtol 2.333861e-01
+[ymir] norm ratio 1.509362e+01
+[ymir] alpha 1.000000e+00 resnew 9.923121e-01 resprev 4.089265e+00
+[ymir] iter 6, res = 9.923121e-01, res0 = 1.983317e+02
+[ymir] u: max 21.4001 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 5.11506e+12 Pa s
+[ymir] true_rtol 6.196525e-02
+[ymir] norm ratio 1.012598e+01
+[ymir] alpha 1.000000e+00 resnew 1.531425e-01 resprev 9.923121e-01
+[ymir] iter 7, res = 1.531425e-01, res0 = 1.983317e+02
+[ymir] u: max 23.9468 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 4.80618e+12 Pa s
+[ymir] true_rtol 3.168523e-02
+[ymir] norm ratio 2.118937e+02
+[ymir] alpha 1.000000e+00 resnew 5.035673e-03 resprev 1.531425e-01
+[ymir] iter 8, res = 5.035673e-03, res0 = 1.983317e+02
+[ymir] u: max 24.0708 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 4.79933e+12 Pa s
+[ymir] true_rtol 1.852306e-03
+[ymir] norm ratio 5.667413e+03
+[ymir] alpha 1.000000e+00 resnew 9.657828e-06 resprev 5.035673e-03
+[ymir] iter 9, res = 9.657828e-06, res0 = 1.983317e+02
+[ymir] u: max 24.0757 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 4.79866e+12 Pa s
+[ymir] true_rtol 8.620207e-04
+[ymir] norm ratio 1.815167e+07
+[ymir] alpha 1.000000e+00 resnew 8.325188e-09 resprev 9.657828e-06
+[ymir] iter 10, res = 8.325188e-09, res0 = 1.983317e+02
+[ymir] u: max 24.0757 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 4.79866e+12 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  7.649595e+01  8.512919e-04  14
+[ymir]   1  5.440873e+01  2.343547e-01  4
+[ymir]   2  1.587542e+01  6.459838e-02  10
+[ymir]   3  1.465351e+01  3.533490e-01  5
+[ymir]   4  6.965487e+00  1.574358e-01  7
+[ymir]   5  4.089265e+00  2.333861e-01  6
+[ymir]   6  9.923121e-01  6.196525e-02  10
+[ymir]   7  1.531425e-01  3.168523e-02  14
+[ymir]   8  5.035673e-03  1.852306e-03  21
+[ymir]   9  9.657828e-06  8.620207e-04  22
+[ymir]  10  8.325188e-09
+[ymir] misfit component of cost: 8.175898e+04 (km / a)^2 km^2 (avg. 2.890607e-01 (km / a))
+[ymir] cost functional: 8.179631e+04 (misfit 8.175898e+04, regul. 3.732570e+01)
+[ymir] line search: alpha 0.500000 old cost 6.026269e+02 new cost 8.179631e+04
+[ymir] basal friction: max 4.53043e+06 (Pa / (km / a)) 
+[ymir] basal friction: min 0.0856661 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-04) * 3.207231e+17 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 4.676556e+01, res0 = 1.983317e+02
+[ymir] u: max 0.0710069 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 1.28801e+14 Pa s
+[ymir] true_rtol 8.646433e-04
+[ymir] norm ratio 1.305258e+00
+[ymir] alpha 1.000000e+00 resnew 3.739590e+01 resprev 4.676556e+01
+[ymir] iter 1, res = 3.739590e+01, res0 = 1.983317e+02
+[ymir] u: max 1.13347 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 4.35698e+13 Pa s
+[ymir] true_rtol 2.482950e-01
+[ymir] norm ratio 2.040149e+00
+[ymir] alpha 1.000000e+00 resnew 1.228445e+01 resprev 3.739590e+01
+[ymir] iter 2, res = 1.228445e+01, res0 = 1.983317e+02
+[ymir] u: max 2.33652 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.13328e+13 Pa s
+[ymir] true_rtol 5.873856e-02
+[ymir] norm ratio 1.486094e+00
+[ymir] alpha 1.000000e+00 resnew 1.332148e+01 resprev 1.228445e+01
+[ymir] alpha 5.000000e-01 resnew 9.846601e+00 resprev 1.228445e+01
+[ymir] iter 3, res = 9.846601e+00, res0 = 1.983317e+02
+[ymir] u: max 4.76809 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 1.19397e+13 Pa s
+[ymir] true_rtol 2.966829e-01
+[ymir] norm ratio 2.513965e+00
+[ymir] alpha 1.000000e+00 resnew 4.489261e+00 resprev 9.846601e+00
+[ymir] iter 4, res = 4.489261e+00, res0 = 1.983317e+02
+[ymir] u: max 7.82221 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 8.08222e+12 Pa s
+[ymir] true_rtol 1.021271e-01
+[ymir] norm ratio 3.002970e+00
+[ymir] alpha 1.000000e+00 resnew 2.141409e+00 resprev 4.489261e+00
+[ymir] iter 5, res = 2.141409e+00, res0 = 1.983317e+02
+[ymir] u: max 12.0511 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 6.24142e+12 Pa s
+[ymir] true_rtol 1.437768e-01
+[ymir] norm ratio 1.529615e+01
+[ymir] alpha 1.000000e+00 resnew 3.388693e-01 resprev 2.141409e+00
+[ymir] iter 6, res = 3.388693e-01, res0 = 1.983317e+02
+[ymir] u: max 13.0164 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 5.93576e+12 Pa s
+[ymir] true_rtol 2.887541e-02
+[ymir] norm ratio 3.170107e+01
+[ymir] alpha 1.000000e+00 resnew 1.903599e-02 resprev 3.388693e-01
+[ymir] iter 7, res = 1.903599e-02, res0 = 1.983317e+02
+[ymir] u: max 13.4865 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 5.7767e+12 Pa s
+[ymir] true_rtol 5.740118e-03
+[ymir] norm ratio 1.588920e+03
+[ymir] alpha 1.000000e+00 resnew 2.034540e-04 resprev 1.903599e-02
+[ymir] iter 8, res = 2.034540e-04, res0 = 1.983317e+02
+[ymir] u: max 13.4974 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 5.77295e+12 Pa s
+[ymir] true_rtol 2.407501e-04
+[ymir] norm ratio 4.564269e+05
+[ymir] alpha 1.000000e+00 resnew 5.257109e-08 resprev 2.034540e-04
+[ymir] iter 9, res = 5.257109e-08, res0 = 1.983317e+02
+[ymir] u: max 13.4975 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 5.77294e+12 Pa s
+[ymir] true_rtol 1.267578e-01
+[ymir] norm ratio 1.906170e+09
+[ymir] alpha 1.000000e+00 resnew 6.663790e-09 resprev 5.257109e-08
+[ymir] iter 10, res = 6.663790e-09, res0 = 1.983317e+02
+[ymir] u: max 13.4975 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 5.77294e+12 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  4.676556e+01  8.646433e-04  13
+[ymir]   1  3.739590e+01  2.482950e-01  4
+[ymir]   2  1.228445e+01  5.873856e-02  9
+[ymir]   3  9.846601e+00  2.966829e-01  5
+[ymir]   4  4.489261e+00  1.021271e-01  7
+[ymir]   5  2.141409e+00  1.437768e-01  7
+[ymir]   6  3.388693e-01  2.887541e-02  12
+[ymir]   7  1.903599e-02  5.740118e-03  17
+[ymir]   8  2.034540e-04  2.407501e-04  22
+[ymir]   9  5.257109e-08  1.267578e-01  5
+[ymir]  10  6.663790e-09
+[ymir] misfit component of cost: 1.705405e+04 (km / a)^2 km^2 (avg. 6.029498e-02 (km / a))
+[ymir] cost functional: 1.708586e+04 (misfit 1.705405e+04, regul. 3.180872e+01)
+[ymir] line search: alpha 0.250000 old cost 6.026269e+02 new cost 1.708586e+04
+[ymir] basal friction: max 4.64048e+06 (Pa / (km / a)) 
+[ymir] basal friction: min 638.114 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-04) * 3.227116e+17 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 2.976736e+01, res0 = 1.983317e+02
+[ymir] u: max 0.0710069 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 1.28801e+14 Pa s
+[ymir] true_rtol 7.919992e-04
+[ymir] norm ratio 1.450189e+00
+[ymir] alpha 1.000000e+00 resnew 2.490098e+01 resprev 2.976736e+01
+[ymir] iter 1, res = 2.490098e+01, res0 = 1.983317e+02
+[ymir] u: max 0.869808 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 4.59205e+13 Pa s
+[ymir] true_rtol 3.344722e-01
+[ymir] norm ratio 3.215171e+00
+[ymir] alpha 1.000000e+00 resnew 9.649302e+00 resprev 2.490098e+01
+[ymir] iter 2, res = 9.649302e+00, res0 = 1.983317e+02
+[ymir] u: max 1.25468 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.65213e+13 Pa s
+[ymir] true_rtol 6.652502e-02
+[ymir] norm ratio 1.737209e+00
+[ymir] alpha 1.000000e+00 resnew 6.535381e+00 resprev 9.649302e+00
+[ymir] iter 3, res = 6.535381e+00, res0 = 1.983317e+02
+[ymir] u: max 3.16781 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 1.2039e+13 Pa s
+[ymir] true_rtol 2.572873e-01
+[ymir] norm ratio 1.330869e+01
+[ymir] alpha 1.000000e+00 resnew 1.800195e+00 resprev 6.535381e+00
+[ymir] iter 4, res = 1.800195e+00, res0 = 1.983317e+02
+[ymir] u: max 3.43413 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 1.12371e+13 Pa s
+[ymir] true_rtol 4.907332e-02
+[ymir] norm ratio 4.500319e+00
+[ymir] alpha 1.000000e+00 resnew 5.115864e-01 resprev 1.800195e+00
+[ymir] iter 5, res = 5.115864e-01, res0 = 1.983317e+02
+[ymir] u: max 4.61659 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 9.27705e+12 Pa s
+[ymir] true_rtol 5.795771e-02
+[ymir] norm ratio 3.667132e+01
+[ymir] alpha 1.000000e+00 resnew 4.355675e-02 resprev 5.115864e-01
+[ymir] iter 6, res = 4.355675e-02, res0 = 1.983317e+02
+[ymir] u: max 4.794 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 9.16329e+12 Pa s
+[ymir] true_rtol 9.092836e-03
+[ymir] norm ratio 3.769211e+02
+[ymir] alpha 1.000000e+00 resnew 5.346923e-04 resprev 4.355675e-02
+[ymir] iter 7, res = 5.346923e-04, res0 = 1.983317e+02
+[ymir] u: max 4.80892 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 9.15205e+12 Pa s
+[ymir] true_rtol 2.106288e-04
+[ymir] norm ratio 7.216708e+04
+[ymir] alpha 1.000000e+00 resnew 1.328402e-07 resprev 5.346923e-04
+[ymir] iter 8, res = 1.328402e-07, res0 = 1.983317e+02
+[ymir] u: max 4.80901 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 9.15205e+12 Pa s
+[ymir] true_rtol 5.246242e-02
+[ymir] norm ratio 3.219985e+08
+[ymir] alpha 1.000000e+00 resnew 6.969125e-09 resprev 1.328402e-07
+[ymir] iter 9, res = 6.969125e-09, res0 = 1.983317e+02
+[ymir] u: max 4.80901 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 9.15205e+12 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  2.976736e+01  7.919992e-04  12
+[ymir]   1  2.490098e+01  3.344722e-01  2
+[ymir]   2  9.649302e+00  6.652502e-02  7
+[ymir]   3  6.535381e+00  2.572873e-01  3
+[ymir]   4  1.800195e+00  4.907332e-02  7
+[ymir]   5  5.115864e-01  5.795771e-02  8
+[ymir]   6  4.355675e-02  9.092836e-03  12
+[ymir]   7  5.346923e-04  2.106288e-04  19
+[ymir]   8  1.328402e-07  5.246242e-02  6
+[ymir]   9  6.969125e-09
+[ymir] misfit component of cost: 6.618813e+02 (km / a)^2 km^2 (avg. 2.340096e-03 (km / a))
+[ymir] cost functional: 6.938872e+02 (misfit 6.618813e+02, regul. 3.200593e+01)
+[ymir] line search: alpha 0.125000 old cost 6.026269e+02 new cost 6.938872e+02
+[ymir] basal friction: max 4.69651e+06 (Pa / (km / a)) 
+[ymir] basal friction: min 55073.5 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-04) * 3.311564e+17 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 2.046573e+01, res0 = 1.983317e+02
+[ymir] u: max 0.0710069 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 1.28801e+14 Pa s
+[ymir] true_rtol 7.156894e-04
+[ymir] norm ratio 1.972233e+00
+[ymir] alpha 1.000000e+00 resnew 1.283783e+01 resprev 2.046573e+01
+[ymir] iter 1, res = 1.283783e+01, res0 = 1.983317e+02
+[ymir] u: max 0.490514 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 6.62612e+13 Pa s
+[ymir] true_rtol 1.906881e-01
+[ymir] norm ratio 5.721820e+00
+[ymir] alpha 1.000000e+00 resnew 3.998078e+00 resprev 1.283783e+01
+[ymir] iter 2, res = 3.998078e+00, res0 = 1.983317e+02
+[ymir] u: max 0.577912 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 5.01931e+13 Pa s
+[ymir] true_rtol 3.835433e-02
+[ymir] norm ratio 6.012985e+00
+[ymir] alpha 1.000000e+00 resnew 2.127744e+00 resprev 3.998078e+00
+[ymir] iter 3, res = 2.127744e+00, res0 = 1.983317e+02
+[ymir] u: max 0.811604 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 4.34754e+13 Pa s
+[ymir] true_rtol 2.234187e-01
+[ymir] norm ratio 6.928772e+01
+[ymir] alpha 1.000000e+00 resnew 1.487581e+00 resprev 2.127744e+00
+[ymir] iter 4, res = 1.487581e+00, res0 = 1.983317e+02
+[ymir] u: max 0.784021 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 4.34629e+13 Pa s
+[ymir] true_rtol 2.781381e-01
+[ymir] norm ratio 6.173042e+01
+[ymir] alpha 1.000000e+00 resnew 1.798449e+00 resprev 1.487581e+00
+[ymir] alpha 5.000000e-01 resnew 4.177399e-01 resprev 1.487581e+00
+[ymir] iter 5, res = 4.177399e-01, res0 = 1.983317e+02
+[ymir] u: max 0.788472 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 4.34637e+13 Pa s
+[ymir] true_rtol 3.239177e-02
+[ymir] norm ratio 5.109003e+01
+[ymir] alpha 1.000000e+00 resnew 2.945935e-02 resprev 4.177399e-01
+[ymir] iter 6, res = 2.945935e-02, res0 = 1.983317e+02
+[ymir] u: max 0.818588 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 4.30897e+13 Pa s
+[ymir] true_rtol 4.896263e-03
+[ymir] norm ratio 9.927437e+02
+[ymir] alpha 1.000000e+00 resnew 3.407837e-04 resprev 2.945935e-02
+[ymir] iter 7, res = 3.407837e-04, res0 = 1.983317e+02
+[ymir] u: max 0.820335 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 4.30676e+13 Pa s
+[ymir] true_rtol 2.390341e-04
+[ymir] norm ratio 1.318565e+05
+[ymir] alpha 1.000000e+00 resnew 9.410627e-08 resprev 3.407837e-04
+[ymir] iter 8, res = 9.410627e-08, res0 = 1.983317e+02
+[ymir] u: max 0.820345 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 4.30675e+13 Pa s
+[ymir] true_rtol 9.449758e-02
+[ymir] norm ratio 3.605059e+08
+[ymir] alpha 1.000000e+00 resnew 8.892812e-09 resprev 9.410627e-08
+[ymir] iter 9, res = 8.892812e-09, res0 = 1.983317e+02
+[ymir] u: max 0.820345 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 4.30675e+13 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  2.046573e+01  7.156894e-04  10
+[ymir]   1  1.283783e+01  1.906881e-01  2
+[ymir]   2  3.998078e+00  3.835433e-02  5
+[ymir]   3  2.127744e+00  2.234187e-01  1
+[ymir]   4  1.487581e+00  2.781381e-01  1
+[ymir]   5  4.177399e-01  3.239177e-02  5
+[ymir]   6  2.945935e-02  4.896263e-03  8
+[ymir]   7  3.407837e-04  2.390341e-04  13
+[ymir]   8  9.410627e-08  9.449758e-02  4
+[ymir]   9  8.892812e-09
+[ymir] misfit component of cost: 3.061655e+02 (km / a)^2 km^2 (avg. 1.082455e-03 (km / a))
+[ymir] cost functional: 3.390089e+02 (misfit 3.061655e+02, regul. 3.284347e+01)
+[ymir] line search: alpha 0.062500 old cost 6.026269e+02 new cost 3.390089e+02
+[ymir] [STRAT] step alpha 0.062 relstep 8.520e-02
+[ymir] Computing the optimization gradient.
+[ymir] Into ismip_solve_adjoint
+[ymir] Adjoint equation solve: 37 iterations taken
+[ymir] New lsgrad = -8919.124613 (-inf)
+[ymir] Optimization cost functional 3.390089e+02
+[ymir] [TIME] iter 0 line search + gradient: dt=206.4 s: t=308.8 s
+[ymir] Gradient norm: 8.875590e+00
+[ymir] [TIME] iter 1 start: t=308.8 s
+[ymir] New cg rtol (strategy stage 1) 5.000000e-01
+[ymir] Optimization iter 1, rtol 5.000000e-01
+[ymir] in ismip_cg_gauss_newton_hessian 
+  Residual norms for opt_ solve.
+  0 KSP Residual norm 4.349326969905e+01 % max 1.000000000000e+00 min 1.000000000000e+00 max/min 1.000000000000e+00
+[ymir] done with the incremental state solve: krylov_count = 33 
+[ymir] done with the incremental adjoint: krylov_count = 33 
+  1 KSP Residual norm 8.937990187966e+00 % max 1.533127047405e+03 min 1.533127047405e+03 max/min 1.000000000000e+00
+[ymir] [KSP] opt solve: reason CONVERGED_RTOL (2) its 1 kappa_est 1.000e+00 lam_max_est 1.533e+03
+[ymir] [STRAT] cg budget: 1 its, 0.69 decades -> 1.5 its/decade (budget 0, kmin 8, threshold )
+[ymir] [STRAT] cg budget: threshold was 0.0 (fresh-pencil rate 0.0 x 2.0)
+[ymir] [TIME] iter 1 Hessian solve: dt=17.1 s (1 outer its): t=325.9 s
+[ymir] search/descent inner product 4.661464e+02
+[ymir] basal friction: max 4.69433e+06 (Pa / (km / a)) 
+[ymir] basal friction: min 11092.3 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-04) * 3.319067e+17 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 7.613355e+00, res0 = 1.983317e+02
+[ymir] u: max 0.820345 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 4.30675e+13 Pa s
+[ymir] true_rtol 7.780581e-04
+[ymir] norm ratio 1.845673e+00
+[ymir] alpha 1.000000e+00 resnew 2.765328e+00 resprev 7.613355e+00
+[ymir] iter 1, res = 2.765328e+00, res0 = 1.983317e+02
+[ymir] u: max 1.84776 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.00854e+13 Pa s
+[ymir] true_rtol 9.198077e-02
+[ymir] norm ratio 1.143049e+01
+[ymir] alpha 1.000000e+00 resnew 2.730655e-01 resprev 2.765328e+00
+[ymir] iter 2, res = 2.730655e-01, res0 = 1.983317e+02
+[ymir] u: max 2.00449 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 1.79567e+13 Pa s
+[ymir] true_rtol 1.018778e-02
+[ymir] norm ratio 2.501773e+01
+[ymir] alpha 1.000000e+00 resnew 2.414153e-02 resprev 2.730655e-01
+[ymir] iter 3, res = 2.414153e-02, res0 = 1.983317e+02
+[ymir] u: max 2.11953 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 1.74131e+13 Pa s
+[ymir] true_rtol 1.469224e-02
+[ymir] norm ratio 1.227541e+03
+[ymir] alpha 1.000000e+00 resnew 4.292537e-04 resprev 2.414153e-02
+[ymir] iter 4, res = 4.292537e-04, res0 = 1.983317e+02
+[ymir] u: max 2.12226 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 1.74057e+13 Pa s
+[ymir] true_rtol 4.160256e-04
+[ymir] norm ratio 5.521594e+04
+[ymir] alpha 1.000000e+00 resnew 1.862346e-07 resprev 4.292537e-04
+[ymir] iter 5, res = 1.862346e-07, res0 = 1.983317e+02
+[ymir] u: max 2.1223 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 1.74055e+13 Pa s
+[ymir] true_rtol 4.157802e-02
+[ymir] norm ratio 1.788887e+08
+[ymir] alpha 1.000000e+00 resnew 7.743278e-09 resprev 1.862346e-07
+[ymir] iter 6, res = 7.743278e-09, res0 = 1.983317e+02
+[ymir] u: max 2.1223 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 1.74055e+13 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  7.613355e+00  7.780581e-04  14
+[ymir]   1  2.765328e+00  9.198077e-02  5
+[ymir]   2  2.730655e-01  1.018778e-02  9
+[ymir]   3  2.414153e-02  1.469224e-02  9
+[ymir]   4  4.292537e-04  4.160256e-04  15
+[ymir]   5  1.862346e-07  4.157802e-02  7
+[ymir]   6  7.743278e-09
+[ymir] misfit component of cost: 9.546077e+01 (km / a)^2 km^2 (avg. 3.375036e-04 (km / a))
+[ymir] cost functional: 1.283787e+02 (misfit 9.546077e+01, regul. 3.291789e+01)
+[ymir] line search: alpha 0.500000 old cost 3.390089e+02 new cost 1.283787e+02
+[ymir] [STRAT] step alpha 0.500 relstep 3.257e-02
+[ymir] Computing the optimization gradient.
+[ymir] Into ismip_solve_adjoint
+[ymir] Adjoint solve: ini tol = 1.000000e-10, reszeroguess = 9.732652e+01, res0 = 6.581988e+01
+[ymir] Adjoint solve: current tol = 1.478680e-10
+[ymir] Adjoint equation solve: 35 iterations taken
+[ymir] New lsgrad = -195.074234 (-inf)
+[ymir] Optimization cost functional 1.283787e+02
+[ymir] [TIME] iter 1 line search + gradient: dt=42.9 s: t=368.7 s
+[ymir] Gradient norm: 4.384259e+00
+[ymir] [TIME] iter 2 start: t=368.7 s
+[ymir] [STRAT] iter 2: fixed-iter trigger (stage2-iter 2)
+[ymir] [STRAT] iter 2: EW rtol below cap -> stage 2 (GN pencil, ladder to QC 0.30)
+[ymir] New cg rtol (strategy stage 2) 1.000000e-02
+[ymir] Optimization iter 2, rtol 1.000000e-02
+[ymir] [PHASE] iter 2: strategy stage-2 ladder build (k0=10, target QC 0.30, full_hessian=0)
+[ymir] done with the incremental state solve: krylov_count = 15 
+[ymir] done with the incremental adjoint: krylov_count = 17 
+[ymir] done with the incremental state solve: krylov_count = 16 
+[ymir] done with the incremental adjoint: krylov_count = 18 
+[ymir] done with the incremental state solve: krylov_count = 15 
+[ymir] done with the incremental adjoint: krylov_count = 18 
+[ymir] done with the incremental state solve: krylov_count = 16 
+[ymir] done with the incremental adjoint: krylov_count = 18 
+[ymir] done with the incremental state solve: krylov_count = 16 
+[ymir] done with the incremental adjoint: krylov_count = 18 
+[ymir] done with the incremental state solve: krylov_count = 15 
+[ymir] done with the incremental adjoint: krylov_count = 17 
+[ymir] done with the incremental state solve: krylov_count = 15 
+[ymir] done with the incremental adjoint: krylov_count = 17 
+[ymir] done with the incremental state solve: krylov_count = 15 
+[ymir] done with the incremental adjoint: krylov_count = 18 
+[ymir] done with the incremental state solve: krylov_count = 15 
+[ymir] done with the incremental adjoint: krylov_count = 17 
+[ymir] done with the incremental state solve: krylov_count = 16 
+[ymir] done with the incremental adjoint: krylov_count = 17 
+[ymir] done with the incremental state solve: krylov_count = 15 
+[ymir] done with the incremental adjoint: krylov_count = 18 
+[ymir] done with the incremental state solve: krylov_count = 15 
+[ymir] done with the incremental adjoint: krylov_count = 17 
+[ymir] done with the incremental state solve: krylov_count = 16 
+[ymir] done with the incremental adjoint: krylov_count = 18 
+[ymir] done with the incremental state solve: krylov_count = 15 
+[ymir] done with the incremental adjoint: krylov_count = 18 
+[ymir] done with the incremental state solve: krylov_count = 15 
+[ymir] done with the incremental adjoint: krylov_count = 18 
+[LGH-LADDER] rung 1: k=10 qcE=0.7213 qcM=0.7809
+[ymir] done with the incremental state solve: krylov_count = 15 
+[ymir] done with the incremental adjoint: krylov_count = 17 
+[ymir] done with the incremental state solve: krylov_count = 15 
+[ymir] done with the incremental adjoint: krylov_count = 18 
+[ymir] done with the incremental state solve: krylov_count = 16 
+[ymir] done with the incremental adjoint: krylov_count = 16 
+[ymir] done with the incremental state solve: krylov_count = 15 
+[ymir] done with the incremental adjoint: krylov_count = 18 
+[ymir] done with the incremental state solve: krylov_count = 16 
+[ymir] done with the incremental adjoint: krylov_count = 18 
+[LGH-LADDER] rung 2: k=15 qcE=0.4960 qcM=0.6660
+[ymir] done with the incremental state solve: krylov_count = 16 
+[ymir] done with the incremental adjoint: krylov_count = 18 
+[ymir] done with the incremental state solve: krylov_count = 16 
+[ymir] done with the incremental adjoint: krylov_count = 17 
+[ymir] done with the incremental state solve: krylov_count = 15 
+[ymir] done with the incremental adjoint: krylov_count = 17 
+[ymir] done with the incremental state solve: krylov_count = 15 
+[ymir] done with the incremental adjoint: krylov_count = 17 
+[ymir] done with the incremental state solve: krylov_count = 14 
+[ymir] done with the incremental adjoint: krylov_count = 18 
+[LGH-LADDER] rung 3: k=20 qcE=0.6245 qcM=0.9597
+[ymir] done with the incremental state solve: krylov_count = 15 
+[ymir] done with the incremental adjoint: krylov_count = 17 
+[ymir] done with the incremental state solve: krylov_count = 14 
+[ymir] done with the incremental adjoint: krylov_count = 17 
+[ymir] done with the incremental state solve: krylov_count = 15 
+[ymir] done with the incremental adjoint: krylov_count = 17 
+[ymir] done with the incremental state solve: krylov_count = 16 
+[ymir] done with the incremental adjoint: krylov_count = 18 
+[ymir] done with the incremental state solve: krylov_count = 16 
+[ymir] done with the incremental adjoint: krylov_count = 18 
+[LGH-LADDER] rung 4: k=25 qcE=0.4885 qcM=0.5772
+[ymir] done with the incremental state solve: krylov_count = 15 
+[ymir] done with the incremental adjoint: krylov_count = 18 
+[ymir] done with the incremental state solve: krylov_count = 15 
+[ymir] done with the incremental adjoint: krylov_count = 18 
+[ymir] done with the incremental state solve: krylov_count = 16 
+[ymir] done with the incremental adjoint: krylov_count = 17 
+[ymir] done with the incremental state solve: krylov_count = 15 
+[ymir] done with the incremental adjoint: krylov_count = 18 
+[ymir] done with the incremental state solve: krylov_count = 14 
+[ymir] done with the incremental adjoint: krylov_count = 17 
+[LGH-LADDER] rung 5: k=30 qcE=0.4341 qcM=0.5492
+[ymir] done with the incremental state solve: krylov_count = 15 
+[ymir] done with the incremental adjoint: krylov_count = 17 
+[ymir] done with the incremental state solve: krylov_count = 16 
+[ymir] done with the incremental adjoint: krylov_count = 18 
+[ymir] done with the incremental state solve: krylov_count = 15 
+[ymir] done with the incremental adjoint: krylov_count = 18 
+[ymir] done with the incremental state solve: krylov_count = 15 
+[ymir] done with the incremental adjoint: krylov_count = 18 
+[ymir] done with the incremental state solve: krylov_count = 16 
+[ymir] done with the incremental adjoint: krylov_count = 18 
+[LGH-LADDER] rung 6: k=35 qcE=0.2478 qcM=0.2596 (target met)
+[ymir] [LGH-PRIOR] self-check: wrapper scale s = 1.000000000000e+02, rel resid = 0.000e+00
+[ymir] [LGH-PRIOR] hierarchy request auto (hypre compiled in: yes); hypre strength 0.1, coarsening 10
+lgh_prior: constant deflation on (1'A1 = 2.828e+05, |A1| = 4.079e+03)
+lgh_prior: rows over 1 ranks: min 10371 mean 10371 max 10371 (max/mean 1.00), 0 empty
+lgh_prior: hierarchy hypre: 3 levels 10371-2756-192, operator complexity 1.35
+lgh_prior: mode 3 ritz (12): low 7.223e-01 7.333e-01 7.515e-01 7.765e-01 8.068e-01 8.421e-01 8.792e-01 9.148e-01 9.524e-01 9.735e-01 9.904e-01 9.993e-01 | high 9.735e-01 9.904e-01 9.993e-01
+lgh_prior: mode 3 bounds [7.223e-01, 9.993e-01] (12 its) -> chebyshev nit 3
+[ymir] [PENCIL-GLRD] iter 2: kept 739 / ell 2200 (q=1, cut 1.00) |lam|max 6.2815e+03 next 9.990e-01 raw [-1.822e+02, 6.282e+03] neg 17 t_engine 137.8s (F 89.8s dense 46.9s)
+[ymir] [PENCIL] iter 2: rc=0 qcE=0.2478 qcM=0.2596 nnz=1304315 fit=7298 fallback=3073 flips=0 floor=0.000e+00 rank=0 next=0.000e+00 hd=40 hr=0 t=321.6/191.9/0.0s sym=2.1s probe_rtol=1.0e-04
+[ymir] [PENCIL-LADDER] iter 2: final k=35 rungs=6 qcE=0.2478 qcM=0.2596
+[ymir] [PENCIL-FIT] iter 2: fit wall per rank max=189.8 mean=189.8 min=189.8 s (max/mean 1.00) threads=6
+[ymir] [PENCIL-FIT] iter 2: window nodes per rank max=7.64e+06 mean=7.64e+06 (max/mean 1.0), total 7.64e+06, 737 per row; tau_window default 5
+[ymir] [PENCIL-FIT] iter 2: fit points per rank max=7.64e+06, total 7.64e+06 (100% of the window nodes); coarsen above 3000, eps 0.1
+[ymir] [PENCIL-FIT] iter 2: LM evaluations total 1.62e+07; work (points x evals x modes) total 1.69e+10, busiest rank 1.69e+10 (max/mean 1.0), largest row 1.31e+07; row seconds busiest rank 977.8 s
+[ymir] [PENCIL-SPIKE] iter 2: mass_l1=3.380130e+08 max=3.376047e+08
+[ymir] [TIME] iter 2 pencil build: dt=657.3 s: t=1026.0 s
+[ymir] in ismip_cg_gauss_newton_hessian 
+  Residual norms for opt_ solve.
+  0 KSP Residual norm 2.830497784882e+01 % max 1.000000000000e+00 min 1.000000000000e+00 max/min 1.000000000000e+00
+[ymir] done with the incremental state solve: krylov_count = 40 
+[ymir] done with the incremental adjoint: krylov_count = 39 
+  1 KSP Residual norm 5.567472555899e+00 % max 2.144345292274e+00 min 2.144345292274e+00 max/min 1.000000000000e+00
+[ymir] done with the incremental state solve: krylov_count = 38 
+[ymir] done with the incremental adjoint: krylov_count = 37 
+  2 KSP Residual norm 2.468909289019e+00 % max 8.658876011283e+00 min 9.666172938257e-01 max/min 8.957915471400e+00
+[ymir] done with the incremental state solve: krylov_count = 38 
+[ymir] done with the incremental adjoint: krylov_count = 38 
+  3 KSP Residual norm 1.062415647073e+00 % max 9.449156040543e+00 min 5.050546277524e-01 max/min 1.870917623821e+01
+[ymir] done with the incremental state solve: krylov_count = 38 
+[ymir] done with the incremental adjoint: krylov_count = 38 
+  4 KSP Residual norm 5.038672303819e-01 % max 9.710353512813e+00 min 5.041121632297e-01 max/min 1.926228768336e+01
+[ymir] done with the incremental state solve: krylov_count = 39 
+[ymir] done with the incremental adjoint: krylov_count = 38 
+  5 KSP Residual norm 3.195271761357e-01 % max 1.008667554451e+01 min 5.028436117038e-01 max/min 2.005926954174e+01
+[ymir] done with the incremental state solve: krylov_count = 37 
+[ymir] done with the incremental adjoint: krylov_count = 38 
+  6 KSP Residual norm 1.863712244239e-01 % max 1.509591368074e+01 min 2.929961240503e-01 max/min 5.152257126155e+01
+[ymir] [KSP] opt solve: reason CONVERGED_RTOL (2) its 6 kappa_est 5.152e+01 lam_max_est 1.510e+01
+[ymir] [STRAT] cg budget: 6 its, 2.18 decades -> 2.8 its/decade (budget 0, kmin 8, threshold none: FRESH pencil, this is its intrinsic rate)
+[ymir] [TIME] iter 2 Hessian solve: dt=110.6 s (6 outer its): t=1136.6 s
+[ymir] search/descent inner product 2.467657e+02
+[ymir] basal friction: max 3.23048e+06 (Pa / (km / a)) 
+[ymir] basal friction: min 4739.11 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-04) * 1.150743e+17 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 1.198060e+02, res0 = 1.983317e+02
+[ymir] u: max 2.1223 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 1.74055e+13 Pa s
+[ymir] true_rtol 5.599386e-04
+[ymir] norm ratio 4.720214e+00
+[ymir] alpha 1.000000e+00 resnew 1.124537e+01 resprev 1.198060e+02
+[ymir] iter 1, res = 1.124537e+01, res0 = 1.983317e+02
+[ymir] u: max 1.90205 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.0186e+13 Pa s
+[ymir] true_rtol 4.742672e-03
+[ymir] norm ratio 1.667757e+01
+[ymir] alpha 1.000000e+00 resnew 2.077252e+00 resprev 1.124537e+01
+[ymir] iter 2, res = 2.077252e+00, res0 = 1.983317e+02
+[ymir] u: max 1.96884 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.20758e+13 Pa s
+[ymir] true_rtol 1.421150e-02
+[ymir] norm ratio 8.194510e+01
+[ymir] alpha 1.000000e+00 resnew 1.505950e-01 resprev 2.077252e+00
+[ymir] iter 3, res = 1.505950e-01, res0 = 1.983317e+02
+[ymir] u: max 1.97936 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.20604e+13 Pa s
+[ymir] true_rtol 4.097562e-03
+[ymir] norm ratio 8.707528e+02
+[ymir] alpha 1.000000e+00 resnew 1.251632e-03 resprev 1.505950e-01
+[ymir] iter 4, res = 1.251632e-03, res0 = 1.983317e+02
+[ymir] u: max 1.98067 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.20519e+13 Pa s
+[ymir] true_rtol 1.618922e-04
+[ymir] norm ratio 3.519788e+04
+[ymir] alpha 1.000000e+00 resnew 2.187987e-07 resprev 1.251632e-03
+[ymir] iter 5, res = 2.187987e-07, res0 = 1.983317e+02
+[ymir] u: max 1.98074 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.20515e+13 Pa s
+[ymir] true_rtol 3.062215e-02
+[ymir] norm ratio 2.398689e+08
+[ymir] alpha 1.000000e+00 resnew 6.700113e-09 resprev 2.187987e-07
+[ymir] iter 6, res = 6.700113e-09, res0 = 1.983317e+02
+[ymir] u: max 1.98074 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.20515e+13 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  1.198060e+02  5.599386e-04  12
+[ymir]   1  1.124537e+01  4.742672e-03  9
+[ymir]   2  2.077252e+00  1.421150e-02  7
+[ymir]   3  1.505950e-01  4.097562e-03  10
+[ymir]   4  1.251632e-03  1.618922e-04  19
+[ymir]   5  2.187987e-07  3.062215e-02  9
+[ymir]   6  6.700113e-09
+[ymir] misfit component of cost: 1.524658e+01 (km / a)^2 km^2 (avg. 5.390460e-05 (km / a))
+[ymir] cost functional: 2.665943e+01 (misfit 1.524658e+01, regul. 1.141286e+01)
+[ymir] line search: alpha 0.500000 old cost 1.283787e+02 new cost 2.665943e+01
+[ymir] [STRAT] step alpha 0.500 relstep 7.813e-01
+[ymir] Computing the optimization gradient.
+[ymir] Into ismip_solve_adjoint
+[ymir] Adjoint equation solve: 50 iterations taken
+[ymir] New lsgrad = 49.931791 (-inf)
+[ymir] Optimization cost functional 2.665943e+01
+[ymir] [TIME] iter 2 line search + gradient: dt=45.5 s: t=1182.1 s
+[ymir] Gradient norm: 2.110371e+00
+[ymir] [TIME] iter 3 start: t=1182.1 s
+[ymir] [STRAT] iter 3: drift 0.4593 (thresh 1000000000.00)
+[ymir] New cg rtol (strategy stage 2) 1.000000e-02
+[ymir] Optimization iter 3, rtol 1.000000e-02
+[ymir] in ismip_cg_gauss_newton_hessian 
+  Residual norms for opt_ solve.
+  0 KSP Residual norm 1.170799086832e+01 % max 1.000000000000e+00 min 1.000000000000e+00 max/min 1.000000000000e+00
+[ymir] done with the incremental state solve: krylov_count = 46 
+[ymir] done with the incremental adjoint: krylov_count = 45 
+  1 KSP Residual norm 1.099457059170e+01 % max 1.619129816680e+02 min 1.619129816680e+02 max/min 1.000000000000e+00
+[ymir] done with the incremental state solve: krylov_count = 44 
+[ymir] done with the incremental adjoint: krylov_count = 44 
+  2 KSP Residual norm 6.201438230097e+00 % max 2.354745311624e+02 min 1.448412363209e+01 max/min 1.625742344816e+01
+[ymir] done with the incremental state solve: krylov_count = 47 
+[ymir] done with the incremental adjoint: krylov_count = 46 
+  3 KSP Residual norm 4.491460587757e+00 % max 2.378120274849e+02 min 5.582380726540e+00 max/min 4.260046727989e+01
+[ymir] done with the incremental state solve: krylov_count = 46 
+[ymir] done with the incremental adjoint: krylov_count = 46 
+  4 KSP Residual norm 2.279553086914e+00 % max 2.403628797812e+02 min 1.441132494212e+00 max/min 1.667874957691e+02
+[ymir] done with the incremental state solve: krylov_count = 50 
+[ymir] done with the incremental adjoint: krylov_count = 51 
+  5 KSP Residual norm 9.890690557084e-01 % max 2.404797718914e+02 min 1.209888773822e+00 max/min 1.987618838149e+02
+[ymir] done with the incremental state solve: krylov_count = 49 
+[ymir] done with the incremental adjoint: krylov_count = 49 
+  6 KSP Residual norm 8.404522509472e-01 % max 2.420595244143e+02 min 1.150827743582e+00 max/min 2.103351485609e+02
+[ymir] done with the incremental state solve: krylov_count = 48 
+[ymir] done with the incremental adjoint: krylov_count = 49 
+  7 KSP Residual norm 5.407042725202e-01 % max 2.427016442309e+02 min 9.974300854003e-01 max/min 2.433269737733e+02
+[ymir] done with the incremental state solve: krylov_count = 50 
+[ymir] done with the incremental adjoint: krylov_count = 50 
+  8 KSP Residual norm 4.877905588087e-01 % max 2.437781189205e+02 min 9.931851154465e-01 max/min 2.454508380453e+02
+[ymir] done with the incremental state solve: krylov_count = 48 
+[ymir] done with the incremental adjoint: krylov_count = 49 
+  9 KSP Residual norm 3.258598208976e-01 % max 2.449587711476e+02 min 8.204542800331e-01 max/min 2.985648038032e+02
+[ymir] done with the incremental state solve: krylov_count = 49 
+[ymir] done with the incremental adjoint: krylov_count = 51 
+ 10 KSP Residual norm 2.789334516205e-01 % max 2.452585571008e+02 min 7.475721586500e-01 max/min 3.280734230976e+02
+[ymir] done with the incremental state solve: krylov_count = 48 
+[ymir] done with the incremental adjoint: krylov_count = 49 
+ 11 KSP Residual norm 2.072283131482e-01 % max 2.492968235640e+02 min 5.208489658564e-01 max/min 4.786355352634e+02
+[ymir] done with the incremental state solve: krylov_count = 49 
+[ymir] done with the incremental adjoint: krylov_count = 50 
+ 12 KSP Residual norm 1.487124394423e-01 % max 2.493352125193e+02 min 4.670051433581e-01 max/min 5.339024977892e+02
+[ymir] done with the incremental state solve: krylov_count = 49 
+[ymir] done with the incremental adjoint: krylov_count = 50 
+ 13 KSP Residual norm 1.203189985633e-01 % max 2.494526606611e+02 min 4.563343215996e-01 max/min 5.466445297971e+02
+[ymir] done with the incremental state solve: krylov_count = 49 
+[ymir] done with the incremental adjoint: krylov_count = 50 
+ 14 KSP Residual norm 9.222989226153e-02 % max 2.519307382840e+02 min 4.502416936269e-01 max/min 5.595455548653e+02
+[ymir] [KSP] opt solve: reason CONVERGED_RTOL (2) its 14 kappa_est 5.595e+02 lam_max_est 2.519e+02
+[ymir] [STRAT] cg budget: 14 its, 2.10 decades -> 6.7 its/decade (budget 0, kmin 8, threshold )
+[ymir] [STRAT] cg budget: threshold was 5.5 (fresh-pencil rate 2.8 x 2.0)
+[ymir] [TIME] iter 3 Hessian solve: dt=324.7 s (14 outer its): t=1506.9 s
+[ymir] search/descent inner product 3.834905e+01
+[ymir] basal friction: max 2.84491e+06 (Pa / (km / a)) 
+[ymir] basal friction: min 4911.97 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-04) * 6.136877e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 5.327072e+01, res0 = 1.983317e+02
+[ymir] u: max 1.98074 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.20515e+13 Pa s
+[ymir] true_rtol 8.270983e-04
+[ymir] norm ratio 8.977987e+00
+[ymir] alpha 1.000000e+00 resnew 7.327351e+00 resprev 5.327072e+01
+[ymir] iter 1, res = 7.327351e+00, res0 = 1.983317e+02
+[ymir] u: max 1.9251 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.21616e+13 Pa s
+[ymir] true_rtol 7.806161e-03
+[ymir] norm ratio 7.403621e+01
+[ymir] alpha 1.000000e+00 resnew 1.497665e+00 resprev 7.327351e+00
+[ymir] iter 2, res = 1.497665e+00, res0 = 1.983317e+02
+[ymir] u: max 1.94435 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.30186e+13 Pa s
+[ymir] true_rtol 4.066771e-02
+[ymir] norm ratio 1.682911e+02
+[ymir] alpha 1.000000e+00 resnew 4.121461e-01 resprev 1.497665e+00
+[ymir] iter 3, res = 4.121461e-01, res0 = 1.983317e+02
+[ymir] u: max 1.94695 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.30538e+13 Pa s
+[ymir] true_rtol 9.008183e-02
+[ymir] norm ratio 1.931620e+02
+[ymir] alpha 1.000000e+00 resnew 3.352178e-01 resprev 4.121461e-01
+[ymir] iter 4, res = 3.352178e-01, res0 = 1.983317e+02
+[ymir] u: max 1.94789 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.30426e+13 Pa s
+[ymir] true_rtol 2.185218e-01
+[ymir] norm ratio 2.073647e+02
+[ymir] alpha 1.000000e+00 resnew 3.267378e-01 resprev 3.352178e-01
+[ymir] iter 5, res = 3.267378e-01, res0 = 1.983317e+02
+[ymir] u: max 1.9482 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.30318e+13 Pa s
+[ymir] true_rtol 1.553442e-01
+[ymir] norm ratio 2.434879e+02
+[ymir] alpha 1.000000e+00 resnew 2.629541e-01 resprev 3.267378e-01
+[ymir] iter 6, res = 2.629541e-01, res0 = 1.983317e+02
+[ymir] u: max 1.94847 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.30357e+13 Pa s
+[ymir] true_rtol 1.872623e-01
+[ymir] norm ratio 3.330102e+02
+[ymir] alpha 1.000000e+00 resnew 2.175657e-01 resprev 2.629541e-01
+[ymir] iter 7, res = 2.175657e-01, res0 = 1.983317e+02
+[ymir] u: max 1.94873 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.30354e+13 Pa s
+[ymir] true_rtol 1.095123e-01
+[ymir] norm ratio 6.393662e+02
+[ymir] alpha 1.000000e+00 resnew 7.763406e-02 resprev 2.175657e-01
+[ymir] iter 8, res = 7.763406e-02, res0 = 1.983317e+02
+[ymir] u: max 1.94895 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.30384e+13 Pa s
+[ymir] true_rtol 1.274213e-01
+[ymir] norm ratio 1.627667e+03
+[ymir] alpha 1.000000e+00 resnew 1.074375e-02 resprev 7.763406e-02
+[ymir] iter 9, res = 1.074375e-02, res0 = 1.983317e+02
+[ymir] u: max 1.94945 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.30433e+13 Pa s
+[ymir] true_rtol 3.343627e-02
+[ymir] norm ratio 1.786882e+03
+[ymir] alpha 1.000000e+00 resnew 3.630136e-04 resprev 1.074375e-02
+[ymir] iter 10, res = 3.630136e-04, res0 = 1.983317e+02
+[ymir] u: max 1.95088 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.30413e+13 Pa s
+[ymir] true_rtol 1.731681e-03
+[ymir] norm ratio 1.459314e+05
+[ymir] alpha 1.000000e+00 resnew 6.310283e-07 resprev 3.630136e-04
+[ymir] iter 11, res = 6.310283e-07, res0 = 1.983317e+02
+[ymir] u: max 1.9509 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.30414e+13 Pa s
+[ymir] true_rtol 1.450683e-02
+[ymir] norm ratio 5.566293e+07
+[ymir] alpha 1.000000e+00 resnew 9.154258e-09 resprev 6.310283e-07
+[ymir] iter 12, res = 9.154258e-09, res0 = 1.983317e+02
+[ymir] u: max 1.9509 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.30414e+13 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  5.327072e+01  8.270983e-04  10
+[ymir]   1  7.327351e+00  7.806161e-03  6
+[ymir]   2  1.497665e+00  4.066771e-02  3
+[ymir]   3  4.121461e-01  9.008183e-02  2
+[ymir]   4  3.352178e-01  2.185218e-01  1
+[ymir]   5  3.267378e-01  1.553442e-01  1
+[ymir]   6  2.629541e-01  1.872623e-01  1
+[ymir]   7  2.175657e-01  1.095123e-01  1
+[ymir]   8  7.763406e-02  1.274213e-01  2
+[ymir]   9  1.074375e-02  3.343627e-02  8
+[ymir]  10  3.630136e-04  1.731681e-03  15
+[ymir]  11  6.310283e-07  1.450683e-02  12
+[ymir]  12  9.154258e-09
+[ymir] misfit component of cost: 4.940659e+00 (km / a)^2 km^2 (avg. 1.746781e-05 (km / a))
+[ymir] cost functional: 1.102710e+01 (misfit 4.940659e+00, regul. 6.086439e+00)
+[ymir] line search: alpha 1.000000 old cost 2.665943e+01 new cost 1.102710e+01
+[ymir] [STRAT] step alpha 1.000 relstep 5.405e-01
+[ymir] Computing the optimization gradient.
+[ymir] Into ismip_solve_adjoint
+[ymir] Adjoint equation solve: 53 iterations taken
+[ymir] New lsgrad = 14.109747 (-inf)
+[ymir] Optimization cost functional 1.102710e+01
+[ymir] [TIME] iter 3 line search + gradient: dt=61.3 s: t=1568.1 s
+[ymir] Gradient norm: 1.603728e+00
+[ymir] [TIME] iter 4 start: t=1568.1 s
+[ymir] [STRAT] iter 4: forced refit (schedule)
+[ymir] New cg rtol (strategy stage 2) 1.000000e-02
+[ymir] Optimization iter 4, rtol 1.000000e-02
+[ymir] [PHASE] iter 4: strategy stage-2 ladder build (k0=10, target QC 0.30, full_hessian=0)
+[ymir] done with the incremental state solve: krylov_count = 19 
+[ymir] done with the incremental adjoint: krylov_count = 19 
+[ymir] done with the incremental state solve: krylov_count = 19 
+[ymir] done with the incremental adjoint: krylov_count = 19 
+[ymir] done with the incremental state solve: krylov_count = 18 
+[ymir] done with the incremental adjoint: krylov_count = 19 
+[ymir] done with the incremental state solve: krylov_count = 17 
+[ymir] done with the incremental adjoint: krylov_count = 18 
+[ymir] done with the incremental state solve: krylov_count = 18 
+[ymir] done with the incremental adjoint: krylov_count = 19 
+[ymir] done with the incremental state solve: krylov_count = 17 
+[ymir] done with the incremental adjoint: krylov_count = 18 
+[ymir] done with the incremental state solve: krylov_count = 17 
+[ymir] done with the incremental adjoint: krylov_count = 17 
+[ymir] done with the incremental state solve: krylov_count = 17 
+[ymir] done with the incremental adjoint: krylov_count = 18 
+[ymir] done with the incremental state solve: krylov_count = 19 
+[ymir] done with the incremental adjoint: krylov_count = 19 
+[ymir] done with the incremental state solve: krylov_count = 17 
+[ymir] done with the incremental adjoint: krylov_count = 19 
+[ymir] done with the incremental state solve: krylov_count = 17 
+[ymir] done with the incremental adjoint: krylov_count = 19 
+[ymir] done with the incremental state solve: krylov_count = 18 
+[ymir] done with the incremental adjoint: krylov_count = 18 
+[ymir] done with the incremental state solve: krylov_count = 18 
+[ymir] done with the incremental adjoint: krylov_count = 19 
+[ymir] done with the incremental state solve: krylov_count = 17 
+[ymir] done with the incremental adjoint: krylov_count = 17 
+[ymir] done with the incremental state solve: krylov_count = 18 
+[ymir] done with the incremental adjoint: krylov_count = 19 
+[LGH-LADDER] rung 1: k=10 qcE=0.4882 qcM=0.6074
+[ymir] done with the incremental state solve: krylov_count = 18 
+[ymir] done with the incremental adjoint: krylov_count = 19 
+[ymir] done with the incremental state solve: krylov_count = 19 
+[ymir] done with the incremental adjoint: krylov_count = 20 
+[ymir] done with the incremental state solve: krylov_count = 17 
+[ymir] done with the incremental adjoint: krylov_count = 19 
+[ymir] done with the incremental state solve: krylov_count = 17 
+[ymir] done with the incremental adjoint: krylov_count = 19 
+[ymir] done with the incremental state solve: krylov_count = 18 
+[ymir] done with the incremental adjoint: krylov_count = 19 
+[LGH-LADDER] rung 2: k=15 qcE=0.6030 qcM=0.7709
+[ymir] done with the incremental state solve: krylov_count = 17 
+[ymir] done with the incremental adjoint: krylov_count = 18 
+[ymir] done with the incremental state solve: krylov_count = 17 
+[ymir] done with the incremental adjoint: krylov_count = 18 
+[ymir] done with the incremental state solve: krylov_count = 18 
+[ymir] done with the incremental adjoint: krylov_count = 19 
+[ymir] done with the incremental state solve: krylov_count = 17 
+[ymir] done with the incremental adjoint: krylov_count = 19 
+[ymir] done with the incremental state solve: krylov_count = 17 
+[ymir] done with the incremental adjoint: krylov_count = 19 
+[LGH-LADDER] rung 3: k=20 qcE=0.2582 qcM=0.3078 (target met)
+[ymir] [PENCIL-GLRD] iter 4: kept 1806 / ell 2200 (q=1, cut 1.00) |lam|max 1.0120e+04 next 9.998e-01 raw [-3.408e+02, 1.012e+04] neg 21 t_engine 151.3s (F 103.7s dense 46.3s)
+[ymir] [PENCIL] iter 4: rc=0 qcE=0.2582 qcM=0.3078 nnz=2812515 fit=8653 fallback=1718 flips=0 floor=0.000e+00 rank=0 next=0.000e+00 hd=25 hr=0 t=216.0/74.1/0.0s sym=2.4s probe_rtol=1.0e-04
+[ymir] [PENCIL-LADDER] iter 4: final k=20 rungs=3 qcE=0.2582 qcM=0.3078
+[ymir] [PENCIL-FIT] iter 4: fit wall per rank max=71.8 mean=71.8 min=71.8 s (max/mean 1.00) threads=6
+[ymir] [PENCIL-FIT] iter 4: window nodes per rank max=9.4e+06 mean=9.4e+06 (max/mean 1.0), total 9.4e+06, 906 per row; tau_window default 5
+[ymir] [PENCIL-FIT] iter 4: fit points per rank max=9.4e+06, total 9.4e+06 (100% of the window nodes); coarsen above 3000, eps 0.1
+[ymir] [PENCIL-FIT] iter 4: LM evaluations total 4.98e+06; work (points x evals x modes) total 6.46e+09, busiest rank 6.46e+09 (max/mean 1.0), largest row 3.83e+06; row seconds busiest rank 317.6 s
+[ymir] [PENCIL-SPIKE] iter 4: mass_l1=1.945982e+02 max=6.577088e+01
+[ymir] [TIME] iter 4 pencil build: dt=442.6 s: t=2010.7 s
+[ymir] in ismip_cg_gauss_newton_hessian 
+  Residual norms for opt_ solve.
+  0 KSP Residual norm 6.875532329748e+00 % max 1.000000000000e+00 min 1.000000000000e+00 max/min 1.000000000000e+00
+[ymir] done with the incremental state solve: krylov_count = 52 
+[ymir] done with the incremental adjoint: krylov_count = 51 
+  1 KSP Residual norm 3.301835392282e+00 % max 2.095324391693e+00 min 2.095324391693e+00 max/min 1.000000000000e+00
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 50 
+  2 KSP Residual norm 1.574031805342e+00 % max 9.031125871848e+00 min 1.175170567103e+00 max/min 7.684948997751e+00
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 51 
+  3 KSP Residual norm 4.793830787792e-01 % max 1.174996068713e+01 min 1.155192467207e+00 max/min 1.017143118630e+01
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 50 
+  4 KSP Residual norm 2.605593508046e-01 % max 1.664137243029e+01 min 4.904931016971e-01 max/min 3.392784194664e+01
+[ymir] done with the incremental state solve: krylov_count = 50 
+[ymir] done with the incremental adjoint: krylov_count = 50 
+  5 KSP Residual norm 1.484545866861e-01 % max 1.674024686758e+01 min 4.568186170718e-01 max/min 3.664528161064e+01
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 51 
+  6 KSP Residual norm 1.081338246749e-01 % max 1.688115104072e+01 min 4.107434122583e-01 max/min 4.109901835773e+01
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 51 
+  7 KSP Residual norm 7.361878989070e-02 % max 1.688378883758e+01 min 3.576402964507e-01 max/min 4.720885483302e+01
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+  8 KSP Residual norm 4.805336116082e-02 % max 1.703095060334e+01 min 3.504755462801e-01 max/min 4.859383424638e+01
+[ymir] [KSP] opt solve: reason CONVERGED_RTOL (2) its 8 kappa_est 4.859e+01 lam_max_est 1.703e+01
+[ymir] [STRAT] cg budget: 8 its, 2.16 decades -> 3.7 its/decade (budget 0, kmin 8, threshold none: FRESH pencil, this is its intrinsic rate)
+[ymir] [TIME] iter 4 Hessian solve: dt=201.7 s (8 outer its): t=2212.4 s
+[ymir] search/descent inner product 6.624614e+00
+[ymir] basal friction: max 2.95232e+06 (Pa / (km / a)) 
+[ymir] basal friction: min 9639.78 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-04) * 6.748173e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 1.025254e+01, res0 = 1.983317e+02
+[ymir] u: max 1.9509 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.30414e+13 Pa s
+[ymir] true_rtol 8.697391e-04
+[ymir] norm ratio 2.577639e+01
+[ymir] alpha 1.000000e+00 resnew 2.133837e+00 resprev 1.025254e+01
+[ymir] iter 1, res = 2.133837e+00, res0 = 1.983317e+02
+[ymir] u: max 2.01413 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.31171e+13 Pa s
+[ymir] true_rtol 2.626573e-02
+[ymir] norm ratio 1.807936e+02
+[ymir] alpha 1.000000e+00 resnew 1.731320e-01 resprev 2.133837e+00
+[ymir] iter 2, res = 1.731320e-01, res0 = 1.983317e+02
+[ymir] u: max 2.01862 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.31458e+13 Pa s
+[ymir] true_rtol 6.987915e-03
+[ymir] norm ratio 1.105908e+03
+[ymir] alpha 1.000000e+00 resnew 2.546626e-03 resprev 1.731320e-01
+[ymir] iter 3, res = 2.546626e-03, res0 = 1.983317e+02
+[ymir] u: max 2.02014 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.31455e+13 Pa s
+[ymir] true_rtol 8.658028e-04
+[ymir] norm ratio 1.289243e+04
+[ymir] alpha 1.000000e+00 resnew 2.723307e-06 resprev 2.546626e-03
+[ymir] iter 4, res = 2.723307e-06, res0 = 1.983317e+02
+[ymir] u: max 2.02035 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.31448e+13 Pa s
+[ymir] true_rtol 8.604066e-03
+[ymir] norm ratio 2.136028e+07
+[ymir] alpha 1.000000e+00 resnew 2.343100e-08 resprev 2.723307e-06
+[ymir] iter 5, res = 2.343100e-08, res0 = 1.983317e+02
+[ymir] u: max 2.02035 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.31448e+13 Pa s
+[ymir] true_rtol 4.242039e-01
+[ymir] norm ratio 2.261985e+09
+[ymir] alpha 1.000000e+00 resnew 9.939511e-09 resprev 2.343100e-08
+[ymir] iter 6, res = 9.939511e-09, res0 = 1.983317e+02
+[ymir] u: max 2.02035 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.31448e+13 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  1.025254e+01  8.697391e-04  12
+[ymir]   1  2.133837e+00  2.626573e-02  5
+[ymir]   2  1.731320e-01  6.987915e-03  8
+[ymir]   3  2.546626e-03  8.658028e-04  14
+[ymir]   4  2.723307e-06  8.604066e-03  12
+[ymir]   5  2.343100e-08  4.242039e-01  3
+[ymir]   6  9.939511e-09
+[ymir] misfit component of cost: 1.301685e+00 (km / a)^2 km^2 (avg. 4.602137e-06 (km / a))
+[ymir] cost functional: 7.994397e+00 (misfit 1.301685e+00, regul. 6.692711e+00)
+[ymir] line search: alpha 1.000000 old cost 1.102710e+01 new cost 7.994397e+00
+[ymir] [STRAT] step alpha 1.000 relstep 8.866e-02
+[ymir] Computing the optimization gradient.
+[ymir] Into ismip_solve_adjoint
+[ymir] Adjoint equation solve: 53 iterations taken
+[ymir] New lsgrad = 0.433609 (-inf)
+[ymir] Optimization cost functional 7.994397e+00
+[ymir] [TIME] iter 4 line search + gradient: dt=45.6 s: t=2258.0 s
+[ymir] Gradient norm: 7.123109e-01
+[ymir] [TIME] iter 5 start: t=2258.0 s
+[ymir] [STRAT] iter 5: drift 0.0930 (thresh 1000000000.00)
+[ymir] New cg rtol (strategy stage 2) 1.000000e-02
+[ymir] Optimization iter 5, rtol 1.000000e-02
+[ymir] in ismip_cg_gauss_newton_hessian 
+  Residual norms for opt_ solve.
+  0 KSP Residual norm 2.619074398064e+00 % max 1.000000000000e+00 min 1.000000000000e+00 max/min 1.000000000000e+00
+[ymir] done with the incremental state solve: krylov_count = 49 
+[ymir] done with the incremental adjoint: krylov_count = 48 
+  1 KSP Residual norm 1.586478721814e-01 % max 7.205259317392e+01 min 7.205259317392e+01 max/min 1.000000000000e+00
+[ymir] done with the incremental state solve: krylov_count = 50 
+[ymir] done with the incremental adjoint: krylov_count = 50 
+  2 KSP Residual norm 1.499444868421e-01 % max 8.224597679647e+01 min 5.185293889309e+00 max/min 1.586139157243e+01
+[ymir] done with the incremental state solve: krylov_count = 50 
+[ymir] done with the incremental adjoint: krylov_count = 50 
+  3 KSP Residual norm 4.961082230911e-02 % max 8.473567875312e+01 min 1.838463935856e+00 max/min 4.609047645727e+01
+[ymir] done with the incremental state solve: krylov_count = 49 
+[ymir] done with the incremental adjoint: krylov_count = 48 
+  4 KSP Residual norm 3.360874167962e-02 % max 1.105902159576e+02 min 1.442264736575e+00 max/min 7.667816674228e+01
+[ymir] done with the incremental state solve: krylov_count = 50 
+[ymir] done with the incremental adjoint: krylov_count = 49 
+  5 KSP Residual norm 2.828468719456e-02 % max 1.262266524419e+02 min 9.554529247621e-01 max/min 1.321118489153e+02
+[ymir] done with the incremental state solve: krylov_count = 49 
+[ymir] done with the incremental adjoint: krylov_count = 49 
+  6 KSP Residual norm 2.380002824490e-02 % max 1.262807070149e+02 min 5.127105515141e-01 max/min 2.463001914863e+02
+[ymir] [KSP] opt solve: reason CONVERGED_RTOL (2) its 6 kappa_est 2.463e+02 lam_max_est 1.263e+02
+[ymir] [STRAT] cg budget: 6 its, 2.04 decades -> 2.9 its/decade (budget 0, kmin 8, threshold )
+[ymir] [STRAT] cg budget: threshold was 7.4 (fresh-pencil rate 3.7 x 2.0)
+[ymir] [TIME] iter 5 Hessian solve: dt=150.3 s (6 outer its): t=2408.3 s
+[ymir] search/descent inner product 5.785836e-01
+[ymir] basal friction: max 2.9317e+06 (Pa / (km / a)) 
+[ymir] basal friction: min 11905.1 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-04) * 6.694335e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 1.996366e+00, res0 = 1.983317e+02
+[ymir] u: max 2.02035 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.31448e+13 Pa s
+[ymir] true_rtol 1.580176e-03
+[ymir] norm ratio 4.504468e+01
+[ymir] alpha 1.000000e+00 resnew 3.804495e-01 resprev 1.996366e+00
+[ymir] iter 1, res = 3.804495e-01, res0 = 1.983317e+02
+[ymir] u: max 2.05598 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.2828e+13 Pa s
+[ymir] true_rtol 4.270746e-02
+[ymir] norm ratio 2.145087e+02
+[ymir] alpha 1.000000e+00 resnew 2.921334e-01 resprev 3.804495e-01
+[ymir] iter 2, res = 2.921334e-01, res0 = 1.983317e+02
+[ymir] u: max 2.05621 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.28669e+13 Pa s
+[ymir] true_rtol 1.982121e-01
+[ymir] norm ratio 2.622582e+02
+[ymir] alpha 1.000000e+00 resnew 2.781556e-01 resprev 2.921334e-01
+[ymir] iter 3, res = 2.781556e-01, res0 = 1.983317e+02
+[ymir] u: max 2.05625 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.28557e+13 Pa s
+[ymir] true_rtol 1.077470e-01
+[ymir] norm ratio 3.853299e+02
+[ymir] alpha 1.000000e+00 resnew 1.551840e-01 resprev 2.781556e-01
+[ymir] iter 4, res = 1.551840e-01, res0 = 1.983317e+02
+[ymir] u: max 2.05628 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.28634e+13 Pa s
+[ymir] true_rtol 1.667475e-01
+[ymir] norm ratio 7.642527e+02
+[ymir] alpha 1.000000e+00 resnew 7.964594e-02 resprev 1.551840e-01
+[ymir] iter 5, res = 7.964594e-02, res0 = 1.983317e+02
+[ymir] u: max 2.05637 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.28644e+13 Pa s
+[ymir] true_rtol 9.090732e-02
+[ymir] norm ratio 2.406625e+03
+[ymir] alpha 1.000000e+00 resnew 1.126312e-02 resprev 7.964594e-02
+[ymir] iter 6, res = 1.126312e-02, res0 = 1.983317e+02
+[ymir] u: max 2.05644 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.28683e+13 Pa s
+[ymir] true_rtol 2.611735e-02
+[ymir] norm ratio 3.342055e+03
+[ymir] alpha 1.000000e+00 resnew 3.335502e-04 resprev 1.126312e-02
+[ymir] iter 7, res = 3.335502e-04, res0 = 1.983317e+02
+[ymir] u: max 2.05707 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.28701e+13 Pa s
+[ymir] true_rtol 2.752103e-03
+[ymir] norm ratio 3.809288e+04
+[ymir] alpha 1.000000e+00 resnew 9.200124e-07 resprev 3.335502e-04
+[ymir] iter 8, res = 9.200124e-07, res0 = 1.983317e+02
+[ymir] u: max 2.05714 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.28698e+13 Pa s
+[ymir] true_rtol 7.543011e-03
+[ymir] norm ratio 6.133347e+07
+[ymir] alpha 1.000000e+00 resnew 6.939801e-09 resprev 9.200124e-07
+[ymir] iter 9, res = 6.939801e-09, res0 = 1.983317e+02
+[ymir] u: max 2.05714 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.28698e+13 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  1.996366e+00  1.580176e-03  12
+[ymir]   1  3.804495e-01  4.270746e-02  2
+[ymir]   2  2.921334e-01  1.982121e-01  1
+[ymir]   3  2.781556e-01  1.077470e-01  1
+[ymir]   4  1.551840e-01  1.667475e-01  1
+[ymir]   5  7.964594e-02  9.090732e-02  1
+[ymir]   6  1.126312e-02  2.611735e-02  7
+[ymir]   7  3.335502e-04  2.752103e-03  12
+[ymir]   8  9.200124e-07  7.543011e-03  12
+[ymir]   9  6.939801e-09
+[ymir] misfit component of cost: 1.101163e+00 (km / a)^2 km^2 (avg. 3.893187e-06 (km / a))
+[ymir] cost functional: 7.740479e+00 (misfit 1.101163e+00, regul. 6.639316e+00)
+[ymir] line search: alpha 1.000000 old cost 7.994397e+00 new cost 7.740479e+00
+[ymir] [STRAT] step alpha 1.000 relstep 1.746e-02
+[ymir] Computing the optimization gradient.
+[ymir] Into ismip_solve_adjoint
+[ymir] Adjoint solve: ini tol = 1.000000e-10, reszeroguess = 1.127527e+01, res0 = 2.281992e+00
+[ymir] Adjoint solve: current tol = 4.940978e-10
+[ymir] Adjoint equation solve: 44 iterations taken
+[ymir] New lsgrad = -0.061392 (-inf)
+[ymir] Optimization cost functional 7.740479e+00
+[ymir] [TIME] iter 5 line search + gradient: dt=49.8 s: t=2458.1 s
+[ymir] Gradient norm: 2.618172e-01
+[ymir] [TIME] iter 6 start: t=2458.1 s
+[ymir] [STRAT] iter 6: drift 0.0845 (thresh 1000000000.00)
+[ymir] New cg rtol (strategy stage 2) 1.000000e-02
+[ymir] Optimization iter 6, rtol 1.000000e-02
+[ymir] in ismip_cg_gauss_newton_hessian 
+  Residual norms for opt_ solve.
+  0 KSP Residual norm 1.001265882707e+00 % max 1.000000000000e+00 min 1.000000000000e+00 max/min 1.000000000000e+00
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 50 
+  1 KSP Residual norm 1.236495300613e-01 % max 8.015449555024e+00 min 8.015449555024e+00 max/min 1.000000000000e+00
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 50 
+  2 KSP Residual norm 9.974019862866e-02 % max 3.331922375305e+01 min 1.710214977107e+00 max/min 1.948247688102e+01
+[ymir] done with the incremental state solve: krylov_count = 50 
+[ymir] done with the incremental adjoint: krylov_count = 50 
+  3 KSP Residual norm 5.937591354976e-02 % max 3.332077081272e+01 min 4.722293623285e-01 max/min 7.056056541766e+01
+[ymir] done with the incremental state solve: krylov_count = 50 
+[ymir] done with the incremental adjoint: krylov_count = 51 
+  4 KSP Residual norm 2.450333105279e-02 % max 3.376579839506e+01 min 4.308682537228e-01 max/min 7.836687456853e+01
+[ymir] done with the incremental state solve: krylov_count = 49 
+[ymir] done with the incremental adjoint: krylov_count = 49 
+  5 KSP Residual norm 2.119076900173e-02 % max 3.926987183961e+01 min 2.477428706708e-01 max/min 1.585106030832e+02
+[ymir] done with the incremental state solve: krylov_count = 49 
+[ymir] done with the incremental adjoint: krylov_count = 49 
+  6 KSP Residual norm 1.903296950811e-02 % max 3.939140457576e+01 min 1.559075315198e-01 max/min 2.526587663326e+02
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 51 
+  7 KSP Residual norm 1.863635470746e-02 % max 3.953804782929e+01 min 1.098614976022e-01 max/min 3.598899404454e+02
+[ymir] done with the incremental state solve: krylov_count = 50 
+[ymir] done with the incremental adjoint: krylov_count = 50 
+  8 KSP Residual norm 1.430790583343e-02 % max 3.964992003750e+01 min 8.815225883492e-02 max/min 4.497890418412e+02
+[ymir] done with the incremental state solve: krylov_count = 50 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+  9 KSP Residual norm 1.008515798580e-02 % max 4.047715589152e+01 min 8.058890324206e-02 max/min 5.022671144926e+02
+[ymir] done with the incremental state solve: krylov_count = 50 
+[ymir] done with the incremental adjoint: krylov_count = 50 
+ 10 KSP Residual norm 9.634608796942e-03 % max 4.138576607966e+01 min 7.363335208759e-02 max/min 5.620519086300e+02
+[ymir] [KSP] opt solve: reason CONVERGED_RTOL (2) its 10 kappa_est 5.621e+02 lam_max_est 4.139e+01
+[ymir] [STRAT] cg budget: 10 its, 2.02 decades -> 5.0 its/decade (budget 0, kmin 8, threshold )
+[ymir] [STRAT] cg budget: threshold was 7.4 (fresh-pencil rate 3.7 x 2.0)
+[ymir] [TIME] iter 6 Hessian solve: dt=261.1 s (10 outer its): t=2719.2 s
+[ymir] search/descent inner product 8.167267e-02
+[ymir] basal friction: max 2.93192e+06 (Pa / (km / a)) 
+[ymir] basal friction: min 18822.1 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-04) * 6.695654e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 6.004302e-01, res0 = 1.983317e+02
+[ymir] u: max 2.05714 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.28698e+13 Pa s
+[ymir] true_rtol 1.130536e-03
+[ymir] norm ratio 1.044795e+02
+[ymir] alpha 1.000000e+00 resnew 1.902664e-02 resprev 6.004302e-01
+[ymir] iter 1, res = 1.902664e-02, res0 = 1.983317e+02
+[ymir] u: max 2.07094 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.16374e+13 Pa s
+[ymir] true_rtol 3.570783e-03
+[ymir] norm ratio 3.201508e+03
+[ymir] alpha 1.000000e+00 resnew 6.597261e-04 resprev 1.902664e-02
+[ymir] iter 2, res = 6.597261e-04, res0 = 1.983317e+02
+[ymir] u: max 2.0712 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.1642e+13 Pa s
+[ymir] true_rtol 4.192959e-03
+[ymir] norm ratio 8.231679e+04
+[ymir] alpha 1.000000e+00 resnew 2.972984e-06 resprev 6.597261e-04
+[ymir] iter 3, res = 2.972984e-06, res0 = 1.983317e+02
+[ymir] u: max 2.07122 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.16423e+13 Pa s
+[ymir] true_rtol 4.815438e-03
+[ymir] norm ratio 8.189923e+06
+[ymir] alpha 1.000000e+00 resnew 1.431636e-08 resprev 2.972984e-06
+[ymir] iter 4, res = 1.431636e-08, res0 = 1.983317e+02
+[ymir] u: max 2.07122 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.16423e+13 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  6.004302e-01  1.130536e-03  12
+[ymir]   1  1.902664e-02  3.570783e-03  9
+[ymir]   2  6.597261e-04  4.192959e-03  9
+[ymir]   3  2.972984e-06  4.815438e-03  12
+[ymir]   4  1.431636e-08
+[ymir] misfit component of cost: 1.062499e+00 (km / a)^2 km^2 (avg. 3.756488e-06 (km / a))
+[ymir] cost functional: 7.703122e+00 (misfit 1.062499e+00, regul. 6.640623e+00)
+[ymir] line search: alpha 1.000000 old cost 7.740479e+00 new cost 7.703122e+00
+[ymir] [STRAT] step alpha 1.000 relstep 7.434e-03
+[ymir] Computing the optimization gradient.
+[ymir] Into ismip_solve_adjoint
+[ymir] Adjoint solve: ini tol = 1.000000e-10, reszeroguess = 1.122768e+01, res0 = 6.480591e-01
+[ymir] Adjoint solve: current tol = 1.732509e-09
+[ymir] Adjoint equation solve: 37 iterations taken
+[ymir] New lsgrad = -0.009068 (-inf)
+[ymir] Optimization cost functional 7.703122e+00
+[ymir] [TIME] iter 6 line search + gradient: dt=34.6 s: t=2753.8 s
+[ymir] Gradient norm: 8.718782e-02
+[ymir] [TIME] iter 7 start: t=2753.8 s
+[ymir] [STRAT] iter 7: fixed-iter trigger (stage3-iter 7)
+[ymir] [STRAT] iter 7: basin (alpha 1.00 relstep 7.434e-03 rel_g 9.965e-02) -> stage 3 (FULL Hessian, ladder to QC 0.20)
+[ymir] New cg rtol (strategy stage 3) 1.000000e-04
+[ymir] Optimization iter 7, rtol 1.000000e-04
+[ymir] [PHASE] iter 7: strategy stage-3 ladder build (k0=10, target QC 0.20, full_hessian=1)
+[ymir] done with the incremental state solve: krylov_count = 18 
+[ymir] done with the incremental adjoint: krylov_count = 20 
+[ymir] done with the incremental state solve: krylov_count = 18 
+[ymir] done with the incremental adjoint: krylov_count = 20 
+[ymir] done with the incremental state solve: krylov_count = 17 
+[ymir] done with the incremental adjoint: krylov_count = 18 
+[ymir] done with the incremental state solve: krylov_count = 18 
+[ymir] done with the incremental adjoint: krylov_count = 18 
+[ymir] done with the incremental state solve: krylov_count = 18 
+[ymir] done with the incremental adjoint: krylov_count = 20 
+[ymir] done with the incremental state solve: krylov_count = 17 
+[ymir] done with the incremental adjoint: krylov_count = 20 
+[ymir] done with the incremental state solve: krylov_count = 18 
+[ymir] done with the incremental adjoint: krylov_count = 20 
+[ymir] done with the incremental state solve: krylov_count = 18 
+[ymir] done with the incremental adjoint: krylov_count = 20 
+[ymir] done with the incremental state solve: krylov_count = 17 
+[ymir] done with the incremental adjoint: krylov_count = 20 
+[ymir] done with the incremental state solve: krylov_count = 17 
+[ymir] done with the incremental adjoint: krylov_count = 19 
+[ymir] done with the incremental state solve: krylov_count = 17 
+[ymir] done with the incremental adjoint: krylov_count = 19 
+[ymir] done with the incremental state solve: krylov_count = 19 
+[ymir] done with the incremental adjoint: krylov_count = 20 
+[ymir] done with the incremental state solve: krylov_count = 17 
+[ymir] done with the incremental adjoint: krylov_count = 20 
+[ymir] done with the incremental state solve: krylov_count = 18 
+[ymir] done with the incremental adjoint: krylov_count = 19 
+[ymir] done with the incremental state solve: krylov_count = 18 
+[ymir] done with the incremental adjoint: krylov_count = 20 
+[LGH-LADDER] rung 1: k=10 qcE=0.5097 qcM=0.6386
+[ymir] done with the incremental state solve: krylov_count = 18 
+[ymir] done with the incremental adjoint: krylov_count = 19 
+[ymir] done with the incremental state solve: krylov_count = 17 
+[ymir] done with the incremental adjoint: krylov_count = 20 
+[ymir] done with the incremental state solve: krylov_count = 17 
+[ymir] done with the incremental adjoint: krylov_count = 19 
+[ymir] done with the incremental state solve: krylov_count = 17 
+[ymir] done with the incremental adjoint: krylov_count = 19 
+[ymir] done with the incremental state solve: krylov_count = 17 
+[ymir] done with the incremental adjoint: krylov_count = 20 
+[LGH-LADDER] rung 2: k=15 qcE=0.3198 qcM=0.4834
+[ymir] done with the incremental state solve: krylov_count = 18 
+[ymir] done with the incremental adjoint: krylov_count = 20 
+[ymir] done with the incremental state solve: krylov_count = 19 
+[ymir] done with the incremental adjoint: krylov_count = 20 
+[ymir] done with the incremental state solve: krylov_count = 18 
+[ymir] done with the incremental adjoint: krylov_count = 19 
+[ymir] done with the incremental state solve: krylov_count = 18 
+[ymir] done with the incremental adjoint: krylov_count = 19 
+[ymir] done with the incremental state solve: krylov_count = 18 
+[ymir] done with the incremental adjoint: krylov_count = 19 
+[LGH-LADDER] rung 3: k=20 qcE=0.2861 qcM=0.3495
+[ymir] done with the incremental state solve: krylov_count = 17 
+[ymir] done with the incremental adjoint: krylov_count = 18 
+[ymir] done with the incremental state solve: krylov_count = 17 
+[ymir] done with the incremental adjoint: krylov_count = 18 
+[ymir] done with the incremental state solve: krylov_count = 17 
+[ymir] done with the incremental adjoint: krylov_count = 20 
+[ymir] done with the incremental state solve: krylov_count = 17 
+[ymir] done with the incremental adjoint: krylov_count = 19 
+[ymir] done with the incremental state solve: krylov_count = 18 
+[ymir] done with the incremental adjoint: krylov_count = 20 
+[LGH-LADDER] rung 4: k=25 qcE=0.2061 qcM=0.2641
+[ymir] done with the incremental state solve: krylov_count = 18 
+[ymir] done with the incremental adjoint: krylov_count = 19 
+[ymir] done with the incremental state solve: krylov_count = 19 
+[ymir] done with the incremental adjoint: krylov_count = 20 
+[ymir] done with the incremental state solve: krylov_count = 17 
+[ymir] done with the incremental adjoint: krylov_count = 20 
+[ymir] done with the incremental state solve: krylov_count = 18 
+[ymir] done with the incremental adjoint: krylov_count = 20 
+[ymir] done with the incremental state solve: krylov_count = 18 
+[ymir] done with the incremental adjoint: krylov_count = 18 
+[LGH-LADDER] rung 5: k=30 qcE=0.2042 qcM=0.2766
+[ymir] done with the incremental state solve: krylov_count = 17 
+[ymir] done with the incremental adjoint: krylov_count = 19 
+[ymir] done with the incremental state solve: krylov_count = 18 
+[ymir] done with the incremental adjoint: krylov_count = 20 
+[ymir] done with the incremental state solve: krylov_count = 17 
+[ymir] done with the incremental adjoint: krylov_count = 19 
+[ymir] done with the incremental state solve: krylov_count = 18 
+[ymir] done with the incremental adjoint: krylov_count = 19 
+[ymir] done with the incremental state solve: krylov_count = 17 
+[ymir] done with the incremental adjoint: krylov_count = 19 
+[LGH-LADDER] rung 6: k=35 qcE=0.1982 qcM=0.2348 (target met)
+[ymir] [PENCIL-GLRD] iter 7: kept 2158 / ell 2200 (q=1, cut 1.00) |lam|max 9.6617e+03 next 9.991e-01 raw [-1.422e+02, 9.662e+03] neg 16 t_engine 151.7s (F 102.3s dense 47.8s)
+[ymir] [PENCIL] iter 7: rc=0 qcE=0.1982 qcM=0.2348 nnz=2704725 fit=6625 fallback=3746 flips=0 floor=0.000e+00 rank=0 next=0.000e+00 hd=40 hr=0 t=381.1/319.9/0.0s sym=4.7s probe_rtol=1.0e-04
+[ymir] [PENCIL-LADDER] iter 7: final k=35 rungs=6 qcE=0.1982 qcM=0.2348
+[ymir] [PENCIL-FIT] iter 7: fit wall per rank max=315.2 mean=315.2 min=315.2 s (max/mean 1.00) threads=6
+[ymir] [PENCIL-FIT] iter 7: window nodes per rank max=1.81e+07 mean=1.81e+07 (max/mean 1.0), total 1.81e+07, 1750 per row; tau_window default 5
+[ymir] [PENCIL-FIT] iter 7: fit points per rank max=1.81e+07, total 1.81e+07 (100% of the window nodes); coarsen above 3000, eps 0.1
+[ymir] [PENCIL-FIT] iter 7: LM evaluations total 1.68e+07; work (points x evals x modes) total 3.85e+10, busiest rank 3.85e+10 (max/mean 1.0), largest row 2.15e+07; row seconds busiest rank 1646.2 s
+[ymir] [PENCIL-SPIKE] iter 7: mass_l1=9.094720e+01 max=8.218300e+00
+[ymir] [TIME] iter 7 pencil build: dt=853.9 s: t=3607.7 s
+[ymir] in ismip_cg_gauss_newton_hessian 
+  Residual norms for opt_ solve.
+  0 KSP Residual norm 3.400330811916e-01 % max 1.000000000000e+00 min 1.000000000000e+00 max/min 1.000000000000e+00
+[ymir] done with the incremental state solve: krylov_count = 49 
+[ymir] done with the incremental adjoint: krylov_count = 50 
+  1 KSP Residual norm 9.102951023454e-02 % max 1.937657907408e+00 min 1.937657907408e+00 max/min 1.000000000000e+00
+[ymir] done with the incremental state solve: krylov_count = 49 
+[ymir] done with the incremental adjoint: krylov_count = 50 
+  2 KSP Residual norm 5.107486968535e-02 % max 1.306180490431e+01 min 8.147048273728e-01 max/min 1.603256107667e+01
+[ymir] done with the incremental state solve: krylov_count = 49 
+[ymir] done with the incremental adjoint: krylov_count = 49 
+  3 KSP Residual norm 2.454287901607e-02 % max 1.985402531631e+01 min 7.441286834518e-01 max/min 2.668090312580e+01
+[ymir] done with the incremental state solve: krylov_count = 50 
+[ymir] done with the incremental adjoint: krylov_count = 50 
+  4 KSP Residual norm 9.961839998214e-03 % max 2.012033979049e+01 min 6.765465785361e-01 max/min 2.973977022251e+01
+[ymir] done with the incremental state solve: krylov_count = 50 
+[ymir] done with the incremental adjoint: krylov_count = 50 
+  5 KSP Residual norm 6.370853959710e-03 % max 2.025404753823e+01 min 6.671494330812e-01 max/min 3.035908678613e+01
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 51 
+  6 KSP Residual norm 5.705062786353e-03 % max 2.134348681575e+01 min 5.353948036832e-01 max/min 3.986494950814e+01
+[ymir] done with the incremental state solve: krylov_count = 50 
+[ymir] done with the incremental adjoint: krylov_count = 51 
+  7 KSP Residual norm 5.117095082484e-03 % max 2.134388759128e+01 min 4.431372838390e-01 max/min 4.816540690590e+01
+[ymir] done with the incremental state solve: krylov_count = 50 
+[ymir] done with the incremental adjoint: krylov_count = 50 
+  8 KSP Residual norm 4.614590590377e-03 % max 2.199112280461e+01 min 3.456944685682e-01 max/min 6.361433231978e+01
+[ymir] done with the incremental state solve: krylov_count = 50 
+[ymir] done with the incremental adjoint: krylov_count = 50 
+  9 KSP Residual norm 3.749974675736e-03 % max 2.201085987560e+01 min 3.223714676066e-01 max/min 6.827794047353e+01
+[ymir] done with the incremental state solve: krylov_count = 50 
+[ymir] done with the incremental adjoint: krylov_count = 51 
+ 10 KSP Residual norm 3.113516368590e-03 % max 2.223519785824e+01 min 3.215514062079e-01 max/min 6.914974535632e+01
+[ymir] done with the incremental state solve: krylov_count = 50 
+[ymir] done with the incremental adjoint: krylov_count = 50 
+ 11 KSP Residual norm 2.680012102142e-03 % max 2.376085818337e+01 min 2.688902001351e-01 max/min 8.836639703282e+01
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 51 
+ 12 KSP Residual norm 1.945002956912e-03 % max 2.394019403549e+01 min 2.142433919497e-01 max/min 1.117429752097e+02
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+ 13 KSP Residual norm 1.258044093164e-03 % max 2.400571125727e+01 min 1.481697873242e-01 max/min 1.620148863731e+02
+[ymir] done with the incremental state solve: krylov_count = 52 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+ 14 KSP Residual norm 6.545105440081e-04 % max 2.452589969415e+01 min 1.335096758795e-01 max/min 1.837012900569e+02
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+ 15 KSP Residual norm 4.732127669241e-04 % max 2.452607170602e+01 min 1.224316777187e-01 max/min 2.003245578514e+02
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+ 16 KSP Residual norm 3.511655833014e-04 % max 2.479696840977e+01 min 1.149964801181e-01 max/min 2.156324122642e+02
+[ymir] done with the incremental state solve: krylov_count = 50 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+ 17 KSP Residual norm 2.427057437598e-04 % max 2.537783332590e+01 min 1.099481584930e-01 max/min 2.308163563059e+02
+[ymir] done with the incremental state solve: krylov_count = 52 
+[ymir] done with the incremental adjoint: krylov_count = 53 
+ 18 KSP Residual norm 1.940942425127e-04 % max 2.669567817675e+01 min 1.079676134021e-01 max/min 2.472563515628e+02
+[ymir] done with the incremental state solve: krylov_count = 52 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+ 19 KSP Residual norm 1.166042370942e-04 % max 2.669578000924e+01 min 1.077170773095e-01 max/min 2.478323834625e+02
+[ymir] done with the incremental state solve: krylov_count = 52 
+[ymir] done with the incremental adjoint: krylov_count = 53 
+ 20 KSP Residual norm 7.177129839129e-05 % max 2.669968681710e+01 min 1.070722649556e-01 max/min 2.493613712961e+02
+[ymir] done with the incremental state solve: krylov_count = 52 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+ 21 KSP Residual norm 4.838214713172e-05 % max 2.741427661504e+01 min 1.070083839034e-01 max/min 2.561881192392e+02
+[ymir] done with the incremental state solve: krylov_count = 53 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+ 22 KSP Residual norm 3.189545211687e-05 % max 2.750721959129e+01 min 1.069022746701e-01 max/min 2.573118268640e+02
+[ymir] [KSP] opt solve: reason CONVERGED_RTOL (2) its 22 kappa_est 2.573e+02 lam_max_est 2.751e+01
+[ymir] [STRAT] cg budget: 22 its, 4.03 decades -> 5.5 its/decade (budget 0, kmin 8, threshold none: FRESH pencil, this is its intrinsic rate)
+[ymir] [TIME] iter 7 Hessian solve: dt=540.9 s (22 outer its): t=4148.6 s
+[ymir] search/descent inner product 9.795023e-03
+[ymir] basal friction: max 2.9305e+06 (Pa / (km / a)) 
+[ymir] basal friction: min 20629.5 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-04) * 6.694861e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 2.043210e-01, res0 = 1.983317e+02
+[ymir] u: max 2.07122 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.16423e+13 Pa s
+[ymir] true_rtol 9.425790e-04
+[ymir] norm ratio 2.817193e+02
+[ymir] alpha 1.000000e+00 resnew 1.139307e-03 resprev 2.043210e-01
+[ymir] iter 1, res = 1.139307e-03, res0 = 1.983317e+02
+[ymir] u: max 2.07865 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.15637e+13 Pa s
+[ymir] true_rtol 1.566064e-04
+[ymir] norm ratio 5.175460e+04
+[ymir] alpha 1.000000e+00 resnew 3.103110e-07 resprev 1.139307e-03
+[ymir] iter 2, res = 3.103110e-07, res0 = 1.983317e+02
+[ymir] u: max 2.0787 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.15636e+13 Pa s
+[ymir] true_rtol 4.881192e-02
+[ymir] norm ratio 1.485491e+08
+[ymir] alpha 1.000000e+00 resnew 1.514687e-08 resprev 3.103110e-07
+[ymir] iter 3, res = 1.514687e-08, res0 = 1.983317e+02
+[ymir] u: max 2.0787 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.15636e+13 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  2.043210e-01  9.425790e-04  12
+[ymir]   1  1.139307e-03  1.566064e-04  17
+[ymir]   2  3.103110e-07  4.881192e-02  7
+[ymir]   3  1.514687e-08
+[ymir] misfit component of cost: 1.057809e+00 (km / a)^2 km^2 (avg. 3.739905e-06 (km / a))
+[ymir] cost functional: 7.697646e+00 (misfit 1.057809e+00, regul. 6.639837e+00)
+[ymir] line search: alpha 1.000000 old cost 7.703122e+00 new cost 7.697646e+00
+[ymir] [STRAT] step alpha 1.000 relstep 2.439e-03
+[ymir] Computing the optimization gradient.
+[ymir] Into ismip_solve_adjoint
+[ymir] Adjoint solve: ini tol = 1.000000e-10, reszeroguess = 1.122007e+01, res0 = 2.830358e-01
+[ymir] Adjoint solve: current tol = 3.964187e-09
+[ymir] Adjoint equation solve: 33 iterations taken
+[ymir] New lsgrad = -0.001718 (-inf)
+[ymir] Optimization cost functional 7.697646e+00
+[ymir] [TIME] iter 7 line search + gradient: dt=27.4 s: t=4176.0 s
+[ymir] Gradient norm: 7.553473e-03
+[ymir] [TIME] iter 8 start: t=4176.0 s
+[ymir] [STRAT] iter 8: drift 0.0024 (thresh 1000000000.00)
+[ymir] New cg rtol (strategy stage 3) 1.000000e-04
+[ymir] Optimization iter 8, rtol 1.000000e-04
+[ymir] in ismip_cg_gauss_newton_hessian 
+  Residual norms for opt_ solve.
+  0 KSP Residual norm 2.731083169365e-02 % max 1.000000000000e+00 min 1.000000000000e+00 max/min 1.000000000000e+00
+[ymir] done with the incremental state solve: krylov_count = 50 
+[ymir] done with the incremental adjoint: krylov_count = 50 
+  1 KSP Residual norm 1.467676109256e-02 % max 1.010336395099e+00 min 1.010336395099e+00 max/min 1.000000000000e+00
+[ymir] done with the incremental state solve: krylov_count = 50 
+[ymir] done with the incremental adjoint: krylov_count = 50 
+  2 KSP Residual norm 1.405068014960e-02 % max 2.934435600507e+00 min 5.843235481118e-01 max/min 5.021936237192e+00
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 51 
+  3 KSP Residual norm 7.606129056319e-03 % max 5.779391209335e+00 min 5.141063962124e-01 max/min 1.124162479190e+01
+[ymir] done with the incremental state solve: krylov_count = 49 
+[ymir] done with the incremental adjoint: krylov_count = 50 
+  4 KSP Residual norm 5.807348782825e-03 % max 8.736831482712e+00 min 3.638281135497e-01 max/min 2.401362389913e+01
+[ymir] done with the incremental state solve: krylov_count = 49 
+[ymir] done with the incremental adjoint: krylov_count = 50 
+  5 KSP Residual norm 4.903861778790e-03 % max 1.201587632645e+01 min 3.012362087593e-01 max/min 3.988855249487e+01
+[ymir] done with the incremental state solve: krylov_count = 49 
+[ymir] done with the incremental adjoint: krylov_count = 50 
+  6 KSP Residual norm 4.858814399185e-03 % max 1.434713573232e+01 min 1.358318461705e-01 max/min 1.056242415664e+02
+[ymir] done with the incremental state solve: krylov_count = 50 
+[ymir] done with the incremental adjoint: krylov_count = 51 
+  7 KSP Residual norm 4.367550860145e-03 % max 1.453765520782e+01 min 9.069496881096e-02 max/min 1.602917493485e+02
+[ymir] done with the incremental state solve: krylov_count = 52 
+[ymir] done with the incremental adjoint: krylov_count = 51 
+  8 KSP Residual norm 3.777211956124e-03 % max 1.596374275312e+01 min 7.393507940824e-02 max/min 2.159156773873e+02
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 51 
+  9 KSP Residual norm 3.546671460016e-03 % max 1.607883925837e+01 min 4.959412808922e-02 max/min 3.242085278613e+02
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+ 10 KSP Residual norm 2.931772213219e-03 % max 1.677944033673e+01 min 4.534884125493e-02 max/min 3.700081385189e+02
+[ymir] done with the incremental state solve: krylov_count = 52 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+ 11 KSP Residual norm 2.263117943642e-03 % max 1.720371085786e+01 min 4.293465900609e-02 max/min 4.006951785835e+02
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 51 
+ 12 KSP Residual norm 1.689672610542e-03 % max 1.758943844761e+01 min 4.132332143559e-02 max/min 4.256540335225e+02
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+ 13 KSP Residual norm 1.284830639031e-03 % max 1.777594795943e+01 min 4.056416782311e-02 max/min 4.382179867943e+02
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+ 14 KSP Residual norm 1.131615749094e-03 % max 1.860290362092e+01 min 4.040491066881e-02 max/min 4.604119477805e+02
+[ymir] done with the incremental state solve: krylov_count = 52 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+ 15 KSP Residual norm 7.842557225223e-04 % max 1.884696212963e+01 min 3.945226845657e-02 max/min 4.777155501306e+02
+[ymir] done with the incremental state solve: krylov_count = 52 
+[ymir] done with the incremental adjoint: krylov_count = 53 
+ 16 KSP Residual norm 5.167272386982e-04 % max 1.885125598669e+01 min 3.903739623174e-02 max/min 4.829024936701e+02
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+ 17 KSP Residual norm 4.177048515983e-04 % max 1.900101784661e+01 min 3.853001516676e-02 max/min 4.931484652775e+02
+[ymir] done with the incremental state solve: krylov_count = 52 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+ 18 KSP Residual norm 3.454482762102e-04 % max 1.930889472179e+01 min 3.851255501214e-02 max/min 5.013662353926e+02
+[ymir] done with the incremental state solve: krylov_count = 52 
+[ymir] done with the incremental adjoint: krylov_count = 53 
+ 19 KSP Residual norm 2.888324255776e-04 % max 1.956131686240e+01 min 3.824051815498e-02 max/min 5.115337816064e+02
+[ymir] done with the incremental state solve: krylov_count = 52 
+[ymir] done with the incremental adjoint: krylov_count = 53 
+ 20 KSP Residual norm 2.438534634067e-04 % max 1.959635151736e+01 min 3.727552186837e-02 max/min 5.257163558048e+02
+[ymir] done with the incremental state solve: krylov_count = 52 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+ 21 KSP Residual norm 2.205086066770e-04 % max 1.959762659510e+01 min 3.669841110622e-02 max/min 5.340183949211e+02
+[ymir] done with the incremental state solve: krylov_count = 52 
+[ymir] done with the incremental adjoint: krylov_count = 53 
+ 22 KSP Residual norm 2.029580814309e-04 % max 1.978028534880e+01 min 3.588643669202e-02 max/min 5.511911232246e+02
+[ymir] done with the incremental state solve: krylov_count = 52 
+[ymir] done with the incremental adjoint: krylov_count = 53 
+ 23 KSP Residual norm 1.701182896005e-04 % max 1.984500468272e+01 min 3.521384963917e-02 max/min 5.635568075080e+02
+[ymir] done with the incremental state solve: krylov_count = 53 
+[ymir] done with the incremental adjoint: krylov_count = 53 
+ 24 KSP Residual norm 1.406183808117e-04 % max 2.080158532622e+01 min 3.508233174603e-02 max/min 5.929362243311e+02
+[ymir] done with the incremental state solve: krylov_count = 52 
+[ymir] done with the incremental adjoint: krylov_count = 53 
+ 25 KSP Residual norm 9.657268149212e-05 % max 2.080439780867e+01 min 3.456669183873e-02 max/min 6.018625648569e+02
+[ymir] done with the incremental state solve: krylov_count = 54 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+ 26 KSP Residual norm 5.538018341645e-05 % max 2.083244761598e+01 min 3.414412219750e-02 max/min 6.101327629826e+02
+[ymir] done with the incremental state solve: krylov_count = 53 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+ 27 KSP Residual norm 4.281953591782e-05 % max 2.086077332509e+01 min 3.414002790988e-02 max/min 6.110356259860e+02
+[ymir] done with the incremental state solve: krylov_count = 53 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+ 28 KSP Residual norm 3.285145390123e-05 % max 2.100160979109e+01 min 3.391650737352e-02 max/min 6.192149905002e+02
+[ymir] done with the incremental state solve: krylov_count = 54 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+ 29 KSP Residual norm 2.783931033731e-05 % max 2.122947631889e+01 min 3.387695750074e-02 max/min 6.266641955208e+02
+[ymir] done with the incremental state solve: krylov_count = 53 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+ 30 KSP Residual norm 2.228245422754e-05 % max 2.144746433088e+01 min 3.274564485249e-02 max/min 6.549715062109e+02
+[ymir] done with the incremental state solve: krylov_count = 54 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+ 31 KSP Residual norm 1.728859719754e-05 % max 2.156585340033e+01 min 3.273795545136e-02 max/min 6.587416075011e+02
+[ymir] done with the incremental state solve: krylov_count = 54 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+ 32 KSP Residual norm 1.297197410982e-05 % max 2.158337200203e+01 min 3.255778057612e-02 max/min 6.629251632056e+02
+[ymir] done with the incremental state solve: krylov_count = 54 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+ 33 KSP Residual norm 9.726532785809e-06 % max 2.158355394687e+01 min 3.255768022705e-02 max/min 6.629327948536e+02
+[ymir] done with the incremental state solve: krylov_count = 54 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+ 34 KSP Residual norm 7.746826659658e-06 % max 2.170533928653e+01 min 3.207099407214e-02 max/min 6.767903494886e+02
+[ymir] done with the incremental state solve: krylov_count = 55 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+ 35 KSP Residual norm 4.748520389198e-06 % max 2.195803909871e+01 min 3.192490160714e-02 max/min 6.878028746623e+02
+[ymir] done with the incremental state solve: krylov_count = 54 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+ 36 KSP Residual norm 3.810529264004e-06 % max 2.198276536075e+01 min 3.189746924682e-02 max/min 6.891695761395e+02
+[ymir] done with the incremental state solve: krylov_count = 55 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+ 37 KSP Residual norm 3.035073041001e-06 % max 2.199948602100e+01 min 3.187963835291e-02 max/min 6.900795353279e+02
+[ymir] done with the incremental state solve: krylov_count = 54 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+ 38 KSP Residual norm 2.336722922934e-06 % max 2.212211914655e+01 min 3.170113536748e-02 max/min 6.978336545397e+02
+[ymir] [KSP] opt solve: reason CONVERGED_RTOL (2) its 38 kappa_est 6.978e+02 lam_max_est 2.212e+01
+[ymir] [STRAT] cg budget: 38 its, 4.07 decades -> 9.3 its/decade (budget 0, kmin 8, threshold )
+[ymir] [STRAT] cg budget: threshold was 10.9 (fresh-pencil rate 5.5 x 2.0)
+[ymir] [TIME] iter 8 Hessian solve: dt=965.9 s (38 outer its): t=5141.9 s
+[ymir] search/descent inner product 2.783378e-03
+[ymir] basal friction: max 2.93053e+06 (Pa / (km / a)) 
+[ymir] basal friction: min 28661.2 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-04) * 6.693374e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 1.390456e-01, res0 = 1.983317e+02
+[ymir] u: max 2.0787 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.15636e+13 Pa s
+[ymir] true_rtol 1.552293e-03
+[ymir] norm ratio 4.084502e+02
+[ymir] alpha 1.000000e+00 resnew 4.235614e-03 resprev 1.390456e-01
+[ymir] iter 1, res = 4.235614e-03, res0 = 1.983317e+02
+[ymir] u: max 2.07576 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.14286e+13 Pa s
+[ymir] true_rtol 2.497695e-03
+[ymir] norm ratio 1.507164e+04
+[ymir] alpha 1.000000e+00 resnew 1.281438e-05 resprev 4.235614e-03
+[ymir] iter 2, res = 1.281438e-05, res0 = 1.983317e+02
+[ymir] u: max 2.07589 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.14295e+13 Pa s
+[ymir] true_rtol 1.325594e-03
+[ymir] norm ratio 1.491231e+06
+[ymir] alpha 1.000000e+00 resnew 1.698666e-08 resprev 1.281438e-05
+[ymir] iter 3, res = 1.698666e-08, res0 = 1.983317e+02
+[ymir] u: max 2.07589 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.14295e+13 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  1.390456e-01  1.552293e-03  11
+[ymir]   1  4.235614e-03  2.497695e-03  11
+[ymir]   2  1.281438e-05  1.325594e-03  14
+[ymir]   3  1.698666e-08
+[ymir] misfit component of cost: 1.058755e+00 (km / a)^2 km^2 (avg. 3.743252e-06 (km / a))
+[ymir] cost functional: 7.697118e+00 (misfit 1.058755e+00, regul. 6.638363e+00)
+[ymir] line search: alpha 1.000000 old cost 7.697646e+00 new cost 7.697118e+00
+[ymir] [STRAT] step alpha 1.000 relstep 3.426e-03
+[ymir] Computing the optimization gradient.
+[ymir] Into ismip_solve_adjoint
+[ymir] Adjoint solve: ini tol = 1.000000e-10, reszeroguess = 1.122135e+01, res0 = 1.553853e-01
+[ymir] Adjoint solve: current tol = 7.221628e-09
+[ymir] Adjoint equation solve: 30 iterations taken
+[ymir] New lsgrad = 0.003837 (-inf)
+[ymir] Optimization cost functional 7.697118e+00
+[ymir] [TIME] iter 8 line search + gradient: dt=27.0 s: t=5168.9 s
+[ymir] Gradient norm: 4.694692e-02
+[ymir] [TIME] iter 9 start: t=5168.9 s
+[ymir] [STRAT] iter 9: drift 0.0051 (thresh 1000000000.00)
+[ymir] New cg rtol (strategy stage 3) 1.000000e-04
+[ymir] Optimization iter 9, rtol 1.000000e-04
+[ymir] in ismip_cg_gauss_newton_hessian 
+  Residual norms for opt_ solve.
+  0 KSP Residual norm 1.868697077606e-01 % max 1.000000000000e+00 min 1.000000000000e+00 max/min 1.000000000000e+00
+[ymir] done with the incremental state solve: krylov_count = 50 
+[ymir] done with the incremental adjoint: krylov_count = 49 
+  1 KSP Residual norm 3.919780686170e-02 % max 2.720622075060e+00 min 2.720622075060e+00 max/min 1.000000000000e+00
+[ymir] done with the incremental state solve: krylov_count = 50 
+[ymir] done with the incremental adjoint: krylov_count = 50 
+  2 KSP Residual norm 1.829784986254e-02 % max 1.444313003309e+01 min 8.785818411451e-01 max/min 1.643914016510e+01
+[ymir] done with the incremental state solve: krylov_count = 50 
+[ymir] done with the incremental adjoint: krylov_count = 49 
+  3 KSP Residual norm 1.159325587779e-02 % max 1.481449222687e+01 min 5.568071156345e-01 max/min 2.660614746274e+01
+[ymir] done with the incremental state solve: krylov_count = 49 
+[ymir] done with the incremental adjoint: krylov_count = 50 
+  4 KSP Residual norm 1.024655811058e-02 % max 1.508942542205e+01 min 3.651623285599e-01 max/min 4.132251396677e+01
+[ymir] done with the incremental state solve: krylov_count = 50 
+[ymir] done with the incremental adjoint: krylov_count = 50 
+  5 KSP Residual norm 6.567990688998e-03 % max 1.551351344298e+01 min 2.534072102404e-01 max/min 6.121970021401e+01
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 51 
+  6 KSP Residual norm 3.348116829818e-03 % max 1.585565891904e+01 min 2.473380590344e-01 max/min 6.410521284488e+01
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 51 
+  7 KSP Residual norm 3.017828291773e-03 % max 1.887059301453e+01 min 1.736869744647e-01 max/min 1.086471399061e+02
+[ymir] done with the incremental state solve: krylov_count = 52 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+  8 KSP Residual norm 1.719236219323e-03 % max 1.899929687183e+01 min 1.532599438409e-01 max/min 1.239677922077e+02
+[ymir] done with the incremental state solve: krylov_count = 50 
+[ymir] done with the incremental adjoint: krylov_count = 51 
+  9 KSP Residual norm 1.268992648535e-03 % max 1.981982940198e+01 min 1.473519456012e-01 max/min 1.345067370581e+02
+[ymir] done with the incremental state solve: krylov_count = 50 
+[ymir] done with the incremental adjoint: krylov_count = 51 
+ 10 KSP Residual norm 1.081293260533e-03 % max 1.982005630483e+01 min 9.891844289217e-02 max/min 2.003676536481e+02
+[ymir] done with the incremental state solve: krylov_count = 50 
+[ymir] done with the incremental adjoint: krylov_count = 50 
+ 11 KSP Residual norm 9.926418260318e-04 % max 1.986190551810e+01 min 7.486523947482e-02 max/min 2.653021035855e+02
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 51 
+ 12 KSP Residual norm 8.528573779362e-04 % max 2.221588091751e+01 min 6.089053941966e-02 max/min 3.648494680659e+02
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 51 
+ 13 KSP Residual norm 6.920166379232e-04 % max 2.291082151259e+01 min 5.462822758611e-02 max/min 4.193952929641e+02
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+ 14 KSP Residual norm 4.868158800399e-04 % max 2.339766929921e+01 min 4.821209196621e-02 max/min 4.853070743251e+02
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+ 15 KSP Residual norm 3.032838919591e-04 % max 2.398368316395e+01 min 3.835172072825e-02 max/min 6.253613321262e+02
+[ymir] done with the incremental state solve: krylov_count = 52 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+ 16 KSP Residual norm 2.014359708408e-04 % max 2.477577592820e+01 min 3.666503481634e-02 max/min 6.757330533656e+02
+[ymir] done with the incremental state solve: krylov_count = 52 
+[ymir] done with the incremental adjoint: krylov_count = 53 
+ 17 KSP Residual norm 1.421412004435e-04 % max 2.501600207703e+01 min 3.609719348116e-02 max/min 6.930179236814e+02
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+ 18 KSP Residual norm 1.047897170974e-04 % max 2.511909954244e+01 min 3.609384335226e-02 max/min 6.959386202596e+02
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 53 
+ 19 KSP Residual norm 8.174921913844e-05 % max 2.566091741288e+01 min 3.552803998800e-02 max/min 7.222722509193e+02
+[ymir] done with the incremental state solve: krylov_count = 52 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+ 20 KSP Residual norm 5.588866811141e-05 % max 2.591687862942e+01 min 3.549227181754e-02 max/min 7.302118828192e+02
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 53 
+ 21 KSP Residual norm 3.698639890158e-05 % max 2.593210182710e+01 min 3.548085462731e-02 max/min 7.308759075701e+02
+[ymir] done with the incremental state solve: krylov_count = 52 
+[ymir] done with the incremental adjoint: krylov_count = 53 
+ 22 KSP Residual norm 2.940740307821e-05 % max 2.694238809142e+01 min 3.535970260815e-02 max/min 7.619517728978e+02
+[ymir] done with the incremental state solve: krylov_count = 53 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+ 23 KSP Residual norm 2.163572608691e-05 % max 2.697491370568e+01 min 3.518608909327e-02 max/min 7.666357472744e+02
+[ymir] done with the incremental state solve: krylov_count = 53 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+ 24 KSP Residual norm 1.209725809694e-05 % max 2.702789143156e+01 min 3.472316155757e-02 max/min 7.783822157652e+02
+[ymir] [KSP] opt solve: reason CONVERGED_RTOL (2) its 24 kappa_est 7.784e+02 lam_max_est 2.703e+01
+[ymir] [STRAT] cg budget: 24 its, 4.19 decades -> 5.7 its/decade (budget 0, kmin 8, threshold )
+[ymir] [STRAT] cg budget: threshold was 10.9 (fresh-pencil rate 5.5 x 2.0)
+[ymir] [TIME] iter 9 Hessian solve: dt=594.1 s (24 outer its): t=5763.0 s
+[ymir] search/descent inner product 2.365306e-03
+[ymir] basal friction: max 2.93055e+06 (Pa / (km / a)) 
+[ymir] basal friction: min 28583.2 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-04) * 6.693581e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 1.586233e-02, res0 = 1.983317e+02
+[ymir] u: max 2.07589 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.14295e+13 Pa s
+[ymir] true_rtol 2.301193e-03
+[ymir] norm ratio 4.973993e+02
+[ymir] alpha 1.000000e+00 resnew 1.062343e-04 resprev 1.586233e-02
+[ymir] iter 1, res = 1.062343e-04, res0 = 1.983317e+02
+[ymir] u: max 2.08007 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.13404e+13 Pa s
+[ymir] true_rtol 2.119756e-04
+[ymir] norm ratio 4.316684e+05
+[ymir] alpha 1.000000e+00 resnew 2.298243e-08 resprev 1.062343e-04
+[ymir] iter 2, res = 2.298243e-08, res0 = 1.983317e+02
+[ymir] u: max 2.08007 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.13404e+13 Pa s
+[ymir] true_rtol 3.819354e-01
+[ymir] norm ratio 2.086317e+09
+[ymir] alpha 1.000000e+00 resnew 8.777802e-09 resprev 2.298243e-08
+[ymir] iter 3, res = 8.777802e-09, res0 = 1.983317e+02
+[ymir] u: max 2.08007 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.13404e+13 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  1.586233e-02  2.301193e-03  13
+[ymir]   1  1.062343e-04  2.119756e-04  17
+[ymir]   2  2.298243e-08  3.819354e-01  3
+[ymir]   3  8.777802e-09
+[ymir] misfit component of cost: 1.057347e+00 (km / a)^2 km^2 (avg. 3.738274e-06 (km / a))
+[ymir] cost functional: 7.695915e+00 (misfit 1.057347e+00, regul. 6.638568e+00)
+[ymir] line search: alpha 1.000000 old cost 7.697118e+00 new cost 7.695915e+00
+[ymir] [STRAT] step alpha 1.000 relstep 3.354e-04
+[ymir] Computing the optimization gradient.
+[ymir] Into ismip_solve_adjoint
+[ymir] Adjoint solve: ini tol = 1.000000e-10, reszeroguess = 1.121959e+01, res0 = 1.590486e-01
+[ymir] Adjoint solve: current tol = 7.054192e-09
+[ymir] Adjoint equation solve: 31 iterations taken
+[ymir] New lsgrad = -0.000061 (-inf)
+[ymir] Optimization cost functional 7.695915e+00
+[ymir] [TIME] iter 9 line search + gradient: dt=26.8 s: t=5789.9 s
+[ymir] Gradient norm: 5.590827e-04
+[ymir] [TIME] iter 10 start: t=5789.9 s
+[ymir] [STRAT] iter 10: drift 0.0053 (thresh 1000000000.00)
+[ymir] New cg rtol (strategy stage 3) 1.000000e-04
+[ymir] Optimization iter 10, rtol 1.000000e-04
+[ymir] in ismip_cg_gauss_newton_hessian 
+  Residual norms for opt_ solve.
+  0 KSP Residual norm 1.593620896451e-03 % max 1.000000000000e+00 min 1.000000000000e+00 max/min 1.000000000000e+00
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 51 
+  1 KSP Residual norm 9.548128794118e-04 % max 4.420722533041e+00 min 4.420722533041e+00 max/min 1.000000000000e+00
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 51 
+  2 KSP Residual norm 9.437004560873e-04 % max 1.540974419578e+01 min 7.510681830248e-01 max/min 2.051710423109e+01
+[ymir] done with the incremental state solve: krylov_count = 50 
+[ymir] done with the incremental adjoint: krylov_count = 50 
+  3 KSP Residual norm 9.436033384459e-04 % max 1.581976896819e+01 min 3.128847210677e-01 max/min 5.056101465806e+01
+[ymir] done with the incremental state solve: krylov_count = 50 
+[ymir] done with the incremental adjoint: krylov_count = 51 
+  4 KSP Residual norm 9.167410327062e-04 % max 1.583300965675e+01 min 1.730393677241e-01 max/min 9.149946549733e+01
+[ymir] done with the incremental state solve: krylov_count = 49 
+[ymir] done with the incremental adjoint: krylov_count = 50 
+  5 KSP Residual norm 8.840739854970e-04 % max 1.782785488768e+01 min 5.584712071913e-02 max/min 3.192260345406e+02
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 51 
+  6 KSP Residual norm 8.230351340483e-04 % max 1.813962515144e+01 min 4.331219864870e-02 max/min 4.188109982264e+02
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+  7 KSP Residual norm 7.830821508642e-04 % max 1.832704117584e+01 min 2.632238452081e-02 max/min 6.962530754518e+02
+[ymir] done with the incremental state solve: krylov_count = 52 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+  8 KSP Residual norm 7.320523194140e-04 % max 1.838399444066e+01 min 1.881959978663e-02 max/min 9.768536339289e+02
+[ymir] done with the incremental state solve: krylov_count = 50 
+[ymir] done with the incremental adjoint: krylov_count = 51 
+  9 KSP Residual norm 6.521394664567e-04 % max 1.838685934849e+01 min 1.611821581570e-02 max/min 1.140750288911e+03
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+ 10 KSP Residual norm 6.069216727709e-04 % max 1.839698705052e+01 min 1.409825481614e-02 max/min 1.304912366136e+03
+[ymir] done with the incremental state solve: krylov_count = 52 
+[ymir] done with the incremental adjoint: krylov_count = 51 
+ 11 KSP Residual norm 5.079442546851e-04 % max 1.839918830534e+01 min 1.266165576463e-02 max/min 1.453142357316e+03
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 51 
+ 12 KSP Residual norm 3.681791741994e-04 % max 1.841518427589e+01 min 1.127172432577e-02 max/min 1.633750413305e+03
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+ 13 KSP Residual norm 2.663792230080e-04 % max 2.001045970403e+01 min 1.062676763259e-02 max/min 1.883024113810e+03
+[ymir] done with the incremental state solve: krylov_count = 52 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+ 14 KSP Residual norm 2.173569428031e-04 % max 2.008197848010e+01 min 9.688629287763e-03 max/min 2.072736801424e+03
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+ 15 KSP Residual norm 1.799893029003e-04 % max 2.094355524260e+01 min 9.688332458029e-03 max/min 2.161729619966e+03
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+ 16 KSP Residual norm 1.254778422988e-04 % max 2.164066565389e+01 min 9.156403012531e-03 max/min 2.363446172506e+03
+[ymir] done with the incremental state solve: krylov_count = 52 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+ 17 KSP Residual norm 1.060040745696e-04 % max 2.171352911123e+01 min 9.125023074445e-03 max/min 2.379558816902e+03
+[ymir] done with the incremental state solve: krylov_count = 53 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+ 18 KSP Residual norm 8.977047794405e-05 % max 2.173143546035e+01 min 9.045758066360e-03 max/min 2.402389639534e+03
+[ymir] done with the incremental state solve: krylov_count = 53 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+ 19 KSP Residual norm 7.771498659898e-05 % max 2.240523012311e+01 min 9.044989392783e-03 max/min 2.477087495645e+03
+[ymir] done with the incremental state solve: krylov_count = 52 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+ 20 KSP Residual norm 6.214156953318e-05 % max 2.241871210909e+01 min 8.817419179624e-03 max/min 2.542548069042e+03
+[ymir] done with the incremental state solve: krylov_count = 52 
+[ymir] done with the incremental adjoint: krylov_count = 53 
+ 21 KSP Residual norm 5.211367443564e-05 % max 2.335923231894e+01 min 8.810271228676e-03 max/min 2.651363586051e+03
+[ymir] done with the incremental state solve: krylov_count = 53 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+ 22 KSP Residual norm 4.467356700006e-05 % max 2.377564049149e+01 min 8.806293138021e-03 max/min 2.699846589122e+03
+[ymir] done with the incremental state solve: krylov_count = 54 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+ 23 KSP Residual norm 3.700562536649e-05 % max 2.379401771747e+01 min 8.806263065900e-03 max/min 2.701942644617e+03
+[ymir] done with the incremental state solve: krylov_count = 54 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+ 24 KSP Residual norm 3.332038452311e-05 % max 2.405803345329e+01 min 8.758475512360e-03 max/min 2.746828876708e+03
+[ymir] done with the incremental state solve: krylov_count = 54 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+ 25 KSP Residual norm 3.047703548423e-05 % max 2.408828144972e+01 min 8.566206847918e-03 max/min 2.812012583559e+03
+[ymir] done with the incremental state solve: krylov_count = 53 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+ 26 KSP Residual norm 2.470603042772e-05 % max 2.486811082636e+01 min 8.543896792738e-03 max/min 2.910628654538e+03
+[ymir] done with the incremental state solve: krylov_count = 54 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+ 27 KSP Residual norm 1.793568932980e-05 % max 2.537693456552e+01 min 8.406701474341e-03 max/min 3.018655371904e+03
+[ymir] done with the incremental state solve: krylov_count = 54 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+ 28 KSP Residual norm 1.290551650389e-05 % max 2.580208219083e+01 min 8.406678649512e-03 max/min 3.069236171212e+03
+[ymir] done with the incremental state solve: krylov_count = 54 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+ 29 KSP Residual norm 1.130701442317e-05 % max 2.658117254159e+01 min 8.400174142650e-03 max/min 3.164359701381e+03
+[ymir] done with the incremental state solve: krylov_count = 53 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+ 30 KSP Residual norm 1.003545855552e-05 % max 2.658651692179e+01 min 8.391267964070e-03 max/min 3.168355132458e+03
+[ymir] done with the incremental state solve: krylov_count = 52 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+ 31 KSP Residual norm 7.498663855125e-06 % max 2.677614917107e+01 min 8.330870972331e-03 max/min 3.214087609807e+03
+[ymir] done with the incremental state solve: krylov_count = 54 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+ 32 KSP Residual norm 5.877699029453e-06 % max 2.712854314721e+01 min 8.329365369594e-03 max/min 3.256976005188e+03
+[ymir] done with the incremental state solve: krylov_count = 54 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+ 33 KSP Residual norm 4.458347723336e-06 % max 2.714096343710e+01 min 8.183150205222e-03 max/min 3.316688898095e+03
+[ymir] done with the incremental state solve: krylov_count = 55 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+ 34 KSP Residual norm 3.636251986916e-06 % max 2.756717180148e+01 min 8.180082918200e-03 max/min 3.370035741343e+03
+[ymir] done with the incremental state solve: krylov_count = 54 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+ 35 KSP Residual norm 2.736631421505e-06 % max 2.808762732459e+01 min 8.122091738665e-03 max/min 3.458176566866e+03
+[ymir] done with the incremental state solve: krylov_count = 53 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+ 36 KSP Residual norm 1.940163311323e-06 % max 2.870442864664e+01 min 8.083267029878e-03 max/min 3.551092465527e+03
+[ymir] done with the incremental state solve: krylov_count = 54 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+ 37 KSP Residual norm 1.509043944342e-06 % max 2.882951836513e+01 min 8.033052500982e-03 max/min 3.588862186772e+03
+[ymir] done with the incremental state solve: krylov_count = 54 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+ 38 KSP Residual norm 1.163246774716e-06 % max 2.894949967590e+01 min 7.964087688971e-03 max/min 3.635005138880e+03
+[ymir] done with the incremental state solve: krylov_count = 54 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+ 39 KSP Residual norm 9.137170579455e-07 % max 2.895549183937e+01 min 7.963575115141e-03 max/min 3.635991551623e+03
+[ymir] done with the incremental state solve: krylov_count = 55 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+ 40 KSP Residual norm 6.984490720144e-07 % max 2.906564448526e+01 min 7.947502955654e-03 max/min 3.657204614763e+03
+[ymir] done with the incremental state solve: krylov_count = 55 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+ 41 KSP Residual norm 5.130379884604e-07 % max 2.922780889371e+01 min 7.883606522391e-03 max/min 3.707415991742e+03
+[ymir] done with the incremental state solve: krylov_count = 54 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+ 42 KSP Residual norm 4.139715095546e-07 % max 2.935167564122e+01 min 7.855644762390e-03 max/min 3.736380211812e+03
+[ymir] done with the incremental state solve: krylov_count = 55 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+ 43 KSP Residual norm 3.324719349483e-07 % max 2.938725766332e+01 min 7.851605684985e-03 max/min 3.742834121118e+03
+[ymir] done with the incremental state solve: krylov_count = 54 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+ 44 KSP Residual norm 2.381952622906e-07 % max 2.939994516518e+01 min 7.846011591562e-03 max/min 3.747119771884e+03
+[ymir] done with the incremental state solve: krylov_count = 54 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+ 45 KSP Residual norm 1.670966909057e-07 % max 2.940789764128e+01 min 7.845464758300e-03 max/min 3.748394588117e+03
+[ymir] done with the incremental state solve: krylov_count = 54 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+ 46 KSP Residual norm 1.400403005487e-07 % max 2.948749574026e+01 min 7.843316877705e-03 max/min 3.759569605568e+03
+[ymir] [KSP] opt solve: reason CONVERGED_RTOL (2) its 46 kappa_est 3.760e+03 lam_max_est 2.949e+01
+[ymir] [STRAT] cg budget: 46 its, 4.06 decades -> 11.3 its/decade (budget 0, kmin 8, threshold )
+[ymir] [STRAT] cg budget: threshold was 10.9 (fresh-pencil rate 5.5 x 2.0)
+[ymir] [TIME] iter 10 Hessian solve: dt=1245.4 s (46 outer its): t=7035.3 s
+[ymir] search/descent inner product 9.285286e-05
+[ymir] basal friction: max 2.93053e+06 (Pa / (km / a)) 
+[ymir] basal friction: min 27868.4 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-04) * 6.693522e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 3.250025e-02, res0 = 1.983317e+02
+[ymir] u: max 2.08007 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.13404e+13 Pa s
+[ymir] true_rtol 1.586867e-03
+[ymir] norm ratio 3.023358e+03
+[ymir] alpha 1.000000e+00 resnew 3.554059e-04 resprev 3.250025e-02
+[ymir] iter 1, res = 3.554059e-04, res0 = 1.983317e+02
+[ymir] u: max 2.07956 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.12941e+13 Pa s
+[ymir] true_rtol 2.782196e-04
+[ymir] norm ratio 1.846226e+05
+[ymir] alpha 1.000000e+00 resnew 1.123516e-07 resprev 3.554059e-04
+[ymir] iter 2, res = 1.123516e-07, res0 = 1.983317e+02
+[ymir] u: max 2.07955 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.12942e+13 Pa s
+[ymir] true_rtol 1.183652e-01
+[ymir] norm ratio 2.378698e+08
+[ymir] alpha 1.000000e+00 resnew 1.329853e-08 resprev 1.123516e-07
+[ymir] iter 3, res = 1.329853e-08, res0 = 1.983317e+02
+[ymir] u: max 2.07955 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.12942e+13 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  3.250025e-02  1.586867e-03  10
+[ymir]   1  3.554059e-04  2.782196e-04  14
+[ymir]   2  1.123516e-07  1.183652e-01  5
+[ymir]   3  1.329853e-08
+[ymir] misfit component of cost: 1.057361e+00 (km / a)^2 km^2 (avg. 3.738322e-06 (km / a))
+[ymir] cost functional: 7.695870e+00 (misfit 1.057361e+00, regul. 6.638510e+00)
+[ymir] line search: alpha 1.000000 old cost 7.695915e+00 new cost 7.695870e+00
+[ymir] [STRAT] step alpha 1.000 relstep 7.106e-04
+[ymir] Computing the optimization gradient.
+[ymir] Into ismip_solve_adjoint
+[ymir] Adjoint solve: ini tol = 1.000000e-10, reszeroguess = 1.121963e+01, res0 = 1.359333e-02
+[ymir] Adjoint solve: current tol = 8.253779e-08
+[ymir] Adjoint equation solve: 22 iterations taken
+[ymir] New lsgrad = 0.000009 (-inf)
+[ymir] Optimization cost functional 7.695870e+00
+[ymir] [TIME] iter 10 line search + gradient: dt=24.9 s: t=7060.1 s
+[ymir] Gradient norm: 2.565524e-03
+[ymir] [TIME] iter 11 start: t=7060.1 s
+[ymir] [STRAT] iter 11: drift 0.0059 (thresh 1000000000.00)
+[ymir] New cg rtol (strategy stage 3) 1.000000e-04
+[ymir] Optimization iter 11, rtol 1.000000e-04
+[ymir] in ismip_cg_gauss_newton_hessian 
+  Residual norms for opt_ solve.
+  0 KSP Residual norm 1.028209746936e-02 % max 1.000000000000e+00 min 1.000000000000e+00 max/min 1.000000000000e+00
+[ymir] done with the incremental state solve: krylov_count = 50 
+[ymir] done with the incremental adjoint: krylov_count = 49 
+  1 KSP Residual norm 1.971964805096e-03 % max 3.255734428876e+00 min 3.255734428876e+00 max/min 1.000000000000e+00
+[ymir] done with the incremental state solve: krylov_count = 50 
+[ymir] done with the incremental adjoint: krylov_count = 50 
+  2 KSP Residual norm 7.548998965327e-04 % max 1.316634854753e+01 min 1.041092703099e+00 max/min 1.264666298048e+01
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 50 
+  3 KSP Residual norm 4.377888490166e-04 % max 1.317693259298e+01 min 6.607930378079e-01 max/min 1.994108872075e+01
+[ymir] done with the incremental state solve: krylov_count = 50 
+[ymir] done with the incremental adjoint: krylov_count = 50 
+  4 KSP Residual norm 4.143242979107e-04 % max 1.358863617848e+01 min 4.070852729221e-01 max/min 3.338031877434e+01
+[ymir] done with the incremental state solve: krylov_count = 50 
+[ymir] done with the incremental adjoint: krylov_count = 50 
+  5 KSP Residual norm 3.601961207804e-04 % max 1.366440921014e+01 min 2.492574363748e-01 max/min 5.482046758114e+01
+[ymir] done with the incremental state solve: krylov_count = 50 
+[ymir] done with the incremental adjoint: krylov_count = 51 
+  6 KSP Residual norm 1.560722781821e-04 % max 1.388617268793e+01 min 2.109075059167e-01 max/min 6.584010667417e+01
+[ymir] done with the incremental state solve: krylov_count = 50 
+[ymir] done with the incremental adjoint: krylov_count = 51 
+  7 KSP Residual norm 9.248172915063e-05 % max 1.594036379623e+01 min 1.736355991192e-01 max/min 9.180354649102e+01
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+  8 KSP Residual norm 6.160542734614e-05 % max 1.594549670449e+01 min 1.247641675319e-01 max/min 1.278050983702e+02
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 51 
+  9 KSP Residual norm 4.794205040893e-05 % max 1.597025146129e+01 min 1.246816874930e-01 max/min 1.280881882689e+02
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 51 
+ 10 KSP Residual norm 4.593126099156e-05 % max 2.021136296561e+01 min 8.899665204145e-02 max/min 2.271025089370e+02
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+ 11 KSP Residual norm 4.069319200768e-05 % max 2.023174385598e+01 min 4.827977678757e-02 max/min 4.190521415415e+02
+[ymir] done with the incremental state solve: krylov_count = 52 
+[ymir] done with the incremental adjoint: krylov_count = 53 
+ 12 KSP Residual norm 3.865583705578e-05 % max 2.063204201857e+01 min 3.365670388119e-02 max/min 6.130143370962e+02
+[ymir] done with the incremental state solve: krylov_count = 52 
+[ymir] done with the incremental adjoint: krylov_count = 53 
+ 13 KSP Residual norm 3.763897237329e-05 % max 2.149397847172e+01 min 2.322951222331e-02 max/min 9.252875508142e+02
+[ymir] done with the incremental state solve: krylov_count = 52 
+[ymir] done with the incremental adjoint: krylov_count = 53 
+ 14 KSP Residual norm 3.346632663990e-05 % max 2.156173330749e+01 min 1.844147859794e-02 max/min 1.169197642856e+03
+[ymir] done with the incremental state solve: krylov_count = 51 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+ 15 KSP Residual norm 2.660598438205e-05 % max 2.156985424263e+01 min 1.304516775491e-02 max/min 1.653474654208e+03
+[ymir] done with the incremental state solve: krylov_count = 52 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+ 16 KSP Residual norm 2.396302786707e-05 % max 2.158996168240e+01 min 1.141431225422e-02 max/min 1.891481606737e+03
+[ymir] done with the incremental state solve: krylov_count = 52 
+[ymir] done with the incremental adjoint: krylov_count = 53 
+ 17 KSP Residual norm 2.159958857398e-05 % max 2.229896324604e+01 min 1.133957335877e-02 max/min 1.966472859298e+03
+[ymir] done with the incremental state solve: krylov_count = 52 
+[ymir] done with the incremental adjoint: krylov_count = 53 
+ 18 KSP Residual norm 1.583703252239e-05 % max 2.241117571386e+01 min 1.042986842153e-02 max/min 2.148749611030e+03
+[ymir] done with the incremental state solve: krylov_count = 52 
+[ymir] done with the incremental adjoint: krylov_count = 53 
+ 19 KSP Residual norm 1.261232344810e-05 % max 2.253094446316e+01 min 9.713551500975e-03 max/min 2.319537242470e+03
+[ymir] done with the incremental state solve: krylov_count = 52 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+ 20 KSP Residual norm 1.077501784844e-05 % max 2.253117755931e+01 min 9.649380187256e-03 max/min 2.334987027360e+03
+[ymir] done with the incremental state solve: krylov_count = 52 
+[ymir] done with the incremental adjoint: krylov_count = 53 
+ 21 KSP Residual norm 8.036836882028e-06 % max 2.315902860617e+01 min 8.831667015290e-03 max/min 2.622271488053e+03
+[ymir] done with the incremental state solve: krylov_count = 53 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+ 22 KSP Residual norm 6.518497304292e-06 % max 2.401164565352e+01 min 8.650542179037e-03 max/min 2.775738809957e+03
+[ymir] done with the incremental state solve: krylov_count = 52 
+[ymir] done with the incremental adjoint: krylov_count = 53 
+ 23 KSP Residual norm 5.167400681705e-06 % max 2.401724347706e+01 min 8.604697475049e-03 max/min 2.791178138070e+03
+[ymir] done with the incremental state solve: krylov_count = 54 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+ 24 KSP Residual norm 4.536849270459e-06 % max 2.579536441892e+01 min 8.509523289663e-03 max/min 3.031352467212e+03
+[ymir] done with the incremental state solve: krylov_count = 53 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+ 25 KSP Residual norm 3.617713281178e-06 % max 2.579660484757e+01 min 8.415652929068e-03 max/min 3.065312348905e+03
+[ymir] done with the incremental state solve: krylov_count = 54 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+ 26 KSP Residual norm 2.568406753652e-06 % max 2.627946086267e+01 min 8.371348314680e-03 max/min 3.139214840289e+03
+[ymir] done with the incremental state solve: krylov_count = 52 
+[ymir] done with the incremental adjoint: krylov_count = 53 
+ 27 KSP Residual norm 2.138222855798e-06 % max 2.633215980783e+01 min 8.360224885008e-03 max/min 3.149695154140e+03
+[ymir] done with the incremental state solve: krylov_count = 53 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+ 28 KSP Residual norm 1.846757661098e-06 % max 2.650444293336e+01 min 8.330374996252e-03 max/min 3.181662643672e+03
+[ymir] done with the incremental state solve: krylov_count = 53 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+ 29 KSP Residual norm 1.479274344750e-06 % max 2.672549583435e+01 min 8.301156867020e-03 max/min 3.219490519512e+03
+[ymir] done with the incremental state solve: krylov_count = 54 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+ 30 KSP Residual norm 1.234063679412e-06 % max 2.692829311313e+01 min 8.241576135605e-03 max/min 3.267371758758e+03
+[ymir] done with the incremental state solve: krylov_count = 53 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+ 31 KSP Residual norm 1.052817492358e-06 % max 2.840341367055e+01 min 8.200305360471e-03 max/min 3.463701950353e+03
+[ymir] done with the incremental state solve: krylov_count = 53 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+ 32 KSP Residual norm 8.638319846975e-07 % max 2.848652332264e+01 min 8.199769393667e-03 max/min 3.474063958998e+03
+[ymir] [KSP] opt solve: reason CONVERGED_RTOL (2) its 32 kappa_est 3.474e+03 lam_max_est 2.849e+01
+[ymir] [STRAT] cg budget: 32 its, 4.08 decades -> 7.9 its/decade (budget 0, kmin 8, threshold )
+[ymir] [STRAT] cg budget: threshold was 10.9 (fresh-pencil rate 5.5 x 2.0)
+[ymir] [TIME] iter 11 Hessian solve: dt=818.5 s (32 outer its): t=7878.6 s
+[ymir] search/descent inner product 7.055802e-06
+[ymir] basal friction: max 2.93053e+06 (Pa / (km / a)) 
+[ymir] basal friction: min 27841.9 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-04) * 6.693533e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 1.249269e-03, res0 = 1.983317e+02
+[ymir] u: max 2.07955 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.12942e+13 Pa s
+[ymir] true_rtol 1.506594e-03
+[ymir] norm ratio 9.083861e+03
+[ymir] alpha 1.000000e+00 resnew 2.073449e-06 resprev 1.249269e-03
+[ymir] iter 1, res = 2.073449e-06, res0 = 1.983317e+02
+[ymir] u: max 2.07979 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.12899e+13 Pa s
+[ymir] true_rtol 3.210693e-03
+[ymir] norm ratio 1.315438e+07
+[ymir] alpha 1.000000e+00 resnew 6.657203e-09 resprev 2.073449e-06
+[ymir] iter 2, res = 6.657203e-09, res0 = 1.983317e+02
+[ymir] u: max 2.07979 km / a
+[ymir] visc: max 1.53929e+15 Pa s, min 2.12899e+13 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  1.249269e-03  1.506594e-03  13
+[ymir]   1  2.073449e-06  3.210693e-03  12
+[ymir]   2  6.657203e-09
+[ymir] misfit component of cost: 1.057346e+00 (km / a)^2 km^2 (avg. 3.738271e-06 (km / a))
+[ymir] cost functional: 7.695867e+00 (misfit 1.057346e+00, regul. 6.638520e+00)
+[ymir] line search: alpha 1.000000 old cost 7.695870e+00 new cost 7.695867e+00
+[ymir] [STRAT] step alpha 1.000 relstep 2.676e-05
+[ymir] Computing the optimization gradient.
+[ymir] Into ismip_solve_adjoint
+[ymir] Adjoint solve: ini tol = 1.000000e-10, reszeroguess = 1.121960e+01, res0 = 8.837496e-03
+[ymir] Adjoint solve: current tol = 1.269545e-07
+[ymir] Adjoint equation solve: 21 iterations taken
+[ymir] New lsgrad = -0.000000 (-inf)
+[ymir] Optimization cost functional 7.695867e+00
+[ymir] [TIME] iter 11 line search + gradient: dt=19.4 s: t=7898.0 s
+[ymir] Gradient norm: 3.934848e-06
+[ymir] [TIME] iter 12 start: t=7898.0 s
+[ymir]     |            CG            |     Line Search      |   Gradient   |      Norms                                     | Totals
+[ymir] --- | ------------------------ | -------------------- | ------------ | ---------------------------------------------- | -------------
+[ymir] it  | cg-rtol #cg inc-tol #kry | #ls sta-tol #pc #kry | adj-tol #kry | cost         misfit       reg          grad    | #pc #kry  #cg
+[ymir] --- | ------- --- ------- ---- | --- ------- --- ---- | ------- ---- | ------------ ------------ ------------ ------- | --- ----- ---
+[ymir]   0 |                          |   1 1.0E-10   7   43 | 1.0E-10   35 |                                                |   7    78
+[ymir]   1 | 5.0E-01   1 1.0E-10   66 |   4 1.0E-10  42  339 | 1.0E-10   37 | 3.390089E+02 3.061655E+02 3.284347E+01 8.9E+00 |  42   442   1
+[ymir]   2 | 5.0E-01   1 1.0E-10   66 |   1 1.0E-10   7   59 | 1.0E-10   35 | 1.283787E+02 9.546077E+01 3.291789E+01 4.4E+00 |   7   160   1
+[ymir]   3 | 1.0E-02   6 1.0E-10  458 |   1 1.0E-10   7   66 | 1.0E-10   50 | 2.665943E+01 1.524658E+01 1.141286E+01 2.1E+00 |   7   574   6
+[ymir]   4 | 1.0E-02  14 1.0E-10 1351 |   1 1.0E-10  13   62 | 1.0E-10   53 | 1.102710E+01 4.940659E+00 6.086439E+00 1.6E+00 |  13  1466  14
+[ymir]   5 | 1.0E-02   8 1.0E-10  814 |   1 1.0E-10   7   54 | 1.0E-10   53 | 7.994397E+00 1.301685E+00 6.692711E+00 7.1E-01 |   7   921   8
+[ymir]   6 | 1.0E-02   6 1.0E-10  591 |   1 1.0E-10  10   49 | 1.0E-10   44 | 7.740479E+00 1.101163E+00 6.639316E+00 2.6E-01 |  10   684   6
+[ymir]   7 | 1.0E-02  10 1.0E-10 1003 |   1 1.0E-10   5   42 | 1.0E-10   37 | 7.703122E+00 1.062499E+00 6.640623E+00 8.7E-02 |   5  1082  10
+[ymir]   8 | 1.0E-04  22 1.0E-10 2242 |   1 1.0E-10   4   36 | 1.0E-10   33 | 7.697646E+00 1.057809E+00 6.639837E+00 7.6E-03 |   4  2311  22
+[ymir]   9 | 1.0E-04  38 1.0E-10 3996 |   1 1.0E-10   4   36 | 1.0E-10   30 | 7.697118E+00 1.058755E+00 6.638363E+00 4.7E-02 |   4  4062  38
+[ymir]  10 | 1.0E-04  24 1.0E-10 2462 |   1 1.0E-10   4   33 | 1.0E-10   31 | 7.695915E+00 1.057347E+00 6.638568E+00 5.6E-04 |   4  2526  24
+[ymir]  11 | 1.0E-04  46 1.0E-10 4898 |   1 1.0E-10   4   29 | 1.0E-10   22 | 7.695870E+00 1.057361E+00 6.638510E+00 2.6E-03 |   4  4949  46
+[ymir]  12 | 1.0E-04  32 1.0E-10 3342 |   1 1.0E-10   3   25 | 1.0E-10   21 | 7.695867E+00 1.057346E+00 6.638520E+00 3.9E-06 |   3  3388  32
+[ymir] ---------------------------------------------------------------------- ---------------------------------------------- | -------------
+[ymir]                                                                                                                       | 117 22643 208
+[ymir] state dofs: 95796
+[ymir] beta dofs: 10371
+[ymir] Done optimizing
+[ymir] [TIME] optimization done: t=7898.0 s
+WARNING! There are options you set that were not used!
+WARNING! could be spelling mistake, etc!
+There are 37 unused database options. They are:
+Option left: name:-bbt_ksp_type value: preonly source: file
+Option left: name:-bbt_mg_coarse_ksp_type value: preonly source: file
+Option left: name:-bbt_mg_coarse_pc_asm_overlap value: 0 source: file
+Option left: name:-bbt_mg_coarse_pc_type value: asm source: file
+Option left: name:-bbt_mg_coarse_sub_pc_type value: cholesky source: file
+Option left: name:-bbt_mg_levels_est_ksp_monitor_singular_value (no value) source: file
+Option left: name:-bbt_mg_levels_est_ksp_type value: gmres source: file
+Option left: name:-bbt_mg_levels_ksp_chebyshev_estimate_eigenvalues (no value) source: file
+Option left: name:-bbt_mg_levels_ksp_chebyshev_estimate_eigenvalues_random (no value) source: file
+Option left: name:-bbt_mg_levels_ksp_max_it value: 1 source: file
+Option left: name:-bbt_mg_levels_ksp_type value: chebyshev source: file
+Option left: name:-bbt_mg_levels_pc_asm_overlap value: 0 source: file
+Option left: name:-bbt_mg_levels_pc_type value: asm source: file
+Option left: name:-bbt_mg_levels_sub_pc_factor_levels value: 0 source: file
+Option left: name:-bbt_mg_levels_sub_pc_factor_shift_type value: positive_definite source: file
+Option left: name:-bbt_mg_levels_sub_pc_type value: icc source: file
+Option left: name:-bbt_pc_ml_maxCoarseSize value: 128 source: file
+Option left: name:-bbt_pc_ml_PrintLevel value: 0 source: file
+Option left: name:-bbt_pc_type value: ml source: file
+Option left: name:-schur_ksp_atol value: 0. source: file
+Option left: name:-schur_ksp_max_it value: 1 source: file
+Option left: name:-schur_ksp_rtol value: 2.3e-16 source: file
+Option left: name:-stiff_face_mg_levels_est_ksp_monitor_singular_value (no value) source: file
+Option left: name:-stiff_face_mg_levels_est_ksp_type value: cg source: file
+Option left: name:-stiff_face_mg_levels_ksp_chebyshev_estimate_eigenvalues (no value) source: file
+Option left: name:-stiff_face_pc_gamg_verbose value: 0 source: file
+Option left: name:-stiff_mg_levels_est_ksp_type value: gmres source: file
+Option left: name:-stiff_mg_levels_ksp_chebyshev_estimate_eigenvalues (no value) source: file
+Option left: name:-stiff_pc_gamg_verbose value: 0 source: file
+Option left: name:-stress_mg_levels_est_ksp_pc_side value: right source: file
+Option left: name:-stress_mg_levels_est_ksp_type value: gmres source: file
+Option left: name:-stress_mg_levels_ksp_chebyshev_estimate_eigenvalues (no value) source: file
+Option left: name:-stress_mg_levels_ksp_chebyshev_estimate_eigenvalues_random (no value) source: file
+Option left: name:-stress_mg_levels_sub_pc_factor_in_place (no value) source: file
+Option left: name:-stress_mg_levels_sub_pc_factor_levels value: 1 source: file
+Option left: name:-stress_mg_levels_sub_pc_type value: icc source: file
+Option left: name:-stress_pc_gamg_verbose value: 10 source: file
+[libsc 0] Abort: Memory balance (ymir)
+[libsc 0] Abort: ../../sc/src/sc.c:694
+[libsc 0] Abort: Obtained 11 stack frames
+[libsc 0] Stack 0: libsc.so.0(+0xeaf8) [0x7f0aaf0cdaf8]
+[libsc 0] Stack 1: libsc.so.0(sc_abort+0x10) [0x7f0aaf0ccd30]
+[libsc 0] Stack 2: libsc.so.0(+0xe2f6) [0x7f0aaf0cd2f6]
+[libsc 0] Stack 3: libsc.so.0(+0xe56c) [0x7f0aaf0cd56c]
+[libsc 0] Stack 4: libsc.so.0(+0xe605) [0x7f0aaf0cd605]
+[libsc 0] Stack 5: libsc.so.0(sc_memory_check+0x14c) [0x7f0aaf0cda8c]
+[libsc 0] Stack 6: libsc.so.0(sc_package_unregister+0x1a) [0x7f0aaf0cdcca]
+[libsc 0] Stack 7: libymir.so.0(ymir_finalize+0x54) [0x7f0aaf3870e4]
+[libsc 0] Stack 8: ant_map_solve(+0x29c28) [0x563627bd3c28]
+[libsc 0] Stack 9: libc.so.6(__libc_start_main+0xf3) [0x7f0aab967083]
+[libsc 0] Stack 10: ant_map_solve(+0x2bdbe) [0x563627bd5dbe]
+application called MPI_Abort(MPI_COMM_WORLD, 1) - process 0

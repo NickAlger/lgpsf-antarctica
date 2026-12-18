@@ -1,0 +1,17 @@
+k 100
+target 200
+ckpt 100
+seed 20260921
+ranks 384
+full_hessian 0
+pencil_prec 1
+pencil_k 55
+format 2
+gamma 1.00000000000000002e-02
+use_bilaplacian 0
+map_beta $WORK/lgpsf-antarctica/results_h1exp/R9_mesh/inputs/beta_albmap75.petsc
+map_beta_sha256 10261a1b41040225f7421035b315ad5741f8a29a189702cc9538dcbe2287e6ea
+tight_inc_rtol 1.000000e-11
+stop_rule 1
+inc_rtol_seg0 1.000000e-04
+k_seg0 100

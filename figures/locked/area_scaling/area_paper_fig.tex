@@ -1,0 +1,25 @@
+\documentclass[12pt]{article}
+% the paper's text width (cas-sc: \textwidth 468.33 pt), so this preview shows the paper's size
+\usepackage[textwidth=468.33pt, top=1in, bottom=1in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\usepackage{pgfplots}\pgfplotsset{compat=1.16}
+\input{../../../paper/macros}   % the paper's notation (the build directory is build/h1exp/<item>/)
+\begin{document}
+
+\section*{Area scalability (the paper's F3)}
+
+\textcolor{red}{\textbf{H1EXP campaign (tag M).}  The four discs (albmap\_40 recipe, R4\_area/r300..r2000) and the continent
+(R4c, R4\_area/albmap40) at the $\gamma = 10^{-2}$ MAP; 100 held-out probes.  For Overleaf: area\_map.tikz,
+area\_map\_continent.png and area\_table\_body.tex.}
+
+\begin{figure}[h]
+    \centering
+    \begin{minipage}{0.405\linewidth}\input{area_map.tikz}\end{minipage}\hfill
+    \begin{minipage}{0.585\linewidth}\scriptsize\input{area_table_body}\end{minipage}   % the table: 224 pt in scriptsize
+    \caption{(Antarctica) Area scalability.  Left: the grounded ice and the four discs, centred in the Amundsen sector, from
+    which the domains are cut.  Right: one preconditioner fit per domain at the $\gamma = 10^{-2}$ MAP; qcE against 100
+    held-out probes; decay rate: the exponent of qcE's decay in $\nprobe$.  Fallback is the share of rows for which cross validation selected an initial guess ellipsoid rather than a fitted ellipsoid at $N=100$.}
+    \label{fig:area}
+\end{figure}
+
+\end{document}

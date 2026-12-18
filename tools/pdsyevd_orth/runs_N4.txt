@@ -1,0 +1,8 @@
+# the 4-node scan (192 ranks, 1 x 192 with nb 64: the two-stage boundary is n >= 650 sqrt(192) = 9,007)
+8000 64 1
+16000 64 1
+32000 64 1
+16000 64 1 DENSE=0.3
+16000 64 1 GRADED=1
+16000 64 1 GRID2D=1
+16000 64 1 SOLVER=v

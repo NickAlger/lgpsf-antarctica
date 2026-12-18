@@ -1,0 +1,48 @@
+env check 2026-10-21T20:32:34Z on c481-034.stampede3.tacc.utexas.edu, job 3623136
+nodes: c481-034,c482-013,c483-[011,081],c485-[092,103,114],c486-[012,014,083,103],c489-[034,071],c490-[001,003,014,044,071,082,102,104],c504-[113-114],c505-001
+binary: $WORK/ymir-uqice-tagK/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve
+sha256: c16801a64a8360725d229f68ba565b33186b3cb577955b36249b0832e1800449
+sha256 libymir: e3cb98790f9d4e6b12fcc95413632699ac5818729a62b4c0ae4c7c01ec17f50d  $WORK/ymir-uqice-tagK/arch-selfbuilt-petsc/src/.libs/libymir.so.0.0.0
+sha256 libmangll: 08e57f3c307ebc7addcc6cd06b528e613f4caccdc983db37c6b98e3bb8c11123  $WORK/ymir-uqice-tagK/arch-selfbuilt-petsc/mangll/src/.libs/libmangll.so.0.0.0
+sha256 libp4est: c7467392b00f5723ea0014cc7ef778409494cadc9a9b432780834d9bf46c254a  $WORK/ymir-uqice-tagK/arch-selfbuilt-petsc/p4est/src/.libs/libp4est.so.0.0.0
+sha256 libsc: 2f58ea7df79b3741ee5583cb5decf63b83ff16ca78f8892ca084ae51fef94cba  $WORK/ymir-uqice-tagK/arch-selfbuilt-petsc/sc/src/.libs/libsc.so.0.0.0
+ldd attempts: 1
+suitesparse module: suitesparse/7.9.0
+modules from: chain
+MPI: 	libmpi.so.12 => /scratch/projects/compilers/intel23.1/mpi/2021.9.0/lib/release/libmpi.so.12 (0x0000146330d3a000)
+ibrun: /usr/local/bin/ibrun; mpiexec.hydra: /scratch/projects/compilers/intel23.1/mpi/2021.9.0/bin/mpiexec.hydra
+not found by ldd: libymir.so.0 libmangll.so.0 libp4est.so.0 libsc.so.0 (the build tree's own are resolved by the libtool wrapper)
+unresolved: none
+libcholmod: 1
+  	libcholmod.so.5 => /home1/apps/gcc13/impi21/suitesparse/7.9.0/lib64/libcholmod.so.5 (0x000014632deba000)
+  	libsuitesparseconfig.so.7 => /home1/apps/gcc13/impi21/suitesparse/7.9.0/lib64/libsuitesparseconfig.so.7 (0x0000146330a2d000)
+BLAS families: mkl
+  	libmkl_gf_lp64.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_gf_lp64.so.2 (0x000014632f800000)
+  	libmkl_scalapack_lp64.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_scalapack_lp64.so.2 (0x000014632e800000)
+  	libmkl_blacs_intelmpi_lp64.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_blacs_intelmpi_lp64.so.2 (0x0000146330a77000)
+  	libgslcblas.so.0 => /home1/apps/gcc13/gsl/2.8/lib/libgslcblas.so.0 (0x0000146330a35000)
+  	libmkl_intel_lp64.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_intel_lp64.so.2 (0x000014632c800000)
+  	libmkl_sequential.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_sequential.so.2 (0x000014632b200000)
+  	libmkl_core.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_core.so.2 (0x0000146327000000)
+  	libmkl_gnu_thread.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_gnu_thread.so.2 (0x0000146325000000)
+env check OK
+gate PASS (PASS job none (re-evaluated by hand) 2026-10-21T01:29:56Z; binary c16801a64a8360725d229f68ba565b33186b3cb577955b36249b0832e1800449)
+libmetis resolves to:
+	libparmetis.so => $WORK/petsc/arch-stampede3-opt/lib/libparmetis.so (0x000014a33d2c4000)
+	libmetis.so => $WORK/petsc/arch-stampede3-opt/lib/libmetis.so (0x000014a33d254000)
+--- the run's exit code: 0 (tag K: 0 converged or the Newton cap, 3 the line search found no acceptable step; earlier binaries exited 1 at teardown)
+--- last lines of the run:
+[ymir] Gradient norm: 3.142647e-02
+[ymir] [STRAT] iter 32: drift 0.0036 (thresh 1000000000.00)
+[ymir] Optimization cost functional 1.915855e+03
+[ymir] Gradient norm: 4.574377e-03
+[ymir] [STRAT] iter 33: drift 0.0037 (thresh 1000000000.00)
+[ymir] Optimization cost functional 1.915854e+03
+[ymir] Gradient norm: 8.600655e-04
+[ymir] [STRAT] iter 34: drift 0.0038 (thresh 1000000000.00)
+[ymir] Optimization cost functional 1.915854e+03
+[ymir] Gradient norm: 3.565442e-05
+[ymir] [NEWTON] status: CONVERGED after 35 iterations (|g|/|g0| 7.219e-06, rtol 1.0e-05)
+[ymir] [TIME] optimization done: t=20675.3 s
+[CONFIG] OK: [ymir] [CONFIG] beta-type=2 use-bilaplacian=0 reg-alpha=1.000000e-02 stiff-mass=2.000000e-07 basal-heat-flux-scale=1.000000e-03 netcdf-fill-missing=1 pencil-prec=1 pencil-zsolve=4 full-hessian=0 glr-adapt=1 glr-rho=0.700 glr-ell-max=48000 glr-ell0=4000 glr-growth=2.00 glr-balance=0 glr-matvec-block=1 glr-matvec-tile=256 glrd-grid2d=-1 apriori-coef=2 apriori-calib=1 apriori-ratio=1 apriori-fallback=isotropic pencil-tau-window=4 pencil-wedge-ellmax=10 pencil-frame-floor=0.3 pencil-frame-ceiling=0 pencil-tau-assemble=4 pencil-coarsen-above=250 pencil-coarsen-eps=0.3 pencil-k-step=15 pencil-ladder-per-guess=0 pencil-apriori-mean=1 pencil-reject-inadmissible=0 pencil-ladder-table=1 pencil-ladder-patience=0 pencil-qc-fail=1 glr-fixed-ladder=1 pencil-chol-shared=2 armijo-alpha0=1 glr-extend-deflate=0 glr-eigsolver=2 outer-cg=1 outer-cg-norm=1 rebuild-rule=1 rebuild-clock=0
+delta_eff OK: [ymir] [LGH-PRIOR] delta_eff = 2.000000e-07 (1^T A 1 = 2.445544e+00, 1^T M_L 1 = 1.222772e+07)

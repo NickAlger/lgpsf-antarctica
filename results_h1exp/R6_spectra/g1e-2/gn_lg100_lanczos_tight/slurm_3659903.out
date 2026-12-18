@@ -1,0 +1,44 @@
+env check 2026-10-31T03:49:40Z on c477-043.stampede3.tacc.utexas.edu, job 3659903
+nodes: c477-043,c479-[111-112],c481-[003-004,011],c499-[104,111-112],c502-[041-043],c503-[012-014],c504-114,c505-[001-002],c506-[071-073,093-094,101]
+binary: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve
+sha256: 00cf09290b1c4f9d5eeff33ef405f5f810de9a31cd435a80653b7616267aeffc
+sha256 libymir: b46a69089cfe61f3132b2bdc31581251ff8ce0df40a3aa9d5d2fc27adf150f0d  $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/src/.libs/libymir.so.0.0.0
+sha256 libmangll: 96ed8d440a7cdb65ed990a1239698184f8c0b0337108c4825d01306d82e6bce3  $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/mangll/src/.libs/libmangll.so.0.0.0
+sha256 libp4est: 331edcad1237578a3f982a18710332066b0cdf81d4f6f8ae835a029f97b83d78  $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/p4est/src/.libs/libp4est.so.0.0.0
+sha256 libsc: cd289c906708f4fdce80ecda37e9ca0283776931665df651e8f903a182d22cb8  $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/sc/src/.libs/libsc.so.0.0.0
+ldd attempts: 1
+suitesparse module: suitesparse/7.9.0
+modules from: chain
+MPI: 	libmpi.so.12 => /scratch/projects/compilers/intel23.1/mpi/2021.9.0/lib/release/libmpi.so.12 (0x0000146e9fea3000)
+ibrun: /usr/local/bin/ibrun; mpiexec.hydra: /scratch/projects/compilers/intel23.1/mpi/2021.9.0/bin/mpiexec.hydra
+not found by ldd: libymir.so.0 libmangll.so.0 libp4est.so.0 libsc.so.0 (the build tree's own are resolved by the libtool wrapper)
+unresolved: none
+libcholmod: 1
+  	libcholmod.so.5 => /home1/apps/gcc13/impi21/suitesparse/7.9.0/lib64/libcholmod.so.5 (0x0000146e9d0ba000)
+  	libsuitesparseconfig.so.7 => /home1/apps/gcc13/impi21/suitesparse/7.9.0/lib64/libsuitesparseconfig.so.7 (0x0000146e9fc1c000)
+BLAS families: mkl
+  	libmkl_gf_lp64.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_gf_lp64.so.2 (0x0000146e9ea00000)
+  	libmkl_scalapack_lp64.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_scalapack_lp64.so.2 (0x0000146e9da00000)
+  	libmkl_blacs_intelmpi_lp64.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_blacs_intelmpi_lp64.so.2 (0x0000146e9e9bc000)
+  	libgslcblas.so.0 => /home1/apps/gcc13/gsl/2.8/lib/libgslcblas.so.0 (0x0000146e9e97a000)
+  	libmkl_intel_lp64.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_intel_lp64.so.2 (0x0000146e9ba00000)
+  	libmkl_sequential.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_sequential.so.2 (0x0000146e9a400000)
+  	libmkl_core.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_core.so.2 (0x0000146e96200000)
+  	libmkl_gnu_thread.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_gnu_thread.so.2 (0x0000146e94200000)
+env check OK
+[LAUNCH] attempt 1 at 2026-10-31T03:49:40Z: ibrun ... (128 words)
+[LAUNCH] started on attempt 1, 46 s after the first
+[SPEC-CERT-RULE] end=top i=0 res=2.222e-10 rule=5.289e-02 within
+[SPEC-CERT] end=top i=1 rq=4.7918761219e+00 res=2.455e-10 theta=4.7918761221e+00 rho=7.414776e+04 cos=9.583227e-03
+[SPEC-CERT-RULE] end=top i=1 res=2.455e-10 rule=3.792e-02 within
+[SPEC-CERT] end=bottom i=0 rq=5.0420148715e-02 res=1.538e-10 theta=5.0420148717e-02 rho=1.644911e+05 cos=4.397955e-03
+[SPEC-CERT-RULE] end=bottom i=0 res=1.538e-10 rule=9.496e-03 within
+[SPEC-CERT] end=bottom i=1 rq=6.0545911891e-02 res=1.093e-10 theta=6.0545911889e-02 rho=3.776675e+04 cos=2.034033e-02
+[SPEC-CERT-RULE] end=bottom i=1 res=1.093e-10 rule=9.395e-03 within
+[SPEC-KAPPA] kappa0=1.247263e+02 kappa1=7.914450e+01 label0="theta_max/theta_min (a lower bound on kappa)" label1="theta_max2/theta_min2 (the most extreme mode at each end removed)"
+[SPEC-ORTH] k=400 orth_drift=8.500e-17
+[SPEC-LANCZOS] done k=400 stopped=0 inc_rtol_lanczos=1.000e-11 inc_rtol_tight=1.000e-11
+[SPEC-SOLVES] failed=0 total=1018 max_its=362 max_relres=0.000e+00
+[SPEC] done
+[CONFIG] OK: [ymir] [CONFIG] beta-type=2 use-bilaplacian=0 reg-alpha=1.000000e-02 stiff-mass=2.000000e-07 basal-heat-flux-scale=1.000000e-03 netcdf-fill-missing=1 pencil-prec=1 pencil-zsolve=4 full-hessian=0 glr-adapt=1 glr-rho=0.700 glr-ell-max=48000 glr-ell0=4000 glr-growth=2.00 glr-balance=0 glr-matvec-block=1 glr-matvec-tile=256 glrd-grid2d=-1 apriori-coef=2 apriori-calib=1 apriori-ratio=1 apriori-fallback=isotropic pencil-tau-window=4 pencil-wedge-ellmax=10 pencil-frame-floor=0.3 pencil-frame-ceiling=0 pencil-tau-assemble=4 pencil-coarsen-above=250 pencil-coarsen-eps=0.3 pencil-k-step=15 pencil-ladder-per-guess=0 pencil-apriori-mean=1 pencil-reject-inadmissible=0 pencil-ladder-table=1 pencil-ladder-patience=0 pencil-qc-fail=1 glr-fixed-ladder=1 pencil-chol-shared=2 armijo-alpha0=1 glr-extend-deflate=0 glr-eigsolver=2 outer-cg=1 outer-cg-norm=1 rebuild-rule=1 rebuild-clock=0 reg-solve=1 pencil-own-col-repair=10000
+delta_eff OK: [ymir] [LGH-PRIOR] delta_eff = 2.000000e-07 (1^T A 1 = 2.445544e+00, 1^T M_L 1 = 1.222772e+07)

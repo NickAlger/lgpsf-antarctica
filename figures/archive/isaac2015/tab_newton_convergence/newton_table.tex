@@ -1,0 +1,57 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{arydshln}
+\usepackage{xcolor}
+\providecommand{\Jitalic}{J}\providecommand{\nprobe}{n_{\text{probe}}}   % the generators write the paper's macros (2026-12-16)
+\begin{document}
+
+\section*{Newton convergence table (two groups) -- old configuration}
+
+\textcolor{red}{\textbf{OLD CONFIGURATION (isaac2015 setup: arctan law, bilaplacian prior,
+heat-flux units bug) -- superseded by h1exp; kept as the record.}  LGPSF-GN-FN is the median of
+the five seeded repeats (R2 rep6, seed 20260809, job 3519850).  REG-GN-FN is R3 segments 1 and 2
+(jobs 3513294, 3524856) joined by the parser (restart preambles removed, numbering and wall
+continuous): both 48 h segments ended on the walltime and segment 3 was never submitted (the
+configuration changed), so REG-GN-FN is \textbf{unconverged} (18 iterations, $J = 3442$ against
+the MAP's $3068$) and its wall clock is the budget spent, not a time to solution.  The Krylov row
+is summed from the per-solve counts and omits the nonlinear forward solves.}
+
+\begin{table}[p]
+    {\footnotesize
+        \begin{center}
+            \begingroup
+            \setlength{\tabcolsep}{3pt}
+            \renewcommand{\arraystretch}{1.1}
+            \input{newton_table_body}
+            \endgroup
+        \end{center}
+    }
+    \caption{(Antarctica) Convergence history for the basal-friction inversion with real
+    surface-velocity data ($409{,}545$ basal parameters, $3.8$M Stokes degrees of freedom,
+    $192$ MPI ranks), solved by inexact Newton to tolerance $\|\mathbf{g}\|/\|\mathbf{g}_0\| <
+    10^{-6}$.  Each run starts with Gauss--Newton (GN) and switches to the full Hessian once
+    $\|\mathbf{g}\|/\|\mathbf{g}_0\| < 10^{-1}$; a dashed rule marks the switch, above the first full-Hessian iteration.  LGPSF-GN-FN: the LG-PSF pencil preconditioner, the Newton step solved by
+    preconditioned CG in both phases.  REG-GN-FN: regularization preconditioning with the same
+    outer loop.  Columns \#K give the number of inner
+    Krylov iterations (preconditioned CG) of the Newton solve.  Columns \#Stokes give
+    the number of linearized Stokes solves in the iteration, counting each Newton iteration of a
+    nonlinear forward solve as one; $a\,(b)$ means $a$ solves in the ordinary course of the
+    iteration (Hessian applies, gradient, line-search forward solves) and $b$ additional probe
+    solves used to build the LGPSF preconditioner in that iteration.  Row 0 includes the initial
+    state and adjoint solves.  Probe solves run to relative tolerance $10^{-4}$, all others to
+    $10^{-10}$; the Krylov row gives the total number of Stokes Krylov iterations, which accounts
+    for the difference.  Columns $\|\mathbf{g}\|$ and $J$ give the $\ell^2$ gradient norm and the
+    cost functional at the start of the iteration; the last row of each group is the converged
+    state.  $^*$: the inner solve reached the cap of $300$ iterations; $^\dagger$: CG terminated on
+    negative curvature and the best-residual iterate was taken; $^\ddagger$: the solve was stopped
+    by the pencil's staleness trigger (its running rate exceeded the budget) and the pencil was
+    rebuilt at the next iteration; $^\S$: the line search stalled at the accuracy floor of the
+    objective (the step changed neither $J$ in the printed digits nor $\|\mathbf{g}\|$ by more than
+    10\%).  REG-GN-FN runs to a
+    compute budget of $25$ iterations in chained 48 h segments (shown: segment 1, 13 iterations, until the
+    segments are concatenated).  Wall clock on four Stampede3 SKX nodes.}
+    \label{tab:newton_convergence_table}
+\end{table}
+
+\end{document}

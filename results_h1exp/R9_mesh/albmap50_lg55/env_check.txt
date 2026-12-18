@@ -1,0 +1,28 @@
+env check 2026-11-01T07:38:25Z on c476-102.stampede3.tacc.utexas.edu, job 3664186
+nodes: c476-102,c482-111,c483-[032,073-074],c484-083,c485-073,c486-[041,072],c489-[012,044],c491-[042,074],c493-012,c501-074,c502-013
+binary: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve
+sha256: 00cf09290b1c4f9d5eeff33ef405f5f810de9a31cd435a80653b7616267aeffc
+sha256 libymir: b46a69089cfe61f3132b2bdc31581251ff8ce0df40a3aa9d5d2fc27adf150f0d  $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/src/.libs/libymir.so.0.0.0
+sha256 libmangll: 96ed8d440a7cdb65ed990a1239698184f8c0b0337108c4825d01306d82e6bce3  $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/mangll/src/.libs/libmangll.so.0.0.0
+sha256 libp4est: 331edcad1237578a3f982a18710332066b0cdf81d4f6f8ae835a029f97b83d78  $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/p4est/src/.libs/libp4est.so.0.0.0
+sha256 libsc: cd289c906708f4fdce80ecda37e9ca0283776931665df651e8f903a182d22cb8  $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/sc/src/.libs/libsc.so.0.0.0
+ldd attempts: 1
+suitesparse module: suitesparse/7.9.0
+modules from: chain
+MPI: 	libmpi.so.12 => /scratch/projects/compilers/intel23.1/mpi/2021.9.0/lib/release/libmpi.so.12 (0x0000150b8d7ef000)
+ibrun: /usr/local/bin/ibrun; mpiexec.hydra: /scratch/projects/compilers/intel23.1/mpi/2021.9.0/bin/mpiexec.hydra
+not found by ldd: libymir.so.0 libmangll.so.0 libp4est.so.0 libsc.so.0 (the build tree's own are resolved by the libtool wrapper)
+unresolved: none
+libcholmod: 1
+  	libcholmod.so.5 => /home1/apps/gcc13/impi21/suitesparse/7.9.0/lib64/libcholmod.so.5 (0x0000150b8a8ba000)
+  	libsuitesparseconfig.so.7 => /home1/apps/gcc13/impi21/suitesparse/7.9.0/lib64/libsuitesparseconfig.so.7 (0x0000150b8d4e2000)
+BLAS families: mkl
+  	libmkl_gf_lp64.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_gf_lp64.so.2 (0x0000150b8c200000)
+  	libmkl_scalapack_lp64.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_scalapack_lp64.so.2 (0x0000150b8b200000)
+  	libmkl_blacs_intelmpi_lp64.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_blacs_intelmpi_lp64.so.2 (0x0000150b8d52c000)
+  	libgslcblas.so.0 => /home1/apps/gcc13/gsl/2.8/lib/libgslcblas.so.0 (0x0000150b8d4ea000)
+  	libmkl_intel_lp64.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_intel_lp64.so.2 (0x0000150b89200000)
+  	libmkl_sequential.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_sequential.so.2 (0x0000150b87c00000)
+  	libmkl_core.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_core.so.2 (0x0000150b83a00000)
+  	libmkl_gnu_thread.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_gnu_thread.so.2 (0x0000150b81a00000)
+env check OK

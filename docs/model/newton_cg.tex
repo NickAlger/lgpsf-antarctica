@@ -1,0 +1,94 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array}
+\usepackage[T1]{fontenc}
+\usepackage{url}
+\newcommand{\T}{\mathsf{T}}
+\newcommand{\bg}{\mathbf{g}}
+\newcommand{\bp}{\mathbf{p}}
+\newcommand{\br}{\mathbf{r}}
+\newcommand{\bz}{\mathbf{z}}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\bH}{\mathbf{H}}
+\newcommand{\bP}{\mathbf{P}}
+\newcommand{\bM}{\mathbf{M}_L}
+\newcommand{\nrm}[1]{\|#1\|_{\bM^{-1}}}
+\renewcommand{\arraystretch}{1.2}
+\title{The outer Newton--CG loop, as implemented (tag K)}
+\date{2026-10-20}
+\begin{document}
+\maketitle
+
+\noindent Code: ymir \path{example/antarctica}: \path{ant_optimize.c} (\texttt{ismip\_solve\_optimization}, the line
+search, \texttt{ant\_own\_cg}, the rebuild bookkeeping), \path{ant_strategy.c} (the stages and the forcing),
+\path{ant_state.c} / \path{ant_objective.c} (the failure flags of the state solve). Flags:
+\path{results_h1exp/common/flags.sh} (\texttt{FLAGS\_OUTER}). The preconditioner itself (the fit and the GLR) is in
+\path{docs/pencil}.
+
+\section{Norms}
+$\bM$ is the lumped mass on the basal face ($m$ lives there). Every norm the loop acts on is mesh-invariant:
+gradient-like (dual) vectors are measured in $\nrm{\mathbf v}^2=\mathbf v^\T\bM^{-1}\mathbf v$, parameter fields in
+$\|\mathbf v\|_{\bM}^2=\mathbf v^\T\bM\mathbf v$, and the remaining products ($\br^\T\bz$, $\bp^\T\bH\bp$, $\bp^\T\bg$)
+pair a dual vector with a primal one and involve no norm.
+
+\section{The loop}
+Iteration $k$ at $m_k$ with gradient $\bg_k$, $\mathrm{rel}_k=\nrm{\bg_k}/\nrm{\bg_0}$:
+\begin{enumerate}
+\item Stop with status \texttt{CONVERGED} if $\mathrm{rel}_k<10^{-5}$ (\texttt{--optim-rtol}); \texttt{MAXITER} at $k=250$.
+\item Stage: Gauss--Newton ($\bH=\bH_{GN}+\gamma\mathbf R$) until $\mathrm{rel}_k<10^{-1}$, then the full Hessian
+      (one way; a \texttt{[STAGE]} line). The preconditioner is built from the GN misfit Hessian in both stages.
+\item Forcing: $\eta_k=\min(0.5,\ \mathrm{rel}_k^{1/2})$ ($\eta_0=0.5$).
+\item Rebuild the preconditioner if the rule of Sec.~4 asked for it (and at $k=0$).
+\item Step: $\bp_k$ = the CG solution of $\bH\bp=-\bg_k$ (Sec.~3). If CG met negative curvature at its first
+      iteration ($\bp_k=0$) and the stage is full Newton: one Gauss--Newton solve with the same $\eta_k$ and
+      preconditioner gives $\bp_k$.
+      The REG baseline (\texttt{--pencil-prec 0}) runs the same loop with the preconditioner $(\gamma\mathbf R)^{-1}$,
+      applied by the exact CHOLMOD factor of $\mathbf R$ (\texttt{--reg-solve 1}, since tag L).
+\item Line search (Sec.~5): $m_{k+1}=m_k+\alpha\bp_k$, or status \texttt{FAILED} (exit code 3).
+\end{enumerate}
+
+\section{The CG (\texttt{--outer-cg 1})}
+Preconditioned CG from $\bx_0=0$, $\br_0=\mathbf b=-\bg_k$, $\bz=\bP\br$:
+\[
+\bp_j=\bz_j+\beta_j\bp_{j-1},\quad \alpha_j=\frac{\br_j^\T\bz_j}{\bp_j^\T\bH\bp_j},\quad \bx_{j+1}=\bx_j+\alpha_j\bp_j,\quad
+\br_{j+1}=\br_j-\alpha_j\bH\bp_j,\quad \beta_{j+1}=\frac{\br_{j+1}^\T\bz_{j+1}}{\br_j^\T\bz_j}.
+\]
+Exits, tested at every iteration (the first included):
+\begin{itemize}
+\item $\nrm{\br_{j}}\le\eta_k\nrm{\mathbf b}$: converged, $\bx_j$ (\texttt{--outer-cg-norm 1}; 0 = the Euclidean norm, for comparisons only).
+\item $\bp_j^\T\bH\bp_j\le0$: negative curvature; $\bx_j$, the last iterate built with positive curvature, is
+      returned (it lowers the quadratic model and is a descent direction); at $j=0$ that is $\bx_0=0$.
+\item $\br_{j+1}^\T\bz_{j+1}\le0$ (the preconditioner not positive on $\br$): $\bx_{j+1}$, and a rebuild is requested;
+      at the right-hand side itself a hard error.
+\item a non-finite value; the divergence test $\|\br\|>10^5\|\mathbf b\|$; the cap of 300 iterations: $\bx_j$, rebuild requested.
+\item the rebuild rule's in-solve stop (Sec.~4): $\bx_j$ is the step.
+\end{itemize}
+The extreme eigenvalues of $\bP\bH$ come from the Lanczos tridiagonal of the coefficients
+($T_{00}=1/\alpha_0$, $T_{jj}=1/\alpha_j+\beta_j/\alpha_{j-1}$, $T_{j-1,j}=\sqrt{\beta_j}/\alpha_{j-1}$). The log has one line per
+iteration in PETSc's \texttt{-ksp\_monitor\_singular\_value} layout, the relative residual in both norms,
+$\bp^\T\bH\bp$ and $\alpha$, then a \texttt{[CG]} summary and the \texttt{[KSP] opt solve} line.
+
+\section{When to rebuild (\texttt{--rebuild-rule 1})}
+After a build: $C_b$ = its wall (the maximum over ranks), $E=0$, and the next solve is the reference: its rate
+$r_0=n/d$ (CG iterations per decade of $\nrm{\br}$; $r_0=0$ if it ended abnormally). Every later solve with $n$
+iterations and $d$ decades adds
+\[ x=\max(0,\ n-r_0d) \]
+to $E$ --- except a solve that ended on the Hessian's negative curvature (the landscape, not the preconditioner) and
+the Gauss--Newton fallback solve. With $c$ the solve's wall per CG iteration (maximum over ranks),
+\[ E\,c\ \ge\ C_b\quad\Longrightarrow\quad\text{rebuild at the next iteration;} \]
+inside a solve, CG stops as soon as $(E+x_{\rm so\ far})\,c\ge C_b$ and its iterate is the step. No constant is tuned:
+the rule follows what a build actually costs. The switch to the full Hessian builds nothing. A diverged solve
+(Sec.~3) requests a rebuild regardless. Log: \texttt{[REBUILD]} lines (build, reference, every counted solve).
+\emph{Tag J and before} (\texttt{--rebuild-rule 0}): a solve was stopped and a rebuild requested once its
+iterations per decade exceeded $\max(10,\,2\,r_0)$ after 8 iterations, and the switch rebuilt.
+
+\section{The line search}
+Armijo backtracking from $\alpha=1$ (\texttt{--armijo-alpha0}) at every iteration, halving, $c_1=10^{-4}$:
+accept $\alpha$ when $J(m_k+\alpha\bp_k)<J(m_k)+c_1\alpha\,\bg_k^\T\bp_k$ and the gradient there is finite. A trial is
+rejected (cost $+\infty$) when its friction is not finite (no state solve; such a trial does not count toward the
+limit), when its state solve failed on a non-finite number, when its state solve stopped at its iteration cap
+unconverged, or when its gradient is not finite. The search fails after 30 counted halvings
+(\texttt{--armijo-max-it}) or once $\alpha\le\varepsilon(\|m_k\|_{\bM}+\|\bp_k\|_{\bM})/\|\bp_k\|_{\bM}$; the run then
+ends with \texttt{[NEWTON] status: FAILED} and exit code 3, at the last accepted iterate.
+
+\end{document}

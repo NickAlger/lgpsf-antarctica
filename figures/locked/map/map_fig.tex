@@ -1,0 +1,29 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\begin{document}
+
+\section*{The MAP (F4) and the Amundsen-sector zoom -- old configuration}
+
+\textcolor{red}{\textbf{OLD CONFIGURATION (isaac2015 setup: arctan law, bilaplacian prior, heat-flux units bug) -- superseded by h1exp; kept as the record.}  MAP beta = R2 rep6's final iterate (job 3519850, rel\_g $2\cdot10^{-6}$); observed and modelled surface speeds from the I3 field dump at that MAP (job 3528160).}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.92\textwidth]{map_f4.pdf}
+    \caption{(Antarctica) The MAP estimate.  Top left: $\log_{10}$ of the basal drag
+    coefficient (Pa\,s/m).  Top right: observed surface speed (Rignot InSAR mosaic; nodes
+    without data blank).  Bottom left: modelled surface speed at the MAP.  Bottom right:
+    relative speed misfit $(|u_{\rm MAP}| - |u_{\rm obs}|)/|u_{\rm obs}|$ where data exist.}
+    \label{fig:map}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.95\textwidth]{map_zoom.pdf}
+    \caption{(Amundsen sector) The MAP drag coefficient (left) and the observed surface
+    speed with flow direction (right) in the Pine Island / Thwaites sector; arrows show flow
+    direction only (unit length), on a $35$ km grid.}
+    \label{fig:map_zoom}
+\end{figure}
+
+\end{document}

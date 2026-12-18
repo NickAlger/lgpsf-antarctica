@@ -1,0 +1,18 @@
+\documentclass[main.tex]{subfiles}
+
+\begin{document}
+
+\section{Code, data, and reproducibility}
+
+The LGPSF method is implemented in the following public C++ libraries, all under \texttt{github.com/NickAlger}: 
+\begin{itemize}
+\item \texttt{ellipsoid\_tree}\footnote{\url{https://github.com/NickAlger/ellipsoid_tree}} is used to perform spatial and geometric operations with large numbers of ellipsoids.
+\item \texttt{lgpsf}\footnote{\url{https://github.com/NickAlger/lgpsf}} implements the LGPSF row fit procedure. It depends on \texttt{ellipsoid\_tree}.
+\item \texttt{lgpsf-hessian}\footnote{\url{https://github.com/NickAlger/lgpsf-hessian}} provides the complete distributed-memory pipeline (probing adaptivity, row fits, global low-rank construction, and downstream operations) behind a thin C interface. It operates based on user-supplied Hessian-vector products. It depends on \texttt{lgpsf}.
+\end{itemize}
+Antarctic inversion uses the ice-sheet code \texttt{ymir-uqice} (not publicly available), which calls \texttt{lgpsf-hessian}. Content specific to the paper is contained in \texttt{lgpsf-antarctica}\footnote{\url{https://github.com/NickAlger/lgpsf-antarctica}}. This includes run scripts and flags, logs and output data for every run, and commit tags.
+Without access to \texttt{ymir-uqice}, a reader can regenerate every figure and table from the stored data (Texas Data Repository, doi:\href{https://doi.org/10.18738/T8/NTOOUN}{10.18738/T8/NTOOUN}~\cite{lgpsfantarcticadata}) with \texttt{make}, check that the stored data match recorded checksums, and use \texttt{ellipsoid\_tree}, \texttt{lgpsf} and \texttt{lgpsf-hessian} on their own problems.
+With access to \texttt{ymir-uqice}, the runs can be repeated: check out the tagged commits, build with the provided scripts, and submit the provided job scripts. The reported runs used a combined total of roughly $5{,}400$ node hours.
+Newton paths are not bitwise reproducible under changes of MPI rank count or floating-point rounding, so some variation should be expected.
+
+\end{document}

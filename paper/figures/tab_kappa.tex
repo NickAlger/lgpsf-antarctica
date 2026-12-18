@@ -1,0 +1,13 @@
+\documentclass[../main.tex]{subfiles}
+
+\begin{document}
+
+\begin{table}[h]
+    \centering\footnotesize
+    \caption{Preconditioned condition numbers. The $\gamma$ columns show the condition numbers $\kappa = \lambda_\text{max}/\lambda_\text{min}$ of the preconditioned Gauss-Newton Hessian, $(\Hmisdisc+\Hregdisc)\mathbf{v}=\lambda (\Happmisdisc+\Hregdisc)\mathbf{v}$. Here, $\Happmisdisc$ is either the LGPSF misfit Hessian approximation, or zero for regularization preconditioning. 
+    The data-misfit Hessian is evaluated at the MAP corresponding to $\gamma=10^{-2}$ (bold) and held fixed, while $\Hregdisc$ includes the varying regularization parameter $\gamma$. qcE: the approximation quality computed using 5 held-out probes.}
+    \input{figures/t4_gn_body}
+    \label{tab:kappa}
+\end{table}
+
+\end{document}

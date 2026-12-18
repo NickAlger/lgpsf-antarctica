@@ -1,0 +1,279 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newcommand{\Hd}{H_d}
+
+\title{Fitting the ellipsoids too: separable nonlinear least squares\\
+       for the LG-PSF Hessian approximation}
+\author{Nick Alger}
+\date{2026-07-23}
+
+\begin{document}
+\maketitle
+\begin{center}\small\emph{Development note, archived with working-record details removed; see \texttt{docs/history/} for context.}\end{center}
+
+\begin{abstract}
+\noindent
+The LG-PSF fit of the data-misfit Hessian takes the per-node support ellipsoids
+$\Sigma(x)$ as given, from ice-sheet physics. At rough $\beta$ (the
+$\alpha = 10^{-2}$ MAP of the PIG pilot) this fails in a specific, now-diagnosed
+way: the pointwise formula $\ell = \sqrt{4 H \eta / \beta}$ inflates the ellipsoids
+by $3$--$5\times$ in low-drag channels while the true point spread functions stay
+compact, and no amount of feature enrichment repairs a wrong length scale
+efficiently. This note records the fix beyond the smoothed-$\beta$ heuristic:
+\emph{include the ellipsoid in the fit}. The model is linear in the LG coefficients
+and nonlinear in the ellipsoid, so the natural tool is \emph{variable projection}
+(VarPro): eliminate the linear coefficients exactly by an inner least squares
+solve, and optimize only the few ellipsoid parameters with Levenberg--Marquardt,
+initialized at the smoothed-$\beta$ ellipsoid. A prototype on ten measured impulse
+responses at the rough MAP cuts the per-column fit residual from $0.29$--$0.85$
+(pointwise ellipsoids) and $0.18$--$0.50$ (smoothed) to $0.16$--$0.22$, converging
+in $15$--$38$ residual evaluations per node. The same construction applies
+unchanged to the random-probe setting, giving a nonlinear rung of the psfladder
+prototype. (The references were originally written from memory; they
+were checked when this note was archived.)
+\end{abstract}
+
+\section{Why the ellipsoids must sometimes be fit}
+
+The one-knob LG-PSF method (see \texttt{lg-split-method-notes.tex}) approximates
+each row of the misfit kernel by a diagonal spike plus a Laguerre--Gaussian
+expansion on the a-priori ellipsoid $\Sigma(x_i)$. Everything downstream --- the
+pulled-back coordinates, the feature scales, the truncation pattern --- inherits
+$\Sigma$. That was harmless while $\beta$ was smooth: across four checkpoints of
+the pilot inside the inversion code (ymir) the held-out fit error sat in a narrow band ($0.055$--$0.077$).
+At the rough $\alpha = 10^{-2}$ MAP it jumped to $0.51$, and the mechanism turned
+out to be exactly an ellipsoid failure (slice 34). All eight worst-fit rows
+cluster in the low-drag channel, where the pointwise membrane formula
+$\ell = \sqrt{4 H \eta / \beta}$ inflates like $e^{-\beta/2}$ (to $\ell = 17$--$25$
+km against a domain median of $7.7$); the measured impulse responses there are
+\emph{not} inflated (widths $4$--$9$ km, like everywhere else), because the
+membrane response is anchored by the surrounding high-drag neighborhood rather
+than the pointwise drag.
+
+A wrong length scale is the worst kind of model error for this basis, because it
+is expensive to repair with features: a Gaussian of relative width $c$ expands
+down the radial Laguerre column with geometric ratio $(1 - c^2)/(1 + c^2)$, which
+approaches $1$ as the scale mismatch grows ($c \approx 1/4$ gives ratio $0.88$).
+The data agree: at the rough MAP the fit error decays slowly with budget
+($0.67 \to 0.57 \to 0.41$ at $k = 20/50/100$) instead of collapsing. Smoothing the
+log-drag over $15$ km before computing $\ell$ repairs the channel (fit error
+$0.41 \to 0.11$ at $k = 100$) and is the right \emph{default}, but it is a global
+heuristic: at one of the ten forensic nodes it made the local fit \emph{worse}
+($0.29 \to 0.39$). The principled completion is to let each node's ellipsoid be a
+fitted quantity, with the smoothed-$\beta$ ellipsoid as the initial guess.
+
+\section{The separable structure and variable projection}
+
+Fix a node $j$ and consider fitting its measured kernel column (the prototype
+setting; Section 4 gives the random-probe version). The data are the
+off-diagonal kernel entries $\phi_i = y_i / m_i$ in a window around $x_j$ (the
+center entry is excluded: the spike is a separate, discrete object), weighted by
+$\sqrt{m_i}$ so that misfit is measured in the mass norm. The model is
+\begin{equation}
+\phi(x) \;\approx\; \sum_{p=1}^{m} c_p\, \psi_p\!\big(L^{-1}(x - \mu)\big),
+\qquad \Sigma = L L^T,
+\label{eq:model}
+\end{equation}
+with $\psi_p$ the real Laguerre--Gaussian modes of oscillator level $\le 2$ (base
+Gaussian, two dipoles, first radial rung, two quadrupoles; $m = 6$). The
+parameters split into two kinds:
+\begin{itemize}
+\item \textbf{nonlinear} $\theta \in \mathbb{R}^5$: the center $\mu$ (2) and the
+ellipsoid through its Cholesky factor, parameterized as
+$(\log l_{11},\, l_{21},\, \log l_{22})$ (3) --- the logs keep the diagonal
+positive, so $\Sigma$ is symmetric positive definite by construction, with both
+axis lengths and the orientation encoded in three unconstrained numbers;
+\item \textbf{linear} $c \in \mathbb{R}^m$: the LG coefficients.
+\end{itemize}
+
+Because \eqref{eq:model} is linear in $c$ for fixed $\theta$, the optimal
+coefficients have a closed form: writing $X(\theta)$ for the weighted design
+matrix of features evaluated at $u = L^{-1}(x - \mu)$ and $d$ for the weighted
+data,
+\begin{equation}
+c^*(\theta) = X(\theta)^{\dagger} d,
+\qquad
+r(\theta) = X(\theta)\, c^*(\theta) - d .
+\label{eq:varpro}
+\end{equation}
+Minimizing $\|r(\theta)\|$ over $\theta$ alone is the \emph{variable projection}
+(VarPro) method of Golub and Pereyra \cite{golub1973}: the linear variables are
+projected out exactly at every trial point, and the outer optimizer sees a
+5-dimensional problem. Three points deserve emphasis.
+
+\textbf{This is all-in-one, not two-stage.} A sequential procedure --- estimate
+$\Sigma$ first (from moments, or from a smoothed $\beta$), then fit the LG
+coefficients on it --- answers a different question: the moment-matching
+ellipsoid is generally \emph{not} the fit-optimal ellipsoid, because moments are
+corrupted by tails, asymmetry, and noise. VarPro chooses $\theta$ to minimize the
+\emph{final} residual, with the best possible coefficients at every candidate
+ellipsoid. The gap is visible in the prototype (Table): sequential
+(smoothed-$\Sigma$) fits sit at $0.18$--$0.50$ on the bad nodes; VarPro reaches
+$0.16$--$0.22$.
+
+\textbf{Why not optimize all $5 + m$ parameters jointly?} The reduced problem is
+smaller and better conditioned, and the classical analysis of Ruhe and Wedin
+\cite{ruhe1980} shows that eliminating the linear variables never worsens --- and
+typically improves --- the local convergence of Gauss--Newton-type iterations on
+separable problems; in practice VarPro avoids the long plateaus that joint
+optimization exhibits when linear and nonlinear variables trade off against each
+other. Empirically the prototype converges in $15$--$38$ residual evaluations.
+
+\textbf{The Jacobian.} The full Golub--Pereyra scheme differentiates the
+projected residual analytically (via the derivative of the pseudoinverse);
+Kaufman's simplification \cite{kaufman1975} drops a term at negligible accuracy
+cost, and modern treatments are surveyed in \cite{golub2003, oleary2013}. At five
+parameters we use the \emph{naive} version --- finite differences straight
+through the inner solve --- with Levenberg--Marquardt as the outer optimizer
+(MINPACK \texttt{lmdif} via \texttt{scipy.optimize.least\_squares},
+\texttt{method="lm"} \cite{levenberg1944, marquardt1963, more1978}), diagonal
+scaling $x_{\mathrm{scale}} = (5\,\mathrm{km}, 5\,\mathrm{km}, 0.3, 2, 0.3)$, and
+initial guess $\mu = x_j$, $L = \mathrm{chol}(\Sigma_{\mathrm{smoothed}})$. Each
+residual evaluation is one $m$-column least squares on the window ($\sim 10^3$
+points); a node costs well under a second.
+
+\textbf{An identifiability caveat.} The center $\mu$ and the dipole coefficients
+are softly redundant: to first order a small center shift \emph{is} a dipole
+term (the derivative-of-Gaussian relation that also organized the slice-24
+recon). The reduced residual is nearly flat along the combined direction, which
+Levenberg--Marquardt tolerates, but the fitted $\mu$-shift and dipole
+coefficients are individually meaningful only through their combination. For
+production we recommend fixing $\mu = x_j$ and keeping the dipoles, which also
+shrinks the nonlinear parameter count to three.
+
+\section{Prototype results: ten impulses at the rough MAP}
+
+The ten columns measured for the slice-34 forensics (eight worst-fit nodes, all
+in the channel; two well-fit controls) give a direct test with exact data.
+Relative fit residuals in the mass norm:
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+ & pointwise $\Sigma$ & smoothed $\Sigma$ & VarPro $\Sigma$ \\
+\midrule
+worst 8 (channel) & $0.29$--$0.85$ & $0.18$--$0.50$ & $\mathbf{0.16}$--$\mathbf{0.22}$ \\
+controls 2        & $0.11$--$0.16$ & $0.11$--$0.17$ & $\mathbf{0.07}$--$\mathbf{0.12}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+The fitted axes track the measured second moments at every node; the one node
+with a genuine $9.6$-km advective peak shift is found independently by the
+optimizer; and the node where the smoothing heuristic hurt ($0.29 \to 0.39$) is
+fully repaired ($0.17$) --- per-node adaptation beats any single global rule.
+The residual floor on the channel nodes ($\approx 0.17$, vs $\approx 0.1$ at the
+controls) says a little non-LG shape remains there even with the right
+ellipsoid; that is the honest limit of the level-2 wedge on these columns.
+
+\section{The production version: a nonlinear rung for the psfladder prototype}
+
+Nothing above requires impulse data. In the random-probe setting the row-$i$
+equations are
+\begin{equation}
+\frac{y_\ell(i)}{m_i} \;=\; \sum_p c_p(i)\, g^{(p)}_\ell(i; \theta_i)
+\;+\; s_i\, z_\ell(i),
+\qquad
+g^{(p)}_\ell(i; \theta_i) = \sum_j \phi_p\!\big(x_j;\, x_i, \theta_i\big)\, m_j\,
+z_\ell(j),
+\end{equation}
+and the crucial structural fact survives: the regressors of row $i$ depend only
+on row $i$'s own $\theta_i$, so the problem still decouples into $n$ independent
+small fits --- now separable-nonlinear instead of linear. Each is a VarPro
+problem with three nonlinear parameters ($\mu$ fixed), an inner
+$k \times (m{+}1)$ linear solve including the spike column, initial guess from
+the smoothed-$\beta$ ellipsoid, and the same holdout validation as the linear
+ladder. At $\sim 30$ residual evaluations per node this is an offline cost of
+seconds to minutes for $n = 6557$, and zero additional Hessian applies. The
+sensible policy is adaptive: run the linear fit everywhere, then upgrade to the
+nonlinear fit only at nodes whose per-row holdout residual is poor --- in the
+pilot that is a few hundred channel nodes, not the whole domain. Where it sits
+on the ladder: between the fixed-$\Sigma$ wedge and the support-ridge rung ---
+it spends optimizer iterations rather than matvecs or support unknowns to buy
+back accuracy, and it is the only rung that can repair a wrong a-priori model
+rather than merely averaging over it.
+
+Two open questions for the full version. First, robustness: the per-node
+problems are tiny but nonconvex; the smoothed-$\beta$ initialization was
+reliable in the prototype, and a fallback to the linear fit whenever VarPro
+fails to improve the holdout residual makes the upgrade safe by construction.
+Second, the spike interaction: in the prototype the center entry was excluded;
+in the probe setting the spike column stays in the inner linear solve, and the
+zero-self-entry convention for the smooth features carries over unchanged.
+
+\section{Related work}
+
+Variable projection is due to Golub and Pereyra \cite{golub1973}, with the
+practical Jacobian simplification by Kaufman \cite{kaufman1975}, the convergence
+analysis of Ruhe and Wedin \cite{ruhe1980}, a retrospective survey
+\cite{golub2003}, and modern implementation notes by O'Leary and Rust
+\cite{oleary2013}. The outer optimizer is Levenberg--Marquardt
+\cite{levenberg1944, marquardt1963} as implemented in MINPACK \cite{more1978}.
+Gauss--Laguerre (``polar shapelet'') expansions with fitted scale, center, and
+ellipticity are standard practice for point spread functions and galaxy images
+in astronomy \cite{refregier2003, massey2005, bernstein2002} --- structurally
+the closest relatives of the per-node fit here, though they model images rather
+than operator kernels. Recovering operators from random matvecs with a
+parametric dictionary is matrix probing \cite{chiu2012, demanet2012}; the
+diagonal-only special case is the Hutchinson/Bekas--Kokiopoulou--Saad estimator
+\cite{hutchinson1989, bekas2007}, and the deterministic sparse endpoint is
+Curtis--Powell--Reid probing \cite{curtis1974}. The PSF view of data-misfit
+Hessians and their local approximation is developed in \cite{alger2019pc,
+alger2024psf}.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{golub1973} G.~H. Golub, V.~Pereyra, \emph{The differentiation of
+pseudo-inverses and nonlinear least squares problems whose variables separate},
+SIAM J. Numer. Anal. 10 (1973) 413--432.
+\bibitem{kaufman1975} L.~Kaufman, \emph{A variable projection method for solving
+separable nonlinear least squares problems}, BIT 15 (1975) 49--57.
+\bibitem{ruhe1980} A.~Ruhe, P.-\AA. Wedin, \emph{Algorithms for separable
+nonlinear least squares problems}, SIAM Review 22 (1980) 318--337.
+\bibitem{golub2003} G.~H. Golub, V.~Pereyra, \emph{Separable nonlinear least
+squares: the variable projection method and its applications}, Inverse Problems
+19 (2003) R1--R26.
+\bibitem{oleary2013} D.~P. O'Leary, B.~W. Rust, \emph{Variable projection for
+nonlinear least squares problems}, Comput. Optim. Appl. 54 (2013) 579--593.
+\bibitem{levenberg1944} K.~Levenberg, \emph{A method for the solution of certain
+non-linear problems in least squares}, Quart. Appl. Math. 2 (1944) 164--168.
+\bibitem{marquardt1963} D.~W. Marquardt, \emph{An algorithm for least-squares
+estimation of nonlinear parameters}, J. SIAM 11 (1963) 431--441.
+\bibitem{more1978} J.~J. Mor\'e, \emph{The Levenberg--Marquardt algorithm:
+implementation and theory}, in: Numerical Analysis (Dundee 1977), Lecture Notes
+in Math. 630, Springer, 1978, 105--116.
+\bibitem{refregier2003} A.~Refregier, \emph{Shapelets --- I. A method for image
+analysis}, Mon. Not. R. Astron. Soc. 338 (2003) 35--47.
+\bibitem{massey2005} R.~Massey, A.~Refregier, \emph{Polar shapelets}, Mon. Not.
+R. Astron. Soc. 363 (2005) 197--210.
+\bibitem{bernstein2002} G.~M. Bernstein, M.~Jarvis, \emph{Shapes and shears,
+stars and smears: optimal measurements for weak lensing}, Astron. J. 123 (2002)
+583--618.
+\bibitem{chiu2012} J.~Chiu, L.~Demanet, \emph{Matrix probing and its
+conditioning}, SIAM J. Numer. Anal. 50 (2012) 171--193.
+\bibitem{demanet2012} L.~Demanet, P.-D. L\'etourneau, N.~Boumal, H.~Calandra,
+J.~Chiu, S.~Snelson, \emph{Matrix probing: a randomized preconditioner for the
+wave-equation Hessian}, Appl. Comput. Harmon. Anal. 32 (2012) 155--168.
+\bibitem{hutchinson1989} M.~F. Hutchinson, \emph{A stochastic estimator of the
+trace of the influence matrix for Laplacian smoothing splines}, Commun. Stat.
+Simul. Comput. 18 (1989) 1059--1076.
+\bibitem{bekas2007} C.~Bekas, E.~Kokiopoulou, Y.~Saad, \emph{An estimator for
+the diagonal of a matrix}, Appl. Numer. Math. 57 (2007) 1214--1229.
+\bibitem{curtis1974} A.~R. Curtis, M.~J.~D. Powell, J.~K. Reid, \emph{On the
+estimation of sparse Jacobian matrices}, J. Inst. Math. Appl. 13 (1974)
+117--119.
+\bibitem{alger2019pc} N.~Alger, V.~Rao, A.~Myers, T.~Bui-Thanh, O.~Ghattas,
+\emph{Scalable matrix-free adaptive product-convolution approximation for
+locally translation-invariant operators}, SIAM J. Sci. Comput. 41 (2019)
+A2296--A2328.
+\bibitem{alger2024psf} N.~Alger, T.~Hartland, N.~Petra, O.~Ghattas,
+\emph{Point spread function approximation of high-rank Hessians with locally
+supported nonnegative integral kernels}, SIAM J. Sci. Comput. 46 (2024)
+A1658--A1689.
+\end{thebibliography}
+
+\end{document}

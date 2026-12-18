@@ -1,0 +1,297 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\Hd}{H}
+\newcommand{\B}{B}
+\newcommand{\E}{E}
+\newcommand{\M}{M_0}
+\newcommand{\D}{D}
+\newcommand{\Hr}{H_r}
+\newcommand{\surr}{H_{\mathrm{surr}}}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\sym}{\operatorname{sym}}
+
+\title{Deflating the residual spectrum of probe-fitted Hessian
+approximations:\\ methods tried and observations}
+\author{Nick Alger\thanks{Slice 40 of the Pine Island Glacier experiment
+record; see chapter 5 of \texttt{docs/history/}.  The complete numerical
+tables referred to below (``Table~$N$'') were kept in the working record and
+are not reproduced here.}}
+\date{July 30, 2026}
+
+\begin{document}
+\maketitle
+\begin{center}\small\emph{Development note, archived with working-record details removed; see \texttt{docs/history/} for context.}\end{center}
+
+\begin{abstract}
+\noindent
+We record a sequence of experiments on low-rank deflation of the error of
+lgpsf misfit-Hessian approximations on the Pine Island Glacier problem at
+the rough-$\beta$ MAP point ($\alpha=0.01$).  The common goal is to tamp
+down the tail of the generalized spectrum of the approximation error using
+data that is either free (the probe pairs already consumed by the fit) or
+cheap (a small number of additional Hessian applies).  We describe each
+method with its defining equations, the shared evaluation protocol, and the
+observed behavior, including several methods that degraded performance and
+the spectral mechanisms visible in each case.  This note is descriptive:
+it states what was done and what was measured, at a level of detail
+intended to be reproducible; the complete tables were kept in the working
+record.
+\end{abstract}
+
+\section{Setting and notation}
+
+Let $\Hd$ denote the (Gauss--Newton) data-misfit Hessian at the
+$\alpha=0.01$ MAP point of the PIG inversion (basal dimension $n=6557$),
+and let $\B_k$ denote a deployed lgpsf approximation built from $k$ random
+probe pairs: the fit, weighted-symmetrized, then made positive
+semidefinite by the eigenvalue flip,
+\begin{equation}
+  \B_k \;=\; \Phi\bigl(\sym(A_k)\bigr), \qquad
+  \Phi(S) = \textstyle\sum_i |\lambda_i|\, v_i v_i^T
+  \ \text{ for } S = \sum_i \lambda_i v_i v_i^T,
+  \label{eq:flip}
+\end{equation}
+where $A_k$ is the assembled sparse fit and $\sym$ is the scale-aware
+weighted symmetrization of the earlier note.  (A rectified variant
+$\Phi_{\mathrm{relu}}(S) = \sum_i \max(\lambda_i,0)\,v_i v_i^T$ was also
+measured against the true Hessian in the certification run of the slice-40
+record; the two variants produced iteration counts within one iteration of
+each other at depth, and the flip was used throughout the experiments
+below.)  The error operator is
+\begin{equation}
+  \E_k \;=\; \Hd - \B_k .
+\end{equation}
+All constructions work in the metric of the preconditioner,
+\begin{equation}
+  \M \;=\; \B_k + a_0 \Hr, \qquad a_0 = 10^{-4}, \quad
+  \Hr = K M_L^{-1} K,
+\end{equation}
+with $K$ the offline stiffness matrix and $M_L$ the lumped mass; the
+whitened error is
+\begin{equation}
+  \D \;=\; \M^{-1/2}\,\E_k\,\M^{-1/2}
+  \;=\; \M^{-1/2}(\Hd + a_0\Hr)\M^{-1/2} - I .
+  \label{eq:whitened}
+\end{equation}
+The generalized eigenvalues of $(\Hd + a_0\Hr)$ against $\M$ are
+$1 + \theta_i$ with $\theta_i$ the eigenvalues of $\D$; ``tamping the
+tail'' means reducing the extreme $|\theta_i|$.
+
+\paragraph{Free data.}  The fit consumed pairs $(z_\ell,\, y_\ell = \Hd
+z_\ell)$, $\ell = 1,\dots,k$.  The deployment residuals
+\begin{equation}
+  r_\ell \;=\; y_\ell - \B_k z_\ell \;=\; \E_k z_\ell
+\end{equation}
+are exact samples of the error action at zero additional cost.  In
+whitened coordinates we write $X = \M^{1/2} Z$ and
+$G = \M^{-1/2} R = \D X$, where $Z, R$ stack the $z_\ell, r_\ell$
+columnwise.
+
+\paragraph{Evaluation protocol (common to every table).}  A candidate
+correction $\widehat{\E}$ yields the preconditioner
+$P = \bigl(\B_k + \widehat{\E} + a_0\Hr\bigr)^{-1}$ applied by dense
+Cholesky.  We report preconditioned-CG iteration counts to relative
+residuals $10^{-2}$ and $10^{-6}$ on the system
+\begin{equation}
+  (\surr + a_0 \Hr)\, x = b,
+\end{equation}
+where $b$ is a fixed white-noise vector
+(seed 20260733) and $\surr$ is the
+deflated spectral baseline of the slice-40 record: $\surr = \B_{200} +
+\sum_{i=1}^{110}(\theta_i - 1)\,u_i u_i^T$ in the $\M$-metric, built from
+$2\times 250$ tight (incremental tolerance $10^{-10}$) true Hessian
+applies and certified against the true Hessian at $3/6/8/11$ iterations to
+$10^{-2}/10^{-4}/10^{-6}/10^{-8}$.  Correction eigenvalues are clamped
+below at $-0.95$ (or as stated) so that the preconditioner remains
+positive definite; clamp counts are recorded in the tables.  Where
+reported, $\lambda_{\min},\lambda_{\max}$ of the \emph{remaining} whitened
+error $\M^{-1/2}(\surr - \B_k - \widehat{\E})\M^{-1/2}$ were computed by
+60-step Lanczos with full reorthogonalization.
+
+\section{Methods and observations}
+
+\subsection{Reference: the certified correction, truncated}
+\label{sec:ceiling}
+
+Truncating the certified 110-mode correction of $\surr$ itself to its
+top-$r$ modes by $|\theta_i - 1|$ gives the behavior of a correction with
+exact directions and exact values.  Observed iteration counts (to
+$10^{-2}/10^{-4}/10^{-6}$): $r=10$: $9/17/24$; $r=25$: $4/9/13$; $r=50$:
+$3/5/7$; $r=110$ reproduces the surrogate itself.  These figures are used
+throughout as the exact-value reference at each rank.
+
+\subsection{One-pass regularized Rayleigh--Ritz on the fit residuals}
+\label{sec:rr}
+
+The range is taken from the whitened residuals and the values from the
+one-pass consistency relation:
+\begin{equation}
+  Q = \operatorname{orth}(G), \qquad
+  T \;=\; \sym\!\bigl((Q^T G)\,(Q^T X)^{+}_{\mathrm{rcond}}\bigr), \qquad
+  \widehat{\D}_r = \text{top-}r\ \text{modes of } Q\,T\,Q^T\ \text{by }
+  |\theta|,
+  \label{eq:onepass}
+\end{equation}
+where $(\cdot)^{+}_{\mathrm{rcond}}$ is the truncated pseudoinverse.  With
+the raw pseudoinverse the estimated values reached $27.7$ and $-10.3$
+against a certified maximum of $3.10$, and the corrected operator lost
+definiteness.  With truncation, the subspace was observed to be accurate
+(principal cosines against the certified 110 directions: maxima
+$0.989$--$0.994$, medians $0.943$--$0.961$ for $r = 10$--$50$) while the
+values remained the limiting factor.  A full sweep over budgets
+$k \in \{10,20,50,100,200\}$ and $\mathrm{rcond} \in
+\{3\!\times\!10^{-1},\dots,10^{-3}\}$ (Table 7 of the working record)
+showed, at each $k$, a U-shaped dependence on rcond with the minimum
+drifting toward stronger truncation as $k$ decreases; at $k \le 20$ no
+setting improved on the undeflated preconditioner, while at $k = 200$ the
+best setting ($\mathrm{rcond}=3\!\times\!10^{-2}$, $r \ge 35$) reduced the
+count from $34$ to $22$ at $10^{-6}$.
+
+\subsection{Importance-ordered multisecant / SR-1 and Nystr\"om}
+\label{sec:nystrom}
+
+Following the reordering idea,
+the singular value decomposition of the whitened residuals
+$G = U\Sigma V^T$ defines recombined probes ordered by importance,
+\begin{equation}
+  \Gamma \;=\; X V \Sigma^{-1}, \qquad \D\,\Gamma \;=\; U,
+\end{equation}
+and the rank-$r$ multisecant (symmetric interpolatory) approximation on
+the leading columns,
+\begin{equation}
+  \widehat{\D}_r \;=\; U_r\,\bigl(\Gamma_r^T U_r\bigr)^{-1} U_r^T,
+  \label{eq:multisecant}
+\end{equation}
+which satisfies $\widehat{\D}_r \Gamma_r = U_r$ exactly.  The equivalent
+SR-1 sequence processes the ordered columns one at a time,
+\begin{equation}
+  \widehat{\D}^{(j+1)} = \widehat{\D}^{(j)} +
+  \frac{s_j s_j^T}{s_j^T \gamma_j}, \qquad
+  s_j = u_j - \widehat{\D}^{(j)}\gamma_j,
+  \label{eq:sr1}
+\end{equation}
+with the usual small-denominator skip rule.  Observations (Table 3): the
+SR-1 sweep matched the multisecant prefix at every checkpoint with zero
+skips.  Across $k \in \{20,50,100,200\}$ and ranks up to $150$, the
+positive tail of the remaining error decreased as intended
+($\lambda_{\max}$: $3.10 \to 1.36$ by $r=75$ at $k=200$) while
+$\lambda_{\min}$ of the remaining error reached values as large in
+magnitude as $-222$; iteration counts exceeded the undeflated baseline at
+nearly every $(k, r)$.
+
+\subsection{Damped Nystr\"om}
+\label{sec:damped}
+
+(Inline sweep; Table 4.)  The core $C = \sym(\Gamma_r^T U_r)$ in
+\eqref{eq:multisecant} was regularized before inversion, either by a
+signed ridge, $\lambda_i(C) \mapsto \lambda_i + 0.1\,|C|_{\max}
+\operatorname{sign}\lambda_i$, or by discarding $|\lambda_i(C)| <
+0.2\,|C|_{\max}$; the resulting correction eigenvalues were clamped to
+$[-0.90,\, 4]$.  At $k=200$ the ridge variant gave $9/27$
+(to $10^{-2}/10^{-6}$) at $r = 75$--$100$ against the baseline $12/34$;
+the truncation variant improved through $r = 50$ and returned to baseline
+at higher rank.
+
+\subsection{Riemannian least squares on the fixed-rank manifold
+(T3Toolbox)}
+\label{sec:stiefel}
+
+The whitened error was fitted
+directly as an order-2 Tucker tensor train of rank $r$ (the fixed-rank
+matrix manifold with Stiefel factors), by Riemannian Gauss--Newton--CG on
+the probe least-squares objective with two-sided probes,
+\begin{equation}
+  \min_{\widehat{\D} \in \mathcal{M}_r}\;
+  \tfrac12\norm{\widehat{\D} X - G}_F^2 +
+  \tfrac12\norm{\widehat{\D}^T X - G}_F^2 ,
+  \label{eq:stiefel}
+\end{equation}
+with a zero-padded warm start from rank $r-\!$level and symmetrization
+$\widehat{\D} \leftarrow \tfrac12(\widehat{\D}+\widehat{\D}^T)$ followed by
+the clamp $[-0.90, 4]$ at evaluation.  Observations (Table 5): the data
+residual decreased monotonically with rank ($0.78$ at $r=2$ to $0.14$ at
+$r=50$) while the fitted eigenvalue range grew to $[-19.7,\ 13.2]$
+(certified tail: $[-0.92,\ 3.10]$) and the iteration counts exceeded the
+undeflated baseline at every rank tested ($37$--$49$ vs $34$).
+
+\subsection{Holdout-value variant}
+\label{sec:holdout}
+
+(Inline; Table 6.)  Directions were taken from the 200 in-sample residuals
+as in \S\ref{sec:rr}, and the values from the 30 held-out QC pairs by
+least squares, $T = \sym\bigl(\operatorname{lstsq}\,(Q_r^T X_{\mathrm{ho}},\,
+Q_r^T G_{\mathrm{ho}})\bigr)$ with clamp $[-0.90, 4]$.  Observed counts
+were $37/42/32$ at $r = 10/25/50$ against the baseline $34$; at $r=50$ the
+system $Q_r^T X_{\mathrm{ho}}$ (size $30 \times 50$) is underdetermined
+and the minimum-norm solution shrinks the values strongly, while at
+$r=25$ the estimates were noisy.
+
+\subsection{The two-step value pass (extra matvecs)}
+\label{sec:valuepass}
+
+Here the basis is reused from the free
+residuals and $m$ additional Hessian applies are spent on the values (in
+this offline study the additional applies were simulated by $\surr$;
+\S\ref{sec:ymir} repeats the winner-independent protocol with true
+applies).  Three ways of spending $m$ applies were measured at equal
+budget:
+\begin{align}
+  \text{V1 (value pass):}\quad
+    & Q_r = \text{top-}r\ \text{columns of the residual SVD basis},\quad
+      T = Q_r^T \D\, Q_r \ \ (m = r); \label{eq:v1}\\
+  \text{V2 (power + value):}\quad
+    & Q = \operatorname{orth}\bigl(\D\,[\text{top-}m_1\ \text{basis}]\bigr),\quad
+      T = Q^T \D\, Q \ \ (m = 2m_1); \\
+  \text{V3 (fresh sketch):}\quad
+    & Q = \operatorname{orth}(\D\,\Omega_{m_1}),\quad
+      T = Q^T \D\, Q \ \ (m = 2m_1),
+\end{align}
+each followed by the eigendecomposition of $T$, the clamp at $-0.95$, and
+un-whitening $\widehat{\E} = \M^{1/2} Q W \Theta W^T Q^T \M^{1/2}$.  No
+clamp activated in any of the 26 cells.  Observations (Table 8): at
+$k=20$, V1 stopped improving once $m$ reached the free-basis dimension
+($74 \to 62$), while V2 continued ($52$ at $m=40$); at $k=100$, V1
+improved monotonically to $6/18$ at $m=50$ with remaining error window
+$[-0.78,\ 0.82]$, with V2 close behind and V3 behind both.  At equal
+total apply counts, $k=50$ fit $+$ $50$ value applies gave $30$
+(to $10^{-6}$) versus $39$ for a $k=100$ fit alone, and $k=100$ $+$ $50$
+gave $18$; the corresponding table records these side by side.
+
+\subsection{Confirmation with true applies in the inversion code}
+\label{sec:ymir}
+
+The $k=100$,
+$m=50$ value pass of \S\ref{sec:valuepass} was repeated end to end with
+true Hessian applies: the 50 whitened basis columns were written as probe
+vectors, applied by the incremental machinery of the inversion code (ymir) at tight tolerances
+(inc/state/adjoint rtol $10^{-10}$), the correction assembled from the
+true responses, and the resulting factor evaluated on the true-Hessian
+Newton system (FGMRES with reorthogonalization, fixed RHS as above)
+alongside the reg baseline and the undeflated $k=100$ factor.
+The 50 true applies produced Ritz values in $[-0.906,\ 4.968]$ with no
+clamp events.  Measured true-residual iteration counts (to
+$10^{-2}/10^{-4}/10^{-6}/10^{-8}$): reg baseline $37/55/71/107$; $k=100$
+undeflated $12/26/36/45$; $k=100$ with the 50-apply value pass
+$5/12/18/24$.  The offline, surrogate-simulated study of
+\S\ref{sec:valuepass} had given $6$ and $18$ at $10^{-2}$ and $10^{-6}$
+for the same construction; the true-apply run reproduced these within one
+iteration, and the reg leg reproduced the corrected baseline of the
+slice-40 record ($37/55/71$) for the third independent time.
+
+\section{Reproducibility}
+
+State: the PIG $\alpha=0.01$ rough-$\beta$ MAP; fit probes in slots 0--99
+and 140--239 (seeds 20260722/20260740), QC slots 100--129; $\surr$ from 500
+deflation probes (seed 20260750); 50 value-pass probes.  lgpsf at library
+tip of the time (wedge ladder, spike, ball window,
+$\tau_{\mathrm{window}}=5$, $\tau_{\mathrm{sparse}}=6$, $\mu$ pinned),
+weighted symmetrization default.  All solves in the inversion code use
+exact basal solves and GMRES with classical Gram--Schmidt
+reorthogonalization (this repairs a solver artifact described in the
+slice-40 record).
+
+\end{document}

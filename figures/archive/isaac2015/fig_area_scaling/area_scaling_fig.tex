@@ -1,0 +1,42 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\providecommand{\Jitalic}{J}\providecommand{\nprobe}{n_{\text{probe}}}   % the generators write the paper's macros (2026-12-16)
+\begin{document}
+
+\section*{Area scalability (F3) -- old configuration}
+
+\textcolor{red}{\textbf{OLD CONFIGURATION (isaac2015 setup: arctan law, bilaplacian prior, heat-flux units bug) -- superseded by h1exp; kept as the record.}  The R4 sweep at R2 rep6's MAP (restricted to each disc mesh), the paper's pencil flags (surrogate a-priori), jobs 3524894 and 3524918--21; one probe pool per rung against 100 held-out probes.  The disjoint held-out repeat of the continental rung (job 3524895, hashes 1100--1199) gives qc$_E$ = 0.104 against 0.103 at $N = 100$ and agrees at every count to within 1\%.  Map background: the plain grounded-ice footprint.}
+
+\begin{figure}[h]
+    \centering
+    \begin{minipage}[c]{0.38\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{area_map.pdf}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.60\textwidth}
+        \centering
+        \footnotesize
+        \setlength{\tabcolsep}{3.5pt}
+        \renewcommand{\arraystretch}{1.15}
+        \input{area_table_body}
+    \end{minipage}
+    \caption{(Antarctica) Area scalability of the LG-PSF fit.  Left: the grounded-ice
+    footprint of the continental mesh and the four disc cuts, centred on Pine Island
+    Glacier, that define the nested sub-domains; the fifth rung is the whole continent.
+    Each sub-domain is meshed with the production mesh parameters and linearized at the
+    continental MAP estimate restricted to it.  Right: the held-out energy-ratio fit
+    error $\mathrm{qc}_E \approx \|\widetilde{\mathbf{H}}_d - \mathbf{H}_d\|_F / \|\mathbf{H}_d\|_F$
+    of the fitted operator after $N$ white-noise probes, evaluated on the same $100$
+    held-out probes at every rung, with nested fit-probe sets.  Over a $43\times$ range of
+    area, $\mathrm{qc}_E$ at fixed probe count varies by $14$--$24\%$ and not monotonically:
+    the cost of a given fit accuracy is set by local structure, not by domain size.  The
+    decay exponent is a fit over $N=10$--$100$.  The last row is the fraction of rows the local fit declines
+    and ships as the a-priori model; it rises with $N$ (more probes detect more unfittable
+    rows) and mildly with area.  Boundary sensitivity: replacing the free cut by a clamped
+    one changes $\mathrm{qc}_E$ by $0.2$--$0.5\%$ at $r=300$ km and $5$--$6\%$ at $r=500$ km,
+    inside the regional spread; a repeat of the $r=500$ km fit reproduces to $0.6\%$.}
+    \label{fig:area_scaling}
+\end{figure}
+
+\end{document}

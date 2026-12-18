@@ -1,0 +1,12 @@
+\documentclass[../main.tex]{subfiles}
+
+\begin{document}
+
+\begin{figure}[ht]
+    \centering
+    \input{figures/wall_convergence_repeats.tikz}
+    \caption{Newton solve timing using LGPSF preconditioning with three different random seeds, and regularization preconditioning. Left: reduction in the gradient vs. wall time. Right: cost gap $\Jitalic-\Jitalic^*$ vs. wall time. In all LGPSF Newton iterations except for the last one, the cost gap is estimated using the converged value from LGPSF-seed2 run as $\Jitalic^*$. For the last iterate of the three LGPSF runs (small open circles), we report the estimate $\Jitalic-\Jitalic^* \approx \frac{1}{2}|\mathbf{g}^T \mvechat|$, where $\mvechat$ is the Newton step. Squares mark preconditioner builds, and large open circles mark the switch from Gauss-Newton to full Newton. The regularization preconditioning run ran for 48 hours and did not converge. Its final completed iterate at 44.6 hours had $\|\mathbf{g}\| = 0.12$ and $\Jitalic - \Jitalic^* = 26$. Breakdown of the wall clock time for these runs is shown in Table~\ref{tab:wall_breakdown}. Detailed convergence diagnostics for the seed2 and REG runs are shown in Table~\ref{tab:newton_convergence_table}.}
+    \label{fig:wall_convergence}
+\end{figure}
+
+\end{document}

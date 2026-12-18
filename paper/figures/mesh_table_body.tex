@@ -1,0 +1,27 @@
+\begin{tabular}{l c c c c}
+\toprule
+mesh & M150 & M75 & M50 & M40 \\
+\midrule
+basal parameters & 163,305 & 409,545 & 805,011 & 1,190,403 \\
+nodes / MPI ranks & 3 / 144 & 8 / 384 & 16 / 768 & 24 / 1152 \\
+parameters per MPI rank & 1,134 & 1,067 & 1,048 & 1,033 \\
+\midrule
+\multicolumn{5}{l}{$\mathrm{qcE}$ after $\nprobe$:} \\
+$\nprobe = 10$ & 0.368 & 0.411 & 0.438 & 0.454 \\
+$\nprobe = 25$ & 0.225 & 0.253 & 0.268 & 0.285 \\
+$\nprobe = 55$ & 0.122 & 0.157 & 0.167 & 0.172 \\
+$\nprobe = 100$ & 0.089 & 0.120 & 0.137 & 0.125 \\
+decay rate & ${-0.63}$ & ${-0.54}$ & ${-0.52}$ & ${-0.57}$ \\
+fallback & 19\% & 15\% & 18\% & 21\% \\
+\midrule
+GLR rank, $\nprobe = 55$ & 12,749 & 15,181 & 15,728 & 15,694 \\
+$\kappa$, REG (GN) & $1.7{\times}10^{6}$ & $1.7{\times}10^{6}$ & $1.7{\times}10^{6}$ & $1.6{\times}10^{6}$ \\
+$\kappa$, LGPSF55 (GN) & 480 & 448 & 262 & 190 \\
+\midrule
+\multicolumn{5}{l}{build wall at $\nprobe = 55$ [s]:} \\
+probes & 578 & 473 & 424 & 347 \\
+LG-PSF fits & 58 & 86 & 135 & 219 \\
+GLR stage & 491 & 742 & 1015 & 1788 \\
+total & 1128 & 1306 & 1584 & 2373 \\
+\bottomrule
+\end{tabular}

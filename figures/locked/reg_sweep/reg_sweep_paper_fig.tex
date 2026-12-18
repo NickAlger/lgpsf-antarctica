@@ -1,0 +1,44 @@
+\documentclass[12pt]{article}
+% the paper's text width (cas-sc: \textwidth 468.33 pt), so this preview shows the paper's size
+\usepackage[textwidth=468.33pt, top=1in, bottom=1in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\usepackage{pgfplots}\pgfplotsset{compat=1.16}
+\input{../../../paper/macros}   % the paper's notation (the build directory is build/h1exp/<item>/)
+\begin{document}
+
+\section*{The regularization sweep (the paper's F6: two figures, and T3)}
+
+\textcolor{red}{\textbf{H1EXP campaign.}  The seven cold-start runs of B1\_sweep ($\gamma = 1$ to $10^{-3}$ in half decades), all
+converged.  The wider sweep figure (all seven maps) and the spline L-curve stay in figures/fig\_reg\_sweep (not in the paper).
+For Overleaf: reg\_sweep\_paper\_maps.tikz, reg\_sweep\_paper\_lcurve.tikz, the four reg\_sweep\_paper\_g*.png and the table
+reg\_sweep\_paper\_body.tex.}
+
+\begin{figure}[h]
+    \centering
+    \input{reg_sweep_paper_maps.tikz}
+    \caption{(Antarctica) The MAP basal friction coefficient at four regularization weights, each an independent Newton solve
+    from the same cold start.  $\gamma = 10^{-2}$ is the weight used throughout (Fig.~\ref{fig:lcurve_paper}).}
+    \label{fig:reg_maps_paper}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \input{reg_sweep_paper_lcurve.tikz}
+    \caption{(Antarctica) The L-curve: the misfit $\Jmisdisc$ against the regularization term $\Jregdisc$ at the MAP of each of the seven
+    weights $\gamma = 1, 10^{-1/2}, \dots, 10^{-3}$.  Boxes mark the weights shown in Fig.~\ref{fig:reg_maps_paper}; the star
+    marks the corner, $\gamma = 10^{-2}$, the node where the curve turns most sharply (the turning angle per unit arc length
+    of the log--log polyline).}
+    \label{fig:lcurve_paper}
+\end{figure}
+
+\begin{table}[h]
+    \centering\footnotesize
+    \input{reg_sweep_paper_body}
+    \caption{(Antarctica) The regularization sweep: one LGPSF Newton solve per weight, each from the same cold start, on 24
+    nodes.  Newton and CG iterations; linearized Stokes solves, in parentheses those of the preconditioner builds (two per
+    probe); the number of builds; the rank kept by the last build's global low-rank correction and its sketch size;
+    wall clock; the misfit $\Jmisdisc$ and the regularization term $\Jregdisc$ at the MAP (the points of Fig.~\ref{fig:lcurve_paper}).}
+    \label{tab:reg_sweep_paper}
+\end{table}
+
+\end{document}

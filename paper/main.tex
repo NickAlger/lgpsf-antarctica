@@ -1,0 +1,101 @@
+\providecommand{\main}{.} 
+
+\documentclass[a4paper,fleqn]{cas-sc}
+
+\input{preamble}
+\input{macros}
+
+\begin{document}
+
+\title[mode = title]{Fast continental scale ice sheet inversion via high-rank \\ Laguerre-Gaussian 
+ point spread function Hessian approximation}
+
+\shorttitle{Ice sheet LGPSF Hessian approximation}
+\shortauthors{N. Alger et~al.}
+
+\author[1]{Nick Alger}[orcid=0000-0002-6232-4946]
+\cormark[1]
+\affiliation[1]{op={}, organization={Oden Institute for Computational Engineering and Sciences, The University of Texas at Austin}}
+
+\author[2]{Tucker Hartland}[orcid=0000-0002-4638-3209]
+\affiliation[2]{op={}, organization={Center for Applied Scientific Computing, Lawrence Livermore National Laboratory}}
+
+\author[3]{Srinivas Eswar}[orcid=0000-0002-3418-7796]
+\affiliation[3]{op={}, organization={Mathematics and Computer Science Division, Argonne National Laboratory}}
+
+\author[4]{Noemi Petra}[orcid=0000-0002-9491-0034]
+\affiliation[4]{op={}, organization={Department of Applied Mathematics, University of California, Merced}}
+
+\author[1]{Omar Ghattas}[orcid=0000-0001-7742-2509]
+
+\cortext[1]{Corresponding author: \texttt{nalger225@gmail.com}}
+
+\date{November 2026}
+
+\begin{abstract}
+We present a Laguerre--Gaussian point spread function (LGPSF) method for constructing Hessian preconditioners for large-scale high-rank ice-sheet inverse problems. 
+LGPSF models each Hessian impulse response (scaled Hessian row) as a linear combination of Laguerre--Gaussian (LG) modes in local ellipsoid coordinates, accommodating rapid spatial variation in impulse response scale and shape. We determine the model parameters for each Hessian row through ``row probing:'' small, independent least-squares fits which use Hessian-vector products with random vectors as training data. We demonstrate the method on inversion for basal friction beneath the Antarctic ice sheet using surface velocity observations and a nonlinear full-Stokes model.
+At the L-curve selected regularization, inexact Newton-CG with LGPSF preconditioning achieved over 6 orders of magnitude in gradient reduction in 6.2 hours and 314 cumulative CG iterations, while conventional regularization preconditioning did not converge in its budget, achieving less than 2 orders of magnitude reduction in 44.6 hours and 3323 CG iterations.
+At the solution, the condition number of the LGPSF preconditioned Gauss-Newton Hessian is $\kappa=190$ at 55 probes, compared to $\kappa=1.6 \times 10^6$ for regularization preconditioning.
+Hessian approximation error remains stable across mesh refinements ranging from 163 thousand to 1.2 million basal degrees of freedom and across subproblems carved out from the continental domain with areas ranging from 0.28 to 11.95 million $\text{km}^2$.
+The results indicate that the proposed LGPSF preconditioner is robust to mesh refinement and area expansion, and results in a much better conditioned Hessian and is much faster than widely-used regularization preconditioning. Taken together, these properties make converged solutions tractable for large-scale ice sheet inverse problems where they would otherwise be prohibitively expensive.
+
+\end{abstract}
+
+\begin{keywords}
+Antarctic ice sheet,
+Nonlinear Stokes equations,
+PDE-constrained inverse problems,
+Adjoint-based Hessian,
+High-rank,
+Point spread function,
+Preconditioning,
+Matrix-free operator approximation,
+Data scalability,
+Ice sheet flow modeling,
+impulse response, 
+moment methods
+\end{keywords}
+
+\maketitle
+
+\section{Introduction}
+\subfile{introduction.tex}
+
+\section{Background}
+\label{sec:background}
+
+\subfile{ice_forward_inverse.tex}
+\subfile{hessian_approximation.tex}
+\subfile{numerical_results.tex}
+\FloatBarrier
+
+\subfile{conclusions.tex}
+
+\section{Acknowledgments}
+
+The numerical implementations in this work build upon
+\texttt{ymir}, a scalable nonlinear Stokes solver for
+ice-sheet flow originally developed by Tobin Isaac as
+part of his doctoral research at The University of Texas
+at Austin~\cite{Isaac15,IsaacStadlerGhattas15}. We thank Tobin Isaac for helping us get up to speed with ymir, and for other helpful discussions.
+We thank Nicole Aretz for helpful discussions.
+Noemi Petra acknowledges support from the U.S. Department of Energy, Grant DE-SC0026360.
+This work was supported by the U.S. Department of Energy, Office of Science (SC), Advanced Scientific Computing Research (ASCR), Competitive Portfolios Project, PIONEER: Program for Intelligent Optimization for Next-generation Experiments, Exploration, and Research, under Contract DE-AC02-06CH11357. This work was also partially supported by DOE ASCR grant DE-SC0023171.
+The authors acknowledge the Texas Advanced Computing Center (TACC) at The University of Texas at Austin for providing HPC resources that have contributed to the research results reported within this paper. URL: \url{http://www.tacc.utexas.edu}.
+Release number LLNL-JRNL-2027672-DRAFT.
+
+\section{Generative AI use declaration}
+
+During the preparation of this work the authors used Claude code extensively to write code. Claude and ChatGPT were also used to critique paper drafts and suggest improvements, and check consistency between the content of the paper and the implementation. Initial drafts of the figure captions were generated by Claude, then re-written from scratch by the authors before inclusion in the paper. All other content in the paper was initially drafted by the authors. Suggestions from AI critiques were incorporated on a case-by-case basis after careful review and editing, similar to the way one incorporates suggestions from a human colleague or reviewer. The authors take full responsibility for the content of the published article. 
+
+\appendix
+
+\subfile{reproducibility_appendix}
+
+\subfile{model_appendix}
+
+\bibliographystyle{siam}
+\bibliography{references}
+
+\end{document}

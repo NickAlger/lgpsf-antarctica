@@ -1,0 +1,45 @@
+\documentclass[12pt]{article}
+% the paper's text width (cas-sc: \textwidth 468.33 pt), so this preview shows the paper's size
+\usepackage[textwidth=468.33pt, top=1in, bottom=1in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\usepackage{pgfplots}\usepgfplotslibrary{groupplots}\pgfplotsset{compat=1.16}
+\input{../../../paper/macros}   % the paper's notation (the build directory is build/h1exp/<item>/)
+\begin{document}
+
+\section*{Spectra and PCG at the MAP (the paper's F7, as two figures, and T4)}
+
+\textcolor{red}{\textbf{H1EXP campaign (tag M).}  R6 at the $\gamma = 10^{-2}$ MAP.  The physical right-hand side has runs for
+REG and LGPSF55 only; it is supplementary material (spectral\_supp\_fig), not in the paper.  For Overleaf: spectral\_eigs.tikz,
+spectral\_pcg.tikz and the table t4\_gn\_body.tex.}
+
+\begin{figure}[h]
+    \centering
+    \input{spectral_eigs.tikz}
+    \caption{(Antarctica) The settled eigenvalues $\lambda_k$ of the preconditioned Hessian $\widetilde{\mathbf{H}}^{-1}\mathbf{H}$ at
+    the $\gamma = 10^{-2}$ MAP, from 400 Lanczos steps: from each end of the spectrum, the values whose rank no longer moves,
+    against the rank from that end (filled: the largest, $\lambda_k > 1$; open: the smallest, $\lambda_k < 1$).  Top: the
+    Gauss--Newton Hessian; bottom: the full Hessian.  Left: every preconditioner; right: the LGPSF preconditioners only.
+    LGPSF$\nprobe$: built from $\nprobe$ probes.}
+    \label{fig:spectra}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \input{spectral_pcg.tikz}
+    \caption{(Antarctica) PCG on $\mathbf{H}\mathbf{x} = \mathbf{b}$ with the Gauss--Newton Hessian at the MAP, $\mathbf{b}$
+    random.  Lines: the recurrence residual, to the accuracy floor of the Hessian apply; crosses: the true residual
+    $\|\mathbf{b} - \mathbf{H}\mathbf{x}_j\| / \|\mathbf{b}\|$, computed every 25 iterations.  The two agree to plotting accuracy
+    wherever the line is drawn; each line ends at the first check where the true residual exceeds twice the recurrence one.}
+    \label{fig:pcg}
+\end{figure}
+
+\begin{table}[h]
+    \centering\footnotesize
+    \input{t4_gn_body}
+    \caption{(Antarctica) Condition numbers $\kappa = \lambda_{\max} / \lambda_{\min}$ of the preconditioned Gauss--Newton Hessian at
+    the $\gamma = 10^{-2}$ MAP, with the regularization weight varied (bold: the adopted weight).  REG's are lower bounds (its
+    smallest eigenvalue taken as 1).  Column qcE: the held-out energy error of each LGPSF build (the same at every weight).}
+    \label{tab:kappa}
+\end{table}
+
+\end{document}

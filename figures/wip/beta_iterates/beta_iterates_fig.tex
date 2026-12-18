@@ -1,0 +1,23 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\begin{document}
+
+\section*{Beta iterates at cost-gap milestones (F5) -- old configuration}
+
+\textcolor{red}{\textbf{OLD CONFIGURATION (isaac2015 setup: arctan law, bilaplacian prior, heat-flux units bug) -- superseded by h1exp; kept as the record.}  The median of the five seeded LGPSF-GN-FN repeats (R2 rep6, seed 20260809, job 3519850; GN to iteration 17, full Newton to $k = 32$, rel\_g $2\cdot 10^{-6}$); milestones at $k = 7, 13, 22$.}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{beta_iterates.pdf}
+    \caption{(Antarctica) Newton iterates of the basal drag coefficient.  Top: $\log_{10}$
+    of the coefficient (Pa\,s/m) at the initial guess, at the first iterate whose cost gap
+    $J_k - J^*$ falls below $10^{3}$, $10^{1.5}$ and $10^{0}$, and at the MAP estimate
+    $J^*$.  Bottom: the change from the previous column, in decades; each title gives the
+    fraction of basal nodes that moved by more than $0.1$ decade.  The fast outlet
+    regions are fixed within the first few iterations; the late iterations move the slow
+    interior, where the data constrain the drag weakly.}
+    \label{fig:beta_iterates}
+\end{figure}
+
+\end{document}

@@ -1,0 +1,478 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array}
+\usepackage[T1]{fontenc}
+\usepackage{url}
+\usepackage{float}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\T}{\mathsf{T}}
+\newcommand{\B}{\mathbf B}
+\newcommand{\K}{\mathbf K}
+\newcommand{\F}{\mathbf F}
+\newcommand{\U}{\mathbf U}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Hd}{\mathbf H_d}
+\newcommand{\doc}[1]{\path{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\title{The LG-PSF / GLR preconditioner in parallel:\\ decomposition, communication, balance, memory, and what was measured\\[2pt]
+\large an overview for the HPC reader, and the supplement of the deterministic paper}
+\author{}
+\date{tag \texttt{paper-det-G} (2026-10-03; measurements from tags B--F, whose HPC path is unchanged): ymir-uqice \texttt{h1exp}, lgpsf-hessian \texttt{ac89624},
+lgpsf \texttt{9be5af7}, ellipsoid\_tree \texttt{b96414c}; Stampede3 SKX nodes (48 ranks per node, 192\,GB); 2026-09-30}
+
+\begin{document}
+\sloppy
+\maketitle
+\vspace{-2em}
+
+\textbf{Scope and how to read this.} This document collects, in one place, the distributed-memory
+design of the preconditioner pipeline that the stage documents of \doc{../pencil/} describe stage by
+stage, and the measurements of how it scales. It is written for two readers: a collaborator who will
+critique the parallel design and then extend it for the Bayesian (MCMC) sequel, and a reader of the
+deterministic paper who wants the supplement behind its scaling figure. Sections~\ref{sec:summary}--\ref{sec:repro}
+describe the code as it is at tag F and what has been measured; Section~\ref{sec:mcmc} is forward-looking
+and says so. The forward model's own parallel machinery (ymir's mesh partition and Stokes solver) is
+prior work and enters only as the unit of work the pipeline inherits (Section~\ref{sec:inherit}).
+Every number names its run; the configurations are: \emph{isaac2015} (the campaign of 2026-09, bilaplacian
+prior, arctan law, 4 nodes; the R10 strong-scaling sweep), \emph{H1EXP} (the paper's configuration since
+2026-09-24: Laplacian prior, exp law, CHOLMOD regularization solves; A1, A3, A4) and \emph{DEV} (development
+cycles at A1's MAP with a loaded $\B$; DEV1, DEV2). The paper's own strong-scaling run (R10 in the H1EXP
+configuration, wave D) has not run yet; the numbers here are its predecessors and will be replaced.
+Since 2026-10-05 it is on hold: with the sketch the paper's configuration needs at the adopted
+$\gamma=10^{-2}$ (about $22\,000$ columns at tag G) one build does not fit on 1 or 2 nodes (Memory, below),
+so the series cannot start where the isaac2015 one did.
+
+%--------------------------------------------------------------------
+\section{Executive summary}\label{sec:summary}
+
+\textbf{The unit of work is a linearized Stokes solve.} Everything the pipeline does is either a Stokes
+solve on the 3.79\,M-dof volume mesh (the probes: each Hessian application is two) or local work on the
+409\,545-row basal operator. A Hessian application costs 75 / 54 / 42\,s at 192 / 384 / 768 ranks
+(I5, 2026-09-18), i.e.\ 69\% and 65\% efficiency per doubling; past 8 nodes the volume mesh is below
+10\,k state dofs per rank and the Stokes solves stop scaling. All other costs are to be read against this.
+
+\textbf{Where a Newton run's time goes} (A1: H1EXP, 4 nodes, $\gamma=10^{-2}$, 34 iterations, 9 builds,
+12.8\,h): the Newton CG solves 52\% (Hessian applications), the preconditioner builds 41\%, line search and
+gradient 6\%. Inside a late build at 192 ranks (iteration 16, 30 probes plus 5 held-out, 2420\,s): probes
+394\,s, row fits 1650\,s, GLR stage 359\,s. At 4 nodes the fit dominates a build once the probe ladder
+climbs, because every rung refits all 409\,545 rows.
+The tag G sweep over $\gamma$ (8 nodes, 2026-10-04/05) shows the same at scale: the builds are 11--34\% of
+a run's wall for $\gamma\ge10^{-2}$ and 47 / 67 / 85\% at $10^{-3}$ / $3.16\cdot10^{-4}$ / $10^{-4}$,
+where the ladder climbs to 80--100 probes and its row fits, summed over the rungs, take 7\,000--13\,000\,s against
+1\,600--1\,900\,s for the GLR stage at its ceiling (more probes admit more modes per row:
+\doc{mode_ladder}, the counting rule).
+
+\textbf{The row fits are the part that scales best, and the part with the worst raw imbalance.} Rows are
+independent, but their cost spans five orders of magnitude (window sizes from a few points to $10^5$):
+the work per rank is 17--21$\times$ its mean before redistribution at 192 ranks (27$\times$ at 8 nodes,
+36$\times$ at 64 in R10). The fitting-only redistribution (a
+deterministic water-filling plan, packages shipped point to point) brings the predicted makespan to
+1.10$\times$ the mean and halves the fit region; the other half (window resolution, halo, assembly) stays
+with the owner and does not migrate. In the isaac2015 R10 sweep the fit went from 1670\,s at 2 nodes to
+34\,s at 64 (Table~\ref{tab:r10}).
+
+\textbf{The GLR build is a dense tall-skinny pipeline whose collectives do not shrink with $P$.} At the
+production width ($k_{\rm s}\approx15$--$22$\,k at $\gamma=10^{-2}$) it takes 524\,s at 8 nodes and 163\,s at 64
+with the paper's settings (DEV2, $k_{\rm s}=22\,000$): efficiency 0.40 over 8$\times$ the nodes. The sparse
+matvec with $\B$ is paced by the heaviest rank's nonzeros (max/mean 27 at 8 nodes, 96 at 64: the coastal
+rows), then by the ghost exchange; the orthogonalization and projection allreduces move 7.9 and 3.9\,GB per
+rank per build at every $P$; the dense eigensolve is flat at 11--27\,s on either process grid. A balanced
+matvec is implemented and off (Section~\ref{sec:bottlenecks}).
+
+\textbf{The preconditioner apply is two to three orders of magnitude cheaper than what it saves, and does
+not scale.} One apply is 0.10--0.28\,s at 2--64 nodes (R10) and 0.23\,s at 768 ranks with $k_{\rm s}=40\,200$
+(A3), against 36--136\,s per Hessian application (ratios 200--530). It is replicated work by design: two single-vector
+triangular solves with a CHOLMOD factor every rank holds, on an all-gathered vector, plus two allreduces of
+$k_{\rm s}$ doubles. Fine for a Newton solve; the number to watch for MCMC (Section~\ref{sec:mcmc}).
+
+\textbf{Memory sets the node count.} 73--80\,GB per node of base at 384 ranks (the Stokes state, PETSc, the
+replicated factor, halo copies; A4) plus the sketch slabs, $3\,n_pk_{\rm s}$ doubles per rank: 92\,GB per node
+in total at 8 nodes and $k_{\rm s}=22\,000$ (DEV2), 109 at 16 nodes and $40\,200$ (A3). The production ceiling is $48\,000$ on 8 nodes:
+reaching $64\,000$ by extension fits (133\,GB on the head node, A4), but a later build warm-starts as a one-shot
+build at the ceiling, which holds three slabs through the eigensolve, and at $64\,000$ that ran three sweep runs
+out of memory (Section~\ref{sec:bottlenecks}). 4 nodes would not hold even $30\,000$ ($\approx170$\,GB per node).
+A fit to the tag F / G measurements (PETSc's aggregate peak) for ONE build that reaches its width by
+extension: total $\approx0.81$\,GB per rank $+\ (182 + 10.4\,k_{\rm s}/1000)$\,GB $\times\ n/409\,545$
+(A4 at $21\,971$ and $64\,000$ columns on 384 ranks; the per-rank term from the isaac2015 R10 runs at
+96--768 ranks; about 10\% low against the one albmap\_40 build measured, B2). At $\gamma=10^{-2}$
+($k_{\rm s}\approx23\,000$) that is $\approx145$\,GB per node on 4 nodes, 92 on 8, and more than a node
+holds on 1 or 2; the jobs that build a preconditioner at $\gamma\le10^{-2}$ therefore run on 8 nodes
+and the mesh study runs on 3 / 16 / 24 nodes for albmap\_150 / 50 / 40, ranks proportional to mesh size
+(decided 2026-10-05). What a 100-probe fit adds is
+not in that fit.
+
+\textbf{Reproducibility.} Probes and sketch are hashed by global index, so no stage depends on the
+partition for its inputs; the fitted $\B$ is bitwise identical across rank and thread counts for identical
+inputs; the GLR spectrum agrees across $P$ to round-off; repeated continental runs at a fixed $P$ differ
+in $10^{-4}$ of the rows.
+
+%--------------------------------------------------------------------
+\section{What the pipeline inherits from ymir}\label{sec:inherit}
+
+\textbf{Mesh and partition.} The continental mesh is a p8est forest of $99\,984$ hexahedra (one element
+through the ice thickness, $Q_2$: $1\,228\,635$ volume nodes, $409\,545$ basal nodes), partitioned by
+p4est along the Morton space-filling curve into contiguous element ranges of equal count per rank. The
+basal parameter vector takes the global Morton order of its nodes cut into contiguous ownership ranges, so
+rank $p$'s rows form a compact patch of the bed, and a parameter vector written at one rank count loads at
+any other: verified bitwise at 192 / 384 / 768 ranks (I5). The pipeline's row layout \emph{is} this
+partition (\doc{../pencil/operator_fit.tex}, Sec.~9): rows per rank are balanced to 1.13 max/mean (DEV1),
+their cost is not.
+
+\textbf{One linearized Stokes solve.} Right-preconditioned FGMRES(100), at most 1000 iterations, with the
+upper block-triangular preconditioner of the configuration file on the diagonally rescaled system: one
+GAMG V-cycle on the trilinear sub-mesh stress matrix for the velocity block, the $1/\eta$-weighted lumped
+pressure mass matrix (diagonal) for the Schur complement
+(\doc{../model/continental_model.tex}, Sec.~9). A Hessian application is an incremental state solve and an
+incremental adjoint solve, at relative tolerance $10^{-11}$ in the Newton solve and $10^{-4}$ for the
+probes. Measured per application (one vector, the full application including both solves):
+
+\begin{center}\footnotesize
+\begin{tabular}{lrrrrrr}
+\toprule
+nodes (ranks) & 2 (96) & 4 (192) & 8 (384) & 16 (768) & 32 (1536) & 64 (3072)\\
+\midrule
+R10, isaac2015, $10^{-11}$ (s) & 136 & 84 & 58 & 45 & 38 & 36\\
+efficiency vs 2 nodes & 1.00 & 0.81 & 0.58 & 0.38 & 0.22 & 0.12\\
+I5, isaac2015, $10^{-10}$ (s) & -- & 75 & 54 & 42 & -- & --\\
+state dofs per rank ($10^3$) & 39 & 20 & 9.9 & 4.9 & 2.5 & 1.2\\
+\bottomrule
+\end{tabular}
+\end{center}
+The knee near 12\,k state dofs per rank is the Pine Island record's (78\% efficiency at 24\,k dofs per rank,
+67\% at 12\,k). Nothing in the pipeline changes it; it is the ceiling for the probe phase and for every
+Hessian application in CG.
+
+\textbf{Memory baseline.} 189\,GB aggregate at 192 ranks with a 200-column sketch (I5): about 112\,GB that
+does not shrink with $P$ (per-rank copies of the state and of PETSc's structures, halo copies) plus 77\,GB
+distributed; the largest rank holds 2.6\,GB, the smallest 0.58. H1EXP adds the replicated CHOLMOD factor,
+176\,MB per rank.
+
+%--------------------------------------------------------------------
+\section{The stages in parallel}\label{sec:stages}
+
+Table~\ref{tab:stages} is the map; the stage documents hold the equations and the exact algorithms. $P$
+ranks, rank $p$ owns $n_p\approx n/P$ rows ($1067$ at $P=384$); $k$ probes; $k_{\rm s}$ the sketch width;
+$r$ the kept rank; $b=128$ the panel width.
+
+\begin{table}[H]\centering\footnotesize
+\caption{Decomposition, communication and memory per stage of one preconditioner build and of one apply.}\label{tab:stages}
+\begin{tabular}{L{2.1cm}L{3.1cm}L{4.5cm}L{2.5cm}L{2.6cm}}
+\toprule
+Stage (document) & Decomposition & Communication per build & Balance & Memory per rank\\
+\midrule
+A-priori ellipsoids (\doc{apriori_ellipsoids}) & basal AIJ operator and vectors in the row layout & 12 CG+GAMG solves (PETSc, distributed; 18 before tag G, which computes the selected kernel only); allreduces for the mean and the medians; the log-drag smoothing through its own halo plan (balls of $3s_{\rm sm}$, 32 boxes per rank) & none needed; $O(n/P)$ work & small\\
+Probes (\doc{operator_fit} \S2) & responses $\mathbf y_l=\Hd\mathbf z_l$ in the row layout; $\xi_{jl}$ hashed per global index, no exchange & $k+n_{\rm qc}$ Hessian applications: the Stokes scaling of Sec.~\ref{sec:inherit} & per Stokes solve (ymir) & the state; $k$ response vectors\\
+Windows and halo (\S3, \S9) & each rank's windows against all points & one \texttt{Allgatherv} of $\le64$ box cuts per rank; point-to-point exchange of halo points (gid, coordinates) and of their payload ($k$ probe values and the mass per halo column); the dual-tree descent is local & window nodes per rank max/mean 3.8 (A1's first build, 10 probes) to 43--44 (its late builds, 30 probes, 192 ranks); 48 with 50 probes at 192 ranks (R10), 59 at 384 (DEV1): the coastal patches & halo copy of $\mathbf Z$: $k\times$ halo columns\\
+Row fits (\S9; \doc{mode_ladder}, \doc{single_row_fit}) & rows independent; a row's search may run on another rank & weights \texttt{Allgatherv} ($n$ values), plan computed redundantly; packages and finalists point to point. A1 iteration 16: 63\,k rows moved, 16.6\,GB on the wire over the ladder, 2357 moves reverted by the 512\,MiB cap & work max/mean 17--21 before (192 ranks), makespan $1.10\times$ mean predicted after; the unmigrated half (windows, halo, assembly) follows the window imbalance & per-row LM scratch; the packages\\
+Assembly, symmetrization (\S6, \S9) & rows of $\B_0$ at their owner; the transpose contributions sent to the column's owner & \texttt{Allgatherv} of row energies ($n$ doubles); \texttt{Alltoall} of counts, then sparse point-to-point; local merge and sort & rows balanced, nonzeros not (max/mean 27 at 8 nodes, 96 at 64) & $\B$ rows (57--91\,M nonzeros in A1)\\
+Held-out QC (\S7, \S9) & local residual rows & pull of $z_{jq}$ at off-rank columns; one allreduce of two doubles per held-out probe & -- & --\\
+GLR build (\doc{glr} \S3, \S7; \doc{prior_solves} \S4) & slabs $\Omega,\mathbf Y,\Q\in\mathbb R^{n\times k_{\rm s}}$ as $n_p\times k_{\rm s}$ row blocks; $\mathbf T$ block-cyclic on a $1\times P$ grid & per $\F$ application: CHOLMOD block solves in tiles of $\max(2048,8P)$ columns (\texttt{Alltoallv} to whole columns and back), sparse matvec in 256-column tiles (one \texttt{MatMatMult} each: the ghost exchange of $\B$'s off-rank columns); BCGS2: one allreduce of $p_0\times b$ per panel plus CholQR2's $b\times b$; $\mathbf T$: one allreduce of $k_{\rm s}\times b$ per panel; pdsyevd. DEV1 at $k_{\rm s}=22\,000$: 7.9\,GB in 2060 allreduces (orthogonalization) and 3.9\,GB (projection) per rank, at every $P$; ghost exchange (DEV2, balance on) 1.1\,TB at 8 nodes, 6.7\,TB at 64, aggregate & matvec paced by the heaviest rank's nonzeros; \texttt{--glr-balance} implemented, OFF & slabs $3\,n_pk_{\rm s}$ doubles (0.56\,GB at 384 ranks and 22\,000; 0.51 at 768 and 40\,200) inside a measured rank peak of 2.24 / 2.85\,GB; the replicated factor (176\,MB); tiles; an extension: $(k_{\rm s}+k'+3k_{\rm new})$ slab columns + $2k'b$\\
+Apply, per CG iteration (\doc{glr} \S7) & vector in the row layout & two single-vector $\Z$ solves: \texttt{Allgatherv} of $n$ doubles, the full triangular solve on every rank, keep the owned rows; $\U^\T\mathbf x$ and $\U\mathbf w$: two allreduces of $k_{\rm s}$ doubles, one of $r$ & replicated by design & the factor; $\Q_p$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three design facts behind the table. (i) Ownership is by rank, of rows and columns together: a rank fits
+its own rows against its own plus halo columns, and the consumer's CSR assembly assumes it holds exactly
+its rows; the row redistribution moves only a row's search and brings the finalists back, so that contract
+is untouched and the result is bit-identical wherever the search ran. (ii) Nothing is broadcast: every
+plan (halo cuts, the redistribution, the sketch, the symmetrization weights) is either hashed or computed
+redundantly from gathered data, so every rank reaches the same decision without a root. (iii) The dense
+stage keeps $\U$ implicit as $\Q\mathbf V_{\rm kept}$, so an apply touches the full sketch width, not the
+kept rank: $O(n_pk_{\rm s})$ flops and $O(k_{\rm s})$ traffic per application.
+
+%--------------------------------------------------------------------
+\section{Measured scaling, with provenance}\label{sec:measured}
+
+\subsection*{The whole build against the node count (isaac2015, R10, 2026-09-23)}
+One standalone build at the old MAP with 50 probes plus 5 held-out (the ladder off), fixed sketch
+$k_{\rm s}=8200$ (kept 5312--5315), column-loop matvec, iterative regularization solves (tag B); one pass per
+node count; the apply timings from the same job (100 applies, median; the Hessian row is a mean of 10).
+The memory row is the largest rank's peak times 48, an upper bound (the measured aggregate at 2 nodes is
+88\,GB per node); it reaches the node's 192\,GB at 2 nodes, which is why the 1-node point was not run.
+
+\begin{table}[H]\centering\footnotesize
+\caption{R10 (isaac2015): seconds per node count; efficiency relative to 2 nodes in brackets.}\label{tab:r10}
+\begin{tabular}{lrrrrrr}
+\toprule
+nodes & 2 & 4 & 8 & 16 & 32 & 64\\
+\midrule
+probes (55 applications at $10^{-4}$) & 1222 & 799 [0.76] & 520 [0.59] & 424 [0.36] & 367 [0.21] & 282 [0.14]\\
+row fits (max over ranks) & 1670 & 1483 [0.56] & 844 [0.49] & 245 [0.85] & 71 [1.47] & 34 [1.53]\\
+GLR engine & 846 & 555 [0.76] & 376 [0.56] & 297 [0.36] & 301 [0.18] & 446 [0.06]\\
+\quad of which $\F$ stage (solves + matvecs) & 728 & 503 & 332 & 276 & 288 & 435\\
+\quad of which dense (orth., $\mathbf T$, eigensolve) & 116 & 52 & 43 & 20 & 13 & 12\\
+build total & 3753 & 2844 [0.66] & 1744 [0.54] & 970 [0.48] & 743 [0.32] & 770 [0.15]\\
+\midrule
+preconditioner apply $\tilde{\mathbf H}^{-1}\mathbf v$ & 0.276 & 0.162 & 0.110 & 0.099 & 0.098 & 0.145\\
+forward apply $\B\mathbf v+c\mathbf R\mathbf v$ & 0.012 & 0.011 & 0.008 & 0.007 & 0.004 & 0.003\\
+Hessian application & 136 & 84 & 58 & 45 & 38 & 36\\
+\midrule
+rows moved by the redistribution ($10^3$) & 5.4 & 8.1 & 10.4 & 13.1 & 15.1 & 17.1\\
+max memory per node (GB) & 192 & 157 & 119 & 95 & 66 & 63\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Reading: the fits scale superlinearly from 8 to 32 nodes because the busiest rank's rows are spread over
+more hosts and the per-rank window and halo work shrinks; the probes are the Stokes curve; the GLR engine's
+$\F$ stage stops at 16 nodes and rises at 64, which is what DEV1 then dissected (the column-loop matvec on
+the nonzero skew, and the iterative block solves of that configuration). The apply's rise at 64 nodes is the
+all-gather and allreduce latency at 3072 ranks.
+
+\subsection*{The GLR build alone (DEV1 / DEV2, H1EXP at A1's MAP, 2026-09-28/29)}
+Same $\B$ everywhere (fitted once with 50 probes at 8 nodes, saved, loaded: $76.0$\,M nonzeros, 409\,545 rows,
+$|\B|_F$ equal to 13 digits), one-shot $k_{\rm s}=22\,000$, $q=1$, CHOLMOD solves, kept 14\,977 in every run;
+the mean of two passes; max over ranks.
+
+\begin{table}[H]\centering\footnotesize
+\caption{GLR build time (s) against nodes. ``blocking only'' is the paper's configuration.}\label{tab:dev}
+\begin{tabular}{lrrrrrr}
+\toprule
+nodes & 4 & 8 & 16 & 32 & 64 & 128\\
+\midrule
+DEV1: column-loop matvec (tag D) & -- & 902 & 697 & 478 & 384 & --\\
+blocking only (\texttt{--glr-matvec-block 1}) & -- & 524 & -- & -- & 163 & --\\
+balance + blocking, 2D grid (DEV2 main) & 489 & 363 & 227 & 151 & 148 & 162\\
+balance without blocking & -- & 364 & -- & -- & 1485 & --\\
+\midrule
+memory per node, DEV2 main (GB) & 125 & 92 & 76 & 66 & 62 & 55\\
+max rank (GB) & 2.9 & 2.2 & 1.8 & 1.5 & 1.4 & 1.3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The regions (DEV2 main, s, max over ranks; the per-region rows of \texttt{[PENCIL-GLRD-TIME]}):
+
+\begin{center}\footnotesize
+\begin{tabular}{lrrrrrr}
+\toprule
+nodes & 4 & 8 & 16 & 32 & 64 & 128\\
+\midrule
+local orthogonalization (GEMMs) & 258 & 163 & 79 & 35 & 19 & 13\\
+orthogonalization allreduces & 71 & 87 & 54 & 31 & 26 & 25\\
+sparse matvec (+ layout moves) & 124 & 104 & 99 & 114 & 143 & 156\\
+CHOLMOD block solves, both & 42 & 61 & 36 & 14 & 8 & 9\\
+projection $\mathbf T$ (GEMM + allreduce) & 70 & 49 & 26 & 18 & 15 & 14\\
+eigensolve (pdsyevd) & 29 & 18 & 13 & 11 & 17 & 27\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+What the dissection established. The local GEMMs scale (13.5$\times$ from 4 to 64 nodes, 20$\times$ to 128).
+The CHOLMOD block solves scale once the tiles spread over more ranks (12--13$\times$ over 8$\times$ the nodes
+in DEV1; 61 to 8\,s from 8 to 64 nodes here). The matvec does not: without balance it is paced by the rank
+holding 27 (8 nodes) to 96 (64 nodes) times the mean nonzeros; with balance, by the ghost exchange it
+creates (1.1\,TB at 8 nodes, 6.7\,TB at 64, 96\% within nodes; and without blocking, 66\,000 per-column
+exchanges become latency-bound: 1485\,s). The two allreduce families carry the same bytes at every $P$
+(7.9 and 3.9\,GB per rank) and flatten at about 25 and 10\,s. The eigensolve is flat (11--29\,s) and the
+2D grid did not change it. At 64 nodes the matvec phase (72\,s, mean over ranks), the orthogonalization
+allreduces (26), the eigensolve (17) and the projection allreduce (10) account for about 125 of the
+148\,s (means, since the maxima of different regions fall on different ranks). Pass-to-pass spread: under
+4\% (DEV1).
+
+\subsection*{A Newton run's split (A1, H1EXP, 4 nodes)}
+Wall 45\,983\,s: 9 builds 18\,820\,s (41\%); 34 Newton CG solves 24\,120\,s (52\%); line search and gradient
+2966\,s (6\%). Builds grow along the run as the ladder climbs: 224\,s at iteration 0 (10 probes plus 5
+held-out), 1153 at iteration 5 (20 plus 5), 2380--2610 from iteration 9 on (30 plus 5: probes
+$\approx400$\,s, fits 1570--1810\,s, GLR 331--408\,s at the fixed width 8200, of which $\F$ 280--360 and dense 52). The fit's own instrument at
+iteration 16: window nodes per rank max/mean 43, work max/mean 17.4 before redistribution, fit wall max/mean
+1.00 after (every rank blocks in the final collective: the max is the makespan).
+
+%--------------------------------------------------------------------
+\section{Bottlenecks and the decisions taken}\label{sec:bottlenecks}
+
+\textbf{1. The fit's unmigrated half, and the granularity floor.} The row redistribution reached its design
+ceiling, $2\times$ on the fit region at 192 ranks (984 to 488\,s, 2026-09-09): the search is 99\% of a row's
+cost, but the per-row loop is only about half the fit region, and the window resolution, the halo and the
+assembly stay with the owner and scale with the window-node imbalance (48 max/mean against the work's 21).
+The whole-row granularity, $T\ge\max_i w_i$, binds at 192 ranks on the largest rows ($10^8$ points$\times$evaluations$\times$modes).
+The parked note \path{lgpsf/dev/parallel-architecture-revisit.md} traces both to the unit of ownership (a
+rank owns rows and columns together) and sketches the alternative: a self-contained row task with explicit
+inputs and outputs, placed by a scheduler, pulling the points it needs; splitting one row's candidate search
+across ranks is bit-identical by construction. Not for this paper.
+
+\textbf{2. The nonzero skew of $\B$.} The heaviest 1\% of rows hold 24\% of the nonzeros (median row 71
+entries, longest 24\,824): the coastal fast-flow rows, ellipsoids up to the 50\,km cap on a 3.3\,km mesh. A
+contiguous re-split of the rows by nonzeros reaches max/mean 1.01--1.07 through 64 nodes and 2.0 at 128
+(the longest-row floor); it is implemented (\texttt{--glr-balance}, \doc{../GLR-BALANCE-DESIGN.md}) and,
+over blocking alone, gains about 30\% at 4--16 nodes (524 to 363\,s at 8) and nothing at 64--128, where the
+ghost exchange it creates offsets it (balance and blocking together against the column loop: 2.5--3.2$\times$). Decision (2026-09-29, with the co-authors): the paper uses blocking only. The GLR build is not a
+contribution of the paper, its absolute cost is modest next to the Stokes solves, and the balance machinery
+is complex for what it buys. Remedies beyond the contiguous split: splitting heavy rows across ranks with
+reduced partial sums; compressing the far field of wide rows (a treecode application of the LG-PSF
+operator, parked as a later paper);
+node-level sharing of $\B$'s ghost buffers.
+
+\textbf{3. The dense collectives.} Orthogonalization and projection reduce $k_{\rm s}\times b$ panels over all
+ranks: the volume per rank is $O(k_{\rm s}^2)$ and independent of $P$. Options not pursued: a 2D process grid
+for the panels (reduce-scatter instead of allreduce), a TSQR-style orthogonalization, wider panels, or a 2D
+block-cyclic $\Q$. They become the wall once the matvec is fixed; at 8 nodes they are 105\,s, 20\% of the
+paper's build (524\,s) and 29\% of the balanced one (363\,s).
+
+\textbf{4. The eigensolve.} pdsyevd on a $k_{\rm s}\times k_{\rm s}$ block-cyclic matrix at $22\,000$: 29 / 18 /
+13 / 11 / 17 / 27\,s at 4 / 8 / 16 / 32 / 64 / 128 nodes (DEV2): it does not scale on either grid, and
+its $k_{\rm s}^3$ growth: 297\,s at $61\,992$ and 432\,s at $64\,000$ on 384 ranks (A4, tag F). The whole dense stage
+(orthogonalization, projection and eigensolve) was 47\,s at $15\,415$ (A4, 384 ranks) and 558\,s at
+$40\,200$ (A3, 768 ranks, 2D grid). The adaptive sketch pays the eigensolve once per widening step.
+
+\textbf{5. The replicated single-vector solves.} Every rank holds the whole CHOLMOD factor and performs the
+whole triangular solve on an all-gathered vector: about 35\,ms for the two solves of one apply at
+albmap\_75 (17\,ms per half-solve; laptop, one core), 130--150\,ms at albmap\_40, independent of $P$
+(\doc{../H1EXP-PLAN.md}, D18). Add the $k_{\rm s}$-wide allreduces and the GEMVs: the 0.10--0.28\,s of
+Table~\ref{tab:r10}. The decision to replicate (one
+factorization per rank, seconds; no distributed triangular solve) bought simplicity and bitwise-identical
+factors on every rank; it caps the apply, which is irrelevant for a Newton solve (one apply per CG iteration
+of 40--100\,s) and the first thing to revisit for MCMC.
+
+\textbf{6. The extension's memory (found and fixed 2026-09-30).} Tag E formed the border block of a sketch
+extension as one replicated $k'\times k_{\rm new}$ array on every rank, twice: 2.3\,GB per rank for
+$15\,415\to21\,971$ at 384 ranks, 110\,GB per node, and the first continental test of the adaptive sketch ran
+out of memory at both of its $\gamma$. Tag F streams the border in panels of $b$ columns, like the
+projection. The lesson for any future block: a replicated $k_{\rm s}\times(\cdot)$ buffer must be bounded by
+the panel width, never by a problem dimension.
+
+\textbf{7. Memory per node.} Three sketch slabs plus the extension's blocks set the floor: at the 30\,000
+ceiling, 4 nodes would need about 170\,GB per node, so production runs on 8. There the binding case is the
+one-shot build (a warm-started rebuild at the ceiling): it holds three slabs through the eigensolve, and at
+$64\,000$ the ranks stood at 3.5\,GB each (168\,GB per node) when the eigensolve workspace could not be
+allocated (three B1 runs, 2026-10-02), while an extension to the same width, which has freed its blocks by
+then, peaked at 133\,GB on the head node (A4). The ceiling is $48\,000$ (one-shot at $47\,612$ fits). Freeing
+two slabs before the eigensolve would lower the one-shot peak; not done for this paper. The base of 73--80\,GB per node
+at 384 ranks is the Stokes state, PETSc, the replicated factor and the halo copies; the replicated parts
+could be shared per node (MPI shared-memory windows) and were not.
+
+%--------------------------------------------------------------------
+\section{Reproducibility}\label{sec:repro}
+Probes and the sketch are hashed per (seed, global index, column) (\doc{../pencil/operator_fit.tex}, Alg.~1):
+no stage draws random numbers, and no input depends on the partition except through round-off. For
+identical responses and a-priori covariances the fitted $\B$ at a fixed probe count is bitwise identical
+across rank and thread counts (halo merges and energy sums in global-index order, the median on a gathered
+sorted vector, threads write disjoint slots, the redistribution returns bit-identical finalists). The
+a-priori covariances (PETSc solves, allreduces) and the ladder's $\mathrm{qc}_E$ (an allreduce) are
+partition-dependent to the last bit; the responses carry the Stokes solvers' round-off. The GLR build is
+reproducible at a fixed $P$ and build history; across $P$ its allreduced Gram matrices and the assembled
+$\K$ differ in the last bits, so the spectrum agrees to round-off; the final sketch width of the adaptive
+build depends on the history. Measured: the golden Pine Island run is bitwise at one rank; at 192 ranks two
+identical continental builds differ in $\approx45$ rows of 409\,545 and in the fit alone, with identical
+probe responses, kept rank and $|\lambda|_{\max}$ (R0, 2026-09-18); at 4 laptop ranks repeated runs agree
+on every printed digit of the final cost and differ from the sixth figure mid-run.
+
+%--------------------------------------------------------------------
+\section{What the MCMC sequel will stress (forward-looking)}\label{sec:mcmc}
+
+This section is not a description of the code's use in the paper; it is where the design above meets the
+next one, for the reader who will change it.
+
+\textbf{What the object already offers.} With $\tilde{\mathbf H}_{\rm GLR}(\gamma)=\mathbf G\mathbf G^\T$ the
+library provides (\doc{../pencil/glr.tex}, Sec.~4; implemented and tested at $n=1,2,4$, never called by
+\texttt{ant\_map\_solve}): samples $\mathbf x=\mathbf G^{-\T}\boldsymbol\xi$ with covariance
+$\tilde{\mathbf H}^{-1}$ (\texttt{lgh\_glr\_sample}), the factors and their inverses
+(\texttt{lgh\_glr\_factor}), powers and spectral filters in the whitened frame, the log-determinant, and a
+correction stage (\texttt{lgh\_glr\_correct}) that deflates the largest errors of the fit against the true
+Hessian from extra Hessian applications. A sample or a factor apply costs what a preconditioner apply costs:
+two single-vector $\Z$ solves and the implicit-$\U$ products. One build serves every shift $\gamma$; a
+corrected object is shift-free as well, and an extension must precede a correction.
+
+\textbf{Orders of magnitude per MCMC step, from A1 at 192 ranks.} A forward solve with a gradient (one
+nonlinear Stokes solve from a warm start, one adjoint) is about 90\,s (A1's line search and gradient,
+averaged per Newton iteration); a proposal draw or a preconditioner apply is 0.1--0.3\,s; a build is
+about 0.7\,h at 4 nodes with 30 probes, 22\,min at 8 nodes with 50 (DEV1's fit job). So the
+preconditioner's apply path is $10^{-3}$ of a step, a build costs about thirty such steps if the proposal
+is fixed, and $10^4$ samples of a gradient-based sampler cost of the order of ten days on 4 nodes, in
+Stokes solves. The
+HPC question of the sequel is therefore the per-sample Stokes work and its concurrency, not the
+preconditioner's arithmetic.
+
+\textbf{Where the current design would be weak, in order.}
+\begin{enumerate}\setlength\itemsep{1pt}
+\item \emph{Chains versus nodes.} The Stokes solves are below their knee past 8 nodes, so throughput comes
+  from independent chains on 4--8 nodes each, not from more nodes per chain. Each chain carries the full
+  base memory (73--80\,GB per node at 48 ranks) plus its GLR object (the kept $\Q$ slab: 12\,GB per node at
+  8 nodes and $k_{\rm s}=30\,000$) and the replicated factor (8.4\,GB per node); one chain per node group,
+  and the replicated parts are the first memory to share.
+\item \emph{A position-dependent proposal.} If the preconditioner is rebuilt along the chain, the build is
+  back on the per-step path: probes (Stokes), fits (minutes to half an hour) and the GLR stage. The cheaper
+  update is the correction stage (its cost is about twice the deflated rank in Hessian applications); the
+  measured verdict is that it pays when the fit's error keeps dominant outliers, as on Pine Island, and not
+  when the error tail is flat (the heat example, 2026-08-19). Reusing probes and warm-starting fits across
+  nearby states is unexplored.
+\item \emph{Thousands of applies.} The replicated single-vector solve is 35--150\,ms and $P$-independent;
+  harmless at $10^4$ applies, a floor at $10^6$. Two fixes exist in the library's own structure: route many
+  vectors through the tiled block solve (whole columns per rank, already the build's path) when a sampler
+  or an ensemble needs applies in batches; or a distributed triangular solve. Making $\U$ explicit
+  ($n_p\times r$: 128\,MB per rank at $r=15\,000$ and 384 ranks) cuts the per-apply allreduces from $k_{\rm s}$
+  to $r$ doubles and the GEMVs by the same ratio.
+\item \emph{The GLR build on the hot path.} Then items 2--4 of Section~\ref{sec:bottlenecks} matter: the
+  matvec skew (balance, row splitting, far-field compression), the fixed-volume allreduces (a 2D grid or
+  TSQR), the eigensolve (a smaller width through the oversampling rule, or a Lanczos pass on $\F$ for the
+  extremes only).
+\item \emph{The fit's architecture.} If rebuilds are frequent, the row-task redesign of
+  \path{parallel-architecture-revisit.md} is what removes the granularity floor and makes the whole fit
+  region, not half of it, movable.
+\end{enumerate}
+
+%--------------------------------------------------------------------
+\section{Code map and instrumentation}\label{sec:code}
+
+\begin{table}[H]\centering\footnotesize
+\caption{Where each parallel mechanism lives (tag F).}
+\begin{tabular}{L{3.6cm}L{11.4cm}}
+\toprule
+Stage & Files (functions)\\
+\midrule
+ymir driver and rebuild & \path{example/antarctica/ant_prec_pencil.c} (\texttt{ismip\_pencil\_rebuild}: probes, the a-priori call, \texttt{lgh\_fit\_hessian}, \texttt{ismip\_pencil\_engine\_certify}; \texttt{ismip\_prec\_pencil\_glre}: the apply; \texttt{ismip\_lgh\_prior\_get}: the factor); \path{antarctica_lgpsf_pencil.cxx} (the C++ bridge); \path{ant_apriori_surrogate.c}, \path{ant_apriori_sigma.c}\\
+Fit, distributed & lgpsf \path{mpi/dist_fit.hpp} (layout, halo, the per-rank fit), \path{mpi/halo_exchange.hpp} (\texttt{halo\_plan}, \texttt{halo\_push}), \path{row_balance.hpp} (\texttt{balance\_rows}), \path{mpi/row_delegate.hpp} (packages, the search on another rank), \path{mpi/dist_wsym.hpp} (symmetrization), ellipsoid\_tree's \path{detail/parallel_for.hpp} (threads); lgpsf-hessian \path{impl/fit_impl.hpp} (\texttt{lgh\_fit\_hessian}: probes, ladder, QC, \texttt{lgh\_fit\_get\_mat}, \texttt{lgh\_fit\_smooth\_field})\\
+GLR, distributed & lgpsf-hessian \path{impl/glr_common_impl.h} (\texttt{lgh\_glr\_compute}, \texttt{\_adaptive}, \texttt{\_extend}, \texttt{\_solve}, the $\F$ block apply), \path{impl/glr_scalapack_impl.h} (\texttt{lgh\_glrd\_bcgs2}, \texttt{lgh\_glrd\_form\_T}, \texttt{lgh\_glrd\_pdsyevd}, \texttt{lgh\_glrd\_extend\_incr}, the implicit-$\U$ primitives), \path{impl/balance_impl.h} (the matvec tiles, the balanced view)\\
+Regularization solves & lgpsf-hessian \path{impl/cholmod_impl.h} (the replicated factor, \texttt{lgh\_chol\_block\_op}: the tiled block solves), \path{impl/zsolve_impl.h} (the iterative provider of the isaac2015 runs)\\
+Windows & ellipsoid\_tree (\texttt{collision\_pairs}, \texttt{BallTree}, \texttt{EllipsoidTree}, \path{box_forest.hpp} for the halo cuts)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Instrumentation, all in the run log.} \texttt{[TIME]}: per Newton iteration, build / Hessian solve /
+line search and gradient. \texttt{[PENCIL] iter}: probes / fit / rest seconds, qcE, nonzeros, fit and
+fallback rows, probe count. \texttt{[PENCIL-FIT]}: fit wall max/mean/min over ranks (with balancing on, the
+max is the makespan and max/mean no longer measures imbalance: read the max), window nodes per rank
+max/mean, fit points after coarsening, LM evaluations and work max/mean, the largest row.
+\texttt{[PENCIL-BALANCE]}: rows moved, bytes on the wire, moves reverted by the byte cap, predicted
+imbalance. \texttt{[PENCIL-GLRD]}: kept, width, $|\lambda|_{\max}$, the first dropped value, engine time
+split $\F$ / dense. \texttt{[PENCIL-GLRD-ADAPT]}: per widening step. \texttt{[PENCIL-GLRD-TIME]}: per region
+(setup, omega, f\_scale, zt\_solve, matvec, z\_solve, orth\_local, orth\_red, copy, t\_gemm, t\_red,
+t\_scatter, eig\_work, eig, select, bal\_setup, bal\_exch, check, zs\_exch, zs\_copy, zs\_local) max and mean
+seconds, bytes and calls; each region is also a PETSc event (\texttt{LghGlr*}) in \texttt{-log\_view}.
+\texttt{[PENCIL-GLRD-BAL]}: nonzeros per rank max/mean in the home and the matvec layout.
+\texttt{[LGH-PRIOR-CHOL]}: factor size, setup times, cumulative single-vector and blocked $\Z$ work.
+\texttt{[SPEC-TIMING]} (\texttt{--spectral timing}): the apply, forward apply and Hessian application
+timings (min / median / mean / max over seeded vectors, a barrier before each). \texttt{-memory\_view} and
+the job's \texttt{mem\_node0.txt} for memory.
+
+\textbf{Build-only experiments, cheaply.} \texttt{--optim-maxiter 1 --strategy 0 --pencil-k N} builds once at
+a loaded $\beta$ with exactly $N$ probes; \texttt{--pencil-save-B} / \texttt{--pencil-load-B} save the fitted
+$\B$ once and reuse it at any rank count (the DEV cycles: no probes, no fits, the GLR stage alone);
+\texttt{--glr-adapt 0 --pencil-cache} fixes the width; \texttt{--glrd-lam-dump} writes the kept spectrum.
+The read-out scripts \path{results_h1exp/DEV1_glr_scaling/readout.py} and
+\path{DEV2_glr_balance/readout.py} turn the \texttt{[PENCIL-GLRD-TIME]} rows into the tables above.
+
+\textbf{The gates that make changes safe.} lgpsf's MPI gate (a serial reference on rank 0 against dense row
+images at $n=1,2,4$, bitwise); lgpsf-hessian's \texttt{ctest} (GLR against a dense oracle at $n=1,2,4$ on
+both backends, extension and adaptive builds against one-shot, the CHOLMOD modes, the balanced matvec);
+the golden Pine Island smoke run (\path{environment/smoke/}, bitwise at one rank, the \texttt{final} line at
+four); the ninth-mesh checks on the laptop. The rule inherited from the campaign: compare with a control
+pair at $n=4$ before believing an A/B, because the application does not reproduce itself there.
+
+%--------------------------------------------------------------------
+\section*{Sources}
+\footnotesize
+The stage documents \doc{../pencil/overview.tex}, \doc{operator_fit.tex}, \doc{glr.tex}, \doc{prior_solves.tex},
+\doc{apriori_ellipsoids.tex}; the model document \doc{../model/continental_model.tex}. Measurements: I5
+(\path{results/I5_probe}, 2026-09-18), R0 (\path{results/R0_determinism}), R10 (\path{results/R10_strong_scaling},
+2026-09-23, tag B), A1 / A3 / A4 (\path{results_h1exp/}, tags C and E), DEV1 and DEV2
+(\path{results_h1exp/DEV1_glr_scaling/README.md}, \path{DEV2_glr_balance/README.md}, 2026-09-28/29, tags D and E).
+Design records: \doc{../GLR-ADAPTIVE-DESIGN.md}, \doc{../GLR-BALANCE-DESIGN.md}, \doc{../H1EXP-PLAN.md} (D18),
+\doc{../PLAN.md} (F2); lgpsf \path{dev/row-balance-plan.md} and \path{dev/parallel-architecture-revisit.md};
+and the deflation study (slice 40; \path{docs/history/notes/deflation-notes.tex}).
+\end{document}

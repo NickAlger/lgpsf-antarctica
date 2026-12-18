@@ -1,0 +1,297 @@
+\newcommand{\zapspace}{\topsep=0pt\partopsep=0pt\itemsep=0pt\parskip=0pt}
+
+\newcommand{\notice}[1]{\textcolor{Chameleon3}{#1}}
+\newcommand{\Notice}[1]{\textcolor{ScarletRed2}{#1}}
+\newcommand{\nnote}[1]{\noindent\emph{\textcolor{grass}{N: #1\,}}}
+
+\definecolor{utorange}{rgb}{0.8,0.33,0.}
+\definecolor{themec}{RGB}{51,108,121}
+\definecolor{darkred}{rgb}{.6,.1,.1}
+\definecolor{darkblue}{rgb}{.1,.1,.9}
+\definecolor{greenback}{rgb}{.19,.94,.13}
+\definecolor{orange}{rgb}{.76,.39,.13}
+\definecolor{grass}{rgb}{.19,.64,.13}
+\definecolor{sierp}{RGB}{209,28,209}
+\definecolor{bgorange}{rgb}{1.,.95,.78}
+\definecolor{grassgreen}{RGB}{92,135,39}
+\definecolor{thinbox}{rgb}{.7,.8,1.}
+
+\newcommand{\defeq}{\vcentcolon=}
+\newcommand{\del}[2]{\frac{\partial{#1}}{\partial{#2}}}
+
+\renewcommand{\vec}[1]{{\mathchoice
+                     {\mbox{\boldmath$\displaystyle{#1}$}}
+                     {\mbox{\boldmath$\textstyle{#1}$}}
+                     {\mbox{\boldmath$\scriptstyle{#1}$}}
+                     {\mbox{\boldmath$\scriptscriptstyle{#1}$}}}}
+\newcommand{\mat}[1]{\mathbf{{#1}}}
+
+\renewcommand{\ker}{\mathsf{ker}}
+\newcommand{\ran}{\mathsf{range}}
+\newcommand{\dom}{\mathsf{dom}}
+\newcommand{\trace}{\mathsf{tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\left\| {#1} \right\|}
+\newcommand{\ip}[2]{{\left\langle {#1}, {#2} \right\rangle}}
+\newcommand{\mip}[2]{\left\langle{#1}, {#2}\right\rangle_{\!\scriptscriptstyle{\text{M}}}}
+
+\newcommand\restr[2]{{
+  \left.\kern-\nulldelimiterspace
+  {#1}\vphantom{\big|} \right|_{#2}}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\C}{\mathcal{C}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\E}{\mathcal{E}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\J}{\mathcal{J}}
+\newcommand{\U}{\mathcal{U}}
+\newcommand{\Reg}{\mathcal{R}}
+
+\newcommand{\bit}{\begin{itemize}}
+\newcommand{\eit}{\end{itemize}}
+\newcommand{\bdm} {\begin{displaymath}}
+\newcommand{\edm} {\end{displaymath}}
+
+\newcommand{\prob}{\mathsf{Prob}}
+\newcommand{\ave}{\mathsf{E}}
+\newcommand{\GM}[2]{\mathcal{N}\!\left( {#1}, {#2}\right)}
+
+\newcommand{\Cprior}{\mathcal{C}_{\text{\tiny{prior}}}}
+\newcommand{\Cpost}{\mathcal{C}_{\text{\tiny{post}}}}
+\newcommand{\noisem}{\mu_{\text{noise}}}
+\newcommand{\obs}{\vec{d}}
+\newcommand{\ipar}{m}
+\newcommand{\iparpr}{m_{\text{pr}}}
+\newcommand{\iparmap}{m_{\scriptscriptstyle\text{MAP}}}
+\newcommand{\dpar}{\vec{m}}
+\newcommand{\dparmap}{\vec{m}_{\scriptscriptstyle\text{MAP}}}
+\newcommand{\M}{\mat{M}}
+\newcommand{\ff}{\vec{f}}
+\newcommand{\noise}{\bs e}
+\newcommand{\observables}{\bs d}
+\newcommand{\data}{ \observables_{\rm{obs}} }
+
+\newcommand{\datacomponent}[1]{ \observables_{\rm{obs}}^{#1} }
+\newcommand{\FF}{{\ensuremath{\matrix{F}}}}
+\newcommand{\W}{{\ensuremath{\matrix{W}}}}
+\newcommand{\I}{{\ensuremath{\matrix{I}}}}
+
+\newcommand{\prior} {\pi_{\mbox{\tiny prior}}}
+\newcommand{\like}{\pi_{\mbox{\tiny like}}}
+\newcommand{\piobs}{\pi_{\mbox{\tiny obs}}}
+\newcommand{\post}{\pi_{\mbox{\tiny post}}}
+\newcommand{\mupost}{\mu_{\mbox{\tiny post}}}
+\newcommand{\muprior}{\mu_{\mbox{\tiny prior}}}
+\newcommand{\ncov} {\bs{\Gamma}_{\!\mbox{\tiny noise}} }
+\newcommand{\prcov} {\bs{\Gamma}_{\!\mbox{\tiny prior}} }
+\newcommand{\postcov} {\bs{\Gamma}_{\!\mbox{\tiny post}} }
+\newcommand{\map} {{\beta}_{\mbox{\tiny MAP}} }
+\newcommand{\dmap} {{\vec{\beta}}_{\mbox{\tiny MAP}} }
+\newcommand{\mpr} {{\vec{\beta}}_{\mbox{\tiny prior}} }
+\newcommand{\dbeta}{\vec{\beta}}
+
+\newcommand{\Hpost}  { \bs H }
+\newcommand{\Hmisfit}{ \matrix{H}_{\mbox{\tiny misfit}} }
+\newcommand{\HT}{\matrix{\tilde{H}}_{\mbox{\tiny misfit}}}
+\newcommand{\HTinf}{\tilde{H}_{\text{misfit}}}
+\newcommand{\Vr} {\bs V_r}
+\newcommand{\Dr} {\bs D_r}
+\newcommand{\Ir} {\bs I_r}
+
+\newcommand{\Ge}{ \mathcal{G}_{\!\mbox{\tiny e}}}
+\newcommand{\Op}{ \mathcal{O}_{\!\mbox{\tiny p}}}
+\newcommand{\HH}{ \ensuremath{\matrix{H}} }
+\newcommand{\SI}{ \ensuremath{{\Sigma}} }
+\newcommand{\PP}{ \ensuremath{\matrix{\Psi}} }
+\newcommand{\WW}{ \mathcal{W}}
+
+\newcommand{\adjMacroMM}[1]{{#1}^*}
+\newcommand{\adjMacroME}[1]{{#1}^\natural}
+\newcommand{\adjMacroEM}[1]{{#1}^\diamond}
+\newcommand{\adjMacroEMINV}[1]{{#1}^{-\diamond}}
+\newcommand{\Aadj}{\adjMacroMM{\A}}
+\newcommand{\Badj}{\adjMacroMM{\B}}
+\newcommand{\iFadj}{\adjMacroME{\iF}}
+\newcommand{\Fadj}{\adjMacroME{\F}}
+\newcommand{\Vadj}{\adjMacroEM{\V}}
+\newcommand{\Ladj}{\adjMacroEM{\L}}
+
+\def\bfG{\mbox{\boldmath$G$}}
+\newcommand{\mc}[1]{\mathcal{#1}}
+
+\newcommand{\SNR}{\ensuremath{\text{SNR}}}
+
+\newcommand{\gbf}[1]{\boldsymbol{#1}}
+\newcommand{\bs}[1]{\ensuremath{\boldsymbol{#1}}}
+
+\newcommand{\edot}{\dot{\gbf{\varepsilon}}}
+\newcommand{\edotsec}{\edot_\mathrm{II}}
+\newcommand{\secinve}{\edot_\mathrm{II}}
+
+\DeclareMathOperator{\sym}{sym}
+\DeclareMathOperator{\diag}{diag}
+
+\newcommand{\Div}{\mbox{div}}
+\newcommand{\Grad}{{\bf \nabla}}
+
+\newcommand{\ut}{\tilde{\uu}}
+\newcommand{\pt}{\tilde{p}}
+\newcommand{\vt}{\tilde{\vv}}
+\newcommand{\qt}{\tilde{q}}
+\newcommand{\betat}{\tilde{\beta}}
+
+\newcommand{\uh}{\hat{\uu}}
+\newcommand{\ph}{\hat{p}}
+\newcommand{\vh}{\hat{\vv}}
+\newcommand{\qh}{\hat{q}}
+\newcommand{\betah}{\hat{\beta}}
+
+\renewcommand{\vec}[1]{\gbf{#1}}
+
+\newcommand{\uu}{\ensuremath{\vec{u}}}
+\newcommand{\vv}{\ensuremath{\vec{v}}}
+
+\newcommand{\tcb}[1]{\textcolor{blue}{{#1}}}
+\newcommand{\tcdb}[1]{\textcolor{darkblue}{{#1}}}
+\newcommand{\tcr}[1]{\ensuremath{\textcolor{red}{{#1}}}}
+\newcommand{\tcdr}[1]{\textcolor{darkred}{{#1}}}
+\newcommand{\tcm}[1]{\textcolor{ForestGreen}{{#1}}}
+\newcommand{\tco}[1]{\textcolor{VioletRed}{{#1}}}
+\newcommand{\tcc}[1]{\textcolor{cyan}{{#1}}}
+\newcommand{\dg}[1]{\textcolor{black!65!green}{{#1}}}
+\newcommand{\tcg}[1]{\textcolor{blue!70!black!30!green}{{#1}}}
+\newcommand{\tcdg}[1]{\textcolor{blue!20!black!50!green}{{#1}}}
+\newcommand{\tcch}[1]{\textcolor{cyan}{\hat{{#1}}}}
+\newcommand{\tcmhb}[1]{\textcolor{magenta}{\hat{\gbf{{#1}}}}}
+\newcommand{\tcmh}[1]{\textcolor{magenta}{\hat{{#1}}}}
+\newcommand{\tcbb}[1]{\textcolor{blue}{\gbf{{#1}}}}
+\newcommand{\tcgb}[1]{\textcolor{grass}{\gbf{{#1}}}}
+\newcommand{\tcct}[1]{\textcolor{cyan}{\tilde{{#1}}}}
+\newcommand{\tcmtb}[1]{\textcolor{magenta}{\tilde{\gbf{{#1}}}}}
+\newcommand{\tcmt}[1]{\textcolor{magenta}{\tilde{{#1}}}}
+\newcommand{\tcotb}[1]{\textcolor{utorange}{\tilde{\gbf{{#1}}}}}
+\newcommand{\tcot}[1]{\textcolor{utorange}{\tilde{{#1}}}}
+\newcommand{\tcohb}[1]{\textcolor{utorange}{\hat{\gbf{{#1}}}}}
+\newcommand{\tcoh}[1]{\textcolor{utorange}{\hat{{#1}}}}
+
+\renewcommand{\matrix}[1] {\ensuremath{\boldsymbol{#1}}}
+
+\newcommand{\bndFS}{\Gamma_{\!\mbox{\scriptsize $FS$}}}
+\newcommand{\bndB}{\Gamma_{\!\mbox{\scriptsize $B$}}}
+\newcommand{\bndT}{\Gamma_{\!\mbox{\scriptsize $T$}}}
+
+\newcommand{\Gammab}{\Gamma_{\!\mbox{\scriptsize $b$}}}
+\newcommand{\Gammat}{\Gamma_{\!\mbox{\scriptsize $t$}}}
+\newcommand{\Gammag}{\Gamma_{\!\mbox{\scriptsize $g$}}}
+\newcommand{\Gammaf}{\Gamma_{\!\mbox{\scriptsize $f$}}}
+\newcommand{\ML}{\bs M_{\!\mbox{\scriptsize $L$}}}
+\newcommand{\Jm}{\mathcal{J}_{\!\mbox{\scriptsize $m$}}}
+
+\newcommand{\dd}{\mathrm{d}}
+
+\newcommand{\subuptext}[1]{\mbox{\scriptsize{#1}}} 
+
+\newcommand{\hice}{h_{\subuptext{ice}}}
+\newcommand{\Tstar}{T_{\subuptext{p}}}
+\newcommand{\uobs}{\uu^{\subuptext{obs}}}
+
+\newcommand{\Jinf}{\mathcal{J}}
+\newcommand{\Hinf}{\mathcal{H}}
+\newcommand{\Ginf}{\mathcal{G}}
+\newcommand{\Pinf}{\mathcal{P}}
+\newcommand{\Rinf}{\mathcal{R}}
+\newcommand{\Finf}{\mathcal{F}}
+\newcommand{\FTinf}{\mathcal{F}^T}
+\newcommand{\Winf}{\mathcal{W}}
+
+\newcommand{\Hdisc}{\mat{H}}
+\newcommand{\Fdisc}{\mat{F}}
+\newcommand{\Mdisc}{\mat{M}}
+\newcommand{\Pdisc}{\mat{P}}
+\newcommand{\Phidisc}{\mat{\Phi}}
+\newcommand{\Mdiscinv}{\mat{M}^{-1}}
+\newcommand{\logcholparam}{Z}
+\newcommand{\Ldisc}{\mat{\logcholparam}}
+\newcommand{\Idisc}{\mat{I}}
+\newcommand{\Tdisc}{\mat{T}}
+\newcommand{\Sigmadisc}{\mat{\Gamma}}
+
+\newcommand{\Iitalic}{\ensuremath{\matrix{I}}}
+\newcommand{\Jitalic}{\ensuremath{{J}}}
+
+\newcommand{\mvec}{\mathbf{m}}
+\newcommand{\cvec}{\mathbf{c}}
+\newcommand{\xivec}{\boldsymbol{\xi}}
+\newcommand{\yvec}{\mathbf{y}}
+\newcommand{\omegavec}{\vec{\omega}}
+\newcommand{\thetavec}{\vec{\theta}}
+\newcommand{\muvec}{\vec{\mu}}
+
+\newcommand{\minf}{m}
+
+\newcommand{\Hmisinf}{\Hinf^{\subuptext{mis}}}
+\newcommand{\Hreginf}{\Hinf^{\subuptext{reg}}}
+\newcommand{\Hmisdisc}{\Hdisc^{\subuptext{mis}}}
+\newcommand{\Hregdisc}{\Hdisc^{\subuptext{reg}}}
+\newcommand{\HGNdisc}{\Hdisc^{\subuptext{GN}}}
+\newcommand{\Jmisinf}{\Jinf^{\subuptext{mis}}}
+\newcommand{\Jreginf}{\Jinf^{\subuptext{reg}}}
+\newcommand{\HGNmisinf}{\Hinf^{\subuptext{mis}}}
+\newcommand{\HGNmisdisc}{\Hdisc^{\subuptext{mis}}}
+\newcommand{\Hsurrmisinf}{\Hinf^{\subuptext{mis},\subuptext{surr}}}
+\newcommand{\Fsurinf}{\Finf^{\subuptext{surr}}}
+\newcommand{\Asurinf}{\A^{\subuptext{surr}}}
+\newcommand{\Bsurinf}{\B^{\subuptext{surr}}}
+\newcommand{\Csurinf}{\C^{\subuptext{surr}}}
+\newcommand{\Jmisdisc}{\Jitalic^{\subuptext{mis}}}
+\newcommand{\Jregdisc}{\Jitalic^{\subuptext{reg}}}
+\newcommand{\Tmisdisc}{\Tdisc^{\subuptext{mis}}}
+
+\newcommand{\Happdisc}{\widetilde{\Hdisc}}
+\newcommand{\HGNappmisdisc}{\widetilde{\Hdisc}^{\subuptext{mis}}}
+\newcommand{\Happmisdisc}{\widetilde{\Hdisc}^{\subuptext{mis}}}
+\newcommand{\Phiappdisc}{\widetilde{\Phidisc}}
+\newcommand{\HGLRappdisc}{\widetilde{\Hdisc}^{\subuptext{GLR}}}
+\newcommand{\Happmissymdisc}{\widetilde{\Hdisc}^{\subuptext{mis},\subuptext{sym}}}
+
+\newcommand{\moptdisc}{\mvec^{*}}
+\newcommand{\moptinf}{\minf^{*}}
+\newcommand{\coptvec}{\cvec^{*}}
+
+\newcommand{\minfhat}{\widehat{\minf}}
+\newcommand{\mvechat}{\widehat{\mvec}}
+
+\newcommand{\epsvisc}{\varepsilon_{\subuptext{visc}}}
+\newcommand{\epsmis}{\varepsilon_{\subuptext{mis}}}
+\newcommand{\epsreg}{\varepsilon_{\subuptext{reg}}}
+\newcommand{\epssym}{\varepsilon_{\subuptext{sym}}}
+\newcommand{\epswater}{\varepsilon_{\subuptext{water}}}
+\newcommand{\epscoarsen}{\varepsilon_{\subuptext{coarsen}}}
+
+\newcommand{\nprobe}{n_{\subuptext{probe}}}
+\newcommand{\nsketch}{n_{\subuptext{sketch}}}
+\newcommand{\nsketchtiny}{n_{\mathrm{sketch}}}
+\newcommand{\lgorderindex}{p}%
+\newcommand{\lgangleindex}{\ell}%
+\newcommand{\lgbasisindex}{m}%
+\newcommand{\regparam}{\gamma}
+\newcommand{\cspike}{c_{\subuptext{spike}}}
+\newcommand{\cpmp}{c_{\subuptext{pmp}}}
+
+\newcommand{\lglevel}{K}
+
+\newcommand{\muapriori}{\mu_{\subuptext{surr}}}
+\newcommand{\Sigmaapriori}{\Sigma_{\subuptext{surr}}}
+
+\newcommand{\runinheading}[1]{%
+  \par\medskip\noindent\textit{#1.}%
+}
+
+\DeclareMathOperator*{\argmin}{arg\,min}

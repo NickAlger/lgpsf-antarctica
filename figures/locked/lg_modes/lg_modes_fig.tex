@@ -1,0 +1,28 @@
+\documentclass[12pt]{article}
+% the paper's text width (cas-sc: \textwidth 468.33 pt), so this preview shows the paper's size
+\usepackage[textwidth=468.33pt, top=1in, bottom=1in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\usepackage{pgfplots}\pgfplotsset{compat=1.16}\usetikzlibrary{calc}
+\input{../../../paper/macros}   % the paper's notation (the build directory is build/h1exp/<item>/)
+\begin{document}
+
+\section*{The LG modes (M2, the paper's version)}
+
+\textcolor{red}{\textbf{Production policy of tags G--M} (docs/pencil/mode\_ladder.tex): the wedge without an angular cap
+(\texttt{WedgeLadder(10, 10)}), the two-column counting rule.  No run data.  For Overleaf: lg\_modes.tikz and
+lg\_modes\_tiles.png; needs \textbackslash usetikzlibrary\{calc\}.}
+
+\begin{figure}[h]
+    \centering
+    \input{lg_modes.tikz}
+    \caption{Real Laguerre--Gaussian modes in the whitened
+    ellipsoid frame: radial order $p$ down the rows, angular order $\ell$ (cosine and sine) across the columns; frame
+    colour and badge: the oscillator level $L = 2p + \ell$.  Each row of the Hessian is fitted as a spike at its node plus
+    an expansion in these modes; level $L$ admits every mode with $2p + \ell \le L$, up to $L = 10$.  The probes the counting rule requires for an entry at level $L$, with $n_S$ modes: $2(n_S + 1)$ with
+    the ellipsoid's frame fixed (the modes and the spike are the unknowns), $2(n_S + 4)$ with its three parameters fitted
+    too.  $\nprobe = 10$ admits up to level 1 with a fixed frame (level 0 fitted),
+    $\nprobe = 25$ level 3 (2), $\nprobe = 55$ level 5, and $\nprobe = 100$ level 8.}
+    \label{fig:lg_modes}
+\end{figure}
+
+\end{document}

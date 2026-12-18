@@ -1,0 +1,47 @@
+\documentclass[12pt]{article}
+% the paper's text width (cas-sc: \textwidth 468.33 pt), so this preview shows the paper's size
+\usepackage[textwidth=468.33pt, top=1in, bottom=1in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\usepackage{pgfplots}\usepgfplotslibrary{groupplots}\pgfplotsset{compat=1.16}
+\input{../../../paper/macros}   % the paper's notation (the build directory is build/h1exp/<item>/)
+\begin{document}
+
+\section*{Convergence vs wall clock (F1, the paper's version), and the wall-clock breakdown (T2)}
+
+\textcolor{red}{\textbf{H1EXP campaign (tag M).}  LGPSF-seed1/2/3: the three probe seeds at $\gamma = 10^{-2}$ -- seed1 = the anchor
+B1\_sweep/g1e-2 (seed 20260805, the MAP the downstream studies start from), seed2 = R2 rep3 (seed 20261805, the median by wall
+time, the run of the Newton convergence table T1), seed3 = R2 rep4 (seed 20262805).  REG: R3, one 48 h run, unconverged at
+the wall.  The 17-digit costs: R12 at the Newton runs' rank count.}
+
+\begin{figure}[h]
+    \centering
+    \input{wall_convergence_repeats.tikz}
+    \caption{(Antarctica) Convergence against wall clock on 24 Stampede3 SKX nodes ($1152$ ranks), regularization weight
+    $\gamma = 10^{-2}$: the LGPSF-preconditioned Newton solve with three probe seeds, and the regularization-preconditioned
+    one.  Left: gradient norm at the start of each Newton iteration; right: cost gap $J - J^*$.  The log prints $J$ to 7
+    digits; at the last iterates of each LGPSF run (diamonds) $J$ was evaluated again to 17 digits, at the same rank
+    count, and $J^*$ is the lowest of those values (the final iterate of LGPSF-seed2, the run of the Newton table).  The final point of
+    each LGPSF run (open circle, dotted) is the estimate $\frac{1}{2}|g^T p|$ from its Newton step, the distance to the
+    run's own minimum: below about $10^{-7}$ the reference $J^*$ is not reliable, since the three final iterates differ by
+    up to $3\cdot10^{-7}$ in $J$ while each one's Newton step predicts at most $1.5\cdot10^{-8}$ of further decrease.
+    Squares mark preconditioner builds (always from the Gauss--Newton Hessian), large open circles the switch from
+    Gauss--Newton to the full Hessian.  The time axis is truncated; REG continues ($\rightarrow$) to its 48 h budget, ending at
+    $\|\mathbf{g}\| = 0.12$ and $J - J^* = 26$ (44.6 h).  Wall clock, unlike counts of Stokes solves, accounts for the different cost of probe solves
+    (tolerance $10^{-4}$) and Hessian applies (tolerance $10^{-11}$), and for the fit and low-rank stages of a build, which
+    perform no Stokes solves; Table~\ref{tab:wall_breakdown} gives the breakdown.}
+    \label{fig:wall_convergence}
+\end{figure}
+
+\begin{table}[h]
+    \centering
+    \footnotesize\input{wall_breakdown_body}   % 384 pt: fits JCP's 390 pt as is
+    \caption{(Antarctica) Wall clock by component for the runs of Figure~\ref{fig:wall_convergence}, in hours and as a
+    percentage of the run.  A preconditioner build is split into the Hessian probes (linearized Stokes solves at tolerance
+    $10^{-4}$), the LG-PSF row fits, the global low-rank (GLR) stage, and the rest (halo exchange, assembly, QC).  ``Newton
+    solves'' is the CG solve of every Newton system, each iteration of which costs one Hessian apply (two
+    linearized Stokes solves).  ``Other'' is setup and the initial nonlinear state solve.  REG's total is its budget
+    (unconverged).}
+    \label{tab:wall_breakdown}
+\end{table}
+
+\end{document}

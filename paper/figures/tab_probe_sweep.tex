@@ -1,0 +1,13 @@
+\documentclass[../main.tex]{subfiles}
+
+\begin{document}
+
+\begin{table}[h]
+    \centering\footnotesize
+    \caption{Re-fits of the LGPSF Hessian approximation at the $\gamma = 10^{-2}$ MAP. A$_1$ and A$_2$ use the same random probes, and B uses different random probes. Left: qcE computed from 50 held-out probes. Right: the number of nonzeros (nnz) of the fitted operator, in millions. The two runs with the same probes (A$_1$ vs. A$_2$) agree in qcE to $4 \times 10^{-6}$ and in nnz to $0.03\%$. In parallel the fit is not bitwise reproducible because numerical roundoff changes row fits in a few small energy rows. The runs with different probes (A$_1$ vs. B) change qcE by up to $0.017$ and nnz by
+    up to $28\%$. Hold-one-out jackknife estimation gives qcE a standard error of about 1\% of its value at 50 probes. Additional digits are shown so that the minute differences between the A$_1$ and A$_2$ runs are visible.}
+    \input{figures/probe_sweep_paper_body}
+    \label{tab:probe_sweep}
+\end{table}
+
+\end{document}

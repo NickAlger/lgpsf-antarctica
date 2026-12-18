@@ -1,0 +1,15 @@
+\documentclass[../main.tex]{subfiles}
+
+\begin{document}
+
+\begin{figure}[ht]
+    \centering
+    \input{figures/spectral_eigs.tikz}
+    \caption{
+    Smallest and largest eigenvalues of the preconditioned Hessian $\widetilde{\mathbf{H}}^{-1}\mathbf{H}$ at
+    the $\gamma = 10^{-2}$ MAP. We show the Gauss-Newton Hessian (top), and the full Hessian (bottom). On the left we show results for regularization preconditioning and the LGPSF preconditioners built from $10,25,55$ and $100$ probes. The right is a zoomed in version of the LGPSF preconditioned spectra, corresponding to the dotted regions on the left.
+    }
+    \label{fig:spectra}
+\end{figure}
+
+\end{document}

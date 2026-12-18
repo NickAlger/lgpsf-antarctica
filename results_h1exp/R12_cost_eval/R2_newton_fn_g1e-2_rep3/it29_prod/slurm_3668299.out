@@ -1,0 +1,47 @@
+env check 2026-11-02T01:21:42Z on c478-104.stampede3.tacc.utexas.edu, job 3668299
+nodes: c478-104,c479-082,c480-112,c481-[003,042],c482-[044,073],c483-[004,012,041,114],c484-[034,081,094,111],c485-023,c489-[003,023],c490-[031,044,113],c491-[032,091],c492-103
+binary: $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve
+sha256: 00cf09290b1c4f9d5eeff33ef405f5f810de9a31cd435a80653b7616267aeffc
+sha256 libymir: b46a69089cfe61f3132b2bdc31581251ff8ce0df40a3aa9d5d2fc27adf150f0d  $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/src/.libs/libymir.so.0.0.0
+sha256 libmangll: 96ed8d440a7cdb65ed990a1239698184f8c0b0337108c4825d01306d82e6bce3  $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/mangll/src/.libs/libmangll.so.0.0.0
+sha256 libp4est: 331edcad1237578a3f982a18710332066b0cdf81d4f6f8ae835a029f97b83d78  $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/p4est/src/.libs/libp4est.so.0.0.0
+sha256 libsc: cd289c906708f4fdce80ecda37e9ca0283776931665df651e8f903a182d22cb8  $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/sc/src/.libs/libsc.so.0.0.0
+ldd attempts: 1
+suitesparse module: suitesparse/7.9.0
+modules from: chain
+MPI: 	libmpi.so.12 => /scratch/projects/compilers/intel23.1/mpi/2021.9.0/lib/release/libmpi.so.12 (0x000014f26b42e000)
+ibrun: /usr/local/bin/ibrun; mpiexec.hydra: /scratch/projects/compilers/intel23.1/mpi/2021.9.0/bin/mpiexec.hydra
+not found by ldd: libymir.so.0 libmangll.so.0 libp4est.so.0 libsc.so.0 (the build tree's own are resolved by the libtool wrapper)
+unresolved: none
+libcholmod: 1
+  	libcholmod.so.5 => /home1/apps/gcc13/impi21/suitesparse/7.9.0/lib64/libcholmod.so.5 (0x000014f2686ba000)
+  	libsuitesparseconfig.so.7 => /home1/apps/gcc13/impi21/suitesparse/7.9.0/lib64/libsuitesparseconfig.so.7 (0x000014f26b1ef000)
+BLAS families: mkl
+  	libmkl_gf_lp64.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_gf_lp64.so.2 (0x000014f26a000000)
+  	libmkl_scalapack_lp64.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_scalapack_lp64.so.2 (0x000014f269000000)
+  	libmkl_blacs_intelmpi_lp64.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_blacs_intelmpi_lp64.so.2 (0x000014f269f74000)
+  	libgslcblas.so.0 => /home1/apps/gcc13/gsl/2.8/lib/libgslcblas.so.0 (0x000014f269f32000)
+  	libmkl_intel_lp64.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_intel_lp64.so.2 (0x000014f267000000)
+  	libmkl_sequential.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_sequential.so.2 (0x000014f265a00000)
+  	libmkl_core.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_core.so.2 (0x000014f261800000)
+  	libmkl_gnu_thread.so.2 => /opt/intel/oneapi/mkl/2024.0/lib/libmkl_gnu_thread.so.2 (0x000014f25f800000)
+env check OK
+[LAUNCH] attempt 1 at 2026-11-02T01:21:43Z: ibrun ... (32 words)
+[LAUNCH] started on attempt 1, 45 s after the first
+[ymir] [COST-FULL] J 1.91585409383820888e+03 misfit 1.57145004756022149e+03 reg 3.44404046277987447e+02
+[ymir] Gradient norm: 7.059907e-05
+[ymir] [COST-FULL] J 1.91585409422607836e+03 misfit 1.57145004797760066e+03 reg 3.44404046248477812e+02
+[ymir] [COST-FULL] J 1.91585409423670808e+03 misfit 1.57145004797347542e+03 reg 3.44404046263232601e+02
+[ymir] [COST-FULL] J 1.91585409423971782e+03 misfit 1.57145004796910780e+03 reg 3.44404046270609967e+02
+[ymir] [COST-FULL] J 1.91585409424497993e+03 misfit 1.57145004797068123e+03 reg 3.44404046274298651e+02
+[ymir] [COST-FULL] J 1.91585409423217925e+03 misfit 1.57145004795603609e+03 reg 3.44404046276143049e+02
+[ymir] [COST-FULL] J 1.91585409422526868e+03 misfit 1.57145004794820352e+03 reg 3.44404046277065220e+02
+[ymir] [COST-FULL] J 1.91585409428359753e+03 misfit 1.57145004800607103e+03 reg 3.44404046277526390e+02
+[ymir] [COST-FULL] J 1.91585409429517154e+03 misfit 1.57145004801741470e+03 reg 3.44404046277756891e+02
+[ymir] [COST-FULL] J 1.91585409423308192e+03 misfit 1.57145004795520981e+03 reg 3.44404046277872169e+02
+[ymir] [COST-FULL] J 1.91585409412410581e+03 misfit 1.57145004784617595e+03 reg 3.44404046277929751e+02
+[ymir] [COST-FULL] J 1.91585409410419152e+03 misfit 1.57145004782623300e+03 reg 3.44404046277958571e+02
+[ymir] [COST-FULL] J 1.91585409411813498e+03 misfit 1.57145004784016191e+03 reg 3.44404046277972952e+02
+[ymir] [COST-FULL] J 1.91585409383820161e+03 misfit 1.57145004756022149e+03 reg 3.44404046277980228e+02
+[ymir] Gradient norm: 7.059907e-05
+[CONFIG] OK: [ymir] [CONFIG] beta-type=2 use-bilaplacian=0 reg-alpha=1.000000e-02 stiff-mass=2.000000e-07 basal-heat-flux-scale=1.000000e-03 netcdf-fill-missing=1 pencil-prec=0 pencil-zsolve=1 full-hessian=0 glr-adapt=0 glr-rho=0.700 glr-ell-max=30000 glr-ell0=4000 glr-growth=2.00 glr-balance=0 glr-matvec-block=0 glr-matvec-tile=256 glrd-grid2d=-1 apriori-coef=4 apriori-calib=1 apriori-ratio=1.67 apriori-fallback=recipe pencil-tau-window=0 pencil-wedge-ellmax=2 pencil-frame-floor=0 pencil-frame-ceiling=0 pencil-tau-assemble=0 pencil-coarsen-above=3000 pencil-coarsen-eps=0.1 pencil-k-step=0 pencil-ladder-per-guess=0 pencil-apriori-mean=0 pencil-reject-inadmissible=0 pencil-ladder-table=0 pencil-ladder-patience=0 pencil-qc-fail=1 glr-fixed-ladder=1 pencil-chol-shared=2 armijo-alpha0=1 glr-extend-deflate=0 glr-eigsolver=2 outer-cg=1 outer-cg-norm=1 rebuild-rule=1 rebuild-clock=0 reg-solve=1 pencil-own-col-repair=10000

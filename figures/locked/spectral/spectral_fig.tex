@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor,booktabs}
+\begin{document}
+
+\section*{Spectral study (F7) and condition numbers (T4)}
+
+\textcolor{red}{\textbf{PRODUCTION GENERATOR (2026-09-26), H1EXP configuration.}  Rules:
+dev/SPECTRAL-PLAN.md v3.  Every T4 column from the loose ($10^{-4}$) kappa runs with the tight
+($10^{-11}$) check of the reported values; the curves from the tight runs (R6a, R7) and plain
+PCG (R8) at the adopted $\gamma$ (its column in bold).  Cells without a run read ``---''.  Flags, the
+sanity check against the tight runs and every solver-failure count are printed by the generator
+and written to t4.csv.}
+
+\textcolor{red}{\textbf{2026-10-05 (decided; captions below updated, the generator NOT yet):} T4 is computed at
+ONE field, the MAP at the adopted $\gamma = 10^{-2}$, for $\gamma = 1, 10^{-1}, 10^{-2}, 10^{-3}$; every
+spectrum of the right column, REG included, shows every Ritz value converged after $400$ Lanczos steps (D7, revised 2026-10-28); the row counting REG
+eigenvalues with $|\mu - 1| > 0.1$ is dropped; T4 and the PCG column are for the Gauss--Newton Hessian only,
+and REG's spectrum is computed for both Hessians.  The generator still expects a full REG run, prints that
+row, and lays out both Hessians everywhere.}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{spectral.pdf}
+    \caption{(Antarctica) Spectral properties of the preconditioned Newton system at the MAP,
+    adopted $\gamma$.  Left column: PCG on $\mathbf{H}\mathbf{x} = \mathbf{b}$, $\mathbf{b}$
+    i.i.d.\ standard normal (the same for every preconditioner), for regularization
+    preconditioning (REG) and the LG-PSF preconditioners built from $10$, $25$, $55$ and $100$
+    probes.  Lines: the CG recurrence residual, drawn until it separates from the true residual
+    (the accuracy floor of the Hessian apply); crosses: the true residual
+    $\|\mathbf{b} - \mathbf{H}\mathbf{x}_j\| / \|\mathbf{b}\|$; dashed: a physical right-hand
+    side.  Right column: the deviations $|\mu_k - 1|$ of the Ritz values $\mu_k$ of
+    $\widetilde{\mathbf{H}}^{-1}\mathbf{H}$, sorted descending: every Ritz value converged after
+    $400$ Lanczos steps (Lanczos bound below a tenth of $|\mu_k - 1|$; about $320$ per
+    preconditioner), unconverged ones not drawn (REG's spectrum does not end there: by the estimate
+    of the low-rank step about $15\,000$ of its eigenvalues exceed $2$); filled markers $\mu_k > 1$,
+    open $\mu_k < 1$.  Top row: the
+    Gauss--Newton Hessian; bottom row: the full Hessian.}
+    \label{fig:spectral}
+\end{figure}
+
+\begin{table}[h]
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \input{kappa_body}
+    \caption{(Antarctica) Condition numbers $\kappa_0 / \kappa_1$ of
+    $\widetilde{\mathbf{H}}^{-1}\mathbf{H}$ at ONE field, the MAP at the adopted $\gamma$ ($\gamma^\circ$, its column in bold),
+    with the regularization weight alone varied across the columns: away from $\gamma^\circ$ the field is not
+    the solution at that $\gamma$ (what solving at each $\gamma$ costs is the sweep table), and REG's
+    spectrum scales exactly, $\mu(\gamma) - 1 = (\gamma^\circ/\gamma)(\mu(\gamma^\circ) - 1)$.  Every value is a Rayleigh quotient of a Ritz vector re-applied
+    at the tight tolerance, so each $\kappa$ is a lower bound.  REG: $\lambda_{\min}$ taken as
+    $1$ (rigorous for the Gauss--Newton Hessian; for the full Hessian a smaller $\lambda_{\min}$
+    would only raise $\kappa$), and $\kappa_1$ removes the top mode, the constant mode, which is
+    set by $\delta$ and scales like $1/(\gamma\delta)$.  LG-PSF: $\kappa_1$ removes the most
+    extreme mode at each end.  $^\dagger$: the bottom Ritz value is not positive, flagged and no
+    $\kappa$ reported (below $\gamma^\circ$ the full Hessian need not be positive definite at this
+    field; a flag in any LG-PSF entry of a column applies to its REG entry too).  $[n]$: $n$ incremental solves hit the Krylov cap.  $^\ast$: another flag
+    (see the generator's output).  Extra row: the held-out fit error qc$_E$ of the builds.}
+    \label{tab:kappa}
+\end{table}
+
+\begin{table}[h]
+    \centering
+    \scriptsize
+    \setlength{\tabcolsep}{3pt}
+    \input{top_body}
+    \caption{(Antarctica) The five largest Ritz values at the adopted $\gamma$, each with
+    $\rho = u^T A u / (\delta\, u^T M_L u)$ ($\rho = 1$ identifies the constant mode) and the
+    $M$-weighted cosine with the constant.}
+    \label{tab:top}
+\end{table}
+
+\end{document}

@@ -1,0 +1,1612 @@
+TACC:  Starting up job 3661174 
+TACC:  Starting parallel tasks... 
+/work2 is mounted not "FULL" nor "IDLE"!
+
+/work2 is mounted not "FULL" nor "IDLE"!
+
+/work2 is mounted not "FULL" nor "IDLE"!
+
+/work2 is mounted not "FULL" nor "IDLE"!
+
+/work2 is mounted not "FULL" nor "IDLE"!
+
+/work2 is mounted not "FULL" nor "IDLE"!
+
+/work2 is mounted not "FULL" nor "IDLE"!
+
+/work2 is mounted not "FULL" nor "IDLE"!
+
+/work2 is mounted not "FULL" nor "IDLE"!
+
+[libsc] This is libsc 2.3.3
+[libsc] CPP                      
+[libsc] CPPFLAGS                 
+[libsc] CC                       mpicc
+[libsc] CFLAGS                   -g -O2 -Wall -I/home1/apps/gcc13/gsl/2.8/include
+[libsc] LDFLAGS                  
+[libsc] LIBS                      -L/opt/intel/oneapi/mkl/2024.0/lib -Wl,--start-group -lmkl_intel_lp64 -lmkl_sequential -lmkl_core -Wl,--end-group -lpthread -llua -lz -lm   
+[p4est] This is p4est 2.3.3
+[p4est] CPP                      
+[p4est] CPPFLAGS                 
+[p4est] CC                       mpicc
+[p4est] CFLAGS                   -g -O2 -Wall -I/home1/apps/gcc13/gsl/2.8/include
+[p4est] LDFLAGS                  
+[p4est] LIBS                      -L/opt/intel/oneapi/mkl/2024.0/lib -Wl,--start-group -lmkl_intel_lp64 -lmkl_sequential -lmkl_core -Wl,--end-group -lpthread -llua -lz -lm   
+[mangll] This is mangll UNKNOWN
+[mangll] Compiler ID: Generic
+[mangll] CC                       mpicc
+[mangll] CFLAGS                   -g -O2 -Wall -I/home1/apps/gcc13/gsl/2.8/include
+[mangll] CPP                      
+[mangll] CPPFLAGS                 
+[mangll] F77                      mpif77
+[mangll] FFLAGS                   -g -O2
+[mangll] LDFLAGS                  
+[mangll] BLAS_LIBS                -L/opt/intel/oneapi/mkl/2024.0/lib -Wl,--start-group -lmkl_intel_lp64 -lmkl_sequential -lmkl_core -Wl,--end-group -lpthread
+[mangll] LAPACK_LIBS              
+[mangll] LIBS                     -lm  -L/opt/intel/oneapi/mkl/2024.0/lib -Wl,--start-group -lmkl_intel_lp64 -lmkl_sequential -lmkl_core -Wl,--end-group -lpthread -llua -lz -lm   
+[mangll] FLIBS                     -L/opt/apps/gcc/13.2.0/lib/gcc/x86_64-pc-linux-gnu/13.2.0 -L/opt/apps/gcc/13.2.0/lib/gcc/x86_64-pc-linux-gnu/13.2.0/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/opt/intel/oneapi/mkl/2024.0/lib -L/scratch/projects/compilers/intel23.1/ccl/2021.9.0/lib -L/scratch/projects/compilers/intel23.1/mpi/2021.9.0/lib -L/scratch/projects/compilers/intel23.1/mpi/2021.9.0/lib/release -L/opt/apps/gcc/13.2.0/lib/gcc/x86_64-pc-linux-gnu/13.2.0/../../../../x86_64-pc-linux-gnu/lib -L/opt/apps/gcc/13.2.0/lib/gcc/x86_64-pc-linux-gnu/13.2.0/../../.. -lgfortran -lm -lquadmath
+[ymir] This is ymir UNKNOWN.
+[ymir] CC                       mpicc
+[ymir] C_VERSION                
+[ymir] CFLAGS                   -g -O2 -Wall -I/home1/apps/gcc13/gsl/2.8/include
+[ymir] CPP                      
+[ymir] CPPFLAGS                 
+[ymir] LDFLAGS                  
+[ymir] LIBS                     -lm  -L/opt/intel/oneapi/mkl/2024.0/lib -Wl,--start-group -lmkl_intel_lp64 -lmkl_sequential -lmkl_core -Wl,--end-group -lpthread -llua -lz -lm   
+[ymir] [INVOCATION] mpirun -n 1152 $WORK/ymir-uqice-tagM/arch-selfbuilt-petsc/example/antarctica/.libs/ant_map_solve -o $WORK/lgpsf-antarctica/results_h1exp/common/ini/antarctica_options_real_h1exp_albmap75_tacc.ini --reg-alpha 1e-2 --PETSc:file $WORK/lgpsf-antarctica/results_h1exp/common/ini/petsc.neumann_opt_local_tightface_cg --connfile $WORK/ymir-uqice-tagM/example/antarctica/meshes/ymir_albmap_40_noshelves.p8c --lbfgs 0 --full-hessian 0 --load-beta $WORK/lgpsf-antarctica/results_h1exp/B1_sweep/g1e-2/beta/beta.petsc --strategy 0 --sfn 0 --full-hessian 0 --pencil-seed 20260805 --optim-maxiter 1 --cg-maxiter 1 --pencil-prec 1 --pencil-dist 1 --pencil-engine 1 --pencil-cache 8000 --pencil-zsolve 4 --pencil-threads 1 --pencil-build-gn 1 --pencil-ell-max-km 50 --pencil-wedge-ellmax 10 --pencil-tau-window 4 --pencil-tau-assemble 4 --pencil-coarsen-above 250 --pencil-coarsen-eps 0.3 --pencil-k-step 15 --pencil-ladder-table 1 --pencil-apriori-mean 1 --pencil-frame-floor 0.3 --pencil-frame-ceiling 0 --pencil-balance 0.1 --apriori-method surrogate --apriori-kernel hessian --apriori-coef 2 --apriori-calib 1 --apriori-ratio 1 --apriori-fallback isotropic --zsolve-cheb-rtol 1e-2 --zsolve-hierarchy auto --zsolve-hypre-strong 0.1 --pencil-qc-fail 1 --pencil-chol-shared 2 --pencil-own-col-repair 1e4 --glr-adapt 1 --glr-rho 0.7 --glr-ell-max 48000 --glr-ell0 4000 --glr-growth 2.0 --glr-fixed-ladder 1 --glr-matvec-block 1 --glr-matvec-tile 256 --glr-balance 0 --pencil-ladder-table 1 --pencil-apriori-mean 1 --pencil-k-step 15 --pencil-coarsen-above 250 --pencil-coarsen-eps 0.3 --pencil-tau-window 4 --pencil-tau-assemble 4 --pencil-frame-floor 0.3 --pencil-frame-ceiling 0 --pencil-cache 200 --glr-adapt 0 --pencil-fit-sweep 10,25,55,100 --pencil-fit-sweep-qc 50 --pencil-fit-sweep-qc-base 1000 --apriori-dump $WORK/lgpsf-antarctica/results_h1exp/R11_rowfit/fr_b_sweep_V4/apriori/ap
+[ymir] [INVOCATION] build: lgpsf=on (lgpsf-hessian 0.1.0) scalapack=on petsc=on
+[ymir] [FORCING] product: form=path default ratio=path default p=path default c=path default safeguard=path default
+[ymir] [CONFIG] beta-type=2 use-bilaplacian=0 reg-alpha=1.000000e-02 stiff-mass=2.000000e-07 basal-heat-flux-scale=1.000000e-03 netcdf-fill-missing=1 pencil-prec=1 pencil-zsolve=4 full-hessian=0 glr-adapt=0 glr-rho=0.700 glr-ell-max=48000 glr-ell0=4000 glr-growth=2.00 glr-balance=0 glr-matvec-block=1 glr-matvec-tile=256 glrd-grid2d=-1 apriori-coef=2 apriori-calib=1 apriori-ratio=1 apriori-fallback=isotropic pencil-tau-window=4 pencil-wedge-ellmax=10 pencil-frame-floor=0.3 pencil-frame-ceiling=0 pencil-tau-assemble=4 pencil-coarsen-above=250 pencil-coarsen-eps=0.3 pencil-k-step=15 pencil-ladder-per-guess=0 pencil-apriori-mean=1 pencil-reject-inadmissible=0 pencil-ladder-table=1 pencil-ladder-patience=0 pencil-qc-fail=1 glr-fixed-ladder=1 pencil-chol-shared=2 armijo-alpha0=1 glr-extend-deflate=0 glr-eigsolver=2 outer-cg=1 outer-cg-norm=1 rebuild-rule=1 rebuild-clock=0 reg-solve=1 pencil-own-col-repair=10000
+[ymir] [FILL] usrfe1: total 0, grounded 0
+[ymir] [FILL] thke1: total 0, grounded 0
+[p4est] Into p8est_new with min quadrants 0 level 0 uniform 1
+[p4est]  New p8est with 294277 trees on 1152 processors
+[p4est] Done p8est_new with 294277 total quadrants
+[p4est] Into p8est_refine with 294277 total quadrants, allowed level 29
+[p4est] Done p8est_refine with 294277 total quadrants
+[p4est] Into p8est_balance CORNER with 294277 total quadrants
+[p4est] Done p8est_balance with 294277 total quadrants
+[p4est] Into p8est_partition with 294277 total quadrants
+[p4est] Done p8est_partition shipped 0 quadrants 0%
+[p4est] Into p8est_ghost_new CORNER
+[p4est] Done p8est_ghost_new
+[mangll] Into mangll_p8est_cnodes_new ghost 1
+[p4est] Into p8est_lnodes_new, degree 2
+[p4est] Done p8est_lnodes_new with 3571209 global nodes
+[mangll] Done mangll_p8est_cnodes_new
+[mangll] Into mangll_p8est_mesh_new_full ghost 1
+[mangll] Done mangll_p8est_mesh_new_full
+[ymir] Into ymir_mesh_new
+[ymir] Constructing face mesh 0
+[ymir] sharing VCntoCna begin
+[ymir] sharing VCntoCna end
+[ymir] Count allgather start
+[ymir] Face mesh 0: 294277 faces, 1190403 nodes
+[ymir] shareall destroyed
+[ymir] VCntoCn destroyed
+[ymir] VCntoP destroyed
+[ymir] CntoG set
+[ymir] share CntoGa start
+[ymir] share CntoGa end
+[ymir] face sharers start
+[ymir] Constructing face mesh 1
+[ymir] sharing VCntoCna begin
+[ymir] sharing VCntoCna end
+[ymir] Count allgather start
+[ymir] Face mesh 1: 0 faces, 0 nodes
+[ymir] shareall destroyed
+[ymir] VCntoCn destroyed
+[ymir] VCntoP destroyed
+[ymir] CntoG set
+[ymir] share CntoGa start
+[ymir] share CntoGa end
+[ymir] face sharers start
+[ymir] Constructing face mesh 2
+[ymir] sharing VCntoCna begin
+[ymir] sharing VCntoCna end
+[ymir] Count allgather start
+[ymir] Face mesh 2: 294277 faces, 1190403 nodes
+[ymir] shareall destroyed
+[ymir] VCntoCn destroyed
+[ymir] VCntoP destroyed
+[ymir] CntoG set
+[ymir] share CntoGa start
+[ymir] share CntoGa end
+[ymir] face sharers start
+[ymir] Constructing face mesh 3
+[ymir] sharing VCntoCna begin
+[ymir] sharing VCntoCna end
+[ymir] Count allgather start
+[ymir] Face mesh 3: 11034 faces, 70722 nodes
+[ymir] shareall destroyed
+[ymir] VCntoCn destroyed
+[ymir] VCntoP destroyed
+[ymir] CntoG set
+[ymir] share CntoGa start
+[ymir] share CntoGa end
+[ymir] face sharers start
+[ymir] Constructing face mesh 4
+[ymir] sharing VCntoCna begin
+[ymir] sharing VCntoCna end
+[ymir] Count allgather start
+[ymir] Face mesh 4: 2260 faces, 18078 nodes
+[ymir] shareall destroyed
+[ymir] VCntoCn destroyed
+[ymir] VCntoP destroyed
+[ymir] CntoG set
+[ymir] share CntoGa start
+[ymir] share CntoGa end
+[ymir] face sharers start
+[ymir] [FILL] temp: total 0, grounded 0
+[ymir] [FILL] accr: total 613861, grounded 24
+[ymir] [FILL] ghffm: total 613861, grounded 24
+[ymir] [FILL] balvelmag: total 0, grounded 0
+[ymir] [TIME] setup: mesh and fields built: t=43.1 s
+[ymir] Creating dirichlet conditions.
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] [TIME] setup: dirichlet + forward problem set up: t=43.1 s
+[ymir] Solving the state problem.
+[ymir] [TIME] truth-beta state solve done: t=43.1 s
+[ymir] Just before optimization step
+[ymir] Creating observations from the state solution.
+[ymir] Observations created
+[ymir] [TIME] observations created: t=43.1 s
+[ymir] Setting initial beta for optimization.
+[ymir] [OBS-MASK] 45568 surface nodes (incl. shared) slower than 5.000e-04 km/a dropped from the misfit
+[ymir] Apply Tikhonov regularization.
+[ymir] [TIME] optimization start: t=43.2 s
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-02) * 3.472560e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 1.997598e+03, res0 = 1.997598e+03
+[ymir] u: max 0 km / a
+[ymir] visc: max 3.12831e+15 Pa s, min 4.47123e+14 Pa s
+[ymir] true_rtol 3.652811e-02
+[ymir] norm ratio 1.000000e+00
+[ymir] alpha 1.000000e+00 resnew 4.973673e+02 resprev 1.997598e+03
+[ymir] iter 1, res = 4.973673e+02, res0 = 1.997598e+03
+[ymir] u: max 1.22675 km / a
+[ymir] visc: max 3.12792e+15 Pa s, min 2.83756e+13 Pa s
+[ymir] true_rtol 4.044369e-02
+[ymir] norm ratio 2.574788e+00
+[ymir] alpha 1.000000e+00 resnew 1.089617e+02 resprev 4.973673e+02
+[ymir] iter 2, res = 1.089617e+02, res0 = 1.997598e+03
+[ymir] u: max 2.64926 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 1.18164e+13 Pa s
+[ymir] true_rtol 6.065820e-02
+[ymir] norm ratio 4.516401e+00
+[ymir] alpha 1.000000e+00 resnew 2.067122e+01 resprev 1.089617e+02
+[ymir] iter 3, res = 2.067122e+01, res0 = 1.997598e+03
+[ymir] u: max 3.38341 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 7.64985e+12 Pa s
+[ymir] true_rtol 7.261360e-02
+[ymir] norm ratio 8.314034e+00
+[ymir] alpha 1.000000e+00 resnew 3.524933e+00 resprev 2.067122e+01
+[ymir] iter 4, res = 3.524933e+00, res0 = 1.997598e+03
+[ymir] u: max 3.45833 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 5.28491e+12 Pa s
+[ymir] true_rtol 6.903738e-02
+[ymir] norm ratio 2.136150e+01
+[ymir] alpha 1.000000e+00 resnew 1.015054e+00 resprev 3.524933e+00
+[ymir] iter 5, res = 1.015054e+00, res0 = 1.997598e+03
+[ymir] u: max 3.45393 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.92017e+12 Pa s
+[ymir] true_rtol 9.357357e-02
+[ymir] norm ratio 8.692996e+01
+[ymir] alpha 1.000000e+00 resnew 5.109409e-01 resprev 1.015054e+00
+[ymir] iter 6, res = 5.109409e-01, res0 = 1.997598e+03
+[ymir] u: max 3.45467 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90488e+12 Pa s
+[ymir] true_rtol 2.218965e-01
+[ymir] norm ratio 9.483388e+02
+[ymir] alpha 1.000000e+00 resnew 4.348960e-01 resprev 5.109409e-01
+[ymir] iter 7, res = 4.348960e-01, res0 = 1.997598e+03
+[ymir] u: max 3.45462 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90499e+12 Pa s
+[ymir] true_rtol 2.363256e-01
+[ymir] norm ratio 8.226231e+02
+[ymir] alpha 1.000000e+00 resnew 3.674142e-01 resprev 4.348960e-01
+[ymir] iter 8, res = 3.674142e-01, res0 = 1.997598e+03
+[ymir] u: max 3.45457 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] true_rtol 2.620801e-01
+[ymir] norm ratio 8.505395e+02
+[ymir] alpha 1.000000e+00 resnew 4.972626e-01 resprev 3.674142e-01
+[ymir] alpha 5.000000e-01 resnew 1.105838e-01 resprev 3.674142e-01
+[ymir] iter 9, res = 1.105838e-01, res0 = 1.997598e+03
+[ymir] u: max 3.45456 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] true_rtol 6.349129e-02
+[ymir] norm ratio 4.082677e+01
+[ymir] alpha 1.000000e+00 resnew 1.498838e-02 resprev 1.105838e-01
+[ymir] iter 10, res = 1.498838e-02, res0 = 1.997598e+03
+[ymir] u: max 3.45447 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] true_rtol 1.677216e-02
+[ymir] norm ratio 6.921729e+01
+[ymir] alpha 1.000000e+00 resnew 2.070218e-03 resprev 1.498838e-02
+[ymir] iter 11, res = 2.070218e-03, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] true_rtol 1.508432e-02
+[ymir] norm ratio 9.972892e+02
+[ymir] alpha 1.000000e+00 resnew 3.189500e-05 resprev 2.070218e-03
+[ymir] iter 12, res = 3.189500e-05, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] true_rtol 3.960623e-03
+[ymir] norm ratio 1.064496e+04
+[ymir] alpha 1.000000e+00 resnew 1.491528e-07 resprev 3.189500e-05
+[ymir] iter 13, res = 1.491528e-07, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  1.997598e+03  3.652811e-02  4
+[ymir]   1  4.973673e+02  4.044369e-02  6
+[ymir]   2  1.089617e+02  6.065820e-02  8
+[ymir]   3  2.067122e+01  7.261360e-02  11
+[ymir]   4  3.524933e+00  6.903738e-02  15
+[ymir]   5  1.015054e+00  9.357357e-02  11
+[ymir]   6  5.109409e-01  2.218965e-01  2
+[ymir]   7  4.348960e-01  2.363256e-01  2
+[ymir]   8  3.674142e-01  2.620801e-01  2
+[ymir]   9  1.105838e-01  6.349129e-02  26
+[ymir]  10  1.498838e-02  1.677216e-02  63
+[ymir]  11  2.070218e-03  1.508432e-02  49
+[ymir]  12  3.189500e-05  3.960623e-03  119
+[ymir]  13  1.491528e-07
+[ymir] misfit component of cost: 1.571452e+03 km^2 (avg. 1.284525e-04)
+[ymir] cost functional: 1.915854e+03 (misfit 1.571452e+03, regul. 3.444020e+02)
+[ymir] [COST-FULL] J 1.91585409192985935e+03 misfit 1.57145212972529498e+03 reg 3.44401962204564256e+02
+[ymir] Optimization cost functional 1.915854e+03
+[ymir] Computing the optimization gradient.
+[ymir] Into ismip_solve_adjoint
+[ymir] Adjoint solve: tol = 1.000000e-10 (relative to ||b||), reszeroguess = 2.694976e+02, res0 (warm start) = 2.694976e+02
+[ymir] Adjoint equation solve: 296 iterations taken
+[ymir] Gradient norm: 3.563566e-05
+[ymir] [TIME] iter 0 start: t=146.8 s
+[ymir] [MEM] iter 0 start: anon GB max 0.78 (rank 0) mean 0.68 | node max 32.8 GB (holds rank 432) | shmem max 0.14 GB/rank | hwm max 0.94 GB/rank
+[ymir] Forcing gradient norm reference 3.563566e-05
+[ymir] Optimization iter 0, rtol 5.000000e-01
+[ymir] [APRIORI] ell cap 50 km: 4833 nodes capped (max ell before the cap 1167.9 km)
+[ymir] [APRIORI-SURR] column map (topological, one element layer): base->top pair distance max 4.410 km, max |distance - H|/H 4.25e-12; node visits with |distance - H|/H > 1e-6: 0, > 1e-2: 0; masked (W = 0) visits 213631
+[ymir] [APRIORI-SURR] W = 1/(|uobs|^2+eps) x mask on the base: median (pre-normalization) 1.0041e+00, normalized range 0.0751 .. 1, 0.00 s
+[ymir] [APRIORI-SURR] operator: n = 1190403, mpiaij (assembled), nnz 18886905, a = 2 H eta, dirichlet nodes 65384 (diagonal penalty), ksp prefix apriori_ (code defaults cg/gamg rtol 1e-10 maxits 500), setup 0.08 s
+[ymir] [APRIORI-SURR] kernel=0 (jacobian-like A^-1) solves=6 ksp_its=343 (57.2/solve) t=0.29 s, flagged=71153 (V<1e-12max 0, non-finite 0, non-PD 5769, dirichlet 65384)
+[ymir] [APRIORI-SURR] kernel=1 (hessian-like A^-1 W A^-1, f-weighted) solves=12 ksp_its=675 (56.2/solve) t=0.57 s, flagged=88314 (V<1e-12max 4777, non-finite 0, non-PD 18153, dirichlet 65384)
+[ymir] [APRIORI-SURR] sigma: kernel 1, calib 1, ratio 1, stretch_all 1: sigbar median 1.44 km (local formula 0.67 km), sigbar ratio median +0.345 decades
+[ymir] [APRIORI-DUMP] build 1: $WORK/lgpsf-antarctica/results_h1exp/R11_rowfit/fr_b_sweep_V4/apriori/ap_b1_{x,y,mass,H,eta,bcoef,ux,uy,ell,Sxx,Sxy,Syy,bprime,mtdir,V0,mux0,muy0,T0xx,T0xy,T0yy,V1,mux1,muy1,T1xx,T1xy,T1yy,Sxx_s,Sxy_s,Syy_s,W,f}.petsc (n = 1190403)
+[ymir] [APRIORI-SURR] the fit takes the surrogate covariance (kernel 1, calib 1, floor 0.25): sigbar median 1.59 km (fallback 'isotropic' would give 1.57 km); 88314 flagged rows take the fallback's
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 28 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 58 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 58 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+[ymir] done with the incremental state solve: krylov_count = 28 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 58 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 26 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 53 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+[ymir] done with the incremental state solve: krylov_count = 28 
+[ymir] done with the incremental adjoint: krylov_count = 58 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 53 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+[ymir] done with the incremental state solve: krylov_count = 28 
+[ymir] done with the incremental adjoint: krylov_count = 59 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 53 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 28 
+[ymir] done with the incremental adjoint: krylov_count = 58 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+[ymir] done with the incremental state solve: krylov_count = 28 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+[ymir] done with the incremental state solve: krylov_count = 28 
+[ymir] done with the incremental adjoint: krylov_count = 53 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 28 
+[ymir] done with the incremental adjoint: krylov_count = 60 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 53 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 53 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 53 
+[ymir] done with the incremental state solve: krylov_count = 28 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 28 
+[ymir] done with the incremental adjoint: krylov_count = 59 
+[ymir] done with the incremental state solve: krylov_count = 28 
+[ymir] done with the incremental adjoint: krylov_count = 58 
+[ymir] done with the incremental state solve: krylov_count = 29 
+[ymir] done with the incremental adjoint: krylov_count = 58 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 53 
+[ymir] done with the incremental state solve: krylov_count = 28 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+[ymir] done with the incremental state solve: krylov_count = 28 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 53 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 28 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 58 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 28 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 28 
+[ymir] done with the incremental adjoint: krylov_count = 59 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 28 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 26 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 59 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+[ymir] done with the incremental state solve: krylov_count = 28 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 28 
+[ymir] done with the incremental adjoint: krylov_count = 53 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+[ymir] done with the incremental state solve: krylov_count = 28 
+[ymir] done with the incremental adjoint: krylov_count = 58 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+[ymir] done with the incremental state solve: krylov_count = 28 
+[ymir] done with the incremental adjoint: krylov_count = 53 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 52 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 58 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 28 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 28 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 28 
+[ymir] done with the incremental adjoint: krylov_count = 59 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 28 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 59 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 55 
+[ymir] done with the incremental state solve: krylov_count = 28 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 28 
+[ymir] done with the incremental adjoint: krylov_count = 56 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 57 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+[ymir] done with the incremental state solve: krylov_count = 28 
+[ymir] done with the incremental adjoint: krylov_count = 59 
+[ymir] done with the incremental state solve: krylov_count = 27 
+[ymir] done with the incremental adjoint: krylov_count = 54 
+[ymir] [PENCIL-SWEEP] pool: 100 fit probes (hashed 0..99) + 50 held out (hashed 1000..1049), seed 20260805, 150 Hessian applies
+[LGH-FIT-DUMP] wrote $WORK/lgpsf-antarctica/results_h1exp/R11_rowfit/fr_b_sweep_V4/fitdump/fit_c1_k10.rank* + $WORK/lgpsf-antarctica/results_h1exp/R11_rowfit/fr_b_sweep_V4/fitdump/fit_c1_k10.modes.rank* (v6, k=10, 37 doubles per row; the mode table is per rank)
+[LGH-FIT-DEBUG] kfit=10 B_local nnz=255923 rows=1105 cols=2676 nfail=0
+[LGH-FIT-DEBUG] bsym local=365111 global=491041564 |v|max=2.872e-02
+[LGH-QC] probe 0: |Bz-y|dual = 1.114311e+00  |y|dual = 2.307699e+00  rel = 0.482867
+[LGH-QC] probe 1: |Bz-y|dual = 1.199853e+00  |y|dual = 2.513288e+00  rel = 0.477403
+[LGH-QC] probe 2: |Bz-y|dual = 1.154469e+00  |y|dual = 2.890012e+00  rel = 0.399468
+[LGH-QC] probe 3: |Bz-y|dual = 1.167164e+00  |y|dual = 2.818193e+00  rel = 0.414153
+[LGH-QC] probe 4: |Bz-y|dual = 1.148044e+00  |y|dual = 2.600164e+00  rel = 0.441528
+[LGH-QC] probe 5: |Bz-y|dual = 1.180906e+00  |y|dual = 2.546829e+00  rel = 0.463677
+[LGH-QC] probe 6: |Bz-y|dual = 1.294357e+00  |y|dual = 2.954056e+00  rel = 0.438162
+[LGH-QC] probe 7: |Bz-y|dual = 1.062250e+00  |y|dual = 2.538440e+00  rel = 0.418466
+[LGH-QC] probe 8: |Bz-y|dual = 1.217284e+00  |y|dual = 2.865490e+00  rel = 0.424808
+[LGH-QC] probe 9: |Bz-y|dual = 1.135899e+00  |y|dual = 2.499882e+00  rel = 0.454381
+[LGH-QC] probe 10: |Bz-y|dual = 1.147922e+00  |y|dual = 2.513899e+00  rel = 0.456630
+[LGH-QC] probe 11: |Bz-y|dual = 1.132050e+00  |y|dual = 2.523078e+00  rel = 0.448678
+[LGH-QC] probe 12: |Bz-y|dual = 1.148248e+00  |y|dual = 2.582390e+00  rel = 0.444646
+[LGH-QC] probe 13: |Bz-y|dual = 1.211251e+00  |y|dual = 2.564782e+00  rel = 0.472263
+[LGH-QC] probe 14: |Bz-y|dual = 1.219114e+00  |y|dual = 2.738939e+00  rel = 0.445104
+[LGH-QC] probe 15: |Bz-y|dual = 1.108069e+00  |y|dual = 2.619116e+00  rel = 0.423070
+[LGH-QC] probe 16: |Bz-y|dual = 1.177015e+00  |y|dual = 2.578119e+00  rel = 0.456540
+[LGH-QC] probe 17: |Bz-y|dual = 1.094919e+00  |y|dual = 2.518520e+00  rel = 0.434747
+[LGH-QC] probe 18: |Bz-y|dual = 1.120161e+00  |y|dual = 2.646259e+00  rel = 0.423300
+[LGH-QC] probe 19: |Bz-y|dual = 1.305105e+00  |y|dual = 2.676557e+00  rel = 0.487606
+[LGH-QC] probe 20: |Bz-y|dual = 1.197573e+00  |y|dual = 2.639200e+00  rel = 0.453764
+[LGH-QC] probe 21: |Bz-y|dual = 1.138412e+00  |y|dual = 2.619765e+00  rel = 0.434547
+[LGH-QC] probe 22: |Bz-y|dual = 1.085747e+00  |y|dual = 2.383948e+00  rel = 0.455441
+[LGH-QC] probe 23: |Bz-y|dual = 1.117827e+00  |y|dual = 2.513353e+00  rel = 0.444755
+[LGH-QC] probe 24: |Bz-y|dual = 1.146414e+00  |y|dual = 2.830042e+00  rel = 0.405087
+[LGH-QC] probe 25: |Bz-y|dual = 1.076471e+00  |y|dual = 2.421912e+00  rel = 0.444472
+[LGH-QC] probe 26: |Bz-y|dual = 1.105012e+00  |y|dual = 2.316234e+00  rel = 0.477073
+[LGH-QC] probe 27: |Bz-y|dual = 1.209832e+00  |y|dual = 2.456140e+00  rel = 0.492575
+[LGH-QC] probe 28: |Bz-y|dual = 1.168979e+00  |y|dual = 2.584833e+00  rel = 0.452246
+[LGH-QC] probe 29: |Bz-y|dual = 1.188676e+00  |y|dual = 3.041797e+00  rel = 0.390781
+[LGH-QC] probe 30: |Bz-y|dual = 1.089177e+00  |y|dual = 2.273583e+00  rel = 0.479058
+[LGH-QC] probe 31: |Bz-y|dual = 1.170399e+00  |y|dual = 2.880645e+00  rel = 0.406297
+[LGH-QC] probe 32: |Bz-y|dual = 1.116886e+00  |y|dual = 2.478769e+00  rel = 0.450581
+[LGH-QC] probe 33: |Bz-y|dual = 1.254430e+00  |y|dual = 2.406609e+00  rel = 0.521244
+[LGH-QC] probe 34: |Bz-y|dual = 1.341577e+00  |y|dual = 2.985791e+00  rel = 0.449320
+[LGH-QC] probe 35: |Bz-y|dual = 1.073716e+00  |y|dual = 2.325320e+00  rel = 0.461750
+[LGH-QC] probe 36: |Bz-y|dual = 1.122387e+00  |y|dual = 2.319422e+00  rel = 0.483908
+[LGH-QC] probe 37: |Bz-y|dual = 1.203730e+00  |y|dual = 2.403169e+00  rel = 0.500893
+[LGH-QC] probe 38: |Bz-y|dual = 1.240392e+00  |y|dual = 2.751408e+00  rel = 0.450821
+[LGH-QC] probe 39: |Bz-y|dual = 1.088518e+00  |y|dual = 2.391310e+00  rel = 0.455198
+[LGH-QC] probe 40: |Bz-y|dual = 1.291152e+00  |y|dual = 2.863414e+00  rel = 0.450914
+[LGH-QC] probe 41: |Bz-y|dual = 1.258572e+00  |y|dual = 2.705867e+00  rel = 0.465127
+[LGH-QC] probe 42: |Bz-y|dual = 1.141618e+00  |y|dual = 2.509172e+00  rel = 0.454978
+[LGH-QC] probe 43: |Bz-y|dual = 1.054909e+00  |y|dual = 2.270680e+00  rel = 0.464578
+[LGH-QC] probe 44: |Bz-y|dual = 1.194603e+00  |y|dual = 2.500502e+00  rel = 0.477745
+[LGH-QC] probe 45: |Bz-y|dual = 1.138016e+00  |y|dual = 2.387433e+00  rel = 0.476669
+[LGH-QC] probe 46: |Bz-y|dual = 1.141653e+00  |y|dual = 2.469380e+00  rel = 0.462324
+[LGH-QC] probe 47: |Bz-y|dual = 1.233393e+00  |y|dual = 2.881307e+00  rel = 0.428067
+[LGH-QC] probe 48: |Bz-y|dual = 1.155800e+00  |y|dual = 2.544378e+00  rel = 0.454256
+[LGH-QC] probe 49: |Bz-y|dual = 1.143706e+00  |y|dual = 2.792488e+00  rel = 0.409565
+[LGH-QC-ROWS] per-row vs global: numerator rel diff 0.000e+00, denominator rel diff 1.686e-16
+[LGH-QC-DUMP] wrote $WORK/lgpsf-antarctica/results_h1exp/R11_rowfit/fr_b_sweep_V4/fitdump/fit_c1_k10.qc.rank* (v1, n_qc=50, 3 doubles per row)
+[ymir] [PENCIL-SWEEP] k=10 (+50 held out): qcE=0.449228 qcM=0.451231 nnz=491041564 fit=913692 fallback=276660
+[ymir] [PENCIL-SWEEP] k=10: 0 rows ended in the clamped fallback, 0 of them shipped
+[LGH-FIT-DUMP] wrote $WORK/lgpsf-antarctica/results_h1exp/R11_rowfit/fr_b_sweep_V4/fitdump/fit_c2_k25.rank* + $WORK/lgpsf-antarctica/results_h1exp/R11_rowfit/fr_b_sweep_V4/fitdump/fit_c2_k25.modes.rank* (v6, k=25, 44 doubles per row; the mode table is per rank)
+[LGH-FIT-DEBUG] kfit=25 B_local nnz=260251 rows=1105 cols=2676 nfail=0
+[LGH-FIT-DEBUG] bsym local=338321 global=352683626 |v|max=1.091e-02
+[LGH-QC] probe 0: |Bz-y|dual = 7.052175e-01  |y|dual = 2.307699e+00  rel = 0.305593
+[LGH-QC] probe 1: |Bz-y|dual = 7.007571e-01  |y|dual = 2.513288e+00  rel = 0.278821
+[LGH-QC] probe 2: |Bz-y|dual = 7.726778e-01  |y|dual = 2.890012e+00  rel = 0.267361
+[LGH-QC] probe 3: |Bz-y|dual = 7.030670e-01  |y|dual = 2.818193e+00  rel = 0.249474
+[LGH-QC] probe 4: |Bz-y|dual = 6.783870e-01  |y|dual = 2.600164e+00  rel = 0.260902
+[LGH-QC] probe 5: |Bz-y|dual = 7.719178e-01  |y|dual = 2.546829e+00  rel = 0.303090
+[LGH-QC] probe 6: |Bz-y|dual = 7.753141e-01  |y|dual = 2.954056e+00  rel = 0.262457
+[LGH-QC] probe 7: |Bz-y|dual = 7.051814e-01  |y|dual = 2.538440e+00  rel = 0.277801
+[LGH-QC] probe 8: |Bz-y|dual = 7.278413e-01  |y|dual = 2.865490e+00  rel = 0.254002
+[LGH-QC] probe 9: |Bz-y|dual = 7.004529e-01  |y|dual = 2.499882e+00  rel = 0.280194
+[LGH-QC] probe 10: |Bz-y|dual = 7.095380e-01  |y|dual = 2.513899e+00  rel = 0.282246
+[LGH-QC] probe 11: |Bz-y|dual = 8.127716e-01  |y|dual = 2.523078e+00  rel = 0.322135
+[LGH-QC] probe 12: |Bz-y|dual = 6.958627e-01  |y|dual = 2.582390e+00  rel = 0.269465
+[LGH-QC] probe 13: |Bz-y|dual = 7.502166e-01  |y|dual = 2.564782e+00  rel = 0.292507
+[LGH-QC] probe 14: |Bz-y|dual = 7.498764e-01  |y|dual = 2.738939e+00  rel = 0.273784
+[LGH-QC] probe 15: |Bz-y|dual = 7.360540e-01  |y|dual = 2.619116e+00  rel = 0.281031
+[LGH-QC] probe 16: |Bz-y|dual = 6.732969e-01  |y|dual = 2.578119e+00  rel = 0.261158
+[LGH-QC] probe 17: |Bz-y|dual = 7.311965e-01  |y|dual = 2.518520e+00  rel = 0.290328
+[LGH-QC] probe 18: |Bz-y|dual = 7.538420e-01  |y|dual = 2.646259e+00  rel = 0.284871
+[LGH-QC] probe 19: |Bz-y|dual = 7.478938e-01  |y|dual = 2.676557e+00  rel = 0.279424
+[LGH-QC] probe 20: |Bz-y|dual = 7.163665e-01  |y|dual = 2.639200e+00  rel = 0.271433
+[LGH-QC] probe 21: |Bz-y|dual = 7.262495e-01  |y|dual = 2.619765e+00  rel = 0.277219
+[LGH-QC] probe 22: |Bz-y|dual = 6.397787e-01  |y|dual = 2.383948e+00  rel = 0.268369
+[LGH-QC] probe 23: |Bz-y|dual = 6.912151e-01  |y|dual = 2.513353e+00  rel = 0.275017
+[LGH-QC] probe 24: |Bz-y|dual = 7.554532e-01  |y|dual = 2.830042e+00  rel = 0.266941
+[LGH-QC] probe 25: |Bz-y|dual = 7.538511e-01  |y|dual = 2.421912e+00  rel = 0.311263
+[LGH-QC] probe 26: |Bz-y|dual = 6.825272e-01  |y|dual = 2.316234e+00  rel = 0.294671
+[LGH-QC] probe 27: |Bz-y|dual = 7.422402e-01  |y|dual = 2.456140e+00  rel = 0.302198
+[LGH-QC] probe 28: |Bz-y|dual = 7.870030e-01  |y|dual = 2.584833e+00  rel = 0.304470
+[LGH-QC] probe 29: |Bz-y|dual = 8.138208e-01  |y|dual = 3.041797e+00  rel = 0.267546
+[LGH-QC] probe 30: |Bz-y|dual = 6.589296e-01  |y|dual = 2.273583e+00  rel = 0.289820
+[LGH-QC] probe 31: |Bz-y|dual = 7.652125e-01  |y|dual = 2.880645e+00  rel = 0.265639
+[LGH-QC] probe 32: |Bz-y|dual = 7.012570e-01  |y|dual = 2.478769e+00  rel = 0.282905
+[LGH-QC] probe 33: |Bz-y|dual = 7.528723e-01  |y|dual = 2.406609e+00  rel = 0.312835
+[LGH-QC] probe 34: |Bz-y|dual = 8.329405e-01  |y|dual = 2.985791e+00  rel = 0.278968
+[LGH-QC] probe 35: |Bz-y|dual = 7.551596e-01  |y|dual = 2.325320e+00  rel = 0.324755
+[LGH-QC] probe 36: |Bz-y|dual = 6.865563e-01  |y|dual = 2.319422e+00  rel = 0.296003
+[LGH-QC] probe 37: |Bz-y|dual = 7.512938e-01  |y|dual = 2.403169e+00  rel = 0.312626
+[LGH-QC] probe 38: |Bz-y|dual = 7.697062e-01  |y|dual = 2.751408e+00  rel = 0.279750
+[LGH-QC] probe 39: |Bz-y|dual = 6.887330e-01  |y|dual = 2.391310e+00  rel = 0.288015
+[LGH-QC] probe 40: |Bz-y|dual = 8.103494e-01  |y|dual = 2.863414e+00  rel = 0.283001
+[LGH-QC] probe 41: |Bz-y|dual = 7.996550e-01  |y|dual = 2.705867e+00  rel = 0.295526
+[LGH-QC] probe 42: |Bz-y|dual = 7.420703e-01  |y|dual = 2.509172e+00  rel = 0.295743
+[LGH-QC] probe 43: |Bz-y|dual = 7.522478e-01  |y|dual = 2.270680e+00  rel = 0.331287
+[LGH-QC] probe 44: |Bz-y|dual = 8.063311e-01  |y|dual = 2.500502e+00  rel = 0.322468
+[LGH-QC] probe 45: |Bz-y|dual = 7.426876e-01  |y|dual = 2.387433e+00  rel = 0.311082
+[LGH-QC] probe 46: |Bz-y|dual = 7.386575e-01  |y|dual = 2.469380e+00  rel = 0.299127
+[LGH-QC] probe 47: |Bz-y|dual = 7.912586e-01  |y|dual = 2.881307e+00  rel = 0.274618
+[LGH-QC] probe 48: |Bz-y|dual = 7.925300e-01  |y|dual = 2.544378e+00  rel = 0.311483
+[LGH-QC] probe 49: |Bz-y|dual = 7.426462e-01  |y|dual = 2.792488e+00  rel = 0.265944
+[LGH-QC-ROWS] per-row vs global: numerator rel diff 0.000e+00, denominator rel diff 1.686e-16
+[LGH-QC-DUMP] wrote $WORK/lgpsf-antarctica/results_h1exp/R11_rowfit/fr_b_sweep_V4/fitdump/fit_c2_k25.qc.rank* (v1, n_qc=50, 3 doubles per row)
+[ymir] [PENCIL-SWEEP] k=25 (+50 held out): qcE=0.285432 qcM=0.286747 nnz=352683626 fit=1001480 fallback=188872
+[ymir] [PENCIL-SWEEP] k=25: 0 rows ended in the clamped fallback, 0 of them shipped
+[LGH-FIT-DUMP] wrote $WORK/lgpsf-antarctica/results_h1exp/R11_rowfit/fr_b_sweep_V4/fitdump/fit_c3_k55.rank* + $WORK/lgpsf-antarctica/results_h1exp/R11_rowfit/fr_b_sweep_V4/fitdump/fit_c3_k55.modes.rank* (v6, k=55, 55 doubles per row; the mode table is per rank)
+[LGH-FIT-DEBUG] kfit=55 B_local nnz=250459 rows=1105 cols=2676 nfail=0
+[LGH-FIT-DEBUG] bsym local=317189 global=336857308 |v|max=1.137e-02
+[LGH-QC] probe 0: |Bz-y|dual = 3.979459e-01  |y|dual = 2.307699e+00  rel = 0.172443
+[LGH-QC] probe 1: |Bz-y|dual = 4.537597e-01  |y|dual = 2.513288e+00  rel = 0.180544
+[LGH-QC] probe 2: |Bz-y|dual = 4.373336e-01  |y|dual = 2.890012e+00  rel = 0.151326
+[LGH-QC] probe 3: |Bz-y|dual = 4.472054e-01  |y|dual = 2.818193e+00  rel = 0.158685
+[LGH-QC] probe 4: |Bz-y|dual = 3.936945e-01  |y|dual = 2.600164e+00  rel = 0.151411
+[LGH-QC] probe 5: |Bz-y|dual = 5.079901e-01  |y|dual = 2.546829e+00  rel = 0.199460
+[LGH-QC] probe 6: |Bz-y|dual = 4.539826e-01  |y|dual = 2.954056e+00  rel = 0.153681
+[LGH-QC] probe 7: |Bz-y|dual = 4.398685e-01  |y|dual = 2.538440e+00  rel = 0.173283
+[LGH-QC] probe 8: |Bz-y|dual = 4.475457e-01  |y|dual = 2.865490e+00  rel = 0.156185
+[LGH-QC] probe 9: |Bz-y|dual = 4.079229e-01  |y|dual = 2.499882e+00  rel = 0.163177
+[LGH-QC] probe 10: |Bz-y|dual = 4.302917e-01  |y|dual = 2.513899e+00  rel = 0.171165
+[LGH-QC] probe 11: |Bz-y|dual = 4.514069e-01  |y|dual = 2.523078e+00  rel = 0.178911
+[LGH-QC] probe 12: |Bz-y|dual = 4.253394e-01  |y|dual = 2.582390e+00  rel = 0.164708
+[LGH-QC] probe 13: |Bz-y|dual = 4.880492e-01  |y|dual = 2.564782e+00  rel = 0.190289
+[LGH-QC] probe 14: |Bz-y|dual = 4.543570e-01  |y|dual = 2.738939e+00  rel = 0.165888
+[LGH-QC] probe 15: |Bz-y|dual = 4.617175e-01  |y|dual = 2.619116e+00  rel = 0.176287
+[LGH-QC] probe 16: |Bz-y|dual = 4.283446e-01  |y|dual = 2.578119e+00  rel = 0.166146
+[LGH-QC] probe 17: |Bz-y|dual = 4.172326e-01  |y|dual = 2.518520e+00  rel = 0.165666
+[LGH-QC] probe 18: |Bz-y|dual = 4.667868e-01  |y|dual = 2.646259e+00  rel = 0.176395
+[LGH-QC] probe 19: |Bz-y|dual = 4.308385e-01  |y|dual = 2.676557e+00  rel = 0.160967
+[LGH-QC] probe 20: |Bz-y|dual = 4.305421e-01  |y|dual = 2.639200e+00  rel = 0.163134
+[LGH-QC] probe 21: |Bz-y|dual = 4.109639e-01  |y|dual = 2.619765e+00  rel = 0.156871
+[LGH-QC] probe 22: |Bz-y|dual = 4.103368e-01  |y|dual = 2.383948e+00  rel = 0.172125
+[LGH-QC] probe 23: |Bz-y|dual = 4.339147e-01  |y|dual = 2.513353e+00  rel = 0.172644
+[LGH-QC] probe 24: |Bz-y|dual = 4.400086e-01  |y|dual = 2.830042e+00  rel = 0.155478
+[LGH-QC] probe 25: |Bz-y|dual = 4.393526e-01  |y|dual = 2.421912e+00  rel = 0.181407
+[LGH-QC] probe 26: |Bz-y|dual = 4.367614e-01  |y|dual = 2.316234e+00  rel = 0.188565
+[LGH-QC] probe 27: |Bz-y|dual = 4.389051e-01  |y|dual = 2.456140e+00  rel = 0.178697
+[LGH-QC] probe 28: |Bz-y|dual = 5.007832e-01  |y|dual = 2.584833e+00  rel = 0.193739
+[LGH-QC] probe 29: |Bz-y|dual = 4.679745e-01  |y|dual = 3.041797e+00  rel = 0.153848
+[LGH-QC] probe 30: |Bz-y|dual = 4.027389e-01  |y|dual = 2.273583e+00  rel = 0.177138
+[LGH-QC] probe 31: |Bz-y|dual = 4.274900e-01  |y|dual = 2.880645e+00  rel = 0.148401
+[LGH-QC] probe 32: |Bz-y|dual = 4.200511e-01  |y|dual = 2.478769e+00  rel = 0.169460
+[LGH-QC] probe 33: |Bz-y|dual = 4.511165e-01  |y|dual = 2.406609e+00  rel = 0.187449
+[LGH-QC] probe 34: |Bz-y|dual = 5.384928e-01  |y|dual = 2.985791e+00  rel = 0.180352
+[LGH-QC] probe 35: |Bz-y|dual = 4.120399e-01  |y|dual = 2.325320e+00  rel = 0.177197
+[LGH-QC] probe 36: |Bz-y|dual = 4.561997e-01  |y|dual = 2.319422e+00  rel = 0.196687
+[LGH-QC] probe 37: |Bz-y|dual = 4.707603e-01  |y|dual = 2.403169e+00  rel = 0.195891
+[LGH-QC] probe 38: |Bz-y|dual = 4.800104e-01  |y|dual = 2.751408e+00  rel = 0.174460
+[LGH-QC] probe 39: |Bz-y|dual = 4.343223e-01  |y|dual = 2.391310e+00  rel = 0.181625
+[LGH-QC] probe 40: |Bz-y|dual = 4.624710e-01  |y|dual = 2.863414e+00  rel = 0.161510
+[LGH-QC] probe 41: |Bz-y|dual = 5.008649e-01  |y|dual = 2.705867e+00  rel = 0.185103
+[LGH-QC] probe 42: |Bz-y|dual = 4.621438e-01  |y|dual = 2.509172e+00  rel = 0.184182
+[LGH-QC] probe 43: |Bz-y|dual = 4.377696e-01  |y|dual = 2.270680e+00  rel = 0.192792
+[LGH-QC] probe 44: |Bz-y|dual = 4.519909e-01  |y|dual = 2.500502e+00  rel = 0.180760
+[LGH-QC] probe 45: |Bz-y|dual = 4.364794e-01  |y|dual = 2.387433e+00  rel = 0.182824
+[LGH-QC] probe 46: |Bz-y|dual = 4.507954e-01  |y|dual = 2.469380e+00  rel = 0.182554
+[LGH-QC] probe 47: |Bz-y|dual = 4.271202e-01  |y|dual = 2.881307e+00  rel = 0.148238
+[LGH-QC] probe 48: |Bz-y|dual = 5.311947e-01  |y|dual = 2.544378e+00  rel = 0.208772
+[LGH-QC] probe 49: |Bz-y|dual = 4.482887e-01  |y|dual = 2.792488e+00  rel = 0.160534
+[LGH-QC-ROWS] per-row vs global: numerator rel diff 5.307e-16, denominator rel diff 1.686e-16
+[LGH-QC-DUMP] wrote $WORK/lgpsf-antarctica/results_h1exp/R11_rowfit/fr_b_sweep_V4/fitdump/fit_c3_k55.qc.rank* (v1, n_qc=50, 3 doubles per row)
+[ymir] [PENCIL-SWEEP] k=55 (+50 held out): qcE=0.172599 qcM=0.173381 nnz=336857308 fit=953856 fallback=236496
+[ymir] [PENCIL-SWEEP] k=55: 0 rows ended in the clamped fallback, 0 of them shipped
+[LGH-FIT-DUMP] wrote $WORK/lgpsf-antarctica/results_h1exp/R11_rowfit/fr_b_sweep_V4/fitdump/fit_c4_k100.rank* + $WORK/lgpsf-antarctica/results_h1exp/R11_rowfit/fr_b_sweep_V4/fitdump/fit_c4_k100.modes.rank* (v6, k=100, 79 doubles per row; the mode table is per rank)
+[LGH-FIT-DEBUG] kfit=100 B_local nnz=242537 rows=1105 cols=2676 nfail=0
+[LGH-FIT-DEBUG] bsym local=310282 global=290987362 |v|max=1.158e-02
+[LGH-QC] probe 0: |Bz-y|dual = 3.108017e-01  |y|dual = 2.307699e+00  rel = 0.134680
+[LGH-QC] probe 1: |Bz-y|dual = 3.099583e-01  |y|dual = 2.513288e+00  rel = 0.123328
+[LGH-QC] probe 2: |Bz-y|dual = 3.205922e-01  |y|dual = 2.890012e+00  rel = 0.110931
+[LGH-QC] probe 3: |Bz-y|dual = 3.224978e-01  |y|dual = 2.818193e+00  rel = 0.114434
+[LGH-QC] probe 4: |Bz-y|dual = 2.835885e-01  |y|dual = 2.600164e+00  rel = 0.109066
+[LGH-QC] probe 5: |Bz-y|dual = 3.630416e-01  |y|dual = 2.546829e+00  rel = 0.142547
+[LGH-QC] probe 6: |Bz-y|dual = 3.367089e-01  |y|dual = 2.954056e+00  rel = 0.113982
+[LGH-QC] probe 7: |Bz-y|dual = 3.303136e-01  |y|dual = 2.538440e+00  rel = 0.130125
+[LGH-QC] probe 8: |Bz-y|dual = 3.340011e-01  |y|dual = 2.865490e+00  rel = 0.116560
+[LGH-QC] probe 9: |Bz-y|dual = 2.987634e-01  |y|dual = 2.499882e+00  rel = 0.119511
+[LGH-QC] probe 10: |Bz-y|dual = 3.087930e-01  |y|dual = 2.513899e+00  rel = 0.122834
+[LGH-QC] probe 11: |Bz-y|dual = 3.088191e-01  |y|dual = 2.523078e+00  rel = 0.122398
+[LGH-QC] probe 12: |Bz-y|dual = 3.070504e-01  |y|dual = 2.582390e+00  rel = 0.118902
+[LGH-QC] probe 13: |Bz-y|dual = 3.540449e-01  |y|dual = 2.564782e+00  rel = 0.138041
+[LGH-QC] probe 14: |Bz-y|dual = 3.373042e-01  |y|dual = 2.738939e+00  rel = 0.123151
+[LGH-QC] probe 15: |Bz-y|dual = 3.398930e-01  |y|dual = 2.619116e+00  rel = 0.129774
+[LGH-QC] probe 16: |Bz-y|dual = 3.004326e-01  |y|dual = 2.578119e+00  rel = 0.116532
+[LGH-QC] probe 17: |Bz-y|dual = 3.110408e-01  |y|dual = 2.518520e+00  rel = 0.123501
+[LGH-QC] probe 18: |Bz-y|dual = 3.237888e-01  |y|dual = 2.646259e+00  rel = 0.122357
+[LGH-QC] probe 19: |Bz-y|dual = 2.810212e-01  |y|dual = 2.676557e+00  rel = 0.104994
+[LGH-QC] probe 20: |Bz-y|dual = 3.166558e-01  |y|dual = 2.639200e+00  rel = 0.119982
+[LGH-QC] probe 21: |Bz-y|dual = 3.002497e-01  |y|dual = 2.619765e+00  rel = 0.114609
+[LGH-QC] probe 22: |Bz-y|dual = 3.019288e-01  |y|dual = 2.383948e+00  rel = 0.126651
+[LGH-QC] probe 23: |Bz-y|dual = 3.319080e-01  |y|dual = 2.513353e+00  rel = 0.132058
+[LGH-QC] probe 24: |Bz-y|dual = 3.329679e-01  |y|dual = 2.830042e+00  rel = 0.117655
+[LGH-QC] probe 25: |Bz-y|dual = 3.057904e-01  |y|dual = 2.421912e+00  rel = 0.126260
+[LGH-QC] probe 26: |Bz-y|dual = 3.315032e-01  |y|dual = 2.316234e+00  rel = 0.143122
+[LGH-QC] probe 27: |Bz-y|dual = 2.952069e-01  |y|dual = 2.456140e+00  rel = 0.120191
+[LGH-QC] probe 28: |Bz-y|dual = 3.425991e-01  |y|dual = 2.584833e+00  rel = 0.132542
+[LGH-QC] probe 29: |Bz-y|dual = 3.676902e-01  |y|dual = 3.041797e+00  rel = 0.120879
+[LGH-QC] probe 30: |Bz-y|dual = 2.897434e-01  |y|dual = 2.273583e+00  rel = 0.127439
+[LGH-QC] probe 31: |Bz-y|dual = 3.273208e-01  |y|dual = 2.880645e+00  rel = 0.113628
+[LGH-QC] probe 32: |Bz-y|dual = 2.982756e-01  |y|dual = 2.478769e+00  rel = 0.120332
+[LGH-QC] probe 33: |Bz-y|dual = 3.304842e-01  |y|dual = 2.406609e+00  rel = 0.137324
+[LGH-QC] probe 34: |Bz-y|dual = 3.600041e-01  |y|dual = 2.985791e+00  rel = 0.120572
+[LGH-QC] probe 35: |Bz-y|dual = 2.870953e-01  |y|dual = 2.325320e+00  rel = 0.123465
+[LGH-QC] probe 36: |Bz-y|dual = 3.353820e-01  |y|dual = 2.319422e+00  rel = 0.144597
+[LGH-QC] probe 37: |Bz-y|dual = 3.539169e-01  |y|dual = 2.403169e+00  rel = 0.147271
+[LGH-QC] probe 38: |Bz-y|dual = 3.460498e-01  |y|dual = 2.751408e+00  rel = 0.125772
+[LGH-QC] probe 39: |Bz-y|dual = 3.312329e-01  |y|dual = 2.391310e+00  rel = 0.138515
+[LGH-QC] probe 40: |Bz-y|dual = 3.514521e-01  |y|dual = 2.863414e+00  rel = 0.122739
+[LGH-QC] probe 41: |Bz-y|dual = 3.395906e-01  |y|dual = 2.705867e+00  rel = 0.125502
+[LGH-QC] probe 42: |Bz-y|dual = 3.015332e-01  |y|dual = 2.509172e+00  rel = 0.120172
+[LGH-QC] probe 43: |Bz-y|dual = 3.129114e-01  |y|dual = 2.270680e+00  rel = 0.137805
+[LGH-QC] probe 44: |Bz-y|dual = 3.000777e-01  |y|dual = 2.500502e+00  rel = 0.120007
+[LGH-QC] probe 45: |Bz-y|dual = 3.048409e-01  |y|dual = 2.387433e+00  rel = 0.127686
+[LGH-QC] probe 46: |Bz-y|dual = 3.070963e-01  |y|dual = 2.469380e+00  rel = 0.124362
+[LGH-QC] probe 47: |Bz-y|dual = 3.141033e-01  |y|dual = 2.881307e+00  rel = 0.109014
+[LGH-QC] probe 48: |Bz-y|dual = 4.242729e-01  |y|dual = 2.544378e+00  rel = 0.166749
+[LGH-QC] probe 49: |Bz-y|dual = 3.179476e-01  |y|dual = 2.792488e+00  rel = 0.113858
+[LGH-QC-ROWS] per-row vs global: numerator rel diff 0.000e+00, denominator rel diff 1.686e-16
+[LGH-QC-DUMP] wrote $WORK/lgpsf-antarctica/results_h1exp/R11_rowfit/fr_b_sweep_V4/fitdump/fit_c4_k100.qc.rank* (v1, n_qc=50, 3 doubles per row)
+[ymir] [PENCIL-SWEEP] k=100 (+50 held out): qcE=0.124736 qcM=0.125168 nnz=290987362 fit=944691 fallback=245661
+[ymir] [PENCIL-SWEEP] k=100: 0 rows ended in the clamped fallback, 0 of them shipped
+[LGH-PRIOR-CHOL] mode A_IS_R (Z = P^T L P)  n 1190403  nnz(tril A) 10038654  nnz(L) 46921481 (39.4 per row)  supernodes 129618  ordering AMD  LL^T yes
+[LGH-PRIOR-CHOL] factor 586.1 MB x 2 copies per node (shared over 24 ranks each, sockets from the cpu topology; 12.6 MB per rank besides)  CHOLMOD peak 1014.1 MB on the leaders (incl. the gathered A)  gather 0.893 s  analyse 1.943 s  factor 2.421 s  (max over ranks)  symmetry probe 3.0e-19
+[ymir] [LGH-PRIOR] R-consistency rel diff = 3.090e-16 (max of 3 random v; R_lib = Z M'^-1 Z^T vs Laplacian J_reg, weight 1.000000e-02)
+[ymir] [LGH-PRIOR] delta_eff = 2.000000e-07 (1^T A 1 = 2.445544e+00, 1^T M_L 1 = 1.222772e+07)
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 ell 400: total max 18.109 mean 18.107 s | mem MB range 4437 T 4437 eig 4437 | nloc max 1218 mean 1033.3 | nnzB max 13154230 mean 252593.2
+[ymir] [PENCIL-GLRD-BAL] iter 0 step 1: balanced 0 blocked 1 | nnz per rank max/mean home 52.08 matvec layout 52.08 (predicted 0.00) | rows per rank max 1218
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row setup      max     0.0128 mean     0.0102 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row omega      max     0.0177 mean     0.0150 bytes 0.0000e+00 calls 400
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row f_scale    max     0.0285 mean     0.0146 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row zt_solve   max     0.6703 mean     0.6650 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row matvec     max    14.3640 mean     2.2298 bytes 0.0000e+00 calls 1200
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row z_solve    max    14.8790 mean    12.6816 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row orth_local max     0.0783 mean     0.0665 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row orth_red   max     0.0498 mean     0.0424 bytes 4.9316e+06 calls 44
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row copy       max     0.0048 mean     0.0035 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row t_gemm     max     0.0101 mean     0.0090 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row t_red      max     0.1032 mean     0.1016 bytes 1.2800e+06 calls 4
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row t_scatter  max     0.0008 mean     0.0001 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row eig_work   max     0.0508 mean     0.0488 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row eig        max     0.0471 mean     0.0020 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row select     max     0.0006 mean     0.0003 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row bal_setup  max     2.2087 mean     2.2076 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row bal_exch   max     0.0087 mean     0.0072 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row check      max     0.0000 mean     0.0000 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row zs_exch    max    15.5256 mean    13.0934 bytes 4.6771e+07 calls 12
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row zs_copy    max     0.0544 mean     0.0286 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD-TIME] iter 0 step 1 row zs_local   max     0.6575 mean     0.2246 bytes 0.0000e+00 calls 0
+[ymir] [PENCIL-GLRD] iter 0: kept 400 / ell 400 (q=1, cut 1.00) |lam|max 1.4380e+06 next 0.000e+00 raw [2.648e+02, 1.438e+06] neg 0 t_engine 18.1s (F 15.6s dense 0.3s)
+[ymir] [LGH-PRIOR-CHOL] Z-work after build iter 0 (cumulative): single-vector 6 ops 1.044 s; blocked 6912 calls 2764800 cols 15.544 s (comm 15.526 s) (times max over ranks); setup gather 0.875 analyse 1.943 factor 2.329 s; n 1190403 nnz(L) 46921481 factor 586.1 MB peak 1014.1 MB
+[ymir] [PENCIL] iter 0: rc=0 qcE=0.1247 qcM=0.1252 nnz=290987362 fit=944691 fallback=245661 flips=0 floor=0.000e+00 rank=0 next=0.000e+00 hd=150 hr=0 t=825.3/647.2/0.0s sym=0.6s probe_rtol=1.0e-04
+[ymir] [PENCIL-TABLE] iter 0: the table (a-priori guess at the surrogate mean; circles h, sigma, 3 sigma); 944691 rows shipped a fitted-frame entry, 245661 a fixed-frame entry; 2753 rows had a guess not climbed (own frame inadmissible at its centre; frame-floor=0.3 quadrature spacings); patience 2
+[ymir] [PENCIL-OWNCOL] iter 0: median |own-column entry| 1.6319e-06; 1796 rows with the own node beyond tau, 1 repaired (dropped value > 10000 x median); largest dropped / median 2.79e+06
+[ymir] [PENCIL-CLAMP] iter 0: frame-floor=0.3 frame-ceiling=0: 0 rows ended in the clamped fallback, 0 of them shipped (the rest took the baseline)
+[ymir] [PENCIL-LADDER] iter 0: final k=100 rungs=1 qcE=0.1247 qcM=0.1252
+[ymir] [PENCIL-FIT] iter 0: fit wall per rank max=646.5 mean=646.5 min=646.4 s (max/mean 1.00) threads=1
+[ymir] [PENCIL-FIT] iter 0: window nodes per rank max=7.65e+07 mean=7.58e+05 (max/mean 100.9), total 8.73e+08, 734 per row; tau_window set
+[ymir] [PENCIL-FIT] iter 0: fit points per rank max=1.33e+06, total 2.04e+08 (23% of the window nodes); coarsen above 250, eps 0.3
+[ymir] [PENCIL-FIT] iter 0: LM evaluations total 5.74e+08; work (points x evals x modes) total 5.69e+12, busiest rank 3.63e+10 (max/mean 7.4), largest row 9.29e+07; row seconds busiest rank 833.5 s
+[ymir] [PENCIL-BALANCE] iter 0: tolerance 0.1: 90031 rows fitted elsewhere over the ladder (467 reverted by the byte cap), 40941.4 MB on the wire, predicted imbalance 1.10 on the last rung
+[ymir] [PENCIL-SPIKE] iter 0: mass_l1=1.129476e+08 max=4.088905e+07
+[ymir] [MEM] iter 0 after build: anon GB max 2.41 (rank 587) mean 0.75 | node max 40.9 GB (holds rank 432) | shmem max 0.75 GB/rank | hwm max 4.33 GB/rank
+[ymir] [TIME] iter 0 pencil build: dt=2162.5 s: t=2309.3 s
+[ymir] in ismip_cg_gauss_newton_hessian 
+  0 KSP Residual norm 3.563565825348e-05 % max 1.000000000000e+00 min 1.000000000000e+00 max/min 1.000000000000e+00 | rel M^-1 1 l2 1 (|b| M^-1 3.563566e-05 l2 2.012544e-04)
+[ymir] done with the incremental state solve: krylov_count = 315 
+[ymir] done with the incremental adjoint: krylov_count = 305 
+  1 KSP Residual norm 4.057517841492e-05 % max 1.368387482163e+02 min 1.368387482163e+02 max/min 1.000000000000e+00 | rel M^-1 1.1386e+00 l2 1.0970e+00 | p'Hp 5.3506e-04 alpha 7.3079e-03
+[ymir] [CG] own CG (stopping norm M^-1, rtol 5.000e-01): DIVERGED_ITS after 1 its, 1 steps taken; rel residual M^-1 1.1386e+00 l2 1.0970e+00; 
+[ymir] [KSP] opt solve: reason DIVERGED_ITS (-3) its 1 kappa_est 1.000e+00 lam_max_est 1.368e+02
+[ymir] [STRAT] cg budget: solve DIVERGED at 1 its (below kmin 8, so the rate was never judged) -> (re)build next iteration
+[ymir] [STRAT] cg budget: 1 its, 0.00 decades -> inf its/decade (budget 0, kmin 8, threshold )
+[ymir] [STRAT] cg budget: threshold was 0.0 (fresh-pencil rate 0.0 x 2.0)
+[ymir] [TIME] iter 0 Hessian solve: dt=41.1 s (1 outer its): t=2350.4 s
+[ymir] search/descent inner product 2.857479e-08
+[ymir] basal friction: max 4.16341e+09 (Pa / (km / a)) 
+[ymir] basal friction: min 35.0815 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-02) * 3.472560e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 1.604335e-03, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] true_rtol 6.034073e-02
+[ymir] norm ratio 1.647734e+06
+[ymir] alpha 1.000000e+00 resnew 9.680675e-05 resprev 1.604335e-03
+[ymir] iter 1, res = 9.680675e-05, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] true_rtol 5.253477e-03
+[ymir] norm ratio 3.796093e+06
+[ymir] alpha 1.000000e+00 resnew 5.085736e-07 resprev 9.680675e-05
+[ymir] iter 2, res = 5.085736e-07, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] true_rtol 1.439465e-01
+[ymir] norm ratio 6.783193e+06
+[ymir] alpha 1.000000e+00 resnew 7.320734e-08 resprev 5.085736e-07
+[ymir] iter 3, res = 7.320734e-08, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  1.604335e-03  6.034073e-02  3
+[ymir]   1  9.680675e-05  5.253477e-03  28
+[ymir]   2  5.085736e-07  1.439465e-01  32
+[ymir]   3  7.320734e-08
+[ymir] misfit component of cost: 1.571452e+03 km^2 (avg. 1.284525e-04)
+[ymir] cost functional: 1.915854e+03 (misfit 1.571452e+03, regul. 3.444020e+02)
+[ymir] [COST-FULL] J 1.91585409215773893e+03 misfit 1.57145211659292954e+03 reg 3.44401975564809391e+02
+[ymir] line search: alpha 1.000000 old cost 1.915854e+03 new cost 1.915854e+03
+[ymir] basal friction: max 4.16341e+09 (Pa / (km / a)) 
+[ymir] basal friction: min 35.0817 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-02) * 3.472560e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 8.021676e-04, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] true_rtol 6.034004e-02
+[ymir] norm ratio 3.295299e+06
+[ymir] alpha 1.000000e+00 resnew 4.840282e-05 resprev 8.021676e-04
+[ymir] iter 1, res = 4.840282e-05, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] true_rtol 3.727518e-03
+[ymir] norm ratio 6.735367e+06
+[ymir] alpha 1.000000e+00 resnew 1.804227e-07 resprev 4.840282e-05
+[ymir] iter 2, res = 1.804227e-07, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  8.021676e-04  6.034004e-02  3
+[ymir]   1  4.840282e-05  3.727518e-03  30
+[ymir]   2  1.804227e-07
+[ymir] misfit component of cost: 1.571452e+03 km^2 (avg. 1.284525e-04)
+[ymir] cost functional: 1.915854e+03 (misfit 1.571452e+03, regul. 3.444020e+02)
+[ymir] [COST-FULL] J 1.91585409247419670e+03 misfit 1.57145212358953586e+03 reg 3.44401968884660846e+02
+[ymir] line search: alpha 0.500000 old cost 1.915854e+03 new cost 1.915854e+03
+[ymir] basal friction: max 4.16341e+09 (Pa / (km / a)) 
+[ymir] basal friction: min 35.0818 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-02) * 3.472560e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 4.010837e-04, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] true_rtol 6.033889e-02
+[ymir] norm ratio 6.589238e+06
+[ymir] alpha 1.000000e+00 resnew 2.420094e-05 resprev 4.010837e-04
+[ymir] iter 1, res = 2.420094e-05, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] true_rtol 3.464514e-03
+[ymir] norm ratio 5.600013e+06
+[ymir] alpha 1.000000e+00 resnew 8.384454e-08 resprev 2.420094e-05
+[ymir] iter 2, res = 8.384454e-08, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  4.010837e-04  6.033889e-02  3
+[ymir]   1  2.420094e-05  3.464514e-03  44
+[ymir]   2  8.384454e-08
+[ymir] misfit component of cost: 1.571452e+03 km^2 (avg. 1.284525e-04)
+[ymir] cost functional: 1.915854e+03 (misfit 1.571452e+03, regul. 3.444020e+02)
+[ymir] [COST-FULL] J 1.91585409211982278e+03 misfit 1.57145212657521665e+03 reg 3.44401965544606071e+02
+[ymir] line search: alpha 0.250000 old cost 1.915854e+03 new cost 1.915854e+03
+[ymir] basal friction: max 4.16341e+09 (Pa / (km / a)) 
+[ymir] basal friction: min 35.0819 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-02) * 3.472560e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 2.005417e-04, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] true_rtol 6.033737e-02
+[ymir] norm ratio 1.316754e+07
+[ymir] alpha 1.000000e+00 resnew 1.210016e-05 resprev 2.005417e-04
+[ymir] iter 1, res = 1.210016e-05, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] true_rtol 6.937877e-03
+[ymir] norm ratio 4.418147e+06
+[ymir] alpha 1.000000e+00 resnew 8.394941e-08 resprev 1.210016e-05
+[ymir] iter 2, res = 8.394941e-08, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  2.005417e-04  6.033737e-02  3
+[ymir]   1  1.210016e-05  6.937877e-03  44
+[ymir]   2  8.394941e-08
+[ymir] misfit component of cost: 1.571452e+03 km^2 (avg. 1.284525e-04)
+[ymir] cost functional: 1.915854e+03 (misfit 1.571452e+03, regul. 3.444020e+02)
+[ymir] [COST-FULL] J 1.91585409213093999e+03 misfit 1.57145212825635645e+03 reg 3.44401963874583544e+02
+[ymir] line search: alpha 0.125000 old cost 1.915854e+03 new cost 1.915854e+03
+[ymir] basal friction: max 4.16341e+09 (Pa / (km / a)) 
+[ymir] basal friction: min 35.0819 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-02) * 3.472560e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 1.002708e-04, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] true_rtol 6.033743e-02
+[ymir] norm ratio 2.624784e+07
+[ymir] alpha 1.000000e+00 resnew 6.050082e-06 resprev 1.002708e-04
+[ymir] iter 1, res = 6.050082e-06, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] true_rtol 1.347279e-02
+[ymir] norm ratio 4.380756e+06
+[ymir] alpha 1.000000e+00 resnew 8.151149e-08 resprev 6.050082e-06
+[ymir] iter 2, res = 8.151149e-08, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  1.002708e-04  6.033743e-02  3
+[ymir]   1  6.050082e-06  1.347279e-02  40
+[ymir]   2  8.151149e-08
+[ymir] misfit component of cost: 1.571452e+03 km^2 (avg. 1.284525e-04)
+[ymir] cost functional: 1.915854e+03 (misfit 1.571452e+03, regul. 3.444020e+02)
+[ymir] [COST-FULL] J 1.91585409210397370e+03 misfit 1.57145212906440020e+03 reg 3.44401963039573559e+02
+[ymir] line search: alpha 0.062500 old cost 1.915854e+03 new cost 1.915854e+03
+[ymir] basal friction: max 4.16341e+09 (Pa / (km / a)) 
+[ymir] basal friction: min 35.0819 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-02) * 3.472560e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 5.013541e-05, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] true_rtol 6.034989e-02
+[ymir] norm ratio 5.181335e+07
+[ymir] alpha 1.000000e+00 resnew 3.025666e-06 resprev 5.013541e-05
+[ymir] iter 1, res = 3.025666e-06, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] true_rtol 2.556550e-02
+[ymir] norm ratio 4.442551e+06
+[ymir] alpha 1.000000e+00 resnew 7.735266e-08 resprev 3.025666e-06
+[ymir] iter 2, res = 7.735266e-08, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  5.013541e-05  6.034989e-02  3
+[ymir]   1  3.025666e-06  2.556550e-02  36
+[ymir]   2  7.735266e-08
+[ymir] misfit component of cost: 1.571452e+03 km^2 (avg. 1.284525e-04)
+[ymir] cost functional: 1.915854e+03 (misfit 1.571452e+03, regul. 3.444020e+02)
+[ymir] [COST-FULL] J 1.91585409210047828e+03 misfit 1.57145212947840946e+03 reg 3.44401962622068766e+02
+[ymir] line search: alpha 0.031250 old cost 1.915854e+03 new cost 1.915854e+03
+[ymir] basal friction: max 4.16341e+09 (Pa / (km / a)) 
+[ymir] basal friction: min 35.0819 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-02) * 3.472560e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 2.506788e-05, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] true_rtol 6.042415e-02
+[ymir] norm ratio 9.865018e+07
+[ymir] alpha 1.000000e+00 resnew 1.514705e-06 resprev 2.506788e-05
+[ymir] iter 1, res = 1.514705e-06, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] true_rtol 4.750225e-02
+[ymir] norm ratio 4.343507e+06
+[ymir] alpha 1.000000e+00 resnew 7.195184e-08 resprev 1.514705e-06
+[ymir] iter 2, res = 7.195184e-08, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  2.506788e-05  6.042415e-02  3
+[ymir]   1  1.514705e-06  4.750225e-02  33
+[ymir]   2  7.195184e-08
+[ymir] misfit component of cost: 1.571452e+03 km^2 (avg. 1.284525e-04)
+[ymir] cost functional: 1.915854e+03 (misfit 1.571452e+03, regul. 3.444020e+02)
+[ymir] [COST-FULL] J 1.91585409215111076e+03 misfit 1.57145212973779417e+03 reg 3.44401962413316539e+02
+[ymir] line search: alpha 0.015625 old cost 1.915854e+03 new cost 1.915854e+03
+[ymir] basal friction: max 4.16341e+09 (Pa / (km / a)) 
+[ymir] basal friction: min 35.0819 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-02) * 3.472560e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 1.253445e-05, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] true_rtol 6.076892e-02
+[ymir] norm ratio 1.682199e+08
+[ymir] alpha 1.000000e+00 resnew 7.617050e-07 resprev 1.253445e-05
+[ymir] iter 1, res = 7.617050e-07, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] true_rtol 8.877807e-02
+[ymir] norm ratio 4.380706e+06
+[ymir] alpha 1.000000e+00 resnew 6.762268e-08 resprev 7.617050e-07
+[ymir] iter 2, res = 6.762268e-08, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  1.253445e-05  6.076892e-02  3
+[ymir]   1  7.617050e-07  8.877807e-02  30
+[ymir]   2  6.762268e-08
+[ymir] misfit component of cost: 1.571452e+03 km^2 (avg. 1.284525e-04)
+[ymir] cost functional: 1.915854e+03 (misfit 1.571452e+03, regul. 3.444020e+02)
+[ymir] [COST-FULL] J 1.91585409222459202e+03 misfit 1.57145212991565177e+03 reg 3.44401962308940369e+02
+[ymir] line search: alpha 0.007812 old cost 1.915854e+03 new cost 1.915854e+03
+[ymir] basal friction: max 4.16341e+09 (Pa / (km / a)) 
+[ymir] basal friction: min 35.0819 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-02) * 3.472560e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 6.268400e-06, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] true_rtol 6.222390e-02
+[ymir] norm ratio 2.322822e+08
+[ymir] alpha 1.000000e+00 resnew 3.900443e-07 resprev 6.268400e-06
+[ymir] iter 1, res = 3.900443e-07, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] true_rtol 1.876381e-01
+[ymir] norm ratio 4.769963e+06
+[ymir] alpha 1.000000e+00 resnew 7.318717e-08 resprev 3.900443e-07
+[ymir] iter 2, res = 7.318717e-08, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  6.268400e-06  6.222390e-02  3
+[ymir]   1  3.900443e-07  1.876381e-01  26
+[ymir]   2  7.318717e-08
+[ymir] misfit component of cost: 1.571452e+03 km^2 (avg. 1.284525e-04)
+[ymir] cost functional: 1.915854e+03 (misfit 1.571452e+03, regul. 3.444020e+02)
+[ymir] [COST-FULL] J 1.91585409229361858e+03 misfit 1.57145213003686627e+03 reg 3.44401962256752313e+02
+[ymir] line search: alpha 0.003906 old cost 1.915854e+03 new cost 1.915854e+03
+[ymir] basal friction: max 4.16341e+09 (Pa / (km / a)) 
+[ymir] basal friction: min 35.0819 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-02) * 3.472560e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 3.136705e-06, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] true_rtol 2.561388e-02
+[ymir] norm ratio 6.317108e+07
+[ymir] alpha 1.000000e+00 resnew 8.034315e-08 resprev 3.136705e-06
+[ymir] iter 1, res = 8.034315e-08, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  3.136705e-06  2.561388e-02  8
+[ymir]   1  8.034315e-08
+[ymir] misfit component of cost: 1.571452e+03 km^2 (avg. 1.284525e-04)
+[ymir] cost functional: 1.915854e+03 (misfit 1.571452e+03, regul. 3.444020e+02)
+[ymir] [COST-FULL] J 1.91585409211359092e+03 misfit 1.57145212988293270e+03 reg 3.44401962230658228e+02
+[ymir] line search: alpha 0.001953 old cost 1.915854e+03 new cost 1.915854e+03
+[ymir] basal friction: max 4.16341e+09 (Pa / (km / a)) 
+[ymir] basal friction: min 35.0819 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-02) * 3.472560e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 1.573507e-06, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] true_rtol 4.732237e-02
+[ymir] norm ratio 5.380140e+06
+[ymir] alpha 1.000000e+00 resnew 7.446208e-08 resprev 1.573507e-06
+[ymir] iter 1, res = 7.446208e-08, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  1.573507e-06  4.732237e-02  24
+[ymir]   1  7.446208e-08
+[ymir] misfit component of cost: 1.571452e+03 km^2 (avg. 1.284525e-04)
+[ymir] cost functional: 1.915854e+03 (misfit 1.571452e+03, regul. 3.444020e+02)
+[ymir] [COST-FULL] J 1.91585409237173053e+03 misfit 1.57145213015411923e+03 reg 3.44401962217611299e+02
+[ymir] line search: alpha 0.000977 old cost 1.915854e+03 new cost 1.915854e+03
+[ymir] basal friction: max 4.16341e+09 (Pa / (km / a)) 
+[ymir] basal friction: min 35.0819 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-02) * 3.472560e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 7.971335e-07, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] true_rtol 4.279074e-02
+[ymir] norm ratio 3.802672e+06
+[ymir] alpha 1.000000e+00 resnew 3.410989e-08 resprev 7.971335e-07
+[ymir] iter 1, res = 3.410989e-08, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  7.971335e-07  4.279074e-02  33
+[ymir]   1  3.410989e-08
+[ymir] misfit component of cost: 1.571452e+03 km^2 (avg. 1.284525e-04)
+[ymir] cost functional: 1.915854e+03 (misfit 1.571452e+03, regul. 3.444020e+02)
+[ymir] [COST-FULL] J 1.91585409223849319e+03 misfit 1.57145213002740525e+03 reg 3.44401962211087834e+02
+[ymir] line search: alpha 0.000488 old cost 1.915854e+03 new cost 1.915854e+03
+[ymir] basal friction: max 4.16341e+09 (Pa / (km / a)) 
+[ymir] basal friction: min 35.0819 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-02) * 3.472560e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 4.188294e-07, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] true_rtol 3.753642e-02
+[ymir] norm ratio 3.518813e+06
+[ymir] alpha 1.000000e+00 resnew 1.572139e-08 resprev 4.188294e-07
+[ymir] iter 1, res = 1.572139e-08, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  4.188294e-07  3.753642e-02  39
+[ymir]   1  1.572139e-08
+[ymir] misfit component of cost: 1.571452e+03 km^2 (avg. 1.284525e-04)
+[ymir] cost functional: 1.915854e+03 (misfit 1.571452e+03, regul. 3.444020e+02)
+[ymir] [COST-FULL] J 1.91585409219656549e+03 misfit 1.57145212998873944e+03 reg 3.44401962207825989e+02
+[ymir] line search: alpha 0.000244 old cost 1.915854e+03 new cost 1.915854e+03
+[ymir] basal friction: max 4.16341e+09 (Pa / (km / a)) 
+[ymir] basal friction: min 35.0819 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-02) * 3.472560e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 2.459233e-07, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] true_rtol 4.753703e-02
+[ymir] norm ratio 3.414930e+06
+[ymir] alpha 1.000000e+00 resnew 1.169051e-08 resprev 2.459233e-07
+[ymir] iter 1, res = 1.169051e-08, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  2.459233e-07  4.753703e-02  46
+[ymir]   1  1.169051e-08
+[ymir] misfit component of cost: 1.571452e+03 km^2 (avg. 1.284525e-04)
+[ymir] cost functional: 1.915854e+03 (misfit 1.571452e+03, regul. 3.444020e+02)
+[ymir] [COST-FULL] J 1.91585409220936936e+03 misfit 1.57145213000317426e+03 reg 3.44401962206195151e+02
+[ymir] line search: alpha 0.000122 old cost 1.915854e+03 new cost 1.915854e+03
+[ymir] basal friction: max 4.16341e+09 (Pa / (km / a)) 
+[ymir] basal friction: min 35.0819 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-02) * 3.472560e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 1.782522e-07, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  1.782522e-07
+[ymir] misfit component of cost: 1.571452e+03 km^2 (avg. 1.284525e-04)
+[ymir] cost functional: 1.915854e+03 (misfit 1.571452e+03, regul. 3.444020e+02)
+[ymir] [COST-FULL] J 1.91585409193067471e+03 misfit 1.57145212972529498e+03 reg 3.44401962205379675e+02
+[ymir] line search: alpha 0.000061 old cost 1.915854e+03 new cost 1.915854e+03
+[ymir] basal friction: max 4.16341e+09 (Pa / (km / a)) 
+[ymir] basal friction: min 35.0819 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-02) * 3.472560e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 1.568853e-07, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  1.568853e-07
+[ymir] misfit component of cost: 1.571452e+03 km^2 (avg. 1.284525e-04)
+[ymir] cost functional: 1.915854e+03 (misfit 1.571452e+03, regul. 3.444020e+02)
+[ymir] [COST-FULL] J 1.91585409193026703e+03 misfit 1.57145212972529498e+03 reg 3.44401962204971994e+02
+[ymir] line search: alpha 0.000031 old cost 1.915854e+03 new cost 1.915854e+03
+[ymir] basal friction: max 4.16341e+09 (Pa / (km / a)) 
+[ymir] basal friction: min 35.0819 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-02) * 3.472560e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 1.510975e-07, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  1.510975e-07
+[ymir] misfit component of cost: 1.571452e+03 km^2 (avg. 1.284525e-04)
+[ymir] cost functional: 1.915854e+03 (misfit 1.571452e+03, regul. 3.444020e+02)
+[ymir] [COST-FULL] J 1.91585409193006308e+03 misfit 1.57145212972529498e+03 reg 3.44401962204768040e+02
+[ymir] line search: alpha 0.000015 old cost 1.915854e+03 new cost 1.915854e+03
+[ymir] basal friction: max 4.16341e+09 (Pa / (km / a)) 
+[ymir] basal friction: min 35.0819 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-02) * 3.472560e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 1.496283e-07, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  1.496283e-07
+[ymir] misfit component of cost: 1.571452e+03 km^2 (avg. 1.284525e-04)
+[ymir] cost functional: 1.915854e+03 (misfit 1.571452e+03, regul. 3.444020e+02)
+[ymir] [COST-FULL] J 1.91585409192996121e+03 misfit 1.57145212972529498e+03 reg 3.44401962204666177e+02
+[ymir] line search: alpha 0.000008 old cost 1.915854e+03 new cost 1.915854e+03
+[ymir] basal friction: max 4.16341e+09 (Pa / (km / a)) 
+[ymir] basal friction: min 35.0819 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-02) * 3.472560e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 1.492651e-07, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  1.492651e-07
+[ymir] misfit component of cost: 1.571452e+03 km^2 (avg. 1.284525e-04)
+[ymir] cost functional: 1.915854e+03 (misfit 1.571452e+03, regul. 3.444020e+02)
+[ymir] [COST-FULL] J 1.91585409192991028e+03 misfit 1.57145212972529498e+03 reg 3.44401962204615245e+02
+[ymir] line search: alpha 0.000004 old cost 1.915854e+03 new cost 1.915854e+03
+[ymir] basal friction: max 4.16341e+09 (Pa / (km / a)) 
+[ymir] basal friction: min 35.0819 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-02) * 3.472560e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 1.491774e-07, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  1.491774e-07
+[ymir] misfit component of cost: 1.571452e+03 km^2 (avg. 1.284525e-04)
+[ymir] cost functional: 1.915854e+03 (misfit 1.571452e+03, regul. 3.444020e+02)
+[ymir] [COST-FULL] J 1.91585409192988482e+03 misfit 1.57145212972529498e+03 reg 3.44401962204589779e+02
+[ymir] line search: alpha 0.000002 old cost 1.915854e+03 new cost 1.915854e+03
+[ymir] basal friction: max 4.16341e+09 (Pa / (km / a)) 
+[ymir] basal friction: min 35.0819 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-02) * 3.472560e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 1.491570e-07, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  1.491570e-07
+[ymir] misfit component of cost: 1.571452e+03 km^2 (avg. 1.284525e-04)
+[ymir] cost functional: 1.915854e+03 (misfit 1.571452e+03, regul. 3.444020e+02)
+[ymir] [COST-FULL] J 1.91585409192987208e+03 misfit 1.57145212972529498e+03 reg 3.44401962204576989e+02
+[ymir] line search: alpha 0.000001 old cost 1.915854e+03 new cost 1.915854e+03
+[ymir] basal friction: max 4.16341e+09 (Pa / (km / a)) 
+[ymir] basal friction: min 35.0819 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-02) * 3.472560e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 1.491527e-07, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  1.491527e-07
+[ymir] misfit component of cost: 1.571452e+03 km^2 (avg. 1.284525e-04)
+[ymir] cost functional: 1.915854e+03 (misfit 1.571452e+03, regul. 3.444020e+02)
+[ymir] [COST-FULL] J 1.91585409192986572e+03 misfit 1.57145212972529498e+03 reg 3.44401962204570623e+02
+[ymir] line search: alpha 0.000000 old cost 1.915854e+03 new cost 1.915854e+03
+[ymir] basal friction: max 4.16341e+09 (Pa / (km / a)) 
+[ymir] basal friction: min 35.0819 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-02) * 3.472560e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 1.491521e-07, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  1.491521e-07
+[ymir] misfit component of cost: 1.571452e+03 km^2 (avg. 1.284525e-04)
+[ymir] cost functional: 1.915854e+03 (misfit 1.571452e+03, regul. 3.444020e+02)
+[ymir] [COST-FULL] J 1.91585409192986253e+03 misfit 1.57145212972529498e+03 reg 3.44401962204567496e+02
+[ymir] line search: alpha 0.000000 old cost 1.915854e+03 new cost 1.915854e+03
+[ymir] basal friction: max 4.16341e+09 (Pa / (km / a)) 
+[ymir] basal friction: min 35.0819 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-02) * 3.472560e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 1.491521e-07, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  1.491521e-07
+[ymir] misfit component of cost: 1.571452e+03 km^2 (avg. 1.284525e-04)
+[ymir] cost functional: 1.915854e+03 (misfit 1.571452e+03, regul. 3.444020e+02)
+[ymir] [COST-FULL] J 1.91585409192986072e+03 misfit 1.57145212972529498e+03 reg 3.44401962204565848e+02
+[ymir] line search: alpha 0.000000 old cost 1.915854e+03 new cost 1.915854e+03
+[ymir] basal friction: max 4.16341e+09 (Pa / (km / a)) 
+[ymir] basal friction: min 35.0819 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-02) * 3.472560e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 1.491522e-07, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  1.491522e-07
+[ymir] misfit component of cost: 1.571452e+03 km^2 (avg. 1.284525e-04)
+[ymir] cost functional: 1.915854e+03 (misfit 1.571452e+03, regul. 3.444020e+02)
+[ymir] [COST-FULL] J 1.91585409192986003e+03 misfit 1.57145212972529498e+03 reg 3.44401962204565052e+02
+[ymir] line search: alpha 0.000000 old cost 1.915854e+03 new cost 1.915854e+03
+[ymir] basal friction: max 4.16341e+09 (Pa / (km / a)) 
+[ymir] basal friction: min 35.0819 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-02) * 3.472560e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 1.491523e-07, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  1.491523e-07
+[ymir] misfit component of cost: 1.571452e+03 km^2 (avg. 1.284525e-04)
+[ymir] cost functional: 1.915854e+03 (misfit 1.571452e+03, regul. 3.444020e+02)
+[ymir] [COST-FULL] J 1.91585409192985958e+03 misfit 1.57145212972529498e+03 reg 3.44401962204564654e+02
+[ymir] line search: alpha 0.000000 old cost 1.915854e+03 new cost 1.915854e+03
+[ymir] basal friction: max 4.16341e+09 (Pa / (km / a)) 
+[ymir] basal friction: min 35.0819 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-02) * 3.472560e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 1.491523e-07, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  1.491523e-07
+[ymir] misfit component of cost: 1.571452e+03 km^2 (avg. 1.284525e-04)
+[ymir] cost functional: 1.915854e+03 (misfit 1.571452e+03, regul. 3.444020e+02)
+[ymir] [COST-FULL] J 1.91585409192985935e+03 misfit 1.57145212972529498e+03 reg 3.44401962204564484e+02
+[ymir] line search: alpha 0.000000 old cost 1.915854e+03 new cost 1.915854e+03
+[ymir] basal friction: max 4.16341e+09 (Pa / (km / a)) 
+[ymir] basal friction: min 35.0819 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-02) * 3.472560e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 1.491524e-07, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  1.491524e-07
+[ymir] misfit component of cost: 1.571452e+03 km^2 (avg. 1.284525e-04)
+[ymir] cost functional: 1.915854e+03 (misfit 1.571452e+03, regul. 3.444020e+02)
+[ymir] [COST-FULL] J 1.91585409192985935e+03 misfit 1.57145212972529498e+03 reg 3.44401962204564427e+02
+[ymir] line search: alpha 0.000000 old cost 1.915854e+03 new cost 1.915854e+03
+[ymir] basal friction: max 4.16341e+09 (Pa / (km / a)) 
+[ymir] basal friction: min 35.0819 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-02) * 3.472560e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 1.491524e-07, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  1.491524e-07
+[ymir] misfit component of cost: 1.571452e+03 km^2 (avg. 1.284525e-04)
+[ymir] cost functional: 1.915854e+03 (misfit 1.571452e+03, regul. 3.444020e+02)
+[ymir] [COST-FULL] J 1.91585409192985935e+03 misfit 1.57145212972529498e+03 reg 3.44401962204564313e+02
+[ymir] line search: alpha 0.000000 old cost 1.915854e+03 new cost 1.915854e+03
+[ymir] basal friction: max 4.16341e+09 (Pa / (km / a)) 
+[ymir] basal friction: min 35.0819 (Pa / (km / a)) 
+[ymir] Computing the cost functional.
+[ymir] regul. component of cost: (1.000000e-02) * 3.472560e+16 (Pa / (km / a))^2
+[ymir] Into ismip_solve_state: rtol 1.000000e-10, maxiter 30
+[ymir] Pressure element space: tensor polynomials of degree 0
+[ymir] iter 0, res = 1.491524e-07, res0 = 1.997598e+03
+[ymir] u: max 3.45449 km / a
+[ymir] visc: max 3.12791e+15 Pa s, min 4.90502e+12 Pa s
+[ymir] Nonlinear problem converged to rtol
+[ymir] Nonlinear iterations: :
+[ymir] it.  u residual    krylov rtol   krylov it.
+[ymir]   0  1.491524e-07
+[ymir] misfit component of cost: 1.571452e+03 km^2 (avg. 1.284525e-04)
+[ymir] cost functional: 1.915854e+03 (misfit 1.571452e+03, regul. 3.444020e+02)
+[ymir] [COST-FULL] J 1.91585409192985935e+03 misfit 1.57145212972529498e+03 reg 3.44401962204564313e+02
+[ymir] line search: alpha 0.000000 old cost 1.915854e+03 new cost 1.915854e+03
+[ymir] line search: no acceptable step (alpha 9.313226e-10 after 30 counted backtracks) -- the last accepted iterate stands and the optimization stops
+[ymir] Optimization cost functional 1.915854e+03
+[ymir] [TIME] iter 0 line search + gradient: dt=78.2 s: t=2428.6 s
+[ymir] [REG-INNER] iter 0: solves 0, its min/mean/max 0/0.0/0, not converged 0; cholesky solves 0 (0.000 s)
+[ymir] Gradient norm: 3.563566e-05
+[ymir] [NEWTON] status: FAILED: the line search found no acceptable step after 0 iterations (|g|/|g0| 1.000e+00, rtol 1.0e-03)
+[ymir]     |            CG            |     Line Search      |   Gradient   |      Norms                                     | Totals
+[ymir] --- | ------------------------ | -------------------- | ------------ | ---------------------------------------------- | -------------
+[ymir] it  | cg-rtol #cg inc-tol #kry | #ls sta-tol #pc #kry | adj-tol #kry | cost         misfit       reg          grad    | #pc #kry  #cg
+[ymir] --- | ------- --- ------- ---- | --- ------- --- ---- | ------- ---- | ------------ ------------ ------------ ------- | --- ----- ---
+[ymir]   0 |                          |   1 1.0E-10  14  318 | 1.0E-10  296 |                                                |  14   614
+[ymir]   1 | 5.0E-01   1 1.0E-11  620 |  30 1.0E-10  54  520 | 1.0E-10   46 | 1.915854E+03 1.571452E+03 3.444020E+02 3.6E-05 |  54  1186   1
+[ymir] ---------------------------------------------------------------------- ---------------------------------------------- | -------------
+[ymir]                                                                                                                       |  68  1800   1
+[ymir] state dofs: 11007904
+[ymir] beta dofs: 1190403
+[ymir] Done optimizing
+[ymir] [INC-SOLVES run] incremental solves 302, not converged 0 (max its 0; worst reached rel_res 0.000e+00; run max its 315)
+[ymir] [REG-INNER run] regularization solves not converged 0
+[ymir] [LGH-PRIOR-CHOL] Z-work end of run (cumulative): single-vector 10 ops 1.577 s; blocked 6912 calls 2764800 cols 15.544 s (comm 15.526 s) (times max over ranks); setup gather 0.875 analyse 1.943 factor 2.329 s; n 1190403 nnz(L) 46921481 factor 586.1 MB peak 1014.1 MB
+[ymir] [TIME] optimization done: t=2428.6 s
+WARNING! There are options you set that were not used!
+WARNING! could be spelling mistake, etc!
+There are 42 unused database options. They are:
+Option left: name:-bbt_ksp_type value: preonly source: file
+Option left: name:-bbt_mg_coarse_ksp_type value: preonly source: file
+Option left: name:-bbt_mg_coarse_pc_asm_overlap value: 0 source: file
+Option left: name:-bbt_mg_coarse_pc_type value: asm source: file
+Option left: name:-bbt_mg_coarse_sub_pc_type value: cholesky source: file
+Option left: name:-bbt_mg_levels_est_ksp_monitor_singular_value (no value) source: file
+Option left: name:-bbt_mg_levels_est_ksp_type value: gmres source: file
+Option left: name:-bbt_mg_levels_ksp_chebyshev_estimate_eigenvalues (no value) source: file
+Option left: name:-bbt_mg_levels_ksp_chebyshev_estimate_eigenvalues_random (no value) source: file
+Option left: name:-bbt_mg_levels_ksp_max_it value: 1 source: file
+Option left: name:-bbt_mg_levels_ksp_type value: chebyshev source: file
+Option left: name:-bbt_mg_levels_pc_asm_overlap value: 0 source: file
+Option left: name:-bbt_mg_levels_pc_type value: asm source: file
+Option left: name:-bbt_mg_levels_sub_pc_factor_levels value: 0 source: file
+Option left: name:-bbt_mg_levels_sub_pc_factor_shift_type value: positive_definite source: file
+Option left: name:-bbt_mg_levels_sub_pc_type value: icc source: file
+Option left: name:-bbt_pc_ml_maxCoarseSize value: 128 source: file
+Option left: name:-bbt_pc_ml_PrintLevel value: 0 source: file
+Option left: name:-bbt_pc_type value: ml source: file
+Option left: name:-schur_ksp_atol value: 0. source: file
+Option left: name:-schur_ksp_max_it value: 1 source: file
+Option left: name:-schur_ksp_rtol value: 2.3e-16 source: file
+Option left: name:-stiff_face_mg_coarse_ksp_type value: preonly source: file
+Option left: name:-stiff_face_mg_coarse_pc_type value: sor source: file
+Option left: name:-stiff_face_mg_levels_est_ksp_monitor_singular_value (no value) source: file
+Option left: name:-stiff_face_mg_levels_est_ksp_type value: cg source: file
+Option left: name:-stiff_face_mg_levels_ksp_chebyshev_estimate_eigenvalues (no value) source: file
+Option left: name:-stiff_face_mg_levels_ksp_max_it value: 1 source: file
+Option left: name:-stiff_face_mg_levels_ksp_type value: chebyshev source: file
+Option left: name:-stiff_face_mg_levels_pc_type value: sor source: file
+Option left: name:-stiff_face_pc_gamg_verbose value: 0 source: file
+Option left: name:-stiff_mg_levels_est_ksp_type value: gmres source: file
+Option left: name:-stiff_mg_levels_ksp_chebyshev_estimate_eigenvalues (no value) source: file
+Option left: name:-stiff_pc_gamg_verbose value: 0 source: file
+Option left: name:-stress_mg_levels_est_ksp_pc_side value: right source: file
+Option left: name:-stress_mg_levels_est_ksp_type value: gmres source: file
+Option left: name:-stress_mg_levels_ksp_chebyshev_estimate_eigenvalues (no value) source: file
+Option left: name:-stress_mg_levels_ksp_chebyshev_estimate_eigenvalues_random (no value) source: file
+Option left: name:-stress_mg_levels_sub_pc_factor_in_place (no value) source: file
+Option left: name:-stress_mg_levels_sub_pc_factor_levels value: 1 source: file
+Option left: name:-stress_mg_levels_sub_pc_type value: icc source: file
+Option left: name:-stress_pc_gamg_verbose value: 10 source: file
+[mpiexec@c492-022.stampede3.tacc.utexas.edu] wait_proxies_to_terminate (../../../../../src/pm/i_hydra/mpiexec/intel/i_mpiexec.c:554): downstream from host c495-014 exited with status 255
+TACC:  MPI job exited with code: 3 
+TACC:  Shutdown complete. Exiting. 

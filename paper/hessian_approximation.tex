@@ -1,0 +1,379 @@
+\documentclass[main.tex]{subfiles}
+
+\begin{document}
+
+\section{LGPSF Hessian approximation}
+\label{sec:hessian_approximation}
+In this section, we describe our Laguerre-Gaussian point spread function (LGPSF) Hessian approximation method. The idea of the method is to model each row of the Hessian (i.e., each mass-weighted impulse response) as a weighted linear combination of locally supported basis functions. Although the impulse responses are local, their size and anisotropy vary dramatically over the domain. We therefore model each impulse response independently. The support of each impulse response is modeled as an ellipsoid, and the impulse response itself is modeled as a linear combination of Laguerre-Gaussian (LG) basis functions scaled to that ellipsoid's size and shape (Section~\ref{sec:LG_model}). The ellipsoid shape parameters and LG basis function coefficients are fit to probing data which is generated adaptively by applying the Hessian to random vectors (Sections \ref{sec:row_probing} and \ref{sec:single_row_fitting}). The required number of probing vectors is modest, and scales with the complexity of the individual impulse responses rather than the global Hessian rank.
+
+Before the fitting, a-priori initial guesses for the impulse response support ellipsoids are constructed by applying moment probing to a cheap screened Poisson Hessian surrogate (Section \ref{sec:apriori_ellipsoid_estimation}). After the fitting, the fitted model is assembled into a sparse matrix, and the regularization preconditioned version of this sparse matrix is converted to global low-rank (GLR) format (Section~\ref{sec:assembly_and_glr}) for downstream use (Section~\ref{sec:downstreamops}). The conversion to GLR format uses the sparse approximation in place of the misfit Hessian, and hence does not require expensive Stokes solves.
+The primary downstream use in this paper is preconditioning Newton-Krylov methods for solving the deterministic ice sheet inverse problem. In Section~\ref{sec:ski_rental} we describe a simple ``ski-rental economics'' strategy for deciding when to rebuild the preconditioner versus when to re-use the preconditioner built in a previous Newton iteration. 
+Our large-scale distributed-memory parallel implementation of the method is described in Section~\ref{sec:parallel_implementation}.
+
+\subsection{Laguerre-Gaussian (LG) impulse response model}
+\label{sec:LG_model}
+
+\subfile{figures/fig_lg_modes}
+
+Recall the Gauss-Newton misfit Hessian $\HGNmisinf$ from Sections~\ref{sec:newton_krylov}~and~\ref{sec:kernel_impulse}, which is available only through matrix-vector products, and has kernel $\Phi$ and impulse responses $\phi_x$.
+As in~\cite[Section 4.1]{AlgerHartlandPetraEtAl24}, we model the support of $\phi_x$ with an ellipsoid
+\begin{equation}
+\label{eq:support_ellipsoid}
+E_x := \{x' \in \Gammab: (x' - \mu(x))^T \Sigma(x)^{-1} (x' - \mu(x)) \le \tau^2\},
+\end{equation}
+where $\mu:\Gammab \rightarrow \mathbb{R}^d$ is a spatially varying mean, $\Sigma:\Gammab \rightarrow \mathbb{R}^{d \times d}$ is a spatially varying covariance 
+for spatial dimension $d$. For the ice sheet Hessian the domain in question is the flattened basal surface, therefore $d=2$. The method we present in this paper (and the corresponding implementation) is dimension-agnostic.
+The scalar $\tau$ determines the ellipsoid scaling, and $E_x$ is the set of points within $\tau$ standard deviations of $\mu(x)$ for the Gaussian distribution with mean $\mu(x)$ and covariance $\Sigma(x)$. In our implementation, we use $\tau=4$, corresponding to a ``$4\sigma$'' ellipsoid, where $\sigma^2$ are the eigenvalues of $\Sigma$. At this point, the moments $\mu$ and $\Sigma$, and hence the ellipsoids $E_x$ are not known;  estimating the ellipsoids from Hessian applies is one of the central goals of the Hessian approximation procedure.
+
+We model $\phi_x$ as a linear combination of Laguerre-Gaussian basis functions (LG modes) in local ellipsoid coordinates:
+\begin{equation*}
+    \phi_x(y) \approx \sum_{i \in S} c_{i}(x)\psi_{i}(\Sigma(x)^{-1/2}(y-\mu(x))),
+\end{equation*}
+where $\{\psi_{i}\}_{i \in S}$ are a chosen set of LG modes, which are defined as $L^2$-orthonormal eigenfunctions of the isotropic harmonic oscillator $-\Delta_x+|x|^2$. Let $Y_{\lgangleindex,\lgbasisindex}$ denote spherical harmonics~\cite{stein-weiss,efthimiou}, and let $L_\lgorderindex^{(\alpha)}$ denote generalized Laguerre polynomials \cite[\S18.9]{dlmf}. Here, the index $\lgorderindex \ge 0$ is the degree of the Laguerre polynomial, $\lgangleindex \ge 0$ is the angular degree of the spherical harmonic, and $\lgbasisindex$ indexes an orthonormal basis of the spherical harmonics of degree $\lgangleindex$.~\footnote{These index names are also used elsewhere in the paper to denote
+other quantities: $p$ for pressure, $\ell$ for the membrane lengthscale, and $m$ for the basal parameter.} Writing index $i$ as the triple $i=(\lgorderindex,\lgangleindex,\lgbasisindex)$, LG modes $\psi_i=\psi_{\lgorderindex,\lgangleindex,\lgbasisindex}$ are given by
+\begin{equation*}
+\psi_{\lgorderindex,\lgangleindex,\lgbasisindex}(u) = 
+\left(\frac{2\,\lgorderindex!}{\Gamma(\lgorderindex+\alpha+1)}\right)^{\frac{1}{2}}
+|u|^{\lgangleindex} 
+Y_{\lgangleindex,\lgbasisindex}\!\left(\frac{u}{|u|}\right)
+L_\lgorderindex^{(\alpha)}(|u|^2)
+e^{-|u|^2/2}.
+\end{equation*}
+Here, $\alpha=\lgangleindex+d/2-1$.
+Figure~\ref{fig:lg_modes} illustrates LG modes.
+
+At the discrete level, we model $\boldsymbol{\phi}_k \approx \widetilde{\boldsymbol{\phi}}_k(\cvec, \thetavec)$, 
+\begin{equation*}
+\left(\widetilde{\boldsymbol{\phi}}_k(\cvec, \thetavec)\right)_l = \sum_{i \in S} c_i\psi_{i}(\Ldisc(\thetavec)^{-1}(x_l-\mu)) + \cspike \boldsymbol{\delta}_{kl},
+\end{equation*}
+for all degree of freedom locations $x_l$ of the discretization.
+Here, $\mu$ is the ellipsoid center, $\Ldisc(\thetavec)$ is a square root of the ellipsoid covariance, $\boldsymbol{\Sigma}=\Ldisc(\thetavec)\Ldisc(\thetavec)^T$, parameterized in log-Cholesky format, $\thetavec=(\log \logcholparam_{11},\dots,\log \logcholparam_{dd}, \logcholparam_{21}, \logcholparam_{31}, \logcholparam_{32}, \dots)$, a format which is amenable to optimization over the space of Cholesky factors~\cite{pinheiro1996unconstrained}. Diagonal entries are encoded logarithmically and the off-diagonal entries are encoded directly. The set $S$ indexes ``active'' LG modes used in the approximation. The term $\cspike \mathbf{\delta}_k$ is a scaled one-hot vector with nonzero unit at position $k$, which is used to increase robustness of the approximation in under-meshed regions where the discrete impulse response looks like a spike. 
+
+Each $\boldsymbol{\phi}_k$ is approximated using different $S$, $\cvec$, $\mu$, and $\thetavec$.
+The mean $\mu$ is fixed within each fit, while
+$S$, $\cvec$, and $\thetavec$ are fitted using information gleaned from Hessian-vector products.
+Different fits use either an a-priori center based on a surrogate, $\muapriori$, or the point-source location, $x_k$.
+The method in Section~\ref{sec:apriori_ellipsoid_estimation}
+provides $\muapriori$ and the a priori surrogate covariance
+$\Sigmaapriori$, which is used to initialize $\thetavec$.
+We found that fixing $\mu$ yields more robust fits than
+also optimizing for $\mu$.
+The problem with the alternative (including $\mu$ as a fit variable) is that the effective center of the fitted function can be shifted either by changing $\mu$, or by changing the coefficients $\cvec$, and this ambiguity yields a substantially more ill-conditioned optimization landscape.
+
+\subsection{Row probing}
+\label{sec:row_probing}
+
+In matrix probing~\cite{chiu2012matrix,demanet2012matrix}, the Hessian or its inverse is modeled as a linear combination of known operators weighted by unknown coefficients. The Hessian is probed with random vectors, then a least squares problem is solved to fit the coefficients so that the action of the Hessian model on the probes matches the action of the true Hessian on the probes. Here, we also probe the Hessian with random vectors to generate data. But instead of fitting the entire Hessian as a unit, we fit each row separately.
+
+We apply $\boldsymbol{\Phi}$ to $\nprobe$ random probing vectors $\boldsymbol{\omega}^{(j)}$:
+\begin{equation*}
+\yvec^{(j)} = \Phidisc \omegavec^{(j)} = \Mdiscinv \HGNmisdisc \Mdiscinv \omegavec^{(j)}, \qquad j=1,\dots,\nprobe.
+\end{equation*}
+Deterministic hashed Gaussian probes are drawn from the isotropic normal distribution in the $\Mdiscinv$-weighted space, i.e., $\omegavec^{(j)} = \Mdisc^{1/2} \xivec^{(j)}$, where $\xivec^{(j)}$ is a white noise vector.
+Since each component of the result reads $y_k^{(j)} = \boldsymbol{\phi}_k^T \omegavec^{(j)}$,
+each Hessian-vector product obtains independent information about each discrete impulse response $\boldsymbol{\phi}_k$. We fit each discrete impulse response (each row of $\Phidisc$) to the probing data by solving the following nonlinear least squares problems:
+\begin{equation}
+\label{eq:LG_fit_problem}
+    \min_{\cvec, \thetavec}~\sum_{j=1}^{\nprobe} \frac{1}{2}\left(y_k^{(j)} - \widetilde{\boldsymbol{\phi}}_{k}(\cvec, \thetavec)^T \omegavec^{(j)}\right)^2, \quad k = 1, \dots, N,
+\end{equation}
+one fit for each Hessian row $k$.
+Note that these optimization problems are small and independent. They are solved in embarrassingly parallel manner using the fitting method described in Section \ref{sec:single_row_fitting}.
+After determining optimal parameters $\cvec_k^*, \thetavec_k^*$ for each row $k$, the fitted discrete impulses $\widetilde{\boldsymbol{\phi}}_k^* = \widetilde{\boldsymbol{\phi}}_k(\cvec_k^*, \thetavec_k^*)$ form the rows of a kernel approximation, which is converted to a Hessian approximation via methods described in Section \ref{sec:assembly_and_glr}.
+
+Finally, here the use of a lumped mass matrix also has little impact on the accuracy of the row-by-row fitting procedure. This is because the row-by-row fitting process does not depend on the row scalings, and is only sensitive to the column scalings if the mesh density varies significantly over the local impulse response length scale; variations in mesh density over longer length scales do not affect the local row fits. 
+
+\runinheading{Required number of probes} 
+Conventional low-rank approximation methods require $\nprobe$ to be proportional to the Hessian rank, which depends on the informativeness of the data in the inverse problem. 
+In contrast, row probing requires $\nprobe$ to be proportional to the number of LG modes used to fit each impulse response. Highly localized impulse responses (small ellipsoids: large operator rank) and large variations in impulse response shape over the domain (highly varying ellipsoids: large symbol rank) greatly increase the number of probes needed for low-rank and matrix probing methods, but have no effect on the number of probes required for row probing.
+
+\runinheading{Loose solver tolerances for probes} Since probes are merely used to build a preconditioner, incremental Stokes solves performed during Hessian probing may be solved to a looser tolerance than incremental Stokes solves in other parts of the Newton-CG algorithm. In our implementation, probes use an incremental Stokes solve relative tolerance of $10^{-4}$, while all other incremental Stokes solves are performed to relative tolerances of $10^{-10}$ or $10^{-11}$. Hence, Hessian applies for probing are cheaper than Hessian applies for CG iterations (in our implementation, roughly $8\times$ cheaper).
+
+\subsection{Single row fitting method}
+\label{sec:single_row_fitting}
+
+The optimization problem \eqref{eq:LG_fit_problem} is solved by VarPro~(Section \ref{sec:varpro}) on a reduced set of degrees of freedom in a region (``window'') surrounding the row center point (Section~\ref{sec:windows_and_coarsening}). Fits are repeated on a sequence of LG mode sets (Section~\ref{sec:adaptive_LG_selection}) for several initial guesses $\thetavec_0$ (Section~\ref{sec:row_probe_initial_guess}), and the best fit is selected based on cross-validation. 
+The ellipsoid covariance, in log-Cholesky parameterization, is one of the unknowns we are optimizing for. However, several components of our optimization method require a rough a-priori estimate of this covariance, which must be provided before the optimization begins. We present a method for constructing the a-priori covariance estimate in Section \ref{sec:apriori_ellipsoid_estimation}.
+
+\subsubsection{Windows and coarsening}
+\label{sec:windows_and_coarsening}
+
+\subfile{figures/fig_windows_and_coarsening}
+
+In principle, each row fit could be performed using points and mass weights for all degrees of freedom in the entire domain. However, this is wasteful because $\widetilde{\boldsymbol{\phi}}_{k}(\cvec, \thetavec)$ is negligibly small outside of a local region surrounding $x_k$. We therefore restrict the optimization problem for row $k$ to a subset of degrees of freedom in a small region around $x_k$, which we call the fit ``window''. 
+Choosing a smaller window incurs more fitting error, while choosing a larger window increases fitting costs.
+We use a ball-shaped window with radius $R=4 \sigma_\text{surr,max}$, where $\sigma_\text{surr,max}^2$ is the largest eigenvalue of the a-priori surrogate covariance (see Section~\ref{sec:apriori_ellipsoid_estimation}). 
+
+Even though the windows are local, some windows still contain large numbers of points. For example, in our numerical experiments we found that some windows in fast flow coastal regions near the Ross ice shelf contained more than ten thousand points, which made the row fits expensive. To address this problem, we introduce window coarsening. For windows which contain large numbers of points, the window is partitioned into a graded mesh of dyadic boxes, and all points within each box are replaced by their mass weighted centroid (as illustrated in Figure~\ref{fig:window_support} (center)). The vector data $\omegavec$ and mass lumps are accumulated into the new boxes, and the LG modes are evaluated at the centroids. The row fit is performed using this ``coarsened'' data on the centroid points instead of the original data on the original points. This reduces the size of the fitting problem from the number of points in the window (which may be large) to the number of coarsened centroids (which can be controlled by adjusting the coarsening parameter). The approach is inspired by techniques used in Barnes-Hut simulation~\cite{barnes1986hierarchical}. 
+
+The details of the graded mesh construction are as follows. Let the window be a ball in dimension~$d$ with radius~$R$, let $\epscoarsen$ denote the grading ratio, and consider a dyadic box with side length $s$ which is distance~$r$ from zero at the closest corner\footnote{Here $d=2$, but the algorithm and our implementation work in arbitrary dimension.}. The graded mesh of boxes is constructed by recursively subdividing $[-R,R]^d$ by factors of two in each dimension. Subdivision of a box stops when $r/s \ge \sqrt{d} / \epscoarsen$ (the box is small enough given its radius) or the box contains at most one point\footnote{In our implementation, the farthest node from the window center is also kept unchanged as a special case, so that the radius of the window points does not change with coarsening. This is a code convenience which allows the radius of the coarsened point cloud to be used safely in place of the window radius in some downstream operations.}. With this construction, doubling the radius roughly doubles the box size, and points within a few mesh spacings of the center are typically used in the row fit unchanged. The window and coarsening is illustrated in Figure~\ref{fig:window_support}. In our implementation, $\epscoarsen = 0.3$, and windows are coarsened if they contain more than 250 points.
+
+\subsubsection{VarPro}
+\label{sec:varpro}
+
+To exploit the separable structure of the nonlinear least-squares
+problem~\eqref{eq:LG_fit_problem}, in which the residual is linear
+in $\cvec$ and nonlinear in $\thetavec$, we employ the variable
+projection (VarPro) method
+\cite{golub2003separable,golub1973differentiation}.
+Writing the optimization problem as
+\begin{equation}
+\min_{\cvec, \thetavec}~f(\cvec, \thetavec),
+\end{equation}
+where $f$ is the objective function, VarPro determines the minimizer
+$(\cvec^*(\thetavec^*),\thetavec^*)$ by solving
+\begin{equation}
+\thetavec^* = \arg\min_{\thetavec}
+f(\cvec^*(\thetavec),\thetavec),
+\qquad
+\cvec^*(\thetavec) = \arg\min_{\cvec}
+f(\cvec,\thetavec).
+\end{equation}
+The inner optimization problem for $\cvec^*(\thetavec)$ is a small
+linear least-squares problem solved directly via QR factorization.
+The outer nonlinear optimization problem for $\thetavec^*$ is
+solved using the Levenberg--Marquardt method
+\cite{more1977levenberg} with the Kaufman Jacobian approximation
+\cite{kaufman1975variable}.
+
+\subsubsection{Adaptive LG mode selection}
+\label{sec:adaptive_LG_selection}
+
+The ideal set of LG modes, $S$, depends on the number of probes and the row being fit. Choosing too few LG modes means the fit is not as good as it could be given the available Hessian probe data. Choosing too many LG modes or choosing the wrong LG modes leads to overfitting. For each row, we therefore perform a sequence of fits with LG mode sets
+\begin{equation*}
+S_0 \subset S_1 \subset S_2 \subset \dots 
+\end{equation*}
+which form a nested sequence. For each $S_\lglevel$, we fit $\thetavec^*$ and $\cvec^*$ using all of the data. Then, we score $S_\lglevel$ by performing $5$-fold cross-validation \cite{stone1974cross} on the linear subproblem for $\cvec$ at the fixed $\thetavec^*$. We also compute and score baseline fits which fix $\thetavec$ at the a-priori ellipsoid initial guess and fit $\cvec$ only. The candidate fit with the best cross-validation score is chosen. The added cost of the cross-validation is redoing the linear fit for $\cvec$ five times per candidate, each with four-fifths of the data, which is negligible compared to the cost of the nonlinear fit for $\thetavec^*$. 
+
+Choosing a good nested sequence of LG mode sets is problem dependent and may require tuning and experimentation. Here, we choose $S_\lglevel$ to be the ``wedge'' which contains all valid $(\lgorderindex,\lgangleindex,\lgbasisindex)$ satisfying $2\lgorderindex+\lgangleindex \le \lglevel$. The sequence of $S_\lglevel$ terminates when the number of unknown parameters and coefficients being fit exceeds half the number of probes (i.e., we require the fit to be overdetermined by a factor of at least two), or earlier when the cross-validation score stops improving.
+
+\subsubsection{Initial guesses} 
+\label{sec:row_probe_initial_guess}
+
+The baseline initial guess is constructed by factoring the a-priori surrogate ellipsoid covariance $\Sigmaapriori$, with center $\muapriori$ (presented in Section~\ref{sec:apriori_ellipsoid_estimation}).
+Although the baseline initial guess usually performs well, sometimes it can be wildly off, particularly in regions where the problem is under-meshed. To increase robustness, we repeat the fits using a sequence of three spherical ``rungs'' as additional initial guesses, with the center fixed at the point-source location $x_k$. The three rung radii are the local mesh spacing, $\sigma_\text{surr,max}$, and $3 \sigma_\text{surr,max}$.
+The converged solutions for the different rungs are scored by the same cross-validation score used for mode selection, and we select the best performer. This multi-level repetition of fits (initial guesses $\times$ LG mode sets) is reasonable because the fits are cheap and embarrassingly parallel.
+
+\subsection{A-priori ellipsoids}
+\label{sec:apriori_ellipsoid_estimation}
+
+\subfile{figures/fig_apriori_ellipsoids}
+
+We construct a-priori ellipsoid estimates of each impulse response's support by applying the moment method from our previous work (Section \ref{sec:moment_method}) to a screened Poisson Hessian surrogate (Section \ref{sec:screened_poisson}). The screened Poisson diffusion constant is chosen so that the coupling length of the surrogate matches the along-flow coupling length under uniform thin membrane assumptions (Section \ref{sec:thin_membrane}). This combined approach overcomes limitations that arise when the moment method or thin membrane approaches are used in isolation.
+
+\subsubsection{Polynomial moment probing}
+\label{sec:moment_method}
+
+In~\cite[Section 4.1]{AlgerHartlandPetraEtAl24}, we constructed ellipsoid-shaped support estimates for impulse responses of local operators with non-negative integral kernels by probing the operator with low order polynomial functions, then post-processing the outputs to extract moments. The underlying idea is to interpret each non-negative impulse
+response as a scaled probability density, with its mean and
+covariance characterizing the location, spatial extent, and
+anisotropy of the response.
+These moments are then used to construct an ellipsoid approximating
+its effective support. A summary of the approach is as follows.
+Let 
+\begin{equation*}
+C(x)=1, \qquad L^i(x)=x^i, \qquad Q^{ij}(x)=x^ix^j, \qquad i,j \in \{1,2\},
+\end{equation*}
+be constant, linear, and quadratic functions defined for $x$ in the two-dimensional flattened version of $\Gammab$ (flattening removes the basal topography and earth's curvature). Here $x^i$ denotes the $i$th component of $x=(x^1, x^2)$. The spatially varying volume $V$, mean $\mu$, and covariance $\Sigma$ of the Hessian impulse responses are computed as follows:
+\begin{subequations}
+\label{eq:vol_mean_var}
+\begin{align}
+V =& \left(\Hmisinf C\right)^* \\
+\mu^i =& \left(\Hmisinf L^i\right)^* / V \\
+\Sigma^{ij} =& \left(\Hmisinf Q^{ij}\right)^* / V - \mu^i\cdot \mu^j.
+\end{align}
+\end{subequations}
+Here, $u/w$ denotes pointwise division, $u\cdot w$ denotes pointwise multiplication, and $u^*$ denotes the Riesz representative of $u$ (at the discrete level, $\Mdiscinv \mathbf{u}$). By performing six matrix vector products with $\Hmisdisc$, we recover the moments $V(x)$, $\mu(x)$, and $\Sigma(x)$ for all points $x$. 
+
+In~\cite{AlgerHartlandPetraEtAl24}, we demonstrated this moment approach on a synthetic Stokes model problem. Unfortunately, the performance of the moment approach degrades substantially on large problems with real-world data and highly varying parameters. Large variations in the basal friction over short length scales near ice flow streams create negative numbers in the Hessian impulse response, which violates the non-negativity assumption of the moment method. The resulting ellipsoids no longer accurately reflect the impulse response supports in these regions. In many places, these negative numbers cause estimated covariances to become indefinite, making the ellipsoids undefined. Furthermore, polynomial probing of the Hessian requires twelve expensive incremental Stokes PDE solves (one forward and one adjoint for each of the six polynomial probes), adding significant cost.
+
+\subsubsection{Thin membrane lengthscale}
+\label{sec:thin_membrane}
+
+Uniform thin membrane local Fourier analysis shows that the velocity response to a localized perturbation in basal friction has standard deviation
+\begin{equation}
+\label{eq:lengthscale}
+\ell = \sqrt{4 \hice \eta /\beta}
+\end{equation}
+along the flow and $\ell/2$ across the flow, where $\hice$ is the thickness of the ice and $\eta$ is the effective viscosity in~\eqref{eq:glenslaw}. This is closely related to the membrane coupling length in the literature \cite{hindmarsh2006role,gudmundsson2008limit, gudmundsson2008analytical}, which is the exponential decay length of the same response and is shorter than $\ell$ by a factor of $\sqrt{2}$. (In the literature, $\boldsymbol{\tau}=2\eta\edot$; this also reads $\sqrt{4\hice\eta/\beta}$, but with an $\eta$ that is half of ours.) The misfit Hessian applies this response twice, so its impulse responses have standard deviation $\sqrt{2}\,\ell$ along the flow and $\ell/\sqrt{2}$ across the flow.
+
+An ellipsoid initial guess could be constructed based on this membrane coupling theory. 
+However, our numerical experiments indicate that the anisotropy varies considerably over the domain and is typically less than the $2\times$ scaling predicted by the membrane theory;
+compare the left and right panels of Figure~\ref{fig:apriori}. Moreover, the lengthscale estimate is inaccurate in regions where $\beta$ varies dramatically over small lengthscales, such as near ice streams. 
+The VarPro fitting can fix bad ellipsoid initial guesses to some degree, but if the ellipsoids are particularly bad (as near the aforementioned ice streams), then the windows and coarsening used for the fitting are wrong, a structural problem which VarPro cannot fix. This is addressed by our screened Poisson surrogate, described in the next section.
+
+\subsubsection{Screened Poisson surrogate}
+\label{sec:screened_poisson}
+
+Recall that the Gauss-Newton Hessian takes the form $\HGNmisinf = \FTinf \Winf \Finf$, where $\Finf$ is the Jacobian of the mapping from basal parameter to surface observations, and $\Winf$ is a diagonal weighting operator. Straightforward application of the chain rule shows that the Jacobian $\Finf$ takes the form
+$
+\Finf = \B \A^{-1} \C,
+$
+where $\A$ is the coefficient operator for the linearization of the Stokes system at the current parameter $m$ and state $\uu$, $\B \uu$ 
+is the operator that extracts surface velocities, and 
+$
+    \C: \delta m \mapsto 
+    -\delta m \beta_0 \exp(m)u^\text{base}
+$
+is the linearization of the mapping that brings the parameter $m$ into the Stokes system via the basal Robin boundary condition, where $u^\text{base}$ denotes the tangential velocity at the base of the ice sheet (for more details, we refer the reader to~\cite[Appendix B]{PetraZhuStadlerEtAl12}). We construct a Hessian surrogate by replacing $\A$, $\B$, and $\C$, with surrogate versions:
+\begin{equation*}
+	\Hsurrmisinf := (\Fsurinf)^{T} \mathcal{W} \Fsurinf, \qquad \Fsurinf := \Bsurinf (\Asurinf)^{-1} \Csurinf.
+\end{equation*}
+We choose
+$(\Asurinf)^{-1}$
+to be the solution operator $s \mapsto u$ for the screened Poisson equation
+\begin{equation*}
+	-\nabla \cdot (2 \hice \eta) \nabla u + \beta u = s,
+\end{equation*}
+with homogeneous Neumann boundary conditions, and $\beta=\beta_0\exp(m)$. The operator $\Bsurinf$ maps functions defined on the basal surface to functions on the observed region of the top surface by lifting the values upwards.
+We define $\Csurinf=-\delta m \beta_0 \exp(m)|u^\text{base}|$, same as before, except with $|u^\text{base}|$ replacing $u^\text{base}$ since the surrogate PDE is scalar-valued instead of vector-valued.
+
+Under uniform conditions, the screened Poisson surrogate has the same width in every direction as the membrane response has along the flow. The diffusion constant is isotropic in view of the aforementioned discrepancy between the anisotropy predicted by thin membrane theory and that observed in practice. When $\beta$ varies substantially, as is the case near fast-flowing ice streams, the screened Poisson surrogate has the effect of smoothing long-lengthscale estimates in the fast streams with shorter lengthscale estimates in the neighboring slow flow regions. Because of this spatial smoothing, the screened Poisson surrogate lengthscale predicts the true lengthscale better than the thin membrane formula.
+
+In Figure~\ref{fig:apriori}, we show the length-scale formula ellipsoids on the left, the screened Poisson surrogate ellipsoids in the center, and the fitted ellipsoids from VarPro on the right. Viewing the fitted ellipsoids on the right as the ``truth,'' we see that the length-scale formula predicts ellipsoids which are far too large in fast flow regions. In slow flow regions, where $\ell$ is often smaller than the mesh spacing, its ellipsoids are smaller than the discrete impulse responses. The screened Poisson surrogate, which accounts for the surrounding friction and is discretized on the same mesh, predicts ellipsoids which have much more appropriate sizes in both regions. However, it is important to keep in mind that this comparison is not completely fair, because the screened Poisson ellipsoids in the center were used as the initial guess for the VarPro fitted ellipsoids on the right. In Section~\ref{subsec:lgpsf_accuracy}, we compare both predictions with true impulse responses, without using the fits.
+
+The a-priori surrogate mean $\muapriori$ and covariance $\Sigmaapriori$ are formed by applying the moment method from Section~\ref{sec:moment_method} to $\Hsurrmisinf$ instead of $\Hmisinf$. At the continuum level, the integral kernel for the screened Poisson surrogate is guaranteed to have non-negative entries. This follows from applying the strong maximum principle and Hopf's lemma~\cite[Chapter 3]{gilbarg1977elliptic} on the flattened basal domain with a small ball removed around the point source location. Hence, negative entries can only enter due to discretization error. Moreover, whereas matrix vector products with $\HGNmisinf$ require expensive linearized Stokes solves (a saddle point system with pressure and velocity degrees of freedom in three dimensions), matrix-vector products with $\Hsurrmisinf$ only require cheap screened Poisson PDE solves on the two-dimensional basal mesh.
+
+Once computed, $\muapriori$ and $\Sigmaapriori$ are used to determine the fit windows and as initial guesses in the VarPro row fits. A small percentage of nodes are degenerate because they are fixed, have a vanishing volume, or an indefinite covariance. For degenerate nodes, we instead use the isotropic covariance $2\ell^2 \Idisc$. Additionally, covariance eigenvalues are floored at one quarter of the local mesh cell area. 
+
+\subsection{Assembly, adaptive probing, and global low rank}
+\label{sec:assembly_and_glr}
+
+The row fitting method finds LG coefficients 
+and ellipsoid parameters 
+which determine, in principle, approximations 
+of each row of the kernel.
+In order for these approximations to be useful, we must convert these coefficients and parameters into an approximation 
+of the overall Hessian,
+which can be used for downstream linear algebra tasks. We do this in two steps: First we assemble a sparse matrix approximation of the kernel,
+each row of which is a windowed version of the corresponding fitted impulse response approximation.
+We construct a sparse approximation of the misfit Gauss-Newton Hessian by scaling the sparse kernel approximation with appropriate mass matrices, and then symmetrize it using weighted symmetrization.
+Second, we compute a global ``low-rank'' approximation of the regularization preconditioned Gauss-Newton misfit Hessian using the symmetrized sparse approximation in place of the true Gauss-Newton misfit Hessian.
+We write ``low-rank'' in quotation marks here because the rank may be quite large by conventional metrics yet remain computationally tractable in this setting. The low-rank operations are fast and parallelize well for ranks in the tens of thousands, and no expensive Stokes PDE solves are required. 
+
+Adaptivity is supported by estimating the error in the approximation after the sparse matrix construction and symmetrization but before the global low-rank construction (see Section~\ref{subsec:qcE}). If the error is too large, we draw more probes and redo the fitting, sparse assembly, and weighted symmetrization. The global low-rank construction only proceeds once the desired error tolerance is met.
+
+The global low-rank construction uses the same matrix-free machinery as existing conventional global low-rank methods, and the resulting global low-rank approximation fits into existing pipelines (e.g.,~\cite{IsaacPetraStadlerEtAl15, 
+FlathEtAl11, 
+GhattasWillcox21, 
+SpantiniEtAl15, 
+PetraMartinStadlerEtAl14} and references therein) for downstream operations. The key difference with conventional global low rank methods is that here expensive linearized Stokes PDE solves (required for applying the true misfit Hessian to a vector) are not needed.
+
+\subsubsection{Sparse assembly and weighted symmetrization}
+\label{sec:sparse_assembly}
+A sparse matrix representation of the kernel approximation, $\widetilde{\boldsymbol{\Phi}}$, is formed by evaluating each  $\widetilde{\boldsymbol{\phi}}_k(\cvec_k^*, \thetavec_k^*)$ at all degree of freedom locations within the intersection of its window with the $4\sigma$ version of its fitted ellipsoid. Matrix entries corresponding to points outside this intersection are considered structural zeros of the sparse matrix. For an illustration of the nonzero points for one row, see the right panel of Figure \ref{fig:window_support}. Once $\widetilde{\boldsymbol{\Phi}}$ is constructed, it is converted to a sparse approximation of the misfit Hessian, $\HGNappmisdisc = \mathbf{M} \widetilde{\boldsymbol{\Phi}} \mathbf{M}$.
+
+Although $\HGNmisdisc$ is symmetric, $\HGNappmisdisc$ is non-symmetric due to approximation error. Naive symmetrization (averaging $\HGNappmisdisc$ with its transpose), encounters problems in regions where the Hessian impulse responses vary widely in magnitude over short lengthscales, such as near fast flow ice streams. Under naive symmetrization, large magnitude rows pollute small magnitude rows, and approximation accuracy suffers. To address this issue, we perform the following weighted symmetrization: 
+\begin{equation*}
+\left(\Happmissymdisc\right)_{ij}
+=
+\frac{
+w_i \left(\HGNappmisdisc\right)_{ij}
++
+w_j \left(\HGNappmisdisc\right)_{ji}
+}{w_i+w_j}.
+\end{equation*}
+We use inverse variance weights,
+$
+w_i=(s_i^2+ \epssym^2 s_{\subuptext{med}}^2)^{-1}
+$,
+where $s_i$ is the $l^2$ norm of the $i$th row of $\HGNappmisdisc$, and $s_\text{med}$ is the median of $s_i$ over all rows with $s_i>0$. The idea here is that the accuracy of each row fit is relative to the rows' own scale, so the error variance is proportional to $s_i^2$. Inverse variance weights yield the minimum variance combination of two independent estimates for the $(i,j)$ matrix entry. The parameter $\epssym$ prevents weight blowup for rows with small norms; we use $\epssym=10^{-2}$.
+
+\subsubsection{Error estimation and adaptive probing} 
+\label{subsec:qcE}
+
+Throughout the fitting procedure and numerical results, we make use of the following randomized energy norm metric to assess the difference between a true operator $\mathbf{A}$ and an approximation $\widetilde{\mathbf{A}}$:
+\begin{equation*}
+\text{qcE}=\frac{||\mathbf{A} \mathbf{X} - \widetilde{\mathbf{A}}\mathbf{X}||_\text{HS}}{||\mathbf{A} \mathbf{X}||_\text{HS}}.
+\end{equation*}
+Here, $\mathbf{X}$ is a tall matrix with columns consisting of held-out random white noise probes which are not used in the fitting process, and $||\cdot||_\text{HS}$ is the discrete version of the Hilbert-Schmidt norm for the operator, i.e., the Frobenius norm after appropriate mass or inverse mass weighting so that the discrete norms faithfully represent the $L^2$ norms of the underlying functions or functionals. We call the metric ``qcE'' for ``quality control energy norm.'' The cost of computing the qcE is one operator apply with $\mathbf{A}$ per held-out probe, and the number of held-out probes varies depending on the situation. For the in-algorithm quality control assessment that drives adaptivity, described below, we use a small number of held-out probes (5 probes) to reduce costs. For out-of-algorithm error assessment in the numerical results section we use more held-out probes, as stated with each result, to increase the accuracy of reported numbers.
+
+After fitting the sparse Hessian approximation, we estimate qcE for the error in the approximation of $\Phidisc$ by $\Phiappdisc^{\subuptext{sym}}=\Mdiscinv \Happmissymdisc \Mdiscinv$.
+If the qcE exceeds a user-specified tolerance, we compute more probes and redo the fit and sparse matrix construction. This process continues until the desired error tolerance is met or a maximum number of probes is exceeded. In our implementation, we draw probes in groups of $15$, and use the last $5$ probes of the most recent group for the error estimation (so the number of probes used for fitting increases as $10\rightarrow 25 \rightarrow 40 \rightarrow 55 \rightarrow \dots$).
+
+\subsubsection{Global low-rank construction}
+
+We recall that the Hessian is composed of two parts, the misfit Hessian and the Hessian of the regularization term, as shown in~\eqref{eq:hessian_decomposition}. Let $\Hregdisc = \mathbf{R}\mathbf{R}^T$ be a factorization of the regularization Hessian $\Hregdisc$. We recall that the regularization parameter $\gamma$ is included in $\mathbf H^{\mathrm{reg}}$ and hence in its factor $\mathbf R$. Furthermore, denote the regularization preconditioned misfit Hessian approximation by 
+\begin{equation*}
+\Tmisdisc=\mathbf{R}^{-1}\Happmissymdisc\mathbf{R}^{-T}.
+\end{equation*}
+We construct the following overall Hessian approximation based on a global low-rank approximation of $\Tmisdisc$:
+\begin{align*}
+\Hdisc &\approx \Happmissymdisc + \Hregdisc
+= \mathbf{R}\left(\Tmisdisc + \mathbf{I}\right)\mathbf{R}^T 
+\approx \mathbf{R}\left(\mathbf{U}|\mathbf{\Lambda}|\mathbf{U}^T + \mathbf{I}\right)\mathbf{R}^T.
+\end{align*} 
+Here $\Tmisdisc=\mathbf{U}\mathbf{\Lambda} \mathbf{U}^T$ is the eigenvalue decomposition of $\Tmisdisc$, truncated when $|\lambda_{k}| < 1$ or when a maximum rank is reached. The truncated eigenvalue decomposition is computed matrix-free with randomized subspace iteration with Rayleigh-Ritz \cite{HalkoMartinssonTropp11} (other matrix-free methods such as Lanczos may also be used). Within the eigenvalue computation, each application of $\Tmisdisc$ to a vector is cheap: it requires a solve with $\mathbf{R}^T$, followed by a sparse matrix-vector product with $\Happmissymdisc$, followed by a solve with $\mathbf{R}$. We take the absolute value of the computed eigenvalues, $\boldsymbol{\Lambda} \rightarrow |\boldsymbol{\Lambda}|$, to ensure positive definiteness of the Hessian approximation. Since the true misfit Gauss-Newton Hessian is positive semidefinite and $\Hregdisc$ is positive definite, negative eigenvalues in $\boldsymbol{\Lambda}$ are caused by error in the approximation. We use the absolute value, rather than zeroing negative eigenvalues, because large negative eigenvalues typically correspond to informed directions that are incorrectly given a negative sign.
+
+\runinheading{Regularization factorization}
+For the ice sheet inverse problem considered here, the regularization operator $\Hregdisc$ is a Laplacian stiffness matrix (with a small mass shift) on the basal surface, and we use its sparse Cholesky factor for $\mathbf{R}$ via CHOLMOD \cite{chen2008algorithm,davis2009dynamic}. This is comparatively cheap since the basal surface is two-dimensional, and the number of basal degrees of freedom range from roughly $10^5$--$10^6$ across the meshes tested. For much larger problems, or problems where the variable being optimized is the discretization of a function in three dimensions, sparse factorization may be intractable. 
+In this case, the eigenvalue decomposition of $\Tmisdisc$ can be replaced with a generalized eigenvalue problem of the pencil $(\Happmissymdisc, \Hregdisc)$, and the global low-rank formulas can be re-worked accordingly, so that one only needs complete operator applies, $\mathbf{p} \mapsto \Hregdisc\mathbf{p}$, and solves, $\mathbf{p} \mapsto (\Hregdisc)^{-1} \mathbf{p}$. Parallel Cholesky is another avenue for scaling.
+
+In the bi-Laplacian regularization case where the regularization is implemented as a product of mass shifted Laplacians (as is common in Bayesian inversion, where this regularization corresponds to a sufficiently-smoothing Mat\'ern prior), the regularization is already factored by construction, and required operations with $\mathbf{R}$ may be provided by the same machinery that is used under the hood for performing operations with $\Hregdisc$.
+
+\subsection{Downstream operations}
+\label{sec:downstreamops}
+
+Having constructed the LGPSF-GLR approximation of the Hessian, we now describe how to exploit its structure to efficiently perform matrix-vector products, linear solves, factorization, and log-determinant computations. To this end, let
+\begin{equation*}
+\HGLRappdisc=\mathbf{R}\left(\mathbf{U}|\mathbf{\Lambda}|\mathbf{U}^T + \mathbf{I}\right)\mathbf{R}^T
+\end{equation*}
+denote the LGPSF-GLR approximation of the Hessian $\mathbf{H}$, and let
+\begin{equation*}
+\mathbf{T} = \mathbf{U}|\mathbf{\Lambda}|\mathbf{U}^T + \mathbf{I}
+\end{equation*}
+denote the version of $\HGLRappdisc$ in $\mathbf{R}$-preconditioned coordinates. The following formula holds for spectral functions of $\mathbf{T}$:
+\begin{equation*}
+f(\mathbf{T}) = f(1)\mathbf{I} + \mathbf{U}\operatorname{diag}(f(|\lambda_i| + 1) - f(1))\mathbf{U}^T.
+\end{equation*}
+For example, $\mathbf{T}^{1/2}=\mathbf{I} + \mathbf{U}\operatorname{diag}(\sqrt{|\lambda_i|+1}-1)\mathbf{U}^T$.
+This allows us to efficiently perform the following matrix operations:
+\begin{center}
+\renewcommand{\arraystretch}{1.6}%
+\begin{tabular}{@{}l r@{\hspace{0.4em}}l@{}}
+  \textbf{Applies:} 
+    & $\HGLRappdisc\mathbf{z}$ 
+    & $= \mathbf{R}(\mathbf{T}(\mathbf{R}^T\mathbf{z}))$. \\
+  \textbf{Solves:} 
+    & $\left(\HGLRappdisc\right)^{-1}\mathbf{z}$ 
+    & $= \mathbf{R}^{-T}(\mathbf{T}^{-1}(\mathbf{R}^{-1}\mathbf{z}))$. \\
+  \textbf{Factorization:} 
+    & $\HGLRappdisc$ 
+    & $= \mathbf{G}\mathbf{G}^T$, where $\mathbf{G}=\mathbf{R}\mathbf{T}^{1/2}$. \\
+  \textbf{Log determinant:} 
+    & $\log \det \mathbf{T}$ 
+    & $= \sum_{i} \log(|\lambda_i|+1)$. \\
+\end{tabular}
+\end{center}
+In this paper, we require solves in order to use $\widetilde{\mathbf{H}}^\text{GLR}$ as a preconditioner for the Newton linear system. Applies, factor applies and factor solves (which follow from the factorization and spectral formula for $\mathbf{T}^{1/2}$ and $\mathbf{T}^{-1/2}$), and the preconditioned log determinant are additionally required for MCMC using $\widetilde{\mathbf{H}}$~\cite{KimEtAl23} as a proposal distribution precision matrix, and optimal experimental design~\cite{Alexanderian21, HuanJagalurMarzouk24}, where the spectrum of the prior preconditioned Hessian is used as a measure of the information that is learned from the data.
+
+\subsection{Rebuild strategy}
+\label{sec:ski_rental}
+
+To reduce build costs, it is desirable to re-use the LGPSF approximation across multiple Newton iterations.
+However, using a stale preconditioner costs extra CG iterations. We balance these costs by building the approximation in the first iteration, then rebuilding whenever the cumulative excess cost from not rebuilding exceeds the cost of the previous build.  This approach is a variant of the standard break-even strategy for the ``ski-rental'' problem in computer science. The cost of the break-even strategy is no more than twice the cost of the best rebuild schedule chosen in hindsight, and it performs at least as well as any deterministic strategy \cite{karlin1988competitive,karp1992line}.
+
+Details of the rebuild strategy are as follows. Each time we build the approximation, we measure how long the build takes in wall time. We assess the fresh convergence rate, which is the convergence rate of the CG solve in the same Newton iteration where the approximation is built, measured in iterations per decade of unpreconditioned residual reduction. In subsequent Newton iterations, we predict how many CG iterations would be required if CG converged at the fresh rate. Then, we estimate excess time by counting CG iterations beyond the prediction and multiplying the count by the current solve's wall time per CG iteration. We keep a running tally of cumulative excess time, which is the sum of the excess times for all Newton iterations since the previous build. Once the cumulative excess time exceeds the previous build time, we stop the current CG solve. The last CG iterate from the stopped solve becomes the Newton search direction, and a rebuild is triggered for the next Newton iteration. 
+
+We note a few edge cases. 
+If the fresh CG solve ends abnormally due to negative curvature, the fresh rate is conservatively set to zero so that all subsequent CG iterations count as excess. If a subsequent solve converges faster than predicted, excess time for that solve is set to zero (no credit is earned). If a subsequent solve terminates abnormally, we implicate the Hessian rather than the preconditioner, and set excess time to zero for that solve.
+
+The main advantage of this break-even ski-rental strategy is that it automatically adapts to the actual costs, without any tuning constants. The main disadvantage is that the rebuild schedule depends on measured wall time, and is therefore not reproducible. 
+
+\subsection{Parallel implementation}
+\label{sec:parallel_implementation}
+
+Parallel implementation of the LGPSF approximation build process consists of two phases: (1) LG row fits for constructing a sparse high-rank approximation of the Hessian, followed by (2) a global low-rank approximation used to perform the downstream operations.
+
+\runinheading{Row fits and sparse matrix construction}  
+Determining the degrees of freedom in the fit windows for each row (Section~\ref{sec:windows_and_coarsening}) is done using
+axis-aligned bounding box (AABB) dual-tree descent \cite{appel1985efficient}. Then, all single row fits (Section~\ref{sec:single_row_fitting}) are performed in an embarrassingly parallel manner over all the MPI ranks.
+Locations with high flow velocities near the coast have large windows with high mesh densities leading to large row-fitting costs. This causes severe load imbalance because these expensive rows tend to be in the same spatial area, and therefore on the same MPI ranks. Coarsening helps address the load imbalance by capping the work required for rows with extremely large numbers of points.
+We further reduce the load imbalance by employing water-filling row-redistribution \cite{Gallager1968}, which redistributes a small number of high work rows from processors with the highest work to the ones with least work. 
+Weighted symmetrization is done via a single MPI AlltoAll call. 
+
+\runinheading{Global low-rank conversion} 
+We compute the truncated eigenvalue decomposition of $\Tmisdisc$ to truncation tolerance~$\lambda\leq1$ via randomized Rayleigh-Ritz. Sketch widths increase via the schedule $\nsketch=4\text{k}, 8\text{k}, 16\text{k}, 32\text{k}, 48\text{k (max)}$, stopping when all eigenvalues beyond $0.7 \nsketch$ drop below 1 (or when the cap of $\nsketch=48\text{k}$ is reached), and increasing $\nsketch$ otherwise. Every random matrix-vector product step requires triangular solves with $\mathbf{R}$ and $\mathbf{R}^{T}$. These Cholesky factors are computed once via CHOLMOD at the beginning of the process. The orthogonalization step is carried out in a blocked fashion to reduce memory usage. Each panel has 128 columns. Earlier columns are projected via block classical Gram-Schmidt, requiring only local dense matrix-matrix multiplication and allreduce operations. Orthogonalization within a panel is done via CholQR2 which is efficient for small Cholesky factors found within panels. The truncated eigendecomposition is then carried out on a 2D BLACS grid using ELPA \cite{auckenthaler2011parallel,marek2014elpa}. Eigenvectors of sketched matrix (i.e., the reduced space problem) remain distributed on the BLACS grid, and eigenvalues are stored redundantly on every processor. The reduced space eigenvectors are not merged with the outer orthogonal basis, so the resulting matrix vector products are computed by composition.
+
+While the choices we describe worked well for our problem, other options exist. For problems with much larger ranks, one could consider hierarchical matrices. However, at our current scale, H-matrices were not competitive due to their overhead. H-matrix eigenvalue decompositions are not well-supported in existing software packages. Investigations into other structured low-rank approximations, like block low-rank matrices, is left for future work.
+
+\end{document}

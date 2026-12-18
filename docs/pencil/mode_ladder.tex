@@ -1,0 +1,290 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array}
+\usepackage[T1]{fontenc}
+\usepackage{url}
+\usepackage{algorithm,algpseudocode}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\bu}{\mathbf{u}}
+\newcommand{\bz}{\mathbf{z}}
+\newcommand{\bc}{\mathbf{c}}
+\newcommand{\by}{\mathbf{y}}
+\newcommand{\bth}{\hat{\boldsymbol{\theta}}}
+\newcommand{\T}{\mathsf{T}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\cv}{\mathrm{cv}}
+\newcommand{\chol}{\mathrm{chol}}
+\newcommand{\Fit}{\mathcal F}
+
+\title{LG-PSF single-row candidate search:\\ the table of guesses and levels, selection, what ships\\[2pt]
+\large equations as implemented}
+\author{}
+\date{current at tag \texttt{paper-det-K} (2026-10-22; this stage is unchanged since tag H). lgpsf \texttt{fef583e} (tag \texttt{paper-det-H}, 2026-10-11: \texttt{LadderScope::Table}; \texttt{72d1c3b} for tag G, \texttt{9be5af7} for tags B--F);
+lgpsf-hessian \texttt{534f3b4} (tag H: \texttt{ladder\_table}, \texttt{k\_step}, the a-priori centre; \texttt{ac89624} for tags F--G);
+ymir-uqice \texttt{h1exp} @ \texttt{8d0f2efd} (tag H), program \texttt{ant\_map\_solve}; 2026-10-11 (versions: 2026-09-25, 09-30, 10-04)}
+
+\begin{document}
+\sloppy
+\maketitle
+\vspace{-2em}
+
+\textbf{Scope.} One row $\rho$: the loop around the single fit of \path{single_row_fit.tex}, written
+there as $\Fit_S(\Sigma_{\rm init})\mapsto(\bth^*,\bc^*,s^*)$ for a mode set $S$ and a starting
+ellipsoid $\Sigma_{\rm init}$. Which mode sets are tried, from which starts, how the entries are scored and
+one is chosen, and what ships when nothing passes. Since tag H the search is \textbf{the table}
+(Nick's design, 2026-10-09; lgpsf \texttt{LadderScope::Table}): every admissible initial guess climbs its own
+cold mode ladder and contributes, at every level, a \emph{fixed-frame} entry (the linear fit at its own frame)
+beside the \emph{fitted} one; the best cross-validation entry of $\{\text{guesses}\}\times\{\text{levels}\}\times
+\{\text{fixed},\text{fitted}\}$ ships. There is no separate baseline, no early-exit certificate, no warm start
+and no re-score on the full window. Call path: \texttt{lgpsf::fit\_operator} (\path{operator_fit.hpp}) $\to$ per row
+\texttt{fit\_row\_candidates} (one call of \texttt{lgpsf::fit\_from\_probes}, \path{probe_fit.hpp}, with the four
+guesses; mode family \texttt{WedgeLadder}, \path{mode_policy.hpp}; circle guesses \texttt{table\_rungs},
+\path{init_dictionary.hpp}) $\to$ \texttt{select\_row\_fit} (ships the table's winner as it is).
+Configuration (lgpsf-hessian \texttt{make\_config} from ymir's flags, plus library defaults):
+\texttt{WedgeLadder(10, 10)}, \texttt{MuPolicy::Pinned}, \texttt{LadderScope::Table}, \texttt{num\_rungs} 0 (the
+dictionary is the operator layer's), \texttt{mode\_patience} 2, \texttt{frame\_floor} 0.3 (\texttt{--pencil-frame-floor}),
+\texttt{frame\_ceiling} 0 and \texttt{reject\_inadmissible} off (both moot under the table), \texttt{tie\_delta} 0,
+\texttt{cv\_folds} 5, \texttt{target\_score} ignored, \texttt{kMaxModeProposals} 64, no seed.
+Not here: the single fit; the window, its coarsening, the a-priori ellipsoid and the surrogate mean, the probes and the
+probe ladder / QC; deployment. Tag G's shared ladder (every paper run before 2026-10-11) is Sec.~\ref{sec:tagG}.
+
+%--------------------------------------------------------------------
+\section{Given}
+\begin{itemize}\setlength\itemsep{0pt}
+\item The fit batch $(\bx_j,m_j,z_{jl})_{j\in W}$, $K=|W|$: the window or, above $250$ points, its graded
+coarsening into cells (\path{operator_fit.tex}; the window of a production row holds 734 nodes on average
+and the batch 23\% of that); spike position $\rho$. Under the table the full window plays no further part in the
+fit: every entry is scored on the batch, and the batch is all the fit sees.
+\item Data $y_l$, $l=1,\dots,k$; the whitened $\hat\by\in\R^k$, $A(\bth)\in\R^{k\times n_S}$, $\mathbf b\in\R^k$ of
+the single-fit document ($A$ depends on the mode set $S$ and on the centre).
+\item A-priori ellipsoid $\Sigma^0_\rho$ (SPD) and the surrogate mean $\boldsymbol\mu^{\rm s}_\rho$
+(\path{apriori_ellipsoids.tex}; \texttt{--pencil-apriori-mean 1}, handed to the fit by
+\texttt{lgh\_fit\_set\_prior\_center}). Every centre is pinned: the a-priori guess at $\boldsymbol\mu^{\rm s}_\rho$,
+the circles at the node $\bx_\rho$.
+\item $N=2$; $P=N(N+1)/2=3$ frame parameters in $\bth$; $n_e=1$ (the spike column).
+\item The single fit $\Fit_S(\Sigma_{\rm init})$: returns $(\bth^*,\bc^*,s^*)$ and its basis-evaluation
+count; it throws if the basis is non-finite at $\bth_{\rm init}=\bth(\chol\Sigma_{\rm init})$.
+\end{itemize}
+
+%--------------------------------------------------------------------
+\section{Mode family and proposal sequence (wedge ladder)}
+\[
+S_\Lambda=\{(p,\ell,h):\ 2p+\ell\le\Lambda,\ 0\le\ell\le\ell_{\max},\ 0\le h<n_Y(N,\ell)\},\qquad
+\ell_{\max}=10\ (\text{tags G, H: no angular cap, the full triangle } 2p+\ell\le\Lambda;\ \text{tags C--F: } \ell_{\max}=2),\quad \Lambda=0,1,\dots,\Lambda_{\max}=10,
+\]
+\[
+n_S(\Lambda)=\sum_{\ell=0}^{\min(\Lambda,\ell_{\max})}n_Y(N,\ell)\Big(\Big\lfloor\frac{\Lambda-\ell}{2}\Big\rfloor+1\Big),
+\qquad S_0\subset S_1\subset\cdots\subset S_{\Lambda_{\max}} .
+\]
+Order within $S_\Lambda$: $\ell$ ascending, then the harmonic index $h$, then $p$ ascending. Proposal $t=0,1,\dots$ is
+$S_{\Lambda_t}$, $\Lambda_t$ the $t$-th level whose set is strictly larger than the previous proposal's
+($\Lambda_t=t$ for both caps); label \texttt{wedge<=$\Lambda$}. At most 64 proposals. The cap is
+\texttt{--pencil-wedge-ellmax} (ymir) $\to$ \texttt{wedge\_step} (lgpsf-hessian) $\to$ \texttt{WedgeLadder}'s
+\texttt{ell\_max}; the level cap $\Lambda_{\max}=10$ is \texttt{wedge\_order}.
+
+\textbf{Counting rule (two columns).} A \emph{fixed}-frame entry at level $\Lambda$ exists iff $k\ge2(n_S+n_e)$; a
+\emph{fitted} entry iff $k\ge2(n_S+n_e+P)$. The fixed column therefore reaches higher levels at a given probe
+count (one level higher at most counts). Sizes increase with $\Lambda$, so once a column's rule fails it fails for
+every later level.
+
+$N=2$ ($n_Y=1$ for $\ell=0$, $2$ for $\ell\ge1$), no angular cap:
+\begin{center}\footnotesize
+\begin{tabular}{l*{11}{r}}
+\toprule
+$\Lambda$ & 0&1&2&3&4&5&6&7&8&9&10\\
+$n_S(\Lambda)$ & 1&3&6&10&15&21&28&36&45&55&66\\
+$k_{\min}$, fixed entry $=2n_S+2$ & 4&8&14&22&32&44&58&74&92&112&134\\
+$k_{\min}$, fitted entry $=2n_S+8$ & 10&14&20&28&38&50&64&80&98&118&140\\
+\bottomrule
+\end{tabular}
+\end{center}
+At the production rungs $k=10/25/40/55/70/85/100$ the fitted column reaches level $0/2/4/5/6/7/8$ and the
+fixed column level $1/3/4/5/6/7/8$. (Tags C--F, $\ell\le2$: $n_S=1,3,6,8,11,13,16,18,21,23,26$; the two ladders
+coincide through level 2, so at $k\le27$ the cap made no difference; from level 3 on each uncapped level costs
+more probes. Chosen for the paper (Nick, 2026-10-03) because the uncapped family is complete.)
+
+%--------------------------------------------------------------------
+\section{Initial guesses (the table's dictionary)}\label{sec:guesses}
+Four guesses, each with its own pinned centre; $h_\rho$ is the local spacing of the \emph{batch} at the node and
+$\sigma_{\max}=\sqrt{\lambda_{\max}(\Sigma^0_\rho)}$ the a-priori ellipsoid's largest semi-axis (the scale the window is
+built from, \path{operator_fit.tex}):
+\begin{center}\footnotesize
+\begin{tabular}{llll}
+\toprule
+label & $\Sigma_{\rm init}$ & centre & source\\
+\midrule
+\texttt{sigma0} & $\Sigma^0_\rho$ & $\boldsymbol\mu^{\rm s}_\rho$ (the surrogate mean; the node when none is given) & \texttt{fit\_operator}'s \texttt{mu\_prior}\\
+\texttt{circle r=$h_\rho$} & $h_\rho^2\,I$ & $\bx_\rho$ & \texttt{table\_rungs}\\
+\texttt{circle r=$\sigma_{\max}$} & $\sigma_{\max}^2\,I$ & $\bx_\rho$ & \texttt{table\_rungs}\\
+\texttt{circle r=$3\sigma_{\max}$} & $9\sigma_{\max}^2\,I$ & $\bx_\rho$ & \texttt{table\_rungs}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\[
+h(\bx)=\min_{j\in W,\ \bx_j\ne\bx_{j^*}}|\bx_j-\bx_{j^*}|,\quad j^*=\arg\min_{j\in W}|\bx_j-\bx|
+\qquad(\texttt{local\_spacing}:\ \text{the nearest-neighbour distance of the batch point nearest }\bx),\qquad h_\rho=h(\bx_\rho).
+\]
+In this order, and tried in this order. The circles carry no shape from the prior on purpose: they are the backup for an
+a-priori guess that goes wrong (mesh scale, prior scale, and the largest frame with room inside a $4\sigma$ window;
+the batch radius itself, \texttt{circle\_ladder}'s top rung through tag G, is not among them: it starts on the containment
+bound and can only shrink). No warm start and no jitter under the table.
+
+%--------------------------------------------------------------------
+\section{Scoring and admissibility}\label{sec:score}
+\textbf{Cross-validation score} of a mode set $S$ at parameters $\bth$ (centre included), on the batch. Folds
+$F_f=\{l:\ l\equiv f\ (\mathrm{mod}\ n_f)\}$, $l$ zero-based, $f=0,\dots,n_f-1$,
+$n_f=\max(2,\min(5,\lfloor k/2\rfloor))$; the same folds for every row, level and entry.
+With $M(\bth)=[A(\bth)\ \ \mathbf b]\in\R^{k\times(n_S+1)}$:
+\[
+\boldsymbol\beta^{(f)}=\arg\min_{\boldsymbol\beta}\sum_{l\notin F_f}\big(\hat y_l-M_{l,:}\boldsymbol\beta\big)^2
+\quad(\text{pivoted QR; minimum-norm SVD (one-sided Jacobi) if rank deficient; no ridge}),
+\]
+\[
+\cv(\bth;S)=\frac{\Big(\sum_{f}\sum_{l\in F_f}\big(\hat y_l-M_{l,:}\boldsymbol\beta^{(f)}\big)^2\Big)^{1/2}}{\|\hat\by\|_2},
+\qquad \cv=\infty\ \text{ if }M(\bth)\text{ is not finite.}
+\]
+The in-sample cost of a fit is never used. $\bth$ is held fixed across folds (a fitted frame was fitted on all $k$
+probes); only the linear coefficients are refit per fold. A fixed entry and a fitted entry are scored by the same rule.
+
+\textbf{Admissibility} of an entry with centre $\boldsymbol\mu$ and semi-axes $a=\sqrt{\mathrm{eig}(LL^\T)}$, with
+$R_\rho=\max_{j\in W}|\bx_j-\bx_\rho|$ the batch radius about the node (the farthest window point is a protected
+singleton of the coarsening, so this is the window's radius):
+\[
+\text{admissible}\iff \max a+|\boldsymbol\mu-\bx_\rho|\le R_\rho\quad\text{and}\quad \min a\ge f\,h(\boldsymbol\mu),\qquad f=0.3 .
+\]
+The first rule is containment of the fitted ellipsoid in the window's ball, the centre's displacement counted (a guess
+pinned at the node has displacement $0$: tag G's rule bit for bit). The second is the frame floor in \emph{quadrature}
+spacings at the entry's own centre: a guess sitting on coarse cells is held to the cells it sits on, which is what keeps
+a frame from collapsing onto one point and pairing a cancelling coefficient with the spike (tag G's failure mode,
+Sec.~\ref{sec:tagG}). Both rules are evaluated at the entry's own centre, so the four guesses of a row have different
+floors. Chosen $f=0.3$ (Nick, 2026-10-09): $0.1$ let the cancelling pairs back in on the ninth mesh.
+
+%--------------------------------------------------------------------
+\section{The table}
+\begin{algorithm}[H]
+\caption{The table of one row (\texttt{fit\_from\_probes}, \texttt{LadderScope::Table}); deterministic}\label{alg:table}
+\begin{algorithmic}[1]
+\Require batch, $\hat\by$, the four guesses $(\Sigma_g,\boldsymbol\mu_g)$ of Sec.~\ref{sec:guesses}; proposals $S_{\Lambda_0},S_{\Lambda_1},\dots$; $n_{\rm pat}=2$; $f=0.3$
+\State $\mathcal C\leftarrow()$ (ordered entry table); skipped guesses $\mathcal G_0\leftarrow()$
+\ForAll{guesses $g$, in order}
+  \State $h_g\leftarrow h(\boldsymbol\mu_g)$; semi-axes $a_g$ of $\Sigma_g$
+  \If{$\max a_g+|\boldsymbol\mu_g-\bx_\rho|>R_\rho$ \textbf{or} $\min a_g<f\,h_g$} append $g$ to $\mathcal G_0$; \textbf{continue} \Comment{not climbed}
+  \EndIf
+  \State $\cv^{\rm fit}_{\rm best}\leftarrow\infty$; $\pi\leftarrow n_{\rm pat}$; fitted column open; $t\leftarrow0$
+  \While{$t<64$ \textbf{and} proposal $t$ exists, $S\leftarrow S_{\Lambda_t}$}
+    \If{$k<2(n_S+n_e)$} mark $t$ skipped; $t\leftarrow t+1$; \textbf{continue} \Comment{neither column can afford it}
+    \EndIf
+    \State \textbf{fixed entry:} $[\bc;s]\leftarrow\arg\min\|\hat\by-A_S(\bth_g)\bc-\mathbf b\,s\|_2$ at $\bth_g=\bth(\chol\Sigma_g)$ (minimum-norm SVD, all $k$ equations); append $\big(g,S,\text{fixed},\bth_g,\bc,s,\ \cv(\bth_g;S),\ \mathrm{adm}\big)$ to $\mathcal C$ ($0$ basis evaluations of a nonlinear solve)
+    \If{$k\ge2(n_S+n_e+P)$ \textbf{and} the fitted column is open}
+      \If{$\pi\le0$} close the fitted column (\texttt{mode\_patience} for $g$)
+      \Else
+        \State $(\bth^*,\bc^*,s^*)\leftarrow\Fit_S(\bth_g)$ (cold: from the guess, at every level); append $\big(g,S,\text{fitted},\bth^*,\bc^*,s^*,\ \cv(\bth^*;S),\ \mathrm{adm}\big)$ to $\mathcal C$ (a non-finite basis at $\bth_g$ gives an inadmissible entry with $\cv=\infty$)
+        \If{adm \textbf{and} $\cv<\cv^{\rm fit}_{\rm best}$} $\cv^{\rm fit}_{\rm best}\leftarrow\cv$; $\pi\leftarrow n_{\rm pat}$ \Else\ $\pi\leftarrow\pi-1$
+        \EndIf
+      \EndIf
+    \EndIf
+    \State $t\leftarrow t+1$
+  \EndWhile
+\EndFor
+\State \textbf{error} if $\mathcal G_0$ holds every guess (the row \emph{fails}: no model) or $\mathcal C$ is empty (no level passed the counting rule, $k<4$)
+\State \textbf{select:} $\mathcal A\leftarrow$ the admissible members of $\mathcal C$, or all of $\mathcal C$ if none is admissible (then the stop reason is \texttt{no\_admissible} and the winner ships flagged); $\cv^\star\leftarrow\min_{\mathcal A}\cv$; winner $\leftarrow$ the member of $\{c\in\mathcal A:\ \cv(c)=\cv^\star\}$ with the fewest \emph{fitted parameters} ($n_S$ for a fixed entry, $n_S+P$ for a fitted one), then the earliest
+\Ensure winner $(g^\star,S^\star,\text{fixed or fitted},\bth,\bc,s)$, $\cv^\star$; $\cv_0=\min\{\cv(c):\ c\in\mathcal A,\ c\ \text{fixed}\}$ ($\infty$ if none); $\mathcal G_0$; stop reason (\texttt{mode\_patience} if every climbed guess closed on patience, else \texttt{exhausted}); $N^{\rm ev}_\rho=\sum_{\mathcal C}\text{basis evaluations}$
+\end{algorithmic}
+\end{algorithm}
+Patience watches the fitted column of one guess only, and an inadmissible fitted entry is no improvement; the fixed column
+is cheap and feedback-blind and runs to the end of the policy. The entries are independent of one another: no entry ends
+another's ladder (no certificate), nothing is warm-started, no stage follows the selection (no release, no clamp). Each
+proposal contains the previously fitted set (nested growth; checked); ties are exact (\texttt{tie\_delta} $=0$).
+
+%--------------------------------------------------------------------
+\section{What ships (row protocol)}\label{sec:row}
+\begin{algorithm}[H]
+\caption{Row protocol under the table (\texttt{fit\_row\_candidates} + \texttt{select\_row\_fit})}\label{alg:row}
+\begin{algorithmic}[1]
+\Require fit batch, $\hat\by$, $\Sigma^0_\rho$, $\boldsymbol\mu^{\rm s}_\rho$, the proposals
+\State Algorithm~\ref{alg:table} on the batch $\to$ the winner, $\cv^\star$, $\cv_0$, $\mathcal G_0$ (a thrown error \textbf{fails} the row: no model, status \texttt{failed}, its message in the diagnostics)
+\State ship the winner as it is: status \texttt{fit} if it is a fitted entry, \texttt{fallback\_baseline} if it is a fixed entry; score $\cv^\star$; \texttt{baseline\_score} $\cv_0$; stop reason as returned (\texttt{no\_admissible} marks a flagged winner); \texttt{guesses\_skipped} $=|\mathcal G_0|$
+\Ensure $\theta=(\boldsymbol\mu,\bth)$ with the entry's own centre, $\Sigma=LL^\T$, $\bc$, $s$, mode set; status; stop reason; $\cv^\star$, $\cv_0$
+\end{algorithmic}
+\end{algorithm}
+No re-score on the full window and no guard: every entry was scored by the same cross-validation on the same quadrature,
+and the quadrature the fit saw is all there is to the fit; the end-to-end check is the held-out response of the
+\emph{assembled} operator ($\mathrm{qc}_E$, \path{operator_fit.tex}). The names \texttt{fit} / \texttt{fallback\_baseline}
+keep tag G's meaning as far as it goes: a fixed-frame entry is the table's own baseline column. At the albmap\_40 MAP
+(R11, 2026-10-10, $k=40$): $965\,021$ rows shipped a fitted entry, $225\,331$ a fixed one, $2\,757$ rows had a guess
+not climbed. Diagnostics per row: \texttt{evaluations} $=N^{\rm ev}_\rho$; \texttt{candidates} $=|\mathcal C|$;
+\texttt{guesses\_skipped}; \texttt{work} $=K_{\rm fit}\cdot N^{\rm ev}_\rho\cdot\max_{c\in\mathcal C}n_S(c)$, $K_{\rm fit}$ the batch
+size. No randomness enters: the folds are fixed, and the row's result is a function of (batch, data, $\Sigma^0_\rho$,
+$\boldsymbol\mu^{\rm s}_\rho$, configuration) only.
+
+%--------------------------------------------------------------------
+\section{Tag G: the shared ladder (every paper run before 2026-10-11)}\label{sec:tagG}
+For the record, the search that produced the albmap\_75 campaign (tags C--G; lgpsf \texttt{72d1c3b}): one ladder
+shared by all starts. Starts at every level, in order: a warm start $\bth_{\rm warm}+\boldsymbol\delta^{(t)}$
+(the previous improving level's winner plus a jitter row $\boldsymbol\delta^{(t)}\in\R^P$ with entries $0.05(2u-1)$,
+$u$ from \texttt{std::mt19937} seeded with $0$), \texttt{sigma0} $=\Sigma^0_\rho$ at the node, and three circles at
+log-spaced radii $r_i=r_{\rm lo}(r_{\rm hi}/r_{\rm lo})^{(i-1)/2}$ between the local spacing $r_{\rm lo}$ and the batch
+radius $r_{\rm hi}=R_\rho$, tried as $r_2,r_1,r_3$; every centre $\bx_\rho$. Counting rule $k\ge2(n_S+n_e+P)$ for every
+candidate. An admissible candidate with $\cv\le0.05$ stopped the search (\texttt{target}); one patience of $2$ levels on
+the best admissible score across starts; admissibility $\max a\le R_\rho$ only. A separate \emph{baseline}: the linear fit at
+$\Sigma^0_\rho$ over the fittable levels, $S^\star_0=\arg\min_t\cv(\bth_0;S_{\Lambda_t})$, and a \emph{guard}: when the
+batch was a coarsening both finalists were re-scored on the full window, and the search's winner shipped only if
+$\cv_1<\cv_0$, else the baseline (status \texttt{fallback\_baseline}). What this shipped when no candidate was admissible
+(measured 2026-10-04 on albmap\_75): the best-scoring one as it was, with nothing bounding $L^*$ and nothing excluding a
+collapsed minor axis; $1.3$--$2.3\%$ of the modeled rows at the ladder's final rung had $\max a>R_\rho$ ($6\%$ at $k=10$),
+$0.2$--$0.3\%$ had $\min a<0.1$ spacings, and such a row's $(\bc^*,s^*)$ was a cancelling pair of arbitrary size ($|c|$ up to
+$10^{155}$ times the typical; one row in $4\times10^5$ overflowed $L^*$). The table removes the mechanism: the floor is a
+rule, not a clamp, and a guess that is admissible at its centre always has its fixed entry; a row where no guess is admissible
+(or whose window holds fewer than two points) \emph{fails} and ships nothing -- 51 of the 1,190,403 rows at the albmap\_40 MAP
+(R11), rows with a-priori widths of 0.1--0.9\,km; through tag G the baseline guard made a failed row impossible. lgpsf's own default after tag G (\texttt{f70435c},
+never in a paper run) clamped such a candidate into $[f h_\rho,\ cR_\rho]$ with $c=1$, $f=0.1$.
+
+%--------------------------------------------------------------------
+\section{Variables and parameters}
+\footnotesize
+\begin{longtable}{>{$}l<{$} p{7.4cm} l}
+\toprule
+\text{Symbol} & Meaning & Value\\
+\midrule
+\rho,\ \bx_\rho & row index, its node (the circles' centre, the window's centre) & given\\
+\boldsymbol\mu^{\rm s}_\rho & the surrogate mean: the a-priori guess's centre & \path{apriori_ellipsoids.tex}\\
+W,\ K,\ K_{\rm fit} & fit batch, its size (window or cells) & given\\
+k,\ \hat\by & number of probes; whitened responses & given\\
+A(\bth),\ \mathbf b,\ M(\bth) & design matrix of mode set $S$; spike column; $[A\ \ \mathbf b]$ & single-fit document\\
+\Sigma^0_\rho,\ \sigma_{\max} & a-priori ellipsoid; its largest semi-axis & given\\
+P,\ n_e & frame parameters of $\bth$; extra (spike) columns & 3; 1\\
+\Lambda,\ \Lambda_{\max},\ \ell_{\max} & oscillator level $2p+\ell$; its cap; angular cap & --; 10; 10\\
+S_\Lambda,\ n_S(\Lambda) & wedge mode set; its size & Sec.~2 table\\
+n_Y(N,\ell) & number of degree-$\ell$ spherical harmonics & $1,2,2$\\
+t,\ S_{\Lambda_t} & proposal index; the $t$-th proposal & $\le64$\\
+k_{\min} & smallest $k$ at which a level has an entry & fixed $2n_S+2$; fitted $2n_S+8$\\
+R_\rho & batch radius about the node (the containment bound) & \\
+h(\bx),\ h_\rho,\ h_g & local spacing of the batch at $\bx$; at the node; at guess $g$'s centre & \\
+f & frame floor, in spacings at the entry's centre & 0.3\\
+g,\ (\Sigma_g,\boldsymbol\mu_g) & a guess; its ellipsoid and pinned centre & Sec.~3\\
+\Sigma_{\rm init},\ \bth_{\rm init} & a start; its parameters $\bth(\chol\Sigma_{\rm init})$ & \\
+\Fit_S & the single fit at mode set $S$ & single-fit document\\
+\cv(\bth;S),\ n_f,\ F_f & CV score; number of folds; fold $f$ & $n_f=5$ for $k\ge10$\\
+\boldsymbol\beta^{(f)} & leave-fold-out linear coefficients $[\bc;s]$ & \\
+a & 1-$\sigma$ semi-axes $\sqrt{\mathrm{eig}(LL^\T)}$ of an entry & \\
+n_{\rm pat},\ \pi & patience (per guess, fitted column); levels left & 2\\
+\mathcal C,\ \mathcal A,\ \mathcal G_0 & entry table; its admissible part; the guesses not climbed & \\
+\cv^{\rm fit}_{\rm best} & best admissible fitted score of the current guess & \\
+\cv^\star,\ \cv_0 & the winner's score; the best admissible fixed score & \\
+N^{\rm ev}_\rho & basis evaluations summed over $\mathcal C$ & \\
+\bottomrule
+\end{longtable}
+\normalsize
+
+%--------------------------------------------------------------------
+\begin{thebibliography}{9}
+\footnotesize
+\bibitem{stone-1974} M.~Stone, Cross-validatory choice and assessment of statistical predictions,
+J. R. Statist. Soc. B 36 (1974) 111--147.
+\bibitem{lgpsf} N.~Alger, lgpsf: Laguerre--Gaussian point-spread-function operator approximation
+(software), \url{https://github.com/NickAlger/lgpsf}, commit \texttt{fef583e}, 2026.
+\end{thebibliography}
+
+\end{document}

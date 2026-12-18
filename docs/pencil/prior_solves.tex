@@ -1,0 +1,183 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array}
+\usepackage[T1]{fontenc}
+\usepackage{url}
+\usepackage{float}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\T}{\mathsf{T}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\K}{\mathbf K}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\bV}{\mathcal V}
+
+\title{Regularization solves for the GLR stage:\\ CHOLMOD; GAMG-preconditioned GMRES, blocked Chebyshev around a block V-cycle\\[2pt]
+\large equations as implemented}
+\author{}
+\date{tag \texttt{paper-det-K}: lgpsf-hessian \texttt{7b81e91} (\path{impl/cholmod_impl.h}: the factor shared per socket since tag I), ymir-uqice \texttt{h1exp} @ \texttt{ea17c718}; 2026-10-22 (versions 2026-09-25, 09-26 tag C, 09-30 tag F, 10-12 tag I)\\ configuration H1EXP; the earlier isaac2015 configuration where marked}
+
+\begin{document}
+\sloppy
+\maketitle
+\vspace{-2em}
+
+\textbf{Scope.} The providers of $\Z^{-1}$ and $\Z^{-\T}$ that \path{glr.tex} assumes: applied to
+single vectors in every GLR operation and to blocks of $k_{\rm s}$ columns in the build. Call path:
+\texttt{ismip\_lgh\_prior\_get} (ymir, \path{ant_prec_pencil.c}) $\to$ \texttt{lgh\_prior\_create\_cholmod} (sparse direct; H1EXP, the
+paper's runs) or \texttt{lgh\_prior\_create\_ksp} (iterative; the \emph{isaac2015} runs). The
+library composes the mass scalings itself; a provider supplies the raw actions $\Z x$, $\Z^{-1}y$ and
+a blocked $\Z^{-1}Y$. Sections~\ref{sec:chol}--\ref{sec:it} are single-process; Sec.~\ref{sec:par} is
+the distributed implementation. Everything runs on PETSc \cite{petsc}.
+
+%--------------------------------------------------------------------
+\section{Given}
+$\K=\K_\Gamma+\delta\mathbf M_\Gamma$ (assembled, symmetric positive definite, $n=1\,190\,403$ on albmap\_40, $\delta=2\times10^{-7}$ ($10^{-8}$ before tag K);
+\path{continental_model.tex}). H1EXP: $\Z=\Pi^\T L\Pi$ from $\Pi\K\Pi^\T=LL^\T$ (Sec.~\ref{sec:chol}).
+\emph{isaac2015}: $\Z=\K$ with $\delta=10^{-5}$ (Sec.~\ref{sec:it}). Configuration: Table~\ref{tab:cfg}.
+
+%--------------------------------------------------------------------
+\section{Sparse direct provider (\texttt{--pencil-zsolve 4}; H1EXP)}\label{sec:chol}
+CHOLMOD supernodal $LL^\T$ factorization with AMD ordering \cite{cholmod,amd} of the assembled
+operator $\mathbf A$: $\Pi\mathbf A\Pi^\T=LL^\T$. Two modes:
+\[
+\texttt{A\_IS\_Z}:\ \mathbf A=\K,\quad \Z=\K,\quad \Z^{-1}y=\Pi^\T L^{-\T}L^{-1}\Pi\,y ;
+\]
+\[
+\texttt{A\_IS\_R}:\ \mathbf A=\K,\quad \Z=\Pi^\T L\Pi,\quad \Z^{-1}y=\Pi^\T L^{-1}\Pi\,y,\quad \Z^{-\T}y=\Pi^\T L^{-\T}\Pi\,y .
+\]
+H1EXP uses \texttt{A\_IS\_R}: $\mathbf R=\alpha\K=\alpha\Z\Z^\T$ ($\alpha$ the H$^1$ weight, \texttt{reg-alpha}; one factor of $\K$; \path{glr.tex}). Exact solves, no
+iteration parameters. $\K$ depends only on the mesh and $\delta$, not on $\beta$ or $\alpha$: each run (one $\alpha$) factors once at its first build and every later rebuild reuses the factor
+(a run of the $\alpha$ sweep factors again). Size at albmap\_75 (measured on the laptop, 2026-09-24): $\mathrm{nnz}(\K)=6.44$\,M
+(full matrix, $15.7$ per row), $\mathrm{nnz}(L)=12.3$\,M ($30$ per row, $\approx0.1$\,GB of values), factorization
+$\approx1.3$\,s on one core. Single-vector actions apply $L$, $L^\T$ and their inverses by
+supernodal sweeps; blocked solves use multi-column triangular solves, issued in column tiles of
+$\max(2048,\,8P)$ columns (Sec.~\ref{sec:par}; the environment variable \texttt{LGH\_CHOL\_BLOCK\_TILE}
+overrides). The REG spectral runs build the same factor for their exact $\K^{-1}$ (\path{glr.tex}, Sec.~1).
+
+%--------------------------------------------------------------------
+\section{Iterative provider (\texttt{--pencil-zsolve 3}; \emph{isaac2015})}\label{sec:it}
+\textbf{Single vectors.} ymir's KSP on the assembled $\K$ (PETSc prefix \texttt{stiff\_face\_}): GMRES
+(restart 30, PETSc default), right-preconditioned by GAMG (threshold $0.01$; coarse level SOR; level
+smoothers one Chebyshev step with SOR, eigenvalue estimate by CG), relative tolerance $10^{-12}$, at most
+$500$ iterations; a solve that reaches the limit returns its current iterate (no convergence check).
+
+\textbf{Blocks} (tiles of $128$ columns; the last tile of a block carries the remainder, $8200=64\cdot128+8$): $n_{\rm it}$ steps of the Chebyshev semi-iteration
+\cite[\S12.3]{saad} for $\K X=B$, preconditioned by one block V-cycle $\bV$ per step, from the zero
+initial block; the residual block is updated every step and the iteration runs a fixed count:
+\[
+n_{\rm it}=\Big\lceil\frac{\ln(2/\epsilon_{\rm ch})}{\ln(1/\varrho)}\Big\rceil,\qquad
+\varrho=\frac{\sqrt\kappa-1}{\sqrt\kappa+1},\qquad \kappa=\frac{\lambda_{\max}}{\lambda_{\min}},\qquad
+[\lambda_{\min},\lambda_{\max}]=[0.9\,e_{\min},\,1.1\,e_{\max}],\qquad \epsilon_{\rm ch}=10^{-2},
+\]
+($2\varrho^{n}$ bounds the Chebyshev error-reduction factor on $[\lambda_{\min},\lambda_{\max}]$; $\epsilon_{\rm ch}$ is
+not a residual test.) $e_{\min},e_{\max}$ the extreme Ritz values of a $200$-step CG (Lanczos) on $\K$ with $\bV$ as
+preconditioner, on one hashed standard-normal right-hand side ($\xi_j=\mathcal N(\varsigma,g_j,0)$ of
+\path{operator_fit.tex} with seed $\varsigma=\texttt{0xB0BD5}$), computed once at setup.
+
+\textbf{The V-cycle $\bV$} \cite{briggs}: one cycle on the hierarchy $(\K_l,\mathbf P_l)_{l=0}^{L}$ (level $L$ finest, level $0$ coarsest; hypre numbers levels the other way) read
+back from a hypre BoomerAMG setup \cite{hypre} on $\K$ (HMIS coarsening, extended+i interpolation,
+strength threshold $0.1$, no aggressive coarsening, coarsest size $\le200$, at most $25$ levels;
+hypre's own smoothers are never applied), Galerkin coarse operators, restriction $\mathbf P_l^\T$.
+Smoother on level $l>0$: $\nu=2$ Chebyshev steps with the Jacobi preconditioner
+$\mathrm{diag}(\K_l)^{-1}$ on the interval $[0.1\,s_l,\ 1.1\,s_l]$, $s_l\approx\lambda_{\max}(\mathrm{diag}(\K_l)^{-1}\K_l)$
+from a $40$-step Jacobi-CG Lanczos estimate at setup, applied before and after the coarse
+correction $\mathbf P_lX_{l-1}$ in correction form (the smoother acts on the residual, so it needs no
+initial guess). Level $0$: dense LU of $\K_0$, gathered redundantly on every rank ($n_0\le2000$ is required, else the setup aborts; hypres coarsest size $\le200$ keeps it far below).
+
+\textbf{Constant deflation}, every blocked solve, column by column: with $\mathbf a_1=\K\mathbf 1$,
+\[
+x=\zeta\,\mathbf a_1+x_\perp,\qquad \zeta=\frac{\mathbf 1^\T x}{\mathbf 1^\T\K\mathbf 1},\qquad
+\K^{-1}x=\zeta\,\mathbf 1+\K^{-1}x_\perp ,
+\]
+the iteration sees $x_\perp$ only. Off when $\mathbf 1^\T\K\mathbf 1$ is not safely positive.
+
+%--------------------------------------------------------------------
+\section{Distributed implementation}\label{sec:par}
+\textbf{Iterative provider} (\emph{isaac2015}). $\K$, $\K_l$, $\mathbf P_l$ are distributed AIJ matrices and the blocks are
+MATDENSE row slabs. Each Chebyshev step is one distributed sparse--dense product $\K D$
+(\texttt{MatMatMult}) and one block V-cycle whose level products $\K_lD$, $\mathbf P_l^\T R$, $\mathbf P_lX$
+are distributed sparse--dense products; the coarsest solve gathers the $n_0\times128$ right-hand side
+to every rank (\texttt{MPI\_Allgatherv}) and applies a redundant dense LU (every rank holds a full copy
+of $\K_0$). The Lanczos bound estimates are ordinary distributed KSP solves. The deflation costs one
+allreduce of $128$ scalars per tile.
+
+\textbf{Sparse direct provider.} Every rank gathers the whole operator; since tag I (2026-10-12,
+\texttt{--pencil-chol-shared 2}) the leader of each SOCKET factors it (single-threaded BLAS around every
+CHOLMOD call) and the factor's two large arrays, the supernodal values $L_x$ and row indices $L_s$ (all
+but $\approx4\%$ of its bytes), sit once per socket in an MPI shared-memory window; the small arrays
+(supernode starts and offsets, the permutation) are broadcast and kept per rank, and every rank reads
+the factor through a \texttt{cholmod\_factor} alias of its own. Before (\texttt{--pencil-chol-shared 0},
+tags C--H) every rank factored redundantly and held its own copy: $596$\,MB per rank at albmap\_40,
+$28.6$\,GB per node of 48 ranks, the largest single item of the per-node memory
+(\path{dev/GLR-MEMORY-REDESIGN.md}); the solves read the same bytes either way, so every result is bitwise
+identical across the modes. Single-vector
+actions all-gather the vector, apply the factor serially, and keep the owned rows. Blocked solves run
+tile by tile: a tile of $t=\max(2048,8P)$ columns (the last one shorter) is redistributed so that rank
+$p$ holds the whole columns $\lfloor tp/P\rfloor,\dots,\lfloor t(p+1)/P\rfloor-1$ (\texttt{MPI\_Alltoallv}),
+solved with multi-column triangular solves, and redistributed back; with $t\ge8P$ every rank holds at
+least eight columns of a full tile, and only a short last tile leaves ranks idle. Memory per rank (the
+replicated mode): the factor ($176$\,MB at albmap\_75, $596$\,MB at albmap\_40) plus, during setup, the
+gathered operator and CHOLMOD's workspace ($320$\,MB peak at albmap\_75, $1.0$\,GB at albmap\_40; in the
+shared modes only on the leaders), and per blocked solve the tile buffers: $n_pt$ doubles on the row-slab side and three
+arrays of $n\lceil t/P\rceil$ doubles on the whole-column side ($\approx26+79$\,MB at $P=384$ on albmap\_75; at $P=1152$ on albmap\_40, $t=9216$: $\approx76+229$\,MB). Before
+the tiling (lgpsf-hessian \texttt{34c07bc}, 2026-09-28) the whole block went at once, $1.4$\,GB per rank
+at $20\,200$ columns on 192 ranks, which is where the A3 rank study first ran out of memory.
+
+%--------------------------------------------------------------------
+\section{Configuration and variables}
+\begin{table}[H]\centering\footnotesize
+\caption{Production configuration.}\label{tab:cfg}
+\begin{tabular}{p{2.4cm}p{6.0cm}p{2.7cm}p{3.9cm}}
+\toprule
+Symbol & Meaning & Value & Source\\
+\midrule
+provider & sparse direct (H1EXP) / iterative (\emph{isaac2015}) & mode 4 / 3 & \texttt{--pencil-zsolve}\\
+CHOLMOD & ordering; factorization & AMD; supernodal $LL^\T$ & fixed\\
+CHOLMOD tile & columns per blocked-solve tile & $\max(2048,8P)$ & \texttt{LGH\_CHOL\_BLOCK\_TILE} (environment)\\
+\multicolumn{4}{l}{\emph{isaac2015} only (the iterative provider):}\\
+single vectors & KSP \texttt{stiff\_face\_}: GMRES, right GAMG, threshold; rtol; max its & 0.01; $10^{-12}$; 500 & PETSc options file\\
+tile & block width of the blocked solves & 128 & fixed\\
+$\epsilon_{\rm ch}$ & Chebyshev accuracy target & $10^{-2}$ & \texttt{--zsolve-cheb-rtol}\\
+interval margins & $[0.9\,e_{\min},1.1\,e_{\max}]$; Lanczos steps & 0.9, 1.1; 200 & fixed\\
+hierarchy & source; coarsening; interpolation; strength; coarsest size; levels & hypre; HMIS; ext+i; 0.1; $\le200$; $\le25$ & \texttt{--zsolve-hierarchy auto}, \texttt{--zsolve-hypre-strong 0.1}\\
+$\nu$, smoother interval & Chebyshev steps per level; $[0.1,1.1]\,s_l$; bound estimate steps & 2; 40 & \texttt{--zsolve-nu}, \texttt{--zsolve-smoother-top}\\
+coarse solve & dense LU when $n_0\le2000$ & redundant per rank & fixed\\
+deflation & constant deflation of every blocked solve & on & fixed\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\footnotesize
+\begin{longtable}{>{$}l<{$} p{9.0cm} l}
+\caption{Variables.}\\
+\toprule
+\text{Symbol} & Meaning & \\
+\midrule
+\K,\ \Z & regularization factor $\K_\Gamma+\delta\mathbf M_\Gamma$; the square-root factor solved & \path{glr.tex}\\
+k_{\rm s} & block width of the GLR build (the adaptive sketch width, up to $30\,000$; CHOLMOD tiles of $\max(2048,8P)$ columns, the iterative provider's tiles of 128) & \path{glr.tex}\\
+n_{\rm it},\ \epsilon_{\rm ch},\ \varrho,\ \kappa & Chebyshev count; accuracy; contraction; condition estimate & \\
+\lambda_{\min},\lambda_{\max},\ e_{\min},e_{\max} & margined interval; Lanczos extreme Ritz values of $\bV\K$ & \\
+\bV & one block V-cycle & \\
+\K_l,\ \mathbf P_l,\ s_l,\ \nu & level operators; prolongators; smoother spectral bound; smoother steps & \\
+n_0 & coarsest level size & \\
+\mathbf a_1,\ \zeta,\ x_\perp & deflation vector $\K\mathbf 1$; constant coefficient; deflated right-hand side & \\
+\Pi,\ L & AMD permutation; Cholesky factor & \\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\begin{thebibliography}{9}
+\footnotesize
+\bibitem{saad} Y.~Saad, Iterative Methods for Sparse Linear Systems, 2nd ed., SIAM, 2003.
+\bibitem{briggs} W.~L. Briggs, V.~E. Henson, S.~F. McCormick, A Multigrid Tutorial, 2nd ed., SIAM, 2000.
+\bibitem{hypre} V.~E. Henson, U.~M. Yang, BoomerAMG: a parallel algebraic multigrid solver and
+preconditioner, Appl. Numer. Math. 41 (2002) 155--177.
+\bibitem{cholmod} Y.~Chen, T.~A. Davis, W.~W. Hager, S.~Rajamanickam, Algorithm 887: CHOLMOD,
+supernodal sparse Cholesky factorization and update/downdate, ACM Trans. Math. Softw. 35 (2008) 22.
+\bibitem{amd} P.~R. Amestoy, T.~A. Davis, I.~S. Duff, An approximate minimum degree ordering algorithm,
+SIAM J. Matrix Anal. Appl. 17 (1996) 886--905.
+\bibitem{petsc} S.~Balay et al., PETSc/TAO Users Manual, Argonne National Laboratory, ANL-21/39.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,12 @@
+\documentclass[../main.tex]{subfiles}
+
+\begin{document}
+
+\begin{table}[h]
+    \centering\footnotesize
+    \caption{Regularization sweep. One LGPSF Newton solve for each $\gamma$ in the L-curve (Figure~\ref{fig:lcurve_paper}), each one cold started from a constant medium. Newton, CG, Stokes, builds, and wall are cumulative over each run. ``Stokes'' counts linearized Stokes solves outside of preconditioner builds, and ``(in builds)'' counts solves within builds. GLR rank is the rank of the LGPSF misfit Hessian approximation at the converged MAP. For $\gamma=10^{-3}$, the GLR rank is annotated with a superscript `${}^*$' to indicate that the condition GLR rank $< 0.7$ sketch size was not met. Wall is the total run time in hours.}
+    \input{figures/reg_sweep_paper_body}
+    \label{tab:reg_sweep_paper}
+\end{table}
+
+\end{document}

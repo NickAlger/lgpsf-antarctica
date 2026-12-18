@@ -1,0 +1,96 @@
+\documentclass[main.tex]{subfiles}
+
+\begin{document}
+
+\section{Numerical results}
+\label{sec:numerical_results}
+
+We solve the deterministic inverse problem of inferring the basal friction of the Antarctic ice sheet from surface velocity measurements, as described in Section~\ref{sec:background}. Throughout we use $\epsmis = 1\,\text{(km/yr)}^2$, $\epsreg = 2 \times 10^{-7}\,\text{km}^{-2}$ and $\gamma$ in $\text{km}^2$. Within Newton solves, LGPSF builds add probes until $\text{qcE} \le 0.25$ or $100$ probes have been used for fitting. First, we solve the inverse problem with our LGPSF preconditioning strategy (Section~\ref{sec:hessian_approximation}) for a sweep of regularization parameters $\gamma$, and select $\gamma=10^{-2}$ from the resulting L-curve (Section~\ref{subsec:gamma_sweep}). Throughout, we refer to the converged solution of each deterministic optimization problem as its ``MAP.'' The terminology derives from the connection to Bayesian inversion where the converged solution of a similar optimization problem is the point of maximum a-posteriori probability (e.g.,~\cite{IsaacPetraStadlerEtAl15}). Next, we repeat the $\gamma=10^{-2}$ runs with different random probes, and compare these LGPSF runs with a regularization preconditioned run (Section~\ref{subsec:convergence_comparison}). Then, we build LGPSF approximations at the $\gamma=10^{-2}$ MAP and study their accuracy (Section~\ref{subsec:lgpsf_accuracy}). Finally, we assess how the accuracy and cost of LGPSF scale with mesh refinement, the regularization parameter, and the ice sheet area (Section~\ref{subsec:scaling}).
+
+\paragraph{Meshes} We use four meshes, M40, M50, M75, and M150, ordered from finest to coarsest (Figure~\ref{fig:meshes}). Unless otherwise stated, results use M40 (1.2M basal parameters, 11M state degrees of freedom). The exceptions are the mesh refinement study, which uses all meshes, and the area study, which uses subdomains cut from M40. Previous work~\cite{IsaacPetraStadlerEtAl15} used the coarser M75 mesh (400K basal parameters). To create each mesh, we generate a 2D triangle mesh from an outline of Antarctica using Triangle~\cite{shewchuk1996triangle}. The local triangle side length is at most $40$ times the local ice thickness for M40, $50$ times for M50, and so on. The triangles are converted to quadrilaterals, which are extruded into a one-layer 3D hexahedral mesh managed by p8est, the 3D version of p4est~\cite{burstedde2011p4est}. The meshes are highly non-uniform, with higher mesh density near the boundary and lower density in the interior.
+
+\subfile{figures/fig_meshes}
+
+\paragraph{Data sources} Surface geometry, ice thickness, surface temperature, accumulation rate, and geothermal heat flux are from the ALBMAP v1 data set\footnote{doi:10.1594/PANGAEA.734145}~\cite{le2010improved}. Its thickness and bed are built on BEDMAP~\cite{lythe2001bedmap}. We use the \texttt{ghffm} heat flux~\cite{maule2005heat}. Surface velocity is from the MEaSUREs v1 InSAR mosaic (NSIDC-0484)\footnote{doi:10.5067/MEASURES/CRYOSPHERE/nsidc-0484.001}~\cite{rignot2011ice,Rignot_Mouginot_Scheuchl_2011}. The tangential component of the observed velocity $\uobs$ is constructed by processing the 3D coordinates for surface degrees of freedom to determine corresponding 2D data space coordinates, then interpolating the gridded MEaSUREs v1 InSAR mosaic data. The normal component of $\uobs$ is set to zero. Regions without data, and surface nodes where the observed speed is below $0.5$ m/yr, are masked and not included in the domain $\Gammat'$. 
+
+\paragraph{Compute resources} Computations are run on Stampede3 at the Texas Advanced Computing Center (TACC). Unless otherwise stated, runs use 24 Skylake (skx) nodes with 48 cores each, for a total of 1152 MPI ranks. The exceptions are: (1) the mesh refinement study, where the number of nodes varies with the mesh; and (2) the area study, where we use 1, 2, 4, and 14 nodes for cut radii of 300, 500, 1000, and 2000~km.
+
+\subsection{Regularization sweep}
+\label{subsec:gamma_sweep}
+
+We compute the MAP basal friction for all $\gamma\in\{10^{0}, 10^{-0.5}, 10^{-1}, \dots, 10^{-3}\}$ using our LGPSF method, cold-started from a spatially uniform constant value. Table~\ref{tab:reg_sweep_paper} shows diagnostics for these runs, Figure~\ref{fig:reg_maps_paper} shows the solutions for select $\gamma$, and Figure~\ref{fig:build_cost} breaks down the runtime costs. We select $\gamma=10^{-2}$ for the remaining numerical experiments because it is the maximum turning angle node in the resulting piecewise linear log-log L-curve (Figure~\ref{fig:lcurve_paper}). Figure~\ref{fig:map_paper} shows the observed surface speed, alongside the $\gamma=10^{-2}$ MAP surface speed and MAP basal friction.
+
+In Table~\ref{tab:reg_sweep_paper}, we observe that from $\gamma=10^{0}$ to $\gamma=10^{-2.5}$, the GLR rank increases from $900$ to $28{,}133$, while the average number of Hessian probes per build stays flat around $30$--$45$ ($60$--$90$ loose tolerance Stokes solves). At $\gamma=10^{-2}$, one conventional low rank approximation near the MAP would require at least its rank of $15{,}721$ in Hessian applies, while LGPSF needs $150$ total for all four builds end-to-end. The required number of probes for LGPSF increases at $10^{-3}$ because the increased roughness of the basal friction increases the complexity of the impulse responses. Nevertheless, the number of probes remains comparatively small: $480$ cumulative Hessian applies over 7 builds at a final GLR rank of at least $43{,}908$. The wall time and number of Newton iterations grows from $20$ iterations in $1.7$ hours at $\gamma=10^{0}$ to $37$ iterations in $8.9$ hours at $\gamma=10^{-2.5}$, then jumps to $89$ iterations in $26.3$ hours at the smallest regularization $\gamma=10^{-3}$. The average number of CG iterations per Newton iteration grows but remains small, from $3.7$ at $\gamma=10^0$ to $15.6$ at $\gamma=10^{-3}$.
+
+From Figure~\ref{fig:build_cost}, we observe that the cost of probes remains small across all regularization parameters and ranks, while the cost of builds grows. The most significant source of growth is the large number of sparse matrix-vector products required while converting the sparse Hessian approximation to low rank format. This is primarily due to load imbalance caused by large ellipsoids in densely meshed regions near the coast. This motivates future research into using alternative compressed matrix formats, such as hierarchical matrices or block low rank matrices, for even larger or higher rank problems. The breakdown of Newton run times shows that the proportion of each Newton run spent in builds remains stable across $\gamma$, ranging from $25\%$--$37\%$. This is evidence of the ``ski-rental'' rebuild strategy, which tries to balance build time against the rest of the costs in the Newton step, working as intended.
+
+\subfile{figures/tab_reg_sweep}
+
+\subfile{figures/fig_reg_maps}
+
+\subfile{figures/fig_build_cost}
+
+\subfile{figures/fig_lcurve}
+
+\subfile{figures/fig_map}
+
+\subsection{Newton runs with selected regularization parameter}
+\label{subsec:convergence_comparison}
+
+For the L-curve selected $\gamma=10^{-2}$, we compare optimization using LGPSF preconditioning to optimization using conventional regularization preconditioning. We also compare repeats of the LGPSF runs using three different random seeds for the probes. The LGPSF runs converged to tolerance $\|\mathbf{g}\| < 10^{-5}\|\mathbf{g}_0\|$ in $5.7$, $6.2$, and $6.7$ hours. The regularization preconditioned run did not converge within its 48 hour computational budget. Its last completed iterate, at $44.6$ hours, reached $\|\mathbf{g}\| = 2.4 \times 10^{-2}\|\mathbf{g}_0\|$.
+Figure~\ref{fig:wall_convergence} plots convergence against wall time, Table~\ref{tab:run_summary} shows wall time, Newton iterations, total CG counts, and final relative gradient norms for each run, and Table~\ref{tab:wall_breakdown} breaks down the wall time for each run into its components. Table~\ref{tab:newton_convergence_table} gives iteration-by-iteration diagnostics for the regularization preconditioned run and the median wall time LGPSF run.
+
+\subfile{figures/fig_wall_convergence}
+
+\subfile{figures/tab_run_summary}
+
+\subfile{figures/tab_newton_convergence}
+
+\subfile{figures/tab_wall_breakdown}
+
+Although the regularization preconditioned run was unable to converge due to computational budget, we can draw some comparisons to reported numbers for the regularization preconditioned run in \cite[Section 4.5]{IsaacPetraStadlerEtAl15}. 
+There, 213 Newton iterations and an average of 239 CG iterations per Newton iteration were required. Here the LGPSF run which took the median wall time (and the median number of total CG iterations) required 30 Newton iterations and an average of 10 CG iterations per Newton. Our runs here are not directly comparable to the run in \cite[Section 4.5]{IsaacPetraStadlerEtAl15}, but the problem here is harder: we use a finer mesh (M40 with 1.2M basal degrees of freedom vs. M75 with 400K), a tighter convergence tolerance ($10^{-5}$ vs. $10^{-3}$), and weaker regularization (Laplacian with estimated preconditioned misfit Hessian rank $15{,}000$ vs. bi-Laplacian with rank $4{,}000$).
+
+\subsection{LGPSF fits at optimal basal friction}
+\label{subsec:lgpsf_accuracy}
+
+In this section, we compare the quality of the LGPSF approximations at the MAP computed with $\gamma=10^{-2}$. Figure~\ref{fig:spectra} shows the largest and smallest eigenvalues of the Gauss-Newton and full Hessians under LGPSF and regularization preconditioning. The spectrum of the regularization preconditioned Hessian is spread out, whereas the spectrum of the LGPSF preconditioned Hessian is compressed much closer to one, with more probes yielding a more clustered spectrum. 
+
+\subfile{figures/fig_spectral}
+
+Figure~\ref{fig:pcg} shows the convergence of preconditioned conjugate gradient (CG) for the Hessian linear system with a random right hand side. Regularization preconditioning makes little progress within the 300 CG iteration cap, because the misfit Hessian at the MAP has extremely large rank~\cite{GhattasWillcox21,Alger19}. Computing this rank is beyond our computational budget, but the LGPSF approximation of the prior preconditioned misfit Hessian has rank roughly $15{,}000$ ($\gamma=10^{-2}$ row of Table~\ref{tab:reg_sweep_paper}). With LGPSF preconditioning, CG converges rapidly, and more probes yields faster convergence rates.
+
+\subfile{figures/fig_pcg}
+
+Figure~\ref{fig:gallery} compares true and fitted impulse responses at the locations marked in Figure~\ref{fig:meshes}. Locations A and B (Pine Island glacier) are close together in a fast outflow region. Though spatially close, these impulse responses differ considerably in magnitude, width, and shift. This region is therefore poorly suited for methods that interpolate sampled impulse responses, since these methods typically expect nearby impulses to be shifted versions of one another. Row probing avoids this assumption by fitting each impulse separately. Locations C (east Antarctic coast), D (Slessor trunk), and E (Lambert shear margin) show increasingly complex impulse responses, from single mode to multi mode structure. At location F (Victoria Land, near the Ross ice shelf) the impulse response has negative lobes, which break moment methods that require positive impulse responses. At location G (slow interior) the impulse response is narrower than the local mesh spacing and looks like a spike. The spike term in LGPSF method handles such undermeshed regions. At all locations, fit accuracy improves with the number of probes, except for location G where the impulse is a spike and the spike term in the LGPSF approximation approximates it equally well at all probe counts.
+
+\subfile{figures/fig_gallery}
+
+Figure~\ref{fig:surrogate_widths} compares the widths predicted by the length-scale formula~\eqref{eq:lengthscale} and by the screened Poisson surrogate with the true widths, computed from the positive parts of Hessian impulse responses at the $\gamma=10^{-2}$ MAP. The impulse locations are 500 nodes drawn uniformly at random from the M40 mesh; we omit 22 with zero response and 4 where the surrogate is degenerate. The width is the geometric mean of the two standard deviations, which is $\ell$ for the formula. The surrogate is most beneficial for the impulse responses with the highest energy (squared norm), which matter most to the Hessian. For the 66 responses with more than $1\%$ of the average energy, the ratio of predicted to true width has median $0.94$ and interquartile range $0.68$ to $1.62$ for the formula, compared to $1.15$ and $0.99$ to $1.26$ for the surrogate. The surrogate is slightly biased, but much less scattered. Where $\ell$ exceeds $20$ ice thicknesses, as in most fast-flowing ice, the formula predicts widths that are typically three times too large, while the surrogate is typically within $20\%$. This is consistent with the smoothing described in Section~\ref{sec:screened_poisson}: the surrogate accounts for the stickier ice nearby, while the formula only sees the friction at the node. Where $\ell$ is below about two ice thicknesses, as in much of the slow-flowing ice, both predictions are too narrow. Almost half of the mesh nodes are of this type, but they contribute only about $0.2\%$ of the Hessian's energy.
+
+\subfile{figures/fig_surrogate_widths}
+
+Table~\ref{tab:probe_sweep} compares fit quality for LGPSF refits at the $\gamma=10^{-2}$ MAP. One refit uses a different random seed for the probes to test stochastic variability. The other refit uses the same probes to test determinism. The qcE values vary by up to $0.017$ across seeds, and by $4 \times 10^{-6}$ for the same seed. Stochastic variability between seeds does not appreciably change the fit quality for the purposes of preconditioning. The same-seed difference, though small, means that runs are not bitwise reproducible. When runs are done in the distributed-memory parallel setting, numerical rounding changes the fits in a few low energy rows.
+
+\subfile{figures/tab_probe_sweep}
+
+\subsection{Scaling studies}
+\label{subsec:scaling}
+
+Here, we study how the accuracy and cost of the LGPSF preconditioner scale with mesh refinement (Table~\ref{tab:mesh}), the regularization parameter (Table~\ref{tab:kappa}), and the area of the ice sheet (Figure~\ref{fig:area}).
+
+For the mesh refinement study (Table~\ref{tab:mesh}), we interpolate the $\gamma=10^{-2}$ MAP from the M40 mesh onto the coarser meshes M50, M75, and M150 illustrated in Figure~\ref{fig:meshes}. The qcE of the LGPSF approximation increases mildly from M150 to M75, then remains stable across the finer meshes. Spectral accuracy of the LGPSF preconditioner improves with mesh refinement: the condition number $\kappa$ of the LGPSF preconditioned Hessian drops by a factor of $2.5$ from the coarsest to the finest mesh. Under regularization preconditioning, $\kappa$ is stable across meshes but far larger than $\kappa$ for LGPSF (millions versus hundreds). The rank of the LGPSF approximation is roughly $15{,}000$ on all meshes except M150, where undermeshing lowers it to between $12{,}000$ and $13{,}000$.
+
+Table~\ref{tab:mesh} also shows how the cost of the LGPSF build scales as the mesh is refined. The number of MPI nodes is chosen so that the number of parameters per MPI rank is similar across meshes. The cost of the Hessian probes decreases as the mesh is refined, indicating excellent scaling of the Stokes solves. The row fits become more expensive because finer meshes have more degrees of freedom per window, but they remain the cheapest component. More aggressive coarsening would reduce row fit costs on finer meshes. Converting the sparse LGPSF approximation to global low-rank format is the most expensive component on all meshes except M150, and this cost grows considerably with refinement. For problems that are larger or of higher rank than the continental scale, rank $15{,}000$ problem considered here, other compressed matrix formats such as hierarchical matrices may be worth pursuing.
+
+\subfile{figures/fig_area}
+
+\subfile{figures/tab_mesh}
+
+For the regularization study (Table~\ref{tab:kappa}), we fix the basal friction at the $\gamma=10^{-2}$ MAP, so that the misfit term in the Hessian is fixed, and vary the regularization parameter $\gamma$. We compare $\kappa$ under regularization preconditioning and under LGPSF preconditioning with $10$, $25$, $55$, and $100$ probes. For all preconditioners, $\kappa$ increases as $\gamma$ decreases. However, for LGPSF $\kappa$ remains far smaller. As $\gamma$ decreases from $10^0$ to $10^{-3}$, $\kappa$ grows from $1.6 \times 10^4$ to $1.6 \times 10^7$ under regularization preconditioning, and from $5.0$ to $1.5 \times 10^{3}$ under LGPSF preconditioning with $55$ probes.
+
+\subfile{figures/tab_kappa}
+
+For the area study (Figure~\ref{fig:area}), we cut the Antarctic mesh with discs of increasing radius. The resulting domains have area ranging from $0.28$ million km$^2$ (radius $300$ km) to $11.95$ million km$^2$ (the whole continent). On the artificial boundaries created by the cuts, we impose natural traction-free conditions (free standing stress-free ice cliffs). We restrict the $\gamma=10^{-2}$ MAP basal friction to each subdomain, and build LGPSF approximations with $10$, $25$, $55$, and $100$ probes. The qcE values are stable across subdomain areas, showing that the LGPSF method is scalable with respect to the ice sheet area. In contrast, low-rank methods require more Hessian vector products for larger areas, because the rank grows with area.
+
+\end{document}

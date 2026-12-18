@@ -1,0 +1,12 @@
+C150  N= 25  qcE all 0.225 | |D|<N/2: 30.1% of rows,  2.6% of the energy, qcE 0.108 | the rest qcE 0.228, 99.4% of the error energy
+C150  N= 55  qcE all 0.122 | |D|<N/2: 60.9% of rows, 20.0% of the energy, qcE 0.073 | the rest qcE 0.131, 92.8% of the error energy
+C150  N=100  qcE all 0.089 | |D|<N/2: 79.4% of rows, 44.0% of the energy, qcE 0.068 | the rest qcE 0.102, 74.0% of the error energy
+B75   N= 25  qcE all 0.253 | |D|<N/2: 21.5% of rows,  0.8% of the energy, qcE 0.297 | the rest qcE 0.253, 98.9% of the error energy
+B75   N= 55  qcE all 0.157 | |D|<N/2: 46.6% of rows,  5.6% of the energy, qcE 0.249 | the rest qcE 0.149, 85.8% of the error energy
+B75   N=100  qcE all 0.120 | |D|<N/2: 66.0% of rows, 29.8% of the energy, qcE 0.122 | the rest qcE 0.119, 69.2% of the error energy
+B50   N= 25  qcE all 0.268 | |D|<N/2: 15.7% of rows,  0.1% of the energy, qcE 0.532 | the rest qcE 0.267, 99.6% of the error energy
+B50   N= 55  qcE all 0.167 | |D|<N/2: 34.9% of rows,  1.0% of the energy, qcE 0.256 | the rest qcE 0.166, 97.6% of the error energy
+B50   N=100  qcE all 0.137 | |D|<N/2: 49.7% of rows, 12.8% of the energy, qcE 0.174 | the rest qcE 0.130, 79.3% of the error energy
+A40   N= 25  qcE all 0.285 | |D|<N/2: 13.1% of rows,  0.1% of the energy, qcE 0.606 | the rest qcE 0.284, 99.5% of the error energy
+A40   N= 55  qcE all 0.172 | |D|<N/2: 29.4% of rows,  0.7% of the energy, qcE 0.225 | the rest qcE 0.172, 98.8% of the error energy
+A40   N=100  qcE all 0.125 | |D|<N/2: 41.9% of rows,  8.7% of the energy, qcE 0.116 | the rest qcE 0.125, 92.4% of the error energy

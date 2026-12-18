@@ -1,0 +1,161 @@
+\documentclass[main.tex]{subfiles}
+
+\begin{document}
+
+\section{Forward problem model and setup details}
+\label{sec:appendixA}
+
+In this appendix, we provide additional details on the forward
+ice-sheet model introduced in Section~\ref{sec:forward},
+specifically on the hydrostatic pressure decomposition, the
+temperature-dependent rheology, and the construction of the
+prescribed temperature field.
+
+As in~\cite{IsaacStadlerGhattas15}, we decompose the physical
+pressure $\tilde p$ as
+\begin{equation}
+    \tilde p=p+p_h,
+\end{equation}
+where $p$ is the dynamic pressure introduced in
+Section~\ref{sec:forward}, and $p_h$ is a hydrostatic pressure
+field computed from the ice geometry. This decomposition
+removes the dominant hydrostatic contribution from the Stokes
+solve and allows the numerical method to resolve the smaller
+pressure variations associated with ice deformation and flow.
+It is particularly useful for efficient and scalable solution
+of the nonlinear Stokes equations on continental-scale ice
+sheets~\cite{IsaacStadlerGhattas15}. With this pressure
+decomposition, the forcing term in~\eqref{eq:momentum} is
+\begin{equation}
+    \gbf f=-\rho g\,\gbf e_v-\gbf{\nabla}p_h,
+\end{equation}
+where $\rho$ is the ice density, $g$ is gravitational
+acceleration, and $\gbf e_v$ is the local upward vertical
+unit vector. As in~\cite{IsaacStadlerGhattas15}, the
+hydrostatic pressure field $p_h$ is computed once, prior
+to the inversion, by solving
+\begin{align}
+-\Delta p_h &=0 &&\text{in }\Omega, \label{eq:ph}\\
+p_h&=\rho g(s-h)
+&&\text{on }\Gammat\cup\Gammaf, \nonumber\\
+\gbf{\nabla}p_h\cdot\gbf n
+&=-\rho g\,\gbf e_v\cdot\gbf n
+&&\text{on }\Gammab, \nonumber\\
+\gbf{\nabla}p_h\cdot\gbf n&=0
+&&\text{on }\Gammag. \nonumber
+\end{align}
+Here $s$ is the ice-surface elevation, and $h$ denotes
+the height above the WGS84 reference ellipsoid.
+The physical Cauchy stress tensor is obtained by adding
+the hydrostatic contribution $-p_h\gbf I$ to the dynamic
+stress tensor defined in~\eqref{eq:dynamic_stress}.
+
+The rate factor $A$ appearing in Glen's flow law~\eqref{eq:glenslaw} depends
+on the pressure-adjusted temperature $\Tstar$ according to
+the Paterson--Budd relation~\cite{PatersonBudd82}, namely
+\begin{equation}
+\label{eq:rate_factor}
+A(\Tstar)=
+\begin{cases}
+A_c\exp\left[-\dfrac{Q_c}{R(\Tstar+273.16)}\right],
+& \Tstar<-10^\circ\mathrm C,\\[2mm]
+A_w\exp\left[-\dfrac{Q_w}{R(\Tstar+273.16)}\right],
+& \Tstar\geq-10^\circ\mathrm C,
+\end{cases}
+\end{equation}
+where $R$ is the universal gas constant and $(A_c,Q_c)$
+and $(A_w,Q_w)$ are the Arrhenius parameters for cold and
+warm ice, respectively. In the current continental-scale
+model, the pressure-adjusted temperature is computed as
+\begin{equation}
+\label{eq:pressure_adjusted_temperature}
+\Tstar
+=
+\min\left(
+0,\,
+\max\left[
+-50,\,
+T-273.15+(1-\zeta_r)\rho g \hice \cpmp
+\right]
+\right)
+\quad[^\circ\mathrm C],
+\end{equation}
+where $T$ is the physical temperature in Kelvin, $\hice$
+is the ice thickness, $\zeta_r$ is the normalized vertical
+coordinate ranging from zero at the ice base to one at the
+ice surface, and $\cpmp$ is the pressure-melting
+coefficient. The pressure correction accounts for the
+depression of the melting temperature due to the overburden
+pressure. The three-dimensional temperature field $T$ is prescribed
+rather than obtained from a coupled thermomechanical Stokes
+solve and is held fixed throughout the inversion.
+
+As in our previous continental-scale
+model~\cite{IsaacPetraStadlerEtAl15}, it is constructed
+column-wise from the surface temperature, accumulation rate,
+geothermal heat flux, ice thickness, and pressure-melting
+temperature, using the thermal conductivity $k_i$ and
+thermal diffusivity $\kappa$ of ice. In particular, the basal pressure-melting
+temperature (in Kelvin) is
+\begin{equation}
+\label{eq:basal_temperature}
+T_b=273.16-\rho g\cpmp\hice,
+\end{equation}
+and the temperature profile is obtained from an approximate
+one-dimensional vertical advection--diffusion model.
+The current implementation distinguishes grounded and
+floating ice and different regimes determined by the
+dimensionless parameter
+\begin{equation}
+    \alpha_T=\frac{\kappa}{a \hice},
+\end{equation}
+where $a$ is the surface accumulation rate expressed in
+units of velocity. The resulting temperature is capped
+at the prescribed maximum temperature $T_{\max}$.
+
+The values of the physical constants and model parameters
+used in the forward ice-sheet model are summarized
+in~Table~\ref{tab:physical_constants}.
+
+\begin{table}[!t]
+\centering
+\caption{Physical constants and model parameters used in
+the forward ice-sheet model. All dimensional quantities
+are reported in SI units.}
+\label{tab:physical_constants}
+\begin{tabular}{llrl}
+\toprule
+Symbol & Description & Value & Unit \\
+\midrule
+$\rho$ & Ice density
+    & $917$ & $\mathrm{kg\,m^{-3}}$ \\
+$g$ & Gravitational acceleration
+    & $9.81$ & $\mathrm{m\,s^{-2}}$ \\
+$n$ & Glen exponent
+    & $3$ & -- \\
+$\varepsilon_{\rm visc}$ & Strain-rate regularization
+    & $10^{-20}$ & $\mathrm{s^{-2}}$ \\
+$\beta_0$ & Reference basal friction coefficient
+    & $3.168809\times10^{10}$ & $\mathrm{Pa\,s\,m^{-1}}$ \\
+$R$ & Universal gas constant
+    & $8.314472$ & $\mathrm{J\,mol^{-1}\,K^{-1}}$ \\
+$A_c$ & Cold-ice rate prefactor
+    & $3.613\times10^{-13}$ & $\mathrm{Pa^{-3}\,s^{-1}}$ \\
+$Q_c$ & Cold-ice activation energy
+    & $6\times10^4$ & $\mathrm{J\,mol^{-1}}$ \\
+$A_w$ & Warm-ice rate prefactor
+    & $1.733\times10^3$ & $\mathrm{Pa^{-3}\,s^{-1}}$ \\
+$Q_w$ & Warm-ice activation energy
+    & $1.39\times10^5$ & $\mathrm{J\,mol^{-1}}$ \\
+$\cpmp$ & Pressure-melting coefficient
+    & $9.7456\times10^{-8}$ & $\mathrm{K\,Pa^{-1}}$ \\
+$k_i$ & Thermal conductivity of ice
+    & $2.1$ & $\mathrm{W\,m^{-1}\,K^{-1}}$ \\
+$\kappa$ & Thermal diffusivity
+    & $1.09\times10^{-6}$ & $\mathrm{m^2\,s^{-1}}$ \\
+$T_{\max}$ & Maximum prescribed temperature
+    & $263.15$ & $\mathrm{K}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{document}

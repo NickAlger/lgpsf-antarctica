@@ -1,0 +1,422 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array}
+\usepackage[T1]{fontenc}
+\usepackage{url}
+\usepackage{algorithm,algpseudocode}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\bu}{\mathbf{u}}
+\newcommand{\bv}{\mathbf{v}}
+\newcommand{\bz}{\mathbf{z}}
+\newcommand{\by}{\mathbf{y}}
+\newcommand{\br}{\mathbf{r}}
+\newcommand{\bxi}{\boldsymbol{\xi}}
+\newcommand{\T}{\mathsf{T}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\M}{\mathbf M_L}
+\newcommand{\Hd}{\mathbf H}
+\newcommand{\A}{{\mathbf B_0}}
+\newcommand{\B}{\mathbf B}
+\newcommand{\qcE}{\mathrm{qc}_E}
+\newcommand{\qcM}{\mathrm{qc}_M}
+
+\title{LG-PSF whole-operator fit:\\ probes, windows, row dispatch, sparse assembly, quality control, probe ladder\\[2pt]
+\large equations as implemented}
+\author{}
+\date{current at tag \texttt{paper-det-K} (2026-10-22; this stage is unchanged since tag H apart from the hard error of tag I, in the probe-ladder section). lgpsf \texttt{fef583e} (tag \texttt{paper-det-H}, 2026-10-11: the table and \texttt{mu\_prior} in \texttt{fit\_operator}; \texttt{72d1c3b} tag G; \texttt{9be5af7} for tags B--F); lgpsf-hessian \texttt{534f3b4} (tag H:
+\texttt{k\_step}, \texttt{ladder\_table}, the a-priori centre; \texttt{cc7930e} tag E on the rest of this path); ellipsoid\_tree 0.3.0 (\texttt{b96414c});
+ymir-uqice \texttt{h1exp} @ \texttt{8d0f2efd} (tag H), program \texttt{ant\_map\_solve};
+2026-10-11 (versions: 2026-09-25, 09-30 tag F, 10-03 tag G)}
+
+\begin{document}
+\sloppy
+\maketitle
+\vspace{-2em}
+
+\textbf{Scope.} One build of the sparse approximation $\B\approx\Hd$ of the misfit Hessian from its
+action on random vectors: \texttt{ismip\_pencil\_rebuild} (ymir, \path{ant_prec_pencil.c}) $\to$
+\texttt{lgh\_fit\_hessian} (lgpsf-hessian, \path{impl/fit_impl.hpp}) $\to$
+\texttt{lgpsf::mpi::dist\_fit} $\to$ \texttt{lgpsf::fit\_operator} (\path{operator_fit.hpp}) $\to$ per row
+the protocol of \path{mode_ladder.tex} $\to$ \texttt{assemble\_sparse} (\path{lg_operator.hpp}),
+\texttt{dist\_weighted\_symmetrize} (\path{mpi/dist_wsym.hpp}), held-out QC, ladder.
+Sections~\ref{sec:op}--\ref{sec:ladder} are written for one process; Sec.~\ref{sec:par} gives the
+MPI and thread implementation. Not here: the a-priori ellipsoids (given), the row fit (the two
+earlier documents), the GLR stage that consumes $\B$, the rebuild schedule (when a build happens).
+
+%--------------------------------------------------------------------
+\section{Given}
+\begin{itemize}\setlength\itemsep{0pt}
+\item Basal nodes $\bx_j\in\R^N$, $N=2$, $j=1,\dots,n$ ($n=409\,545$ on the paper's mesh; the horizontal mesh coordinates,
+polar-stereographic km, \path{apriori_ellipsoids.tex} Sec.~1);
+lumped masses $m_j>0$, $\M=\mathrm{diag}(m)$ (row sums of the basal mass matrix, km$^2$).
+\item A-priori covariance $\Sigma^0_j\in\R^{N\times N}$ per node (SPD; another document).
+\item The operator $\Hd:\R^n\to\R^n$, applied matrix-free (Sec.~\ref{sec:op}).
+\item The row protocol $\mathcal R_\rho(\text{batch},\ (y_{\rho l})_{l=0}^{k-1},\ \Sigma^0_\rho)\mapsto(\theta_\rho,L_\rho,\mathbf c_\rho,s_\rho,S_\rho,\text{status})$
+of \path{mode_ladder.tex} ($y_{\rho l}$ the $\rho$-th entry of the response $\by_l$), with the single fit of
+\path{single_row_fit.tex} inside it.
+\item Configuration (paper runs): Table~\ref{tab:config}.
+\end{itemize}
+
+%--------------------------------------------------------------------
+\section{The operator and the probe data}\label{sec:op}
+$\Hd=\Hd_{\rm GN}(\beta_i)$: the Gauss--Newton Hessian of the misfit $J_{\rm mis}$ (\path{continental_model.tex})
+with respect to the basal parameter $\beta$ at the current Newton iterate $\beta_i$, as a map from nodal
+coefficient vectors to dual (gradient-type) vectors. One application $\delta\beta\mapsto\Hd\,\delta\beta$:
+\[
+\text{(i) } \mathcal A\,\delta\bu=-\partial_\beta\mathbf r\,\delta\beta,\qquad
+\text{(ii) } \mathcal A^\T\delta\mathbf v=-J_{uu}\,\delta\bu,\qquad
+\text{(iii) } \Hd\,\delta\beta=(\partial_\beta\mathbf r)^\T\delta\mathbf v,
+\]
+$\mathbf r(\bu,\beta)$ the discrete Stokes residual of \path{continental_model.tex} (the friction $b=B(\beta)$
+enters its basal boundary term), $\mathcal A=\partial_{\bu}\mathbf r$ the linearized Stokes operator, $J_{uu}$ the
+second derivative of the misfit in $\bu$; hence
+$\Hd=(\partial_\beta\mathbf r)^\T\mathcal A^{-\T}J_{uu}\mathcal A^{-1}\partial_\beta\mathbf r$, the Gauss--Newton Hessian
+(the second-order terms of $\mathbf r$, which the full Hessian adds through the adjoint, are dropped).
+(i) is the incremental state solve, (ii) the incremental adjoint solve, both linearized Stokes solves
+to relative residual $10^{-4}$ (\texttt{--pencil-probe-inc-rtol}; the Newton-CG applications use $10^{-11}$,
+\path{continental_model.tex}). Every build probes the Gauss--Newton Hessian, also in the full-Newton phase of the outer
+loop (\texttt{--pencil-build-gn 1}).
+
+\textbf{Probes.} For probe index $l=0,1,2,\dots$ and node $j$ with global index $g_j$:
+\[
+\xi_{jl}=\mathcal N(\varsigma,g_j,l)\quad(\text{Algorithm~\ref{alg:hash}}),\qquad
+\bz_l=\M^{-1/2}\bxi_l,\qquad \by_l=\Hd\,\bz_l,\qquad \varsigma=\varsigma_0+i,\quad \varsigma_0=20260805 .
+\]
+$\xi_{jl}$ is a pure function of $(\varsigma,g_j,l)$: the pool is independent of the
+partition and extendable in $l$. The batch data of \path{single_row_fit.tex}, $\hat z_{jl}=\sqrt{m_j}\,z_{jl}$, are
+therefore the raw hashed normals $\xi_{jl}$. Probe columns $0,\dots,k-1$ are the fit pool, $k,\dots,k+n_{\rm qc}-1$
+the held-out QC pool (Sec.~\ref{sec:ladder}); the row fit of row $\rho$ receives $z_{jl}$, $j\in W_\rho$,
+and $y_{\rho l}$, $l<k$.
+
+\begin{algorithm}[H]
+\caption{$\mathcal N(\varsigma,g,l)$: hashed standard normal (\texttt{hashed\_normal}); 64-bit unsigned arithmetic mod $2^{64}$}\label{alg:hash}
+\begin{algorithmic}[1]
+\State $z\leftarrow\varsigma+\texttt{0x9E3779B97F4A7C15}\,(g+1)+\texttt{0xC2B2AE3D27D4EB4F}\,(l+1)$
+\State $z\leftarrow(z\oplus z\gg30)\cdot\texttt{0xBF58476D1CE4E5B9}$;\ $z\leftarrow(z\oplus z\gg27)\cdot\texttt{0x94D049BB133111EB}$;\ $z\leftarrow z\oplus z\gg31$
+\State $s\leftarrow z$ if $z\ne0$ else \texttt{0x853C49E6748FEA9B}
+\Loop
+  \State twice: $s\leftarrow s\oplus s\gg12$;\ $s\leftarrow s\oplus s\ll25$;\ $s\leftarrow s\oplus s\gg27$;\ $u_a\leftarrow\big((s\cdot\texttt{2685821657736338717})\gg11\big)/2^{53}$, $a=1,2$
+  \State $v_a\leftarrow2u_a-1$;\ $r^2\leftarrow v_1^2+v_2^2$
+  \If{$0<r^2<1$} \Return $v_1\sqrt{-2\ln(r^2)/r^2}$
+  \EndIf
+\EndLoop
+\end{algorithmic}
+\end{algorithm}
+
+%--------------------------------------------------------------------
+\section{Windows}\label{sec:win}
+Window ellipsoid of row $\rho$ (centre $\bx_\rho$; membership at Mahalanobis radius 1):
+\[
+E_\rho=\{\bx:\ (\bx-\bx_\rho)^\T\Sigma_{w,\rho}^{-1}(\bx-\bx_\rho)\le1\},\qquad
+\Sigma_{w,\rho}=\tau_w^2\,\mathrm{cap}_\kappa(\Sigma^0_\rho),\qquad
+\mathrm{cap}_\kappa(\Sigma)=Q\,\mathrm{diag}\big(\max(\lambda_a,\lambda_{\max}/\kappa^2)\big)Q^\T
+\]
+($\Sigma=Q\,\mathrm{diag}(\lambda)Q^\T$). Production $\tau_w=4$ (tag H, 2026-10-11; $3.5$ in tag G; $5$ in tags C--F, whose
+a-priori covariance was $4\times$ smaller: the same radius to $1\%$ in the uniform case, $5\ell$,
+\path{apriori_ellipsoids.tex}), $\kappa=1$:
+$\Sigma_{w,\rho}=\tau_w^2\lambda_{\max}(\Sigma^0_\rho)\,I$, so
+$W_\rho=\{j:\ |\bx_j-\bx_\rho|\le\tau_w\sqrt{\lambda_{\max}(\Sigma^0_\rho)}\}$ (a ball), sorted ascending.
+All windows come from one simultaneous descent of two bounding-volume trees, \texttt{collision\_pairs}
+of ellipsoid\_tree \cite{ellipsoid-tree} (dual-tree traversal, \cite{gray-moore}): a \texttt{BallTree} of the points (balls of radius $0$) against
+an \texttt{EllipsoidTree} of $\{E_\rho\}$ at scale $1$; each is an AABB tree over the objects' bounding
+boxes with the exact point-in-ellipsoid test at the leaves. Rows with a non-positive-definite
+$\Sigma^0_\rho$ or fewer than two window points are \emph{failed} (no model, no entries); so are rows
+whose coarsening (Sec.~\ref{sec:batch}) yields fewer than two cells, and rows whose fit throws.
+
+%--------------------------------------------------------------------
+\section{Fit batch: window coarsening}\label{sec:batch}
+The row fit runs on a batch $(\bx_j,m_j,z_{jl})_{j\in W}$ with spike position $\rho$. If $|W_\rho|\le
+K_{\max}=250$ (tag H; $3000$ through tag G) the batch is the window itself. Otherwise it is the output of
+Algorithm~\ref{alg:coarsen}: $K_c$ cells with centroids $\bar\bx_c$, masses $\bar m_c$, probe means
+$\bar z_{cl}$ and spike cell $c_\rho$ (a singleton), handed to the row protocol in place of
+$(\bx_j,m_j,z_{jl},\rho)$. The cells are built in the coordinates of the window ellipsoid,
+$\Sigma_{w,\rho}=L_wL_w^\T$ (production: $L_w=\tau_w\sqrt{\lambda_{\max}(\Sigma^0_\rho)}\,I$).
+
+\begin{algorithm}[H]
+\caption{Graded coarsening of a window (\texttt{coarsen\_window}); deterministic, no randomness}\label{alg:coarsen}
+\begin{algorithmic}[1]
+\Require $(\bx_j,m_j,z_{j\cdot})_{j\in W}$; centre $\bx_\rho$; window factor $L_w$; ratio $\varepsilon_c=0.3$ (tag H; $0.1$ through tag G); protected position $\rho$
+\State $j_{\rm far}\leftarrow\arg\max_{j\in W}|\bx_j-\bx_\rho|$ (ties: smallest $j$); protected positions $\rho$ and $j_{\rm far}$
+\State $\bu_j\leftarrow L_w^{-1}(\bx_j-\bx_\rho)$ for $j\in W$
+\State root box $[\mathbf{lo},\mathbf{hi}]$: componentwise $\min_j\bu_j$, $\max_j\bu_j$; members $W$; depth $0$; $\Delta_{\rm root}=\|\mathbf{hi}-\mathbf{lo}\|_2$; push on a stack
+\While{stack non-empty}
+  \State pop $([\mathbf{lo},\mathbf{hi}],M,\mathrm{depth})$;\ $\Delta\leftarrow\|\mathbf{hi}-\mathbf{lo}\|_2$;\ $d\leftarrow\min_{\bv\in[\mathbf{lo},\mathbf{hi}]}\|\bv\|_2$ (Euclidean distance from $\mathbf 0$ to the box; $0$ if inside)
+  \If{$|M|\le1$ \textbf{or} $\Delta\le10^{-12}\,\Delta_{\rm root}$ \textbf{or} $\mathrm{depth}>60$} emit $M$ as a cell; \textbf{continue}
+  \ElsIf{$M\cap\{\rho,j_{\rm far}\}=\emptyset$ \textbf{and} $\Delta\le\varepsilon_c\,d$} emit $M$ as a cell; \textbf{continue}
+  \EndIf
+  \State $\mathbf{mid}\leftarrow\tfrac12(\mathbf{lo}+\mathbf{hi})$; point $j$ goes to the child with bit $a$ set iff $u_{j,a}\ge\mathrm{mid}_a$, $a=1,\dots,N$; child boxes are the $2^N$ sub-boxes of $[\mathbf{lo},\mathbf{hi}]$ (not re-tightened)
+  \State push every non-empty child with $\mathrm{depth}+1$ (empty children dropped)
+\EndWhile
+\State order the cells by their smallest member index; for cell $c$ with members $M_c$:
+  $\bar m_c=\sum_{j\in M_c}m_j$,\ $\bar\bx_c=\frac{1}{\bar m_c}\sum_{j\in M_c}m_j\bx_j$,\ $\bar z_{cl}=\frac{1}{\bar m_c}\sum_{j\in M_c}m_jz_{jl}$; a singleton copies $(\bx_j,m_j,z_{j\cdot})$ bit for bit
+\Ensure $(\bar\bx_c,\bar m_c,\bar z_{c\cdot})$, $c=1,\dots,K_c$;\ $c_\rho$ = the cell containing $\rho$
+\end{algorithmic}
+\end{algorithm}
+
+The row fit receives the cells in place of the window points in its design matrix
+(\path{single_row_fit.tex}): the per-cell probe mass sums $\sum_{j\in M_c}m_jz_{jl}$ are exact and
+$\psi_i$ is evaluated at the centroid. The batch radius $\max_j|\bx_j-\bx_\rho|$ used by the initial
+guesses (\path{mode_ladder.tex}) is unchanged (the farthest point is a singleton); the cell containing
+$\bu=\mathbf0$ is split to singletons. The candidate search and its scores see the cells only, and since tag H
+nothing else does: the table ships its best entry as scored on the cells, with no re-score on the full window
+(through tag G the fallback guard re-scored both finalists on the full window, \path{mode_ladder.tex}); the deployed
+support (Sec.~\ref{sec:asm}) is the full window. At the albmap\_40 MAP (R11, $k=40$) the batches hold $23\%$ of the
+window nodes (734 per row on average).
+
+%--------------------------------------------------------------------
+\section{Per-row dispatch}\label{sec:rows}
+Every row is attempted (no gate). For row $\rho$: the batch of Sec.~\ref{sec:batch}; spike position
+$=\rho$ (its cell if coarsened); data $y_{\rho l}$, $z_{jl}$ ($j\in W_\rho$,
+$l<k$); then $\mathcal R_\rho$. Rows are independent: the loop over $\rho$ is the parallel loop of
+Sec.~\ref{sec:par}. The result is the operator record
+\[
+\big(\theta_\rho,\ L_\rho,\ \mathbf c_\rho,\ S_\rho,\ s_\rho,\ W_\rho,\ E_\rho\big)_{\rho=1}^{n},\qquad
+\text{status}_\rho\in\{\texttt{fit},\ \texttt{fallback\_baseline},\ \texttt{failed}\},
+\]
+plus per-row diagnostics (scores, evaluations, work). A failed row has no model.
+
+%--------------------------------------------------------------------
+\section{Sparse assembly and symmetrization}\label{sec:asm}
+\textbf{Deployed support} of a modeled row, $\bu_\rho(\bx)=L_\rho^{-1}(\bx-\boldsymbol\mu_\rho)$, $\boldsymbol\mu_\rho$ the shipped entry's centre
+(since tag H the surrogate mean for the a-priori entry, the node for a circle entry; the node for every row through tag G):
+\[
+D_\rho=W_\rho\cap\{j:\ |\bu_\rho(\bx_j)|^2\le\tau_a^2\},\qquad \tau_a=4\ \ (\text{tag H, \texttt{--pencil-tau-assemble 4}; } 6 \text{ through tag G}),
+\]
+the second set from the same dual-tree descent (points against the fitted ellipsoids
+$\{(\boldsymbol\mu_\rho,L_\rho L_\rho^\T)\}$ at scale $\tau_a$).
+
+\textbf{Unsymmetrized matrix} $\A\in\R^{n\times n}$ (continuum form $\A=\M\tilde\Phi\M+\M\mathbf D_s$, $\tilde\Phi_{\rho j}=k_\rho(\bx_j)\,[j\in D_\rho]$, $\mathbf D_s=\mathrm{diag}(s_\rho)$):
+\[
+\A_{\rho j}=m_\rho\,m_j\,k_\rho(\bx_j)\ \ (j\in D_\rho),\qquad k_\rho(\bx)=\sum_{i\in S_\rho}c_{\rho i}\,\psi_i(\bu_\rho(\bx)),\qquad
+\A_{\rho\rho}\mathrel{+}=m_\rho\,s_\rho ;
+\]
+entries in $D_\rho$ are stored even when they evaluate to zero; failed rows are empty.
+
+\textbf{A row whose $L_\rho L_\rho^\T$ is not finite (tag G).} The descent takes the ellipsoid
+$(\bx_\rho,L_\rho L_\rho^\T)$; a covariance with an infinite entry collides with no point, not even
+$\bx_\rho$, so the row's $D_\rho$ is empty and $\A_{\rho\rho}=m_\rho s_\rho$ alone. Where the row
+fit shipped a cancelling pair (\path{mode_ladder.tex}, after the candidate stream) the diagonal is then one
+half of it: $8.6\times10^{11}$ in the one row of wave B's builds where this happened (probe seed
+$20260816$, $k=10$; the rung's QC read $2$--$4\times10^{8}$, the ladder went on, and at $k=15$ the row took
+the baseline). After tag G (lgpsf \texttt{f70435c}, any option setting): such a row's $D_\rho$ is
+$W_\rho$, $\rho\in D_\rho$ always, and a row whose $k_\rho$ or $s_\rho$ is not finite stores nothing.
+
+\textbf{Weighted symmetrization} (row energies $e_\rho=\sum_j\A_{\rho j}^2$; median over rows with $e_\rho>0$):
+\[
+\omega_\rho=\frac{1}{e_\rho+(0.01\,\mathrm{med})^2},\qquad
+\mathrm{med}=\mathrm{median}\{\sqrt{e_\rho}:\ e_\rho>0\},\qquad
+\B_{ij}=\frac{\omega_i\A_{ij}+\omega_j\A_{ji}}{\omega_i+\omega_j},
+\]
+A failed row (no fittable proposal; no entries in $\B_0$) has $e_i=0$, $\omega_i=(0.01\,\mathrm{med})^{-2}$,
+so its column entries become $\B_{ij}=\B_{0,ji}\,\omega_j/(\omega_i+\omega_j)\approx10^{-4}(\mathrm{med}^2/e_j)\B_{0,ji}$:
+a failed row is removed from $\B$ together with its column. Baseline (fallback) rows are fitted rows,
+not failed ones.
+an unstored $\A_{ij}$ counts as $0$; the pattern of $\B$ is the union of the patterns of $\A$ and
+$\A^\T$; $\B=\B^\T$ exactly (an entry is the sum of at most two IEEE terms, $\omega_i\A_{ij}$ and
+$\omega_j\A_{ji}$, and a two-term sum does not depend on the order).
+If no row has $e_\rho>0$, $\B=\A$. $\B$ is stored as CSR rows and handed to the GLR stage as a PETSc
+\texttt{MPIAIJ} matrix (\texttt{lgh\_fit\_get\_mat}).
+
+%--------------------------------------------------------------------
+\section{Quality control}\label{sec:qc}
+Held-out probes $q=k,\dots,k+n_{\rm qc}-1$ (unused by the fits of this rung), residuals $\br_q=\B\bz_q-\by_q$,
+dual norm $\|\mathbf v\|_{\M^{-1}}^2=\sum_i v_i^2/m_i$:
+\[
+\qcE=\sqrt{\frac{\sum_q\|\br_q\|_{\M^{-1}}^2}{\sum_q\|\by_q\|_{\M^{-1}}^2}},\qquad
+\qcM=\frac1{n_{\rm qc}}\sum_q\frac{\|\br_q\|_{\M^{-1}}}{\|\by_q\|_{\M^{-1}}}\ \ (\text{diagnostic only}).
+\]
+With $\bz_q=\M^{-1/2}\bxi_q$, $\bxi_q\sim\mathcal N(0,I)$: $\qcE^2$ estimates
+$\|\M^{-1/2}(\B-\Hd)\M^{-1/2}\|_F^2/\|\M^{-1/2}\Hd\M^{-1/2}\|_F^2$.
+The two sums are also written per row (offline instrument: $\qcE$ over any row subset).
+Other reported quantities: number of \texttt{fit} and \texttt{fallback\_baseline} rows, $\mathrm{nnz}(\B)$,
+spike mass $\sum_\rho|m_\rho s_\rho|$ and $\max_\rho|m_\rho s_\rho|$, Hessian applications $k+n_{\rm qc}$.
+
+%--------------------------------------------------------------------
+\section{Probe ladder}\label{sec:ladder}
+\begin{algorithm}[H]
+\caption{Whole-operator fit with the probe ladder (\texttt{lgh\_fit\_hessian})}\label{alg:ladder}
+\begin{algorithmic}[1]
+\Require $\Hd$, $\{\bx_j,m_j,\Sigma^0_j\}$, $\varsigma$, $k_0$, $n_{\rm qc}$, the step $k_{\rm s}$, $k_{\max}$, target $\tau_{\rm qc}$
+\State window ellipsoids $E_\rho$ for all rows (Sec.~\ref{sec:win}) and the halo plan (Sec.~\ref{sec:par}); built once per call
+\State draw probes $l=0,\dots,k_0+n_{\rm qc}-1$: $\bz_l=\M^{-1/2}\bxi_l$, $\by_l=\Hd\bz_l$ (Sec.~\ref{sec:op}); $k\leftarrow k_0$
+\Loop
+  \State window index sets $W_\rho$ (the dual-tree descent) and batches (Sec.~\ref{sec:batch}); then fit every row on probe columns $0,\dots,k-1$ (Sec.~\ref{sec:rows}). Windows, batches and fits are redone from scratch on every rung
+  \State assemble $\A$ and symmetrize to $\B$ (Sec.~\ref{sec:asm}); \textbf{error} if $\B$ is empty
+  \State $\qcE$ on columns $k,\dots,k+n_{\rm qc}-1$ (Sec.~\ref{sec:qc})
+  \If{$\qcE\le\tau_{\rm qc}$ \textbf{or} $k+k_{\rm s}>k_{\max}$} \textbf{break}
+  \EndIf
+  \State draw $k_{\rm s}$ fresh probes; $k\leftarrow k+k_{\rm s}$ \Comment{the pool's leading $k$ columns are the fit set (the old QC probes join it); its last $n_{\rm qc}$ are the new held-out set}
+\EndLoop
+\Ensure $\B$, $k$, $\qcE$, number of rungs, $k+n_{\rm qc}$ Hessian applications
+\end{algorithmic}
+\end{algorithm}
+Production: $k_0=10$, $n_{\rm qc}=5$, $k_{\rm s}=15$ (tag H, \texttt{--pencil-k-step 15}; through tag G $k_{\rm s}=n_{\rm qc}=5$), $k_{\max}=100$:
+rungs $k=10,25,40,\dots,100$ (at most 7; $10,15,\dots,100$, at most 19, through tag G);
+$\tau_{\rm qc}=0.25$ for a build in either phase (H1EXP; \emph{isaac2015}: $0.3$ in the Gauss--Newton phase, $0.2$ in the full-Newton phase)
+In the full-Newton phase $\B$ still approximates $\Hd_{\rm GN}$ (Sec.~\ref{sec:op}) while the CG operator
+is the full Hessian; $\qcE$ measures the fit to $\Hd_{\rm GN}$ only.
+(\texttt{-{}-strategy-qc2 0.25 -{}-strategy-qc3 0.25}; \emph{isaac2015}: \texttt{0.3}, \texttt{0.2}).
+A $\qcE$ above $\tau_{\rm qc}$ after the last rung ships with a \texttt{[PENCIL-WARN]} line. Since tag I a build whose
+shipped $\qcE$ is not finite or is at least $1$ (\texttt{--pencil-qc-fail 1}: an operator no better than zero on the
+held-out probes), or whose fit failed, is a hard error that stops the run; there is no fallback preconditioner.
+
+%--------------------------------------------------------------------
+\section{Parallel implementation}\label{sec:par}
+\textbf{Layout.} $P$ MPI ranks; rank $p$ owns the contiguous global index range $[g_p,g_{p+1})$ of
+basal dofs (the PETSc \cite{petsc} ownership range of the parameter vector), $n_p=g_{p+1}-g_p$; rows and columns
+share this layout. Each rank holds $\bx_j,m_j,\Sigma^0_j$ of its own dofs, draws $\xi_{jl}$ for its
+own $j$ (no communication), and $\Hd$ is applied by ymir's distributed solves; $\by_l$ comes back in the
+same layout. Everything below is SPMD at every $P$, including $P=1$.
+
+\textbf{Halo of columns} (\texttt{halo\_plan}, once per build; \texttt{halo\_push} per payload):
+\begin{enumerate}\setlength\itemsep{0pt}
+\item Rank $p$: AABB tree over the bounding boxes of its windows $\{E_\rho\}$; cut it into at most
+$k_{\rm cut}=64$ boxes (greedy: replace the box of largest edge-length sum by its two children until
+the budget; the boxes cover every window). \texttt{MPI\_Allgatherv} of all cuts.
+\item Rank $p$ queries the AABB tree of its own points against every other rank's cut: its points
+inside any box of rank $r'$'s cut are sent to $r'$ (global id and coordinates).
+\item Received candidates, sorted by global id and unique, are rank $p$'s halo columns; combined
+column set $=$ own $\cup$ halo, ascending by global id. Every $W_\rho$ of rank $p$ lies in its combined
+set (the cut boxes cover the windows).
+\item Payloads pushed along the same plan: $z_{jl}$ (fit columns) and $m_j$ of the halo columns.
+\end{enumerate}
+The ascending merge makes each row's window order, hence its design matrix and fitted values,
+independent of the partition.
+
+\textbf{Row fitting.} Rank $p$ runs \texttt{fit\_operator} on its own rows against its combined columns
+(row centres $=$ own points; each row's spike column $=$ its own column). The loop over rows is a
+\texttt{parallel\_for} with $T$ threads (chunks claimed through an atomic counter, chunk size
+$\approx n_p/(8T)$; $T\le0$ means the hardware count, $T=1$ runs serially); rows write disjoint slots,
+shared registries (mode-set ids) are built serially in row order afterwards, so the result is
+bit-identical across $T$. The same construct parallelizes the sparse assembly (per-row triplet
+buffers concatenated in row order) and the ellipsoid trees' $\Sigma^{-1}$ precomputation. Production:
+$P=1152$ (24 Stampede3 nodes, albmap\_40, tag H; $384$ on 8 for albmap\_75, $192$ before 2026-09-29), $T=1$.
+
+\textbf{Row redistribution} (\texttt{balance\_tolerance} $\varepsilon_b=0.1$; \path{row_balance.hpp},
+\path{mpi/row_delegate.hpp}). Only the candidate search (the mode ladder and its LM fits, ``phase B'')
+of a row may run on another rank; the window and batch (phase A) and the selection and assembly (phase C; through tag G also
+the full-window re-score and the guard) stay with the owner, and the result is bitwise identical wherever the
+search ran. Per-row weight $\hat w_\rho$: $|W_\rho|$ on the first rung of the first build, afterwards
+$K_{{\rm fit},\rho}\cdot N^{\rm ev}_\rho$ (batch size times basis evaluations) from the previous rung (kept
+across builds). Weights are allgathered in canonical order and every rank computes the same plan:
+\begin{algorithm}[H]
+\caption{Water-filling assignment (\texttt{balance\_rows}); pure function of $(\hat w,\text{owner},P,\varepsilon_b)$}\label{alg:balance}
+\begin{algorithmic}[1]
+\State $T_b\leftarrow\max\big((1+\varepsilon_b)\sum_\rho\hat w_\rho/P,\ \max_\rho\hat w_\rho\big)$; host$_\rho\leftarrow$ owner$_\rho$
+\ForAll{ranks $p$ with $\sum_{\rho\in p}\hat w_\rho>T_b$} shed rows in decreasing $\hat w$ (ties: ascending $\rho$) until the remaining load is $\le T_b$, keeping at least one row
+\EndFor
+\ForAll{shed rows in decreasing $\hat w$ (ties: ascending $\rho$)} host$_\rho\leftarrow$ the rank of least current load (ties: ascending rank); add $\hat w_\rho$ to its load
+\EndFor
+\Ensure host$_\rho$; predicted loads; makespan $\le\max(T_b,\ \sum\hat w/P+\max_{\rm shed}\hat w)$
+\end{algorithmic}
+\end{algorithm}
+A migrated row's package (the batch arrays $\bar\bx,\bar m,\bar z$: coordinates, masses and probe
+values of the window points or cells; $\by_\rho$, $m_\rho$, $\Sigma^0_\rho$, $L^0_\rho$, centre,
+coarsened flag and sizes; $8K_{\rm fit}(N+1+k)$ bytes; the window index set does not travel) goes to
+its host, which runs the search with its own (identical) context and returns the two finalists and
+the counters. A rank packs or receives at most $512$\,MiB per fit; migrations over the cap are fitted
+by their owner instead (same result). Exchange sizes are derived from the packed data; failures are
+flagged and \texttt{MPI\_Allreduce}d (a few integer reductions per fit) so that no rank throws inside
+an exchange.
+
+\textbf{Assembly and symmetrization.} Rank $p$ assembles its rows of $\A$ over its combined columns
+and converts them to global $(i,j,\A_{ij})$ triplets. Row energies $e_i$ are local; the vector of all
+$e_i$ is \texttt{MPI\_Allgatherv}ed ($O(n)$ per rank) and the median and $\omega_i$ computed
+redundantly. Each stored $(i,j)$ keeps $\omega_i\A_{ij}$ at home and sends $\omega_i\A_{ij}$ as the
+$(j,i)$ contribution to the owner of row $j$ (sparse point-to-point exchange after an
+\texttt{MPI\_Alltoall} of counts); the owner merges the at most two contributions per entry, divides by
+$\omega_i+\omega_j$, and sorts by $(i,j)$: its CSR rows of $\B$.
+
+\textbf{QC.} Rank $p$ forms $\br_q$ on its rows; the $z_{jq}$ at off-rank columns of its $\B$ rows are
+pulled by global id; the two sums of Sec.~\ref{sec:qc} are \texttt{MPI\_Allreduce}d (two doubles per
+QC probe). Ladder decisions are therefore identical on every rank.
+
+\textbf{Determinism} (\path{overview.tex}, Sec.~8): for identical responses $\by_l$ and identical
+a-priori covariances $\Sigma^0_j$, $\B$ at a fixed probe count $k$ is bitwise identical across $P$
+and $T$: no reduction in the fit path depends on the partition (halo merges are ascending-index
+merges, row energies and the smoothing sums accumulate in ascending global index, the median is
+taken on a gathered sorted vector, every thread writes disjoint slots). Two inputs are
+partition-dependent to the last bit: $\Sigma^0_j$ (CG+GAMG solves and allreduces,
+\path{apriori_ellipsoids.tex}), which enters a threshold test (window membership) and every start
+and the baseline, and $\mathrm{qc}_E$ (an allreduce), which decides the ladder's stop; the responses
+themselves carry the Stokes solvers' round-off. On the continent, repeated runs at a fixed $P$ differ
+in about $10^{-4}$ of the rows (``row flips''); which of these inputs is responsible has not been
+separated.
+
+%--------------------------------------------------------------------
+\section{Configuration and variables}
+\footnotesize
+\begin{longtable}{>{$}l<{$} p{8.2cm} l}
+\caption{Variables.}\\
+\toprule
+\text{Symbol} & Meaning & \\
+\midrule
+n,\ \bx_j,\ m_j,\ \M & basal dofs; coordinates; lumped masses; $\mathrm{diag}(m)$ & given\\
+g_j,\ [g_p,g_{p+1}) & global index of node $j$; rank $p$'s ownership range & \\
+\Sigma^0_j & a-priori covariance & given\\
+\Hd,\ \beta_i & Gauss--Newton misfit Hessian at Newton iterate $\beta_i$ & \\
+\bxi_l,\ \bz_l,\ \by_l & hashed normal probe; whitened probe $\M^{-1/2}\bxi_l$; response $\Hd\bz_l$ & \\
+k & size of the fit pool (columns $0..k-1$); QC columns $k..k+n_{\rm qc}-1$ & \\
+E_\rho,\ \Sigma_{w,\rho},\ W_\rho & window ellipsoid; its covariance ($=L_wL_w^\T$); window index set & \\
+K_{\max},\ \varepsilon_c & coarsening trigger; grading ratio & 250; 0.3 (tag H; 3000; 0.1 through tag G)\\
+K_c,\ M_c,\ c_\rho;\ \bar\bx_c,\bar m_c,\bar z_{cl} & cells: count, members of $c$, spike cell; centroid, mass, mass-weighted probe mean & \\
+j_{\rm far} & the farthest window point, protected with $\rho$ & \\
+\mathrm{cap}_\kappa & eigenvalue floor at $\lambda_{\max}/\kappa^2$ & \\
+\mathcal R_\rho & the row protocol (mode ladder, fallback) & \path{mode_ladder.tex}\\
+\theta_\rho,L_\rho,\mathbf c_\rho,S_\rho,s_\rho & row model: ellipsoid parameters, factor, coefficients, mode set, spike & \\
+k_\rho(\bx),\ \bu_\rho(\bx),\ \boldsymbol\mu_\rho & row kernel; fitted pull-back $L_\rho^{-1}(\bx-\boldsymbol\mu_\rho)$; the shipped entry's centre & \\
+D_\rho & deployed support $W_\rho\cap\{|\bu_\rho|\le\tau_a\}$ & \\
+\A,\ \B & unsymmetrized assembly; symmetrized output & \\
+e_\rho,\ \mathrm{med},\ \omega_\rho & row energy; median row norm; symmetrization weight & \\
+\br_q,\ \|\cdot\|_{\M^{-1}} & held-out residual $\B\bz_q-\by_q$; dual norm & \\
+\qcE,\ \qcM;\ \nu_\rho,\delta_\rho & energy-ratio QC (decides the ladder); mean-ratio QC; per-row numerator and denominator of $\qcE^2$ & \\
+\hat w_\rho,\ T_b;\ K_{{\rm fit},\rho},N^{\rm ev}_\rho & redistribution weight; target load; batch size and basis evaluations of row $\rho$ (\path{mode_ladder.tex}) & \\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\begin{table}[H]\centering\footnotesize
+\caption{Production configuration of one build (paper runs).}\label{tab:config}
+\begin{tabular}{p{2.2cm}p{5.6cm}p{2.3cm}p{4.6cm}}
+\toprule
+Symbol & Meaning & Value & Source\\
+\midrule
+$k_0,\ n_{\rm qc},\ k_{\rm s},\ k_{\max}$ & first pool, held-out probes per rung, probes added per rung, probe budget & 10, 5, 15, 100 & \texttt{--strategy-k0}, \texttt{--pencil-qc}, \texttt{--pencil-k-step} (tag H; $=n_{\rm qc}$ through tag G), \texttt{--strategy-kmax} (ymir defaults; lgpsf-hessian's own are 15, 5, 60)\\
+$\tau_{\rm qc}$ & QC target (Gauss--Newton phase / full-Newton phase) & 0.25 / 0.25 (\emph{isaac2015}: 0.3 / 0.2) & \texttt{--strategy-qc2/-qc3}\\
+$\varsigma$ & base seed $\varsigma_0$ $+$ Newton iteration $i$ of the build & $20260805+i$ & \texttt{--pencil-seed} (the paper's repeats vary $\varsigma_0$)\\
+probe solves & incremental state / adjoint relative tolerance & $10^{-4}$ & \texttt{--pencil-probe-inc-rtol}\\
+$\Hd$ & operator probed & Gauss--Newton, every build & \texttt{--pencil-build-gn 1}\\
+$\tau_w,\ \kappa$ & window inflation; aspect cap (1 = ball) & 4 (tag G: 3.5; tags C--F: 5), 1 & \texttt{--pencil-tau-window 4}; lgpsf-hessian's configuration (\texttt{make\_config}; lgpsf's own defaults are 10 and no cap)\\
+$\tau_a$ & deployed support radius (fitted std.\ units) & 4 (6 through tag G) & \texttt{--pencil-tau-assemble 4}\\
+coarsening & trigger; grading ratio & 250; 0.3 (3000; 0.1 through tag G) & \texttt{--pencil-coarsen-above/-eps}\\
+symmetrization & convention; energy floor & weighted; $0.01\,$med & library default\\
+$\varepsilon_b$, byte cap & row redistribution tolerance; per-rank pack/receive cap & 0.1; 512 MiB & \texttt{--pencil-balance}, default\\
+$k_{\rm cut}$ & halo summary boxes per rank & 64 & fixed\\
+$P,\ T$ & MPI ranks; threads per rank & 1152 on 24 nodes for albmap\_40 (tag H); 384 on 8 for albmap\_75 (192 before 2026-09-29); 1 & job; \texttt{--pencil-threads}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%--------------------------------------------------------------------
+\begin{thebibliography}{9}
+\footnotesize
+\bibitem{ellipsoid-tree} N.~Alger, ellipsoid\_tree: exact ellipsoid intersection tests and spatial trees
+(software), v0.3.0 (commit \texttt{b96414c}), \url{https://github.com/NickAlger/ellipsoid_tree}, 2026.
+\bibitem{gray-moore} A.~G. Gray, A.~W. Moore, `N-body' problems in statistical learning, Advances in
+Neural Information Processing Systems 13 (2001) 521--527.
+\bibitem{petsc} S.~Balay et al., PETSc/TAO Users Manual, Argonne National Laboratory, ANL-21/39.
+\bibitem{lgpsf} N.~Alger, lgpsf: Laguerre--Gaussian point-spread-function operator approximation
+(software), \url{https://github.com/NickAlger/lgpsf}, commit \texttt{9be5af7}, 2026.
+\bibitem{lgpsf-hessian} N.~Alger, lgpsf-hessian (software), \url{https://github.com/NickAlger/lgpsf-hessian},
+commit \texttt{cc7930e}, 2026.
+\bibitem{marsaglia} G.~Marsaglia, T.~A. Bray, A convenient method for generating normal variables,
+SIAM Review 6 (1964) 260--264.
+\bibitem{splitmix} G.~L. Steele, D.~Lea, C.~H. Flood, Fast splittable pseudorandom number generators,
+OOPSLA 2014, 453--472.
+\bibitem{vigna} S.~Vigna, An experimental exploration of Marsaglia's xorshift generators, scrambled,
+ACM Trans. Math. Softw. 42 (2016) 30 (xorshift64$^*$).
+\end{thebibliography}
+
+\end{document}

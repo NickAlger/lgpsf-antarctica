@@ -1,3 +1,11 @@
+% cas-common.sty reads a figure's placement ([t!], [ht], [p]) from \l_keys_key_tl, which current LaTeX no longer sets
+% (it became \l_keys_key_str): on TeX Live 2023+ every figure got an empty placement and all floats were deferred to the
+% next \FloatBarrier (arXiv, 2026-12-18).  Restores the class's intended behaviour; with older LaTeX nothing changes.
+\ExplSyntaxOn
+\cs_if_exist:NT \l_keys_key_str
+  { \keys_define:nn { cas / fig } { unknown .code:n = { \tl_set:Nx \l_fig_pos_tl { \l_keys_key_str } } } }
+\ExplSyntaxOff
+
 \usepackage{subfiles}
 
 \usepackage[numbers]{natbib}
